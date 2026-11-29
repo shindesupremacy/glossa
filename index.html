@@ -1,18 +1,20 @@
 <!doctype html>
-<html lang="da">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Glossa v3.2 · græsk ordliste</title>
+<title>Glossa v3.2 · Greek word list</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F5F8B'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' font-weight='700' fill='white' text-anchor='middle'%3E%CE%93%3C/text%3E%3C/svg%3E">
-<meta name="description" content="Gratis græsk ordliste til oldgræske tekster: alle bøjningsformer samlet under opslagsordet, læsehjælp, flashcards og quiz. Virker i browseren, også uden internet.">
+<meta name="description" content="Free word list for Ancient Greek texts: every inflected form grouped under its headword, reading aid, flashcards and quiz. Runs in the browser, also offline.">
 <meta name="theme-color" content="#1F5F8B">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Glossa">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Glossa · græsk ordliste">
-<meta property="og:description" content="Gratis græsk ordliste til oldgræske tekster: alle bøjningsformer samlet under opslagsordet, læsehjælp, flashcards og quiz. Virker i browseren, også uden internet.">
+<meta property="og:title" content="Glossa · Ancient Greek word list">
+<meta property="og:description" content="Free word list for Ancient Greek texts: every inflected form grouped under its headword, reading aid, flashcards and quiz. Runs in the browser, also offline.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="da_DK">
 <meta property="og:image" content="https://glossagreek.com/og-image.png">
 <meta property="og:url" content="https://glossagreek.com/">
 <link rel="canonical" href="https://glossagreek.com/">
@@ -2421,7 +2423,7 @@ if(WEB){
 /* ---------- Boot ---------- */
 (async()=>{
   setTheme(store.get("theme",null));
-  const lang=store.get("lang","both");S.lang=lang;document.querySelectorAll("[data-lang]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.lang===lang));
+  const lang=store.get("lang",/^da\b/i.test(navigator.language||"")?"both":"en");S.lang=lang;document.querySelectorAll("[data-lang]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.lang===lang));
   status("Indlæser ordbog …","Loading the dictionary …");applyLang();
   try{await loadData();READY=true;try{await sessBoot();}catch(e){}}catch(e){status("Ordbogen kunne ikke indlæses i denne browser. Prøv en nyere Chrome, Edge, Firefox eller Safari.","The dictionary could not be loaded in this browser. Try a newer Chrome, Edge, Firefox or Safari.");return;}
   const a=LEM.length,b=KEYS.length;
