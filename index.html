@@ -396,6 +396,12 @@ label.ck{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute
 #edTxt{width:100%;min-height:min(55vh,460px);resize:vertical;font-size:18px;line-height:1.6;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 #edNote{margin:8px 0 10px;min-height:1em;color:var(--unk)}
 #ed .row{display:flex;gap:8px;justify-content:flex-end}
+
+/* ===== Berg 1885 meanings ===== */
+.bergtag{display:inline-block;font:500 10px var(--ui);color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-left:5px;vertical-align:1px;cursor:help}
+.msrc{font:500 11px var(--ui);color:var(--muted);margin-top:6px;letter-spacing:.02em}
+#bergSp{display:block;width:100%;text-align:left;background:none;border:0;padding:4px 12px 9px;color:var(--muted);font-size:13px;cursor:pointer}
+#bergSp:hover{color:var(--accent)}
 /* ===== tips for new users (one at a time, each shown once; can be turned off) ===== */
 .tip{position:fixed;z-index:60;max-width:300px;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 14px 10px;font-size:14px;line-height:1.45;box-shadow:0 8px 28px rgba(0,0,0,.25)}
 .tip::before{content:"";position:absolute;left:var(--ax,24px);width:12px;height:12px;background:inherit;transform:rotate(45deg);margin-left:-6px}
@@ -659,6 +665,7 @@ span.chip{color:var(--muted)}
       <a role="menuitem" class="hlink" target="_blank" rel="noopener" data-web="https://forms.gle/bn3EnFBMxshNeYF8A" data-off="https://forms.gle/bn3EnFBMxshNeYF8A"><b data-en="Send feedback">Send feedback</b><small data-en="A mistake, an idea, or just hello. You can stay anonymous.">En fejl, en idé eller bare et hej. Du kan være anonym.</small></a>
       <p class="offnote" data-en="These open on the internet.">Disse åbner på internettet.</p>
       <button role="menuitem" id="tipsT" type="button"></button>
+      <button role="menuitem" id="bergSp" type="button"></button>
     </div>
   </div>
   <button class="ib thm" id="themeBtn" aria-label="Skift mellem lyst og mørkt udseende" title="Lyst / mørkt" data-en-aria-label="Switch between light and dark" data-en-title="Light / dark"></button>
@@ -831,14 +838,14 @@ let LEM=[],PAR=[],KEYS=[],ENTS=[],BARE=null,LEMBYKEY=null;
 // WEB: the website build (set by the build script). The dictionary and the readers are then separate files on the
 // site (cached by the service worker for offline use) instead of being packed into this page.
 const WEB=true;
-const DATA_URL="data/dict.b1428122e6.bin";
+const DATA_URL="data/dict.2fa6830329.bin";
 async function loadData(){
   const b64=document.getElementById("gdata").textContent.trim();let u8;
   if(!b64&&WEB){const r=await fetch(DATA_URL);if(!r.ok)throw new Error("data");u8=new Uint8Array(await r.arrayBuffer());}
   else{const bin=atob(b64);u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);}
   const txt=await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
   const [a,p,f]=txt.split("\n\u0000\n");
-  LEM=a.split("\n").map(l=>{const x=l.split("\t");return{d:x[0],pos:x[1],en:x[2],fq:+x[3],x:x[4]||""};});
+  LEM=a.split("\n").map(l=>{const x=l.split("\t");return{d:x[0],pos:x[1],en:x[2],fq:+x[3],x:x[4]||"",bg:x[5]||""};});
   PAR=p.split("\n");
   let prev="";
   for(const line of f.split("\n")){
@@ -928,16 +935,38 @@ const POSN={verb:["vb.","vb."],noun:["noun","sb."],adj:["adj.","adj."],adv:["adv
 const POSF={verb:["verb","verbum"],noun:["noun","substantiv"],adj:["adjective","adjektiv"],adv:["adverb","adverbium"],name:["proper name","egennavn"],pron:["pronoun","pronomen"],prep:["preposition","præposition"],conj:["conjunction","konjunktion"],particle:["particle","partikel"],article:["article","artikel"],det:["pronoun","pronomen"],num:["numeral","numerale"],intj:["interjection","interjektion"]};
 const POSL={verb:["verb","udsagnsord · verbum"],noun:["noun","navneord · substantiv"],adj:["adjective","tillægsord · adjektiv"],pron:["pronoun","stedord · pronomen"],det:["pronoun","stedord · pronomen"]};
 
+/* ----- Danish meanings from Carl Berg, Græsk-Dansk Ordbog til Skolebrug (2nd ed., 1885; public domain).
+   Shown as printed, or lightly modernised (aa -> å, Kj/Gj -> K/G, small letters for nouns, a few abbreviations spelled out). ----- */
+const BERG_PROPER=new Set(["Abydos", "Achaia", "Achilleus", "Afrika", "Afrodite", "Agamemnon", "Aiakos", "Aiolis", "Aiolos", "Aitna", "Aitolien", "Akarnanien", "Alpheios", "Antigonos", "Apollon", "Argolis", "Argos", "Arkadien", "Armenien", "Artemis", "Asien", "Asklepios", "Asopos", "Assyrien", "Athamas", "Athen", "Athene", "Attika", "Baktriana", "Bithynien", "Bosporos", "Böiotien", "Bøiotien", "Charybdis", "Chersones", "Cæsar", "Deianeira", "Delos", "Demos", "Deukalion", "Dionysos", "Doris", "Dødes", "Echidna", "Eleusis", "Elis", "Enipeus", "Eos", "Epeiros", "Erichthonios", "Etrurien", "Euboia", "Eubøia", "Europa", "Euxeinos", "Gaia", "Grækenland", "Guldkar", "Halikarnas", "Hekatombaion", "Hellas", "Hera", "Herakles", "Hermes", "Heros", "Homer", "Ilios", "Indus", "Ionien", "Istros", "Italien", "Ithaka", "Jonien", "Kadmos", "Kampanien", "Karien", "Ko", "Kolchis", "Kolophon", "Kos", "Kreta", "Kristus", "Kronos", "Kultus", "Kypros", "Lakonien", "Leto", "Libyen", "Lilleasien", "Lokris", "Lukanien", "Lydien", "Makedonien", "Megalopolis", "Megara", "Megaris", "Messana", "Messenien", "Minos", "Musernes", "Myrrha", "Mysien", "Mændenes", "Neleus", "Nereus", "Odysseus", "Okeanos", "Olympos", "Orchomenos", "Ossa", "Palaistina", "Pallas", "Palæstina", "Pamphylien", "Paphlagonien", "Parnas", "Parnassos", "Paros", "Pelion", "Peloponnes", "Perserkrigenes", "Persernes", "Perseus", "Persien", "Phokis", "Phrygien", "Phöinikien", "Plataiai", "Pleuron", "Po", "Pontos", "Poseidon", "Priamos", "Prometheus", "Ptolemaios", "Pytho", "Rhodos", "Rom", "Samos", "Sarmatien", "Sicilien", "Sikelien", "Sikyon", "Sokrates", "Strymon", "Styx", "Syrakus", "Syrien", "Temenos", "Thera", "Thermopylai", "Theseus", "Thesprotien", "Thessalien", "Thetis", "Thrakien", "Tigris", "Tityos", "Triphylien", "Troas", "Troja", "Tyro", "Uranos", "Zeus", "Ægypten"]);
+const BERG_ABBR=[[/\bSt\./g,"by"],[/\bNog\./g,"noget"],[/\bis\./g,"især"],[/\bogs\./g,"også"],[/\begl\./g,"egentlig"],[/\bovh\./g,"overhovedet"],[/\bovf\./g,"overført"],[/\bsædv\./g,"sædvanlig"],[/\bd\. e\./g,"dvs."],[/\bTiln\. t\./g,"tilnavn til"],[/\bTiln\./g,"tilnavn"],[/ o\. /g," og "]];
+function bergModern(s,isName){
+  for(const [a,b] of BERG_ABBR)s=s.replace(a,b);
+  s=s.replace(/Aa/g,"Å").replace(/aa/g,"å").replace(/AA/g,"Å").replace(/([KkGg])j(?=[æøÆØ])/g,"$1");
+  if(!isName)s=s.replace(/(^|[^\p{L}])([A-ZÆØÅ][a-zæøåäöü]+)(?![\p{L}])/gu,(m,pre,w)=>pre+(BERG_PROPER.has(w)?w:w.toLowerCase()));
+  return s;
+}
+const BERG_TAG=()=>` <span class="bergtag" title="${tr("Fra Carl Berg, Græsk-Dansk Ordbog til Skolebrug (1885)","From Carl Berg, Græsk-Dansk Ordbog til Skolebrug (1885)")}">Berg</span>`;
+const bergOrig=()=>store.get("bergsp","modern")==="orig";
+function bergText(L){if(!L.bg)return"";return bergOrig()?L.bg:bergModern(L.bg,L.pos==="name"||L.d[0]!==L.d[0].toLowerCase());}
+// Græsk-Dansk Ordbog on ordnet.dk finds words by their Latin transliteration (λόγος -> logos, ἔνειμι -> eneimi)
+function gdoSlug(w){
+  let s=w.normalize("NFD").toLowerCase();const rough=/̔/.test(s.slice(0,4));
+  s=s.replace(/[̀-ͯ]/g,"").replace(/[^α-ως]/g,"");
+  for(const [a,b] of [["αι","ai"],["αυ","au"],["ει","ei"],["ευ","eu"],["ηυ","eu"],["οι","oi"],["ου","ou"],["υι","yi"],["θ","th"],["χ","ch"],["ψ","ps"],["φ","f"],["ξ","x"],["α","a"],["β","b"],["γ","g"],["δ","d"],["ε","e"],["ζ","z"],["η","e"],["ι","i"],["κ","k"],["λ","l"],["μ","m"],["ν","n"],["ο","o"],["π","p"],["ρ","r"],["σ","s"],["ς","s"],["τ","t"],["υ","y"],["ω","o"]])s=s.split(a).join(b);
+  if(rough)s=s[0]==="r"?"rh"+s.slice(1):"h"+s;
+  return s;
+}
+const gdoURL=w=>`https://ordnet.dk/gdo/ordbog/${encodeURIComponent(gdoSlug(w))}`;
 function lemInfo(id){
-  if(typeof id==="number"){const L=LEM[id],G=S.gmap.get(id),low=L.d[0]===L.d[0].toLowerCase(),da=DA[L.d]||"";
-    if(L.pos==="name"&&low)return{d:L.d[0].toUpperCase()+L.d.slice(1),pos:"name",en:L.en,da,fq:L.fq};
+  if(typeof id==="number"){const L=LEM[id],G=S.gmap.get(id),low=L.d[0]===L.d[0].toLowerCase(),berg=!DA[L.d]&&!!L.bg,da=DA[L.d]||bergText(L);
+    if(L.pos==="name"&&low)return{d:L.d[0].toUpperCase()+L.d.slice(1),pos:"name",en:L.en,da,fq:L.fq,berg};
     if(G&&G.name&&low&&L.pos!=="name"){
       // a common word used as a name (Κῦρος): say so in both languages
       const e1=(L.en||"").split(" | ")[0],d1=da.split(";")[0];
       return{d:L.d[0].toUpperCase()+L.d.slice(1),pos:"name",fq:L.fq,nm:true,
         en:"(proper name"+(e1?"; as common word: "+e1:"")+")",da:"(egennavn"+(d1?"; som almindeligt ord: "+d1:"")+")"};
     }
-    return{d:L.d,pos:L.pos,en:L.en,da,fq:L.fq};}
+    return{d:L.d,pos:L.pos,en:L.en,da,fq:L.fq,berg};}
   const f=S.forms.get(id.slice(2));return{d:f?f.surf:id.slice(2),pos:"",en:"",da:"",unk:true};
 }
 
@@ -992,7 +1021,7 @@ function glossHTML(I,short){
   const L=S.lang,out=[],en=I.en?(short?I.en.split(" | ").slice(0,2).join("; "):I.en.replace(/ \| /g,"; ")):"";
   // the chosen language first; fall back to the other one (tagged) when a meaning is missing
   const showDa=I.da&&(L!=="en"||!en),showEn=en&&(L!=="da"||!I.da);
-  if(showDa)out.push(`<span class="da">${L!=="da"?'<span class="tag">DA</span>':""}${esc(I.da)}</span>`);
+  if(showDa)out.push(`<span class="da">${L!=="da"?'<span class="tag">DA</span>':""}${esc(I.da)}${I.berg?BERG_TAG():""}</span>`);
   if(showEn)out.push(`<span>${L!=="en"?'<span class="tag">EN</span>':""}${esc(en)}</span>`);
   if(I.unk)out.push(`<span>${tr("ikke genkendt","not recognised")}</span>`);
   return out.join("<br>");
@@ -1052,7 +1081,7 @@ function formsHTML(G){
     const altH=(alts.length||OVR[F.k]!==undefined)?`<div class="alt">${alts.length?tr("Kan også være: ","Could also be: ")+alts.map(x=>`<button data-reassign="${esc(F.k)}" data-to="${x.l}">${esc(LEM[x.l].d)}</button>`).join(" "):""}${OVR[F.k]!==undefined?` <button data-reset="${esc(F.k)}" style="font:12px var(--ui)">${tr("nulstil","reset")}</button>`:""}</div>`:"";
     h+=`<div class="f${S.selForm===F.k?" sel":""}" data-form="${esc(F.k)}"><div class="fg">${esc(F.surf)}</div><div class="fc">${F.n}</div>${pl?`<div class="fp">${pl}</div>`:""}${altH}</div>`;
   }
-  if(typeof G.id==="number")h+=`<div class="links"><a href="https://ordnet.dk/gdo/ordbog/${encodeURIComponent(I.d)}" target="_blank" rel="noopener">${tr("Græsk-Dansk Ordbog","Greek-Danish dictionary")}</a><a href="https://logeion.uchicago.edu/${encodeURIComponent(I.d)}" target="_blank" rel="noopener">${tr("Logeion (LSJ m.fl.)","Logeion (LSJ and others)")}</a><a href="https://www.perseus.tufts.edu/hopper/morph?l=${encodeURIComponent(I.d)}&la=greek" target="_blank" rel="noopener">Perseus</a></div>`;
+  if(typeof G.id==="number")h+=`<div class="links"><a href="${gdoURL(I.d)}" target="_blank" rel="noopener">${tr("Græsk-Dansk Ordbog","Greek-Danish dictionary")}</a><a href="https://logeion.uchicago.edu/${encodeURIComponent(I.d)}" target="_blank" rel="noopener">${tr("Logeion (LSJ m.fl.)","Logeion (LSJ and others)")}</a><a href="https://www.perseus.tufts.edu/hopper/morph?l=${encodeURIComponent(I.d)}&la=greek" target="_blank" rel="noopener">Perseus</a></div>`;
   return h;
 }
 function renderNav(){
@@ -1066,7 +1095,7 @@ function renderNav(){
     fi=`<b class="g" style="font-size:17px">${esc(t.el.textContent)}</b> ${as.length?`<span title="${esc(as.map(a=>formLabel(a,li,pos,false)).join(" / "))}">${esc(as.map(a=>formLabel(a,li,pos,true)).join(" / "))}</span>`:""} — `;}
   const g=S.lang==="en"||!I.da?(I.en||"").split(" | ")[0]:I.da;
   nav.innerHTML=`<span class="lem">${esc(I.d)}</span><div class="info">${fi}${esc(g||"")}${S.selForm?` <b>(${tr("kun formen","only the form")} ${esc(S.forms.get(S.selForm).surf)})</b>`:""}</div>
-  ${typeof G.id==="number"?`<a class="gdo" href="https://ordnet.dk/gdo/ordbog/${encodeURIComponent(LEM[G.id].d)}" target="_blank" rel="noopener" title="${tr("Slå op i Græsk-Dansk Ordbog (ordnet.dk)","Look up in the Greek-Danish dictionary (ordnet.dk)")}">${tr("Ordbog","Dictionary")}</a>`:""}<span class="pos">${S.cur+1} / ${S.hits.length}</span>
+  ${typeof G.id==="number"?`<a class="gdo" href="${gdoURL(LEM[G.id].d)}" target="_blank" rel="noopener" title="${tr("Slå op i Græsk-Dansk Ordbog (ordnet.dk)","Look up in the Greek-Danish dictionary (ordnet.dk)")}">${tr("Ordbog","Dictionary")}</a>`:""}<span class="pos">${S.cur+1} / ${S.hits.length}</span>
   <button class="ib" id="prev" aria-label="${tr("Forrige forekomst","Previous occurrence")}">‹</button><button class="ib" id="next" aria-label="${tr("Næste forekomst","Next occurrence")}">›</button><button class="ib" id="clr" aria-label="${tr("Ryd valg","Clear selection")}">×</button>`;
   $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);$("clr").onclick=clearSel;
 }
@@ -1189,6 +1218,7 @@ function applyLang(){
   });
   $("status").textContent=STAT[en?1:0];
   if(typeof tipUI==="function"&&$("tipsT")){tipUI();if(tipBox)tipHide();}
+  if(typeof bergUI==="function"&&$("bergSp"))bergUI();
 }
 function setLang(l){
   S.lang=l;store.set("lang",l);
@@ -1864,9 +1894,9 @@ function cardText(G){
   let head=esc(I.d);
   if(I.pos==="noun"&&L.x){const [art,gen]=L.x.split("|");head=esc(I.d)+(gen?`, ${esc(gen)}`:"")+(art?` <small>${esc(art)}</small>`:"");}
   const en=(I.en||"").split(" | ").slice(0,3).join("; ");
-  const showDA=I.da&&(S.lang!=="en"||!en),main=showDA?I.da:en,sub=showDA&&S.lang==="both"?en:"";
-  return{I,L,head,main,sub,kind:(POSL[I.pos]||["",""])[LI()],none:tr("(ingen betydning i ordbogen)","(no meaning in the dictionary)"),
-    link:`<a class="fclink" href="https://ordnet.dk/gdo/ordbog/${encodeURIComponent(L.d)}" target="_blank" rel="noopener">${tr("Slå op i Græsk-Dansk Ordbog","Look up in the Greek-Danish dictionary")}</a>`};
+  const showDA=I.da&&(S.lang!=="en"||!en),main=showDA?I.da:en,sub=showDA&&S.lang==="both"?en:"",src=showDA&&I.berg?tr("Berg 1885","Berg 1885"):"";
+  return{I,L,head,main,sub,src,kind:(POSL[I.pos]||["",""])[LI()],none:tr("(ingen betydning i ordbogen)","(no meaning in the dictionary)"),
+    link:`<a class="fclink" href="${gdoURL(L.d)}" target="_blank" rel="noopener">${tr("Slå op i Græsk-Dansk Ordbog","Look up in the Greek-Danish dictionary")}</a>`};
 }
 const hint=()=>`<div class="hint">${tr("Klik eller tryk mellemrum for at vende","Click or press space to flip")}</div>`;
 const inText=n=>`${n}× ${tr("i teksten","in the text")}`;
@@ -1875,7 +1905,7 @@ function cardClassic(G,flip){
   return `<div class="card${flip?" flip":""}" id="fcCard">
    <div class="face front">${flagHTML(fcIsMarked(G,null))}<div class="kind">${t.kind}</div><div class="big">${esc(t.I.d)}</div>${hint()}</div>
    <div class="face back">${flagHTML(fcIsMarked(G,null))}<div class="kind">${inText(G.n)} · ${tr(`nr. ${G.rank} i ordlisten`,`no. ${G.rank} in the word list`)}</div><div class="head">${t.head}</div>
-    <div class="mda">${esc(t.main||t.none)}</div>${t.sub?`<div class="men">${esc(t.sub)}</div>`:""}
+    <div class="mda">${esc(t.main||t.none)}</div>${t.sub?`<div class="men">${esc(t.sub)}</div>`:""}${t.src?`<div class="msrc">${t.src}</div>`:""}
     <div class="seen">${tr("I teksten","In the text")}: ${seen}</div>${t.link}</div></div>`;
 }
 // front: the form as it stands in the text; back: headword, meaning, morphology, the other forms (clickable)
@@ -1888,7 +1918,7 @@ function cardMorph(G,F,flip,id){
   return `<div class="card m${flip?" flip":""}"${id?` id="${id}"`:""} style="--len:${len}">
    <div class="face front">${flagHTML(fcIsMarked(G,F))}<div class="kind">${t.kind}</div>${lvlHTML(formVar(F,G))}<div class="big">${esc(F.surf)}</div>${hint()}</div>
    <div class="face back">${flagHTML(fcIsMarked(G,F))}<div class="kind">${inText(F.n)} · ${tr("opslagsordet","the headword")} ${G.n}×</div><div class="in">
-    <div class="head">${t.head}</div><div class="mda${(t.main||"").length>70?" long":""}">${esc(t.main||t.none)}</div>${t.sub?`<div class="men">${esc(t.sub)}</div>`:""}
+    <div class="head">${t.head}</div><div class="mda${(t.main||"").length>70?" long":""}">${esc(t.main||t.none)}</div>${t.sub?`<div class="men">${esc(t.sub)}</div>`:""}${t.src?`<div class="msrc">${t.src}</div>`:""}
     ${morphHTML(F,G)}${sibs}${t.link}</div></div></div>`;
 }
 
@@ -1928,7 +1958,7 @@ function fcRender(anim){
   if(FC.mode==="group"){
     const t=cardText(G),k=it.Fs.length;
     st.innerHTML=`<div class="grp ${anim}"><div class="ghead"><b>${t.head}</b><span>${t.kind} · ${k} ${k===1?"form":tr("former","forms")} · ${inText(G.n)}</span>
-      <a href="https://ordnet.dk/gdo/ordbog/${encodeURIComponent(t.L.d)}" target="_blank" rel="noopener" title="${tr("Slå op i Græsk-Dansk Ordbog (ordnet.dk)","Look up in the Greek-Danish dictionary (ordnet.dk)")}">${tr("Ordbog","Dictionary")}</a></div>
+      <a href="${gdoURL(t.L.d)}" target="_blank" rel="noopener" title="${tr("Slå op i Græsk-Dansk Ordbog (ordnet.dk)","Look up in the Greek-Danish dictionary (ordnet.dk)")}">${tr("Ordbog","Dictionary")}</a></div>
       <div class="grid" id="fcGrid">${it.Fs.map((F,j)=>`<div class="slot${j===FC.j?" cur":""}" data-j="${j}" style="--d:${j}"><div class="cardbox mini">${cardMorph(G,F,FC.flips.has(F.k))}</div></div>`).join("")}</div></div>`;
     fcLayout();return;
   }
@@ -2543,6 +2573,13 @@ $("editBtn").onclick=edOpen;$("edCancel").onclick=edClose;$("edGo").onclick=edGo
 $("ed").addEventListener("click",e=>{if(e.target===$("ed"))edClose();});
 $("edTxt").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();edGo();}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("ed").hidden){e.stopImmediatePropagation();edClose();}},true);
+
+
+/* ----- Berg spelling: modern (default) or as printed in 1885 ----- */
+function bergUI(){$("bergSp").textContent=bergOrig()?tr("Berg: vis moderne stavning","Berg: show modern spelling"):tr("Berg: vis original stavning (1885)","Berg: show original spelling (1885)");}
+$("bergSp").onclick=e=>{e.stopPropagation();store.set("bergsp",bergOrig()?"modern":"orig");bergUI();helpToggle(false);
+  if(S.groups.length){renderList();renderNav();}if(FC.on)fcRender();if(QZ.on)qzRender();
+  toast(bergOrig()?"Berg vises nu med original stavning fra 1885.":"Berg vises nu med moderne stavning.",bergOrig()?"Berg is now shown in the original 1885 spelling.":"Berg is now shown in modern spelling.");};
 
 /* ----- tips for new users: small hints that appear as you go, each once. "Turn off tips" stops all of them
    (and hides the "New here?" link); the ? menu turns them back on. ----- */
