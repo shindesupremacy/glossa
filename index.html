@@ -838,7 +838,7 @@ let LEM=[],PAR=[],KEYS=[],ENTS=[],BARE=null,LEMBYKEY=null;
 // WEB: the website build (set by the build script). The dictionary and the readers are then separate files on the
 // site (cached by the service worker for offline use) instead of being packed into this page.
 const WEB=true;
-const DATA_URL="data/dict.19cca5d6f1.bin";
+const DATA_URL="data/dict.1792ac73b0.bin";
 async function loadData(){
   const b64=document.getElementById("gdata").textContent.trim();let u8;
   if(!b64&&WEB){const r=await fetch(DATA_URL);if(!r.ok)throw new Error("data");u8=new Uint8Array(await r.arrayBuffer());}
