@@ -1,0 +1,2432 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glossa v3.2 · græsk ordliste</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F5F8B'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' font-weight='700' fill='white' text-anchor='middle'%3E%CE%93%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Gratis græsk ordliste til oldgræske tekster: alle bøjningsformer samlet under opslagsordet, læsehjælp, flashcards og quiz. Virker i browseren, også uden internet.">
+<meta name="theme-color" content="#1F5F8B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Glossa">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Glossa · græsk ordliste">
+<meta property="og:description" content="Gratis græsk ordliste til oldgræske tekster: alle bøjningsformer samlet under opslagsordet, læsehjælp, flashcards og quiz. Virker i browseren, også uden internet.">
+<meta property="og:image" content="og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<!-- fonts: Gentium Book Plus and IBM Plex Sans (SIL Open Font License) -->
+<style>/* greek-ext */
+@font-face {
+  font-family: 'Gentium Book Plus';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/vEFN2-RHBgUK5fbjKxRpbBtJPyRpocKdT73mqfPV.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Gentium Book Plus';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/vEFN2-RHBgUK5fbjKxRpbBtJPyRpocKdT7LmqfPV.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Gentium Book Plus';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/vEFN2-RHBgUK5fbjKxRpbBtJPyRpocKdT7_mqfPV.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Gentium Book Plus';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/vEFN2-RHBgUK5fbjKxRpbBtJPyRpocKdT7HmqQ.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Gentium Book Plus';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/vEFL2-RHBgUK5fbjKxRpbBtJPyRpocKUf7P-rQ.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Gentium Book Plus';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/vEFL2-RHBgUK5fbjKxRpbBtJPyRpocKbf7P-rQ.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Gentium Book Plus';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/vEFL2-RHBgUK5fbjKxRpbBtJPyRpocKWf7P-rQ.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Gentium Book Plus';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/vEFL2-RHBgUK5fbjKxRpbBtJPyRpocKYf7M.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Gentium Book Plus';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/vEFO2-RHBgUK5fbjKxRpbBtJPyRpocojWqbNjM7sfA.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Gentium Book Plus';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/vEFO2-RHBgUK5fbjKxRpbBtJPyRpocojWqbCjM7sfA.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Gentium Book Plus';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/vEFO2-RHBgUK5fbjKxRpbBtJPyRpocojWqbPjM7sfA.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Gentium Book Plus';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/vEFO2-RHBgUK5fbjKxRpbBtJPyRpocojWqbBjM4.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* greek */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/zYXzKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1syxdKYbABA.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/zYXzKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1syxQKYbABA.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/zYXzKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1syxeKYY.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* greek */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/zYXzKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1syxdKYbABA.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/zYXzKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1syxQKYbABA.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/zYXzKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1syxeKYY.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* greek */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/zYXzKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1syxdKYbABA.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/zYXzKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1syxQKYbABA.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(fonts/zYXzKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1syxeKYY.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}</style>
+<style>
+:root{
+  --bg:#F3F5F8; --panel:#FFFFFF; --ink:#1E2430; --muted:#667085; --line:#E1E5EB;
+  --accent:#1F5F8B; --accent-ink:#FFFFFF; --hit:#DCE9F5; --cur:#F4C95D; --unk:#B4483C; --bar:#C9DCEC; --ok:#2E7D4F; --heart:#D1495B;
+  --greek:"Gentium Book Plus","GFS Didot","Noto Serif","Palatino Linotype",Georgia,serif;
+  --ui:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#13171E; --panel:#1A1F28; --ink:#E5E8EE; --muted:#97A0AF; --line:#2A313C; --ok:#6CC08B;
+    --accent:#7FB3DA; --accent-ink:#0F1520; --hit:#22384D; --cur:#8C6A1C; --unk:#E07A6E; --bar:#2C4A63; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#13171E; --panel:#1A1F28; --ink:#E5E8EE; --muted:#97A0AF; --line:#2A313C; --ok:#6CC08B;
+  --accent:#7FB3DA; --accent-ink:#0F1520; --hit:#22384D; --cur:#8C6A1C; --unk:#E07A6E; --bar:#2C4A63; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.5 var(--ui);display:flex;flex-direction:column}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.g{font-family:var(--greek)}
+
+header{display:flex;align-items:center;gap:12px;padding:10px 18px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+header h1{font:700 20px/1 var(--greek);margin:0;letter-spacing:.01em}
+header h1 span{font:400 13px var(--ui);color:var(--muted);margin-left:8px}
+.sp{flex:1}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:5px 10px;font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 12px;font-size:13px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn[disabled]{opacity:.5;cursor:default}
+
+#start{flex:1;display:grid;place-items:center;padding:24px}
+.drop{width:min(640px,100%);border:2px dashed var(--line);border-radius:18px;padding:40px 28px;text-align:center;background:var(--panel)}
+.drop.over{border-color:var(--accent);background:var(--hit)}
+.drop .big{font:400 clamp(44px,9vw,84px)/1.05 var(--greek);margin:0 0 6px}
+.drop .big small{display:block;font:italic 400 17px/1.4 var(--greek);color:var(--muted);margin-top:8px}
+.drop p{margin:14px 0 22px;color:var(--muted)}
+.drop .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#paste{display:none;margin-top:18px;text-align:left}
+#paste textarea{width:100%;min-height:180px;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg);font:17px/1.6 var(--greek);color:var(--ink)}
+#status{margin-top:16px;color:var(--muted);font-size:13px;min-height:1.5em}
+
+#app{flex:1;display:none;min-height:0;grid-template-columns:minmax(0,1fr) 440px}
+#app.on{display:grid}
+#reader{min-height:0;display:flex;flex-direction:column;border-right:1px solid var(--line)}
+#nav{display:flex;align-items:center;gap:10px;padding:8px 18px;border-bottom:1px solid var(--line);background:var(--panel);min-height:52px}
+#nav .lem{font:700 20px var(--greek)}
+#nav .info{color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+#nav .info b{color:var(--ink);font-weight:500}
+#nav .gdo{font-size:13px;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:5px 10px;white-space:nowrap}
+#nav .gdo:hover{border-color:var(--accent)}
+#nav .pos{font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
+.ib{border:1px solid var(--line);background:var(--panel);border-radius:8px;width:32px;height:32px;display:grid;place-items:center;font-size:16px;line-height:1}
+.ib:hover{border-color:var(--accent)}
+#text{flex:1;overflow:auto;padding:28px clamp(18px,4vw,56px) 80px}
+#text .doc{max-width:68ch;margin:0 auto;font:20px/1.75 var(--greek);white-space:pre-wrap;word-wrap:break-word}
+.w{border-radius:3px;cursor:pointer;padding:0 1px;margin:0 -1px}
+.w:hover{background:var(--hit)}
+.w.u{text-decoration:underline dotted var(--unk);text-underline-offset:4px}
+.w.h{background:var(--hit);box-shadow:inset 0 -2px 0 var(--accent)}
+.w.c{background:var(--cur);box-shadow:none}
+
+#side{min-height:0;display:flex;flex-direction:column;background:var(--panel)}
+#stats{padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+#stats .nums{display:flex;gap:18px;margin-bottom:8px}
+#stats .nums div b{display:block;font:600 20px/1.2 var(--ui);color:var(--ink);font-variant-numeric:tabular-nums}
+#cov{display:flex;align-items:center;gap:12px}
+#cov svg{flex:none}
+#tools{display:flex;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center}
+#q{flex:1;min-width:120px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--bg)}
+label.ck{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+#list{flex:1;overflow:auto}
+.r{border-bottom:1px solid var(--line)}
+.rh{display:grid;grid-template-columns:34px minmax(0,1fr) auto 18px;gap:8px;align-items:start;padding:9px 16px;cursor:pointer}
+.rh:hover{background:var(--bg)}
+.r.sel>.rh{background:var(--hit)}
+.rk{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;padding-top:5px}
+.lm{font:700 19px/1.3 var(--greek)}
+.lm .pos{font:400 11px var(--ui);color:var(--muted);margin-left:6px}
+.gl{font-size:13px;color:var(--muted);line-height:1.4;margin-top:1px}
+.gl .da{color:var(--ink)}
+.gl .tag{display:inline-block;font-size:10px;border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-right:5px;vertical-align:1px}
+.ct{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;padding-top:3px}
+.ct .bar{height:4px;border-radius:2px;background:var(--bar);margin-top:5px;margin-left:auto}
+.ct small{display:block;font-weight:400;font-size:11px;color:var(--muted)}
+.car{color:var(--muted);padding-top:4px;transition:transform .15s}
+.r.open .car{transform:rotate(90deg)}
+.fx{display:none;padding:2px 16px 12px 58px}
+.r.open .fx{display:block}
+.f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:6px 8px;border-radius:6px;cursor:pointer}
+.f:hover{background:var(--bg)}
+.f.sel{background:var(--hit)}
+.f .fg{font:18px var(--greek)}
+.f .fc{font-variant-numeric:tabular-nums;font-size:13px;text-align:right}
+.f .fp{grid-column:1/-1;font-size:12px;color:var(--muted)}
+.f .fp span{display:inline-block;margin-right:10px}
+.alt{grid-column:1/-1;font-size:12px;color:var(--muted)}
+.alt button{border:0;background:none;color:var(--accent);padding:0 3px;font:15px var(--greek);text-decoration:underline;text-underline-offset:3px}
+.links{display:flex;gap:14px;font-size:12px;margin-top:6px;padding-left:8px}
+.links a,.links button{color:var(--accent);background:none;border:0;padding:0;font-size:12px;text-decoration:none}
+.empty{padding:24px 16px;color:var(--muted);font-size:13px}
+.sec{padding:14px 16px 6px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line);background:var(--bg)}
+#tabs{display:none}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1}
+
+#fc,#qz{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px))}
+#fc[hidden],#qz[hidden]{display:none}
+.fctop{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;max-width:1100px;width:100%;margin:0 auto 12px}
+.fcbar{flex:1;height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.fcbar i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+#fcProg{font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted);white-space:nowrap}
+.stage{flex:1;min-height:0;max-width:1100px;width:100%;margin:0 auto}
+.card{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.7,.2,1);cursor:pointer}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--panel);border:1px solid var(--line);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;text-align:center;overflow:auto}
+.face.back{transform:rotateY(180deg)}
+.front .big{font:400 clamp(56px,12vw,150px)/1.1 var(--greek)}
+.front .kind,.back .kind{position:absolute;top:18px;left:22px;font-size:12px;color:var(--muted)}
+.front .hint{position:absolute;bottom:18px;font-size:12px;color:var(--muted)}
+.back .head{font:400 clamp(26px,4vw,40px)/1.2 var(--greek);margin-bottom:6px}
+.back .head small{font-size:.6em;color:var(--muted)}
+.back .mda{font:400 clamp(22px,3.4vw,34px)/1.35 var(--ui);max-width:30ch;margin:14px 0 6px}
+.back .men{font-size:clamp(14px,1.8vw,18px);color:var(--muted);max-width:50ch}
+.back .seen{margin-top:22px;font-size:13px;color:var(--muted);max-width:60ch}
+.back .seen span{font:17px var(--greek);color:var(--ink);margin:0 4px}
+.fclink{margin-top:18px;font-size:14px;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+.fclink:hover{border-color:var(--accent)}
+.fcctl{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.fcctl .btn{padding:10px 18px;font-size:14px}
+.done{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:14px;text-align:center}
+.done b{font:400 clamp(40px,8vw,80px)/1 var(--greek)}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+@media (max-width:900px){
+  #app.on{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+  #nav{flex-wrap:wrap;row-gap:4px;padding:8px 12px}
+  #nav .info{order:9;flex-basis:100%;white-space:normal}
+  .hasapp #tabs{display:flex;gap:0;border-bottom:1px solid var(--line);background:var(--panel)}
+  #tabs button{flex:1;border:0;background:none;padding:10px;border-bottom:2px solid transparent}
+  #tabs button[aria-selected="true"]{border-color:var(--accent);font-weight:600}
+  #app[data-tab="list"] #reader{display:none}
+  #app[data-tab="text"] #side{display:none}
+  #reader{border-right:0}
+  #text .doc{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* ===== v6 additions: theme button, credits, card modes, quiz ===== */
+.ib svg{width:17px;height:17px;display:block}
+select.btn{padding:5px 8px;max-width:100%}
+.srt{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.seg button+button{border-left:1px solid var(--line)}
+#start{align-content:start;gap:16px;overflow:auto}
+#start>.drop{margin-top:max(0px,calc(18vh - 60px))}
+/* library of saved texts */
+.lib{width:min(860px,100%);margin:6px auto 0}
+.lib[hidden]{display:none}
+.libhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 2px 10px}
+.libhead h2{font:600 17px var(--ui);margin:0}
+.libhead .n{color:var(--muted);font-size:13px}
+.libhead input{margin-left:auto;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--panel);min-width:180px}
+.libgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.sess{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:14px 14px 12px;cursor:pointer;display:flex;flex-direction:column;gap:6px;text-align:left;transition:border-color .15s,box-shadow .15s}
+.sess:hover{border-color:var(--accent);box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.sess.cur{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.sess .sn{font:600 15px/1.3 var(--ui);display:flex;gap:8px;align-items:baseline;padding-right:58px;word-break:break-word}
+.sess .sn .g{font:600 17px/1.25 var(--greek)}
+.sess .sn input{font:inherit;width:100%;border:1px solid var(--accent);border-radius:6px;padding:2px 6px;background:var(--bg);color:var(--ink)}
+.sess .tags{display:flex;gap:6px;margin-top:-2px}
+.sess .tag{font:500 11px var(--ui);color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:0 7px;white-space:nowrap}
+.sess .sm{font-size:12.5px;color:var(--ink);display:flex;flex-wrap:wrap;gap:4px 12px}
+.sess .sm span{white-space:nowrap}
+.sess .sm .mk{color:var(--mark)}
+.sess .st{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:1px}
+.sess .sa{position:absolute;top:10px;right:10px;display:flex;gap:4px}
+.sess .sa button{border:1px solid transparent;background:none;border-radius:6px;width:26px;height:26px;display:grid;place-items:center;color:var(--muted);padding:0}
+.sess .sa button:hover{border-color:var(--line);color:var(--ink);background:var(--bg)}
+.sess .sa button.sure{width:auto;padding:0 8px;color:#fff;background:#B4483C;border-color:#B4483C;font-size:12px}
+.sess .sa svg{width:15px;height:15px}
+.sess .cur-l{font-size:11px;color:var(--accent);font-weight:600}
+.libempty{color:var(--muted);font-size:13px;padding:6px 2px}
+.sessname{font:500 14px var(--ui);color:var(--muted);max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:4px}
+.sessname:empty{display:none}
+/* marked cards */
+:root{--mark:#C98A12}
+#fcTrack{position:relative}
+#fcTicks{position:absolute;inset:0;pointer-events:none}
+#fcTicks b{position:absolute;top:3px;bottom:3px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--mark)}
+#fcTicks b.on{top:0;bottom:0;width:5px;margin-left:-2.5px;box-shadow:0 0 0 1.5px var(--panel)}
+#fcMarked{display:inline-flex;align-items:center;gap:6px}
+#fcUnmark.sure{color:#fff;background:#B4483C;border-color:#B4483C}
+#fcMarked svg{width:14px;height:14px;fill:none;stroke:var(--mark);stroke-width:2}
+#fcMarked .cnt{min-width:20px;padding:0 6px;border-radius:999px;background:var(--line);font-variant-numeric:tabular-nums;font-size:12px;text-align:center}
+#fcMarked.has .cnt{background:var(--mark);color:#fff}
+#fcMarked.has svg{fill:var(--mark)}
+#fcMarked[aria-pressed="true"]{border-color:var(--mark);background:color-mix(in srgb,var(--mark) 14%,var(--panel))}
+.flag{position:absolute;top:14px;right:16px;font:600 11px var(--ui);color:var(--mark);display:flex;gap:4px;align-items:center;z-index:2}
+.flag svg{width:12px;height:12px;fill:var(--mark)}
+.face .flag{right:auto;left:50%;transform:translateX(-50%)}
+.mini .face .flag{top:6px}
+#fcAgain.on{border-color:var(--mark);color:var(--mark)}
+.fcmodehint{font-size:12px;color:var(--mark);font-weight:600}
+.credit{font-size:12px;color:var(--muted);text-align:center;display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
+.credit svg{width:12px;height:12px;fill:var(--heart);vertical-align:-1px;margin:0 1px}
+.credit i{font-style:normal;opacity:.5}
+.credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.credit a:hover{color:var(--accent)}
+#installBtn[hidden]{display:none}
+#side .credit{padding:7px 12px;border-top:1px solid var(--line);font-size:11px}
+#cancelBtn{margin-top:10px}
+#tools .brk{flex-basis:100%;height:0}
+#tools #csvBtn{margin-left:auto}
+
+/* --- page range dialog, excerpt --- */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(15,20,30,.45);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.mbox{width:min(560px,100%);max-height:100%;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 24px;animation:rise .25s both}
+.mbox h2{font:700 22px/1.2 var(--greek);margin:0 0 6px}
+.mbox p{margin:0 0 14px;color:var(--muted);font-size:13px}
+.pgr{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;margin-bottom:14px;font-size:14px}
+.pgr input{width:76px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--bg);margin-left:6px}
+#pgCount{color:var(--muted);font-size:13px;margin-right:auto}
+.pgv{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.pgv figure{margin:0;text-align:center;font-size:12px;color:var(--muted)}
+.pgv canvas{width:100%;height:auto;max-height:250px;object-fit:contain;border:1px solid var(--line);border-radius:6px;background:#fff}
+.mbox .row{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
+.w.x{background:var(--hit);box-shadow:inset 0 -2px 0 var(--accent)}
+.cropping .w{cursor:crosshair}
+.cropping #nav{flex-wrap:wrap}
+
+/* --- flashcards: top bar --- */
+.fcprog{display:flex;align-items:center;gap:10px 14px;max-width:1100px;width:100%;margin:0 auto 12px;flex-wrap:wrap}
+.btn.sm{padding:4px 10px}
+.fcpos{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fcpos input{width:60px;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);text-align:center;font-variant-numeric:tabular-nums}
+.fcpos input:hover,.fcpos input:focus{border-color:var(--accent)}
+#fcProg{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+#fcTrack{box-sizing:border-box;height:18px;padding:7px 0;background-clip:content-box;cursor:pointer;min-width:80px}
+#fcTrack i{border-radius:2px}
+.qdek{font:400 12px var(--ui);color:var(--muted);margin-left:8px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;vertical-align:3px;white-space:nowrap}
+.qa option:disabled{color:var(--muted)}
+.fctop .lang button{padding:5px 8px}
+
+/* --- flashcards: the card box (a size container, so text scales with the card) --- */
+.cardbox{width:100%;height:100%;perspective:1600px;container-type:size}
+.slot{position:relative;flex:none;width:var(--cw);height:var(--ch)}
+.slot.open{z-index:5}
+.cardbox.mini{position:absolute;left:var(--zx,0px);top:var(--zy,0px);width:var(--zw,100%);height:var(--zh,100%);perspective:900px;
+  transition:left .32s cubic-bezier(.2,.7,.2,1),top .32s cubic-bezier(.2,.7,.2,1),width .32s cubic-bezier(.2,.7,.2,1),height .32s cubic-bezier(.2,.7,.2,1)}
+.slot.cur.open .face{box-shadow:0 0 0 2px var(--accent),0 14px 44px rgba(10,20,35,.28)}
+.inR{animation:inR .3s cubic-bezier(.2,.7,.2,1)}
+.inL{animation:inL .3s cubic-bezier(.2,.7,.2,1)}
+@keyframes inR{from{opacity:0;transform:translateX(28px)}}
+@keyframes inL{from{opacity:0;transform:translateX(-28px)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.97)}}
+@keyframes pulse{35%{transform:scale(1.05)}}
+
+/* --- card with morphology (big and mini share the markup; cq units do the scaling) --- */
+.card.m .face{padding:max(10px,3cqmin);border-radius:max(12px,2cqw)}
+.card.m .front .big{font:400 min(12cqw,calc(150cqw / var(--len,8)),34cqh)/1.15 var(--greek)}
+.card.m .kind{top:max(7px,1.6cqw);left:max(10px,2cqw);font-size:max(10px,1.1cqw)}
+.card.m .hint{bottom:max(7px,1.6cqw);font-size:max(10px,1.1cqw)}
+.card.m .back{justify-content:flex-start}
+.card.m .in{margin:auto;display:flex;flex-direction:column;align-items:center;max-width:100%}
+.card.m .head{font-size:max(15px,3.2cqw);margin:0}
+.card.m .mda{font-size:max(13px,2.5cqw);margin:.35em 0 .15em;max-width:34ch}
+.card.m .mda.long{font-size:max(12px,1.6cqw);max-width:62ch;line-height:1.4}
+.cardbox.mini .card.m .mda.long{font-size:max(11px,2.3cqw)}
+.card.m .men{font-size:max(11px,1.45cqw)}
+.card.m .fclink{margin-top:max(8px,1.4cqw);font-size:max(11px,1.25cqw);padding:.5em 1em}
+.lvl{position:absolute;top:max(9px,1.7cqw);right:max(10px,2cqw);display:flex;gap:3px}
+.lvl i{width:max(5px,.65cqw);height:max(5px,.65cqw);border-radius:50%;background:var(--line)}
+.lvl.l1 i:nth-child(-n+1),.lvl.l2 i:nth-child(-n+2),.lvl.l3 i{background:var(--accent)}
+
+.mt{border-collapse:collapse;margin-top:max(8px,1.5cqw);font-size:max(11px,1.45cqw);line-height:1.35;text-align:left}
+.mt th{font-weight:400;color:var(--muted);text-align:right;padding:.12em .9em .12em 0;white-space:nowrap}
+.mt td{font-weight:500;padding:.12em .9em .12em 0}
+.mt td+td{border-left:1px solid var(--line);padding-left:.9em}
+.mt td small{font-weight:400;color:var(--muted);font-size:.85em;margin-left:.4em}
+.mt thead th{text-align:left;font-size:.85em;padding-bottom:.25em}
+.mnote{font-size:max(10px,1.1cqw);color:var(--muted);margin-top:.5em}
+.sibs{margin-top:max(8px,1.5cqw);font-size:max(10px,1.1cqw);color:var(--muted);display:flex;flex-wrap:wrap;gap:.45em;align-items:center;justify-content:center;max-width:62ch}
+.chip{font:max(13px,1.6cqw)/1.2 var(--greek);color:var(--accent);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:.16em .7em;transition:border-color .15s,background .15s,transform .15s}
+button.chip:hover{border-color:var(--accent);background:var(--hit);transform:translateY(-1px)}
+span.chip{color:var(--muted)}
+
+/* --- grouped by word: lemma on top, one mini card per form --- */
+.grp{height:100%;display:flex;flex-direction:column}
+.ghead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:2px 4px 10px}
+.ghead b{font:700 clamp(24px,3.4vw,34px)/1.15 var(--greek)}
+.ghead b small{font-weight:400;font-size:.62em;color:var(--muted)}
+.ghead span{font-size:13px;color:var(--muted)}
+.ghead a{margin-left:auto;font-size:13px;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+.ghead a:hover{border-color:var(--accent)}
+.grid{flex:1;min-height:0;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-content:center;overflow:auto;padding:3px}
+.grp.inR .slot,.grp.inL .slot{animation:rise .34s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0)*40ms)}
+.grp.inR,.grp.inL{animation:none}
+.grp.inR .ghead,.grp.inL .ghead{animation:rise .3s both}
+.cardbox.mini .face{transition:border-color .2s,box-shadow .2s}
+.slot.cur .face{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.slot.pulse{animation:pulse .5s cubic-bezier(.2,.7,.2,1)}
+.cardbox.mini .hint,.cardbox.mini .kind,.cardbox.mini .fclink{display:none}
+/* mini cards have room to spare: larger type relative to the card, trimmed when the card gets small */
+.cardbox.mini .card.m .head{font-size:max(15px,5cqw)}
+.cardbox.mini .card.m .mda{font-size:max(13px,3.5cqw)}
+.cardbox.mini .card.m .men{font-size:max(11px,2.4cqw)}
+.cardbox.mini .mt{font-size:max(11px,2.6cqw)}
+.cardbox.mini .sibs,.cardbox.mini .mnote{font-size:max(10px,2cqw)}
+.cardbox.mini .chip{font-size:max(13px,3cqw)}
+@container (max-width:430px){.cardbox.mini .mt small,.cardbox.mini .men{display:none}}
+/* narrow card (phone): Danish terms only in the table, and long terms may wrap */
+@container (max-width:520px){.mt small{display:none}.mt td{white-space:normal;overflow-wrap:anywhere}.mt th,.mt td{padding-right:.5em}.mt td+td{padding-left:.5em}}
+@container (max-height:250px){.cardbox.mini .card.m .head{display:none}}
+
+/* --- quiz --- */
+.qzbody{flex:1;min-height:0;overflow:auto;max-width:860px;width:100%;margin:0 auto;padding:2px 2px 40px}
+.qztitle{font:700 18px/1 var(--greek)}
+.qzcard,.qq,.qres{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:14px;animation:rise .3s both}
+.qzcard h2{font:700 26px/1.2 var(--greek);margin:0 0 4px}
+.qsub{color:var(--muted);margin:0 0 18px;font-size:14px}
+.qopt{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 14px;align-items:start;margin-bottom:14px}
+.qopt>span{font-size:13px;color:var(--muted);padding-top:6px}
+.qopt .seg{justify-self:start;flex-wrap:wrap}
+.qtypes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.qtypes button{text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:10px 12px;font-size:12px;color:var(--muted);line-height:1.4}
+.qtypes button b{display:block;font-size:14px;color:var(--ink);font-weight:600;margin-bottom:2px}
+.qtypes button:hover{border-color:var(--accent)}
+.qtypes button[aria-pressed="true"]{border-color:var(--accent);background:var(--hit);box-shadow:inset 0 0 0 1px var(--accent)}
+.qgo{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:6px}
+.qgo span{font-size:13px;color:var(--muted)}
+.qq header{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px;padding:0;border:0;background:none}
+.qlem{font:700 22px/1.3 var(--greek)}
+.qlem small{font-weight:400;font-size:.65em;color:var(--muted)}
+.qlem span{font:400 14px var(--ui);color:var(--muted);margin-left:8px}
+.qinst{font-size:13px;color:var(--muted);margin:2px 0 10px}
+.qhint{font-size:13px;color:var(--muted);margin:0 4px 12px}
+.qhint b{color:var(--ink);font-weight:500}
+.qrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,260px) minmax(0,.9fr);gap:6px 14px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.ql{font-weight:500;font-size:14px}
+.ql.g{font:20px/1.3 var(--greek)}
+.ql small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin:1px 0}
+.qa select,.qa input{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:var(--bg);color:var(--ink);font:14px var(--ui)}
+.qa select.g,.qa input.g{font:18px var(--greek)}
+.qa select:disabled,.qa input:disabled{opacity:1;color:var(--ink)}
+.qfb{font-size:13px;color:var(--muted);min-height:1.4em}
+.qfb b{font-weight:500;color:var(--ink)}
+.qfb .g{font-size:17px}
+.qrow.ok .qa select,.qrow.ok .qa input{border-color:var(--ok)}
+.qrow.bad .qa select,.qrow.bad .qa input{border-color:var(--unk)}
+.qmark{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;color:#fff;font-size:11px;font-weight:700;margin-right:6px;vertical-align:1px}
+.ok .qmark{background:var(--ok)}
+.bad .qmark{background:var(--unk)}
+.qres{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.qres .num{font:600 34px/1 var(--ui);font-variant-numeric:tabular-nums}
+.qres .num small{font-size:15px;font-weight:400;color:var(--muted);margin-left:6px}
+.qres p{margin:0;color:var(--muted);font-size:13px;flex:1;min-width:160px}
+.qend{display:flex;gap:10px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+.qend span{font-size:13px;color:var(--muted);margin-right:auto}
+
+@media (max-width:900px){
+  .fctop{gap:8px 10px}
+  .fctop .sp{display:none}
+  #fc .fctop>*{order:2}
+  #fc .fctop>#fcMode{order:0}
+  #fc .fctop>#fcClose{order:1;margin-left:auto}
+  .fctop>.srt{flex:1 1 100%}
+  .fctop>.srt select{flex:1}
+  #fc .fctop>.lang{margin-left:auto}
+  .fcctl{gap:6px;flex-wrap:nowrap}
+  .fcctl .btn{padding:10px 11px;white-space:nowrap}
+  .kbd{display:none}
+  .qtypes{grid-template-columns:minmax(0,1fr)}
+  .qopt{grid-template-columns:minmax(0,1fr)}
+  .qopt>span{padding-top:0}
+  .qrow{grid-template-columns:minmax(0,1fr)}
+  .qzcard,.qq,.qres{padding:16px}
+  .grid{gap:8px}
+}
+</style>
+<script>try{var t=JSON.parse(localStorage.getItem("gfl:theme"));if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<header>
+  <h1>Γλῶσσα <span data-en="Greek word list · v3.2">græsk ordliste · v3.2</span></h1>
+  <span class="sessname" id="sessName" title="Den åbne tekst. Omdøb den under Mine tekster." data-en-title="The open text. Rename it under My texts."></span>
+  <div class="sp"></div>
+  <div class="seg" role="group" aria-label="Sprog" data-en-aria-label="Language">
+    <button data-lang="da" aria-pressed="false" title="Dansk" data-en-title="Danish">DA</button>
+    <button data-lang="en" aria-pressed="false" title="English: hele programmet på engelsk" data-en-title="English">EN</button>
+    <button data-lang="both" aria-pressed="true" title="Dansk, med betydninger og grammatik også på engelsk" data-en-title="Danish, with meanings and grammar in English as well" data-en="Both">Begge</button>
+  </div>
+  <button class="ib thm" id="themeBtn" aria-label="Skift mellem lyst og mørkt udseende" title="Lyst / mørkt" data-en-aria-label="Switch between light and dark" data-en-title="Light / dark"></button>
+  <button class="btn" id="cropBtn" hidden>Udsnit</button>
+  <button class="btn" id="newBtn" hidden data-en="My texts" title="Tilbage til startskærmen: læg en ny tekst ind, eller åbn en af dine gemte tekster" data-en-title="Back to the start screen: load a new text, or open one of your saved texts">Mine tekster</button>
+</header>
+
+<section id="start">
+  <div class="drop" id="drop">
+    <div class="big">γλῶσσα<small data-en="all forms of a word gathered under one headword">alle former af et ord samlet under ét opslagsord</small></div>
+    <p data-en="Drop a text here: PDF (scanned ones too), Word (.docx), a text file or a photo of a page.">Slip en tekst her: PDF (også skannet), Word (.docx), tekstfil eller et foto af en side.</p>
+    <div class="row">
+      <button class="btn primary" id="pick" data-en="Choose file">Vælg fil</button>
+      <button class="btn" id="pasteBtn" data-en="Paste text">Indsæt tekst</button>
+      <button class="btn" id="installBtn" hidden data-en="Install as app" title="Installér Glossa, så den åbner som et program og virker uden internet" data-en-title="Install Glossa so it opens as an app and works without the internet">Installér som app</button>
+      <button class="btn" id="demo" data-en="Try with Xenophon">Prøv med Xenofon</button>
+    </div>
+    <input type="file" id="file" multiple accept=".pdf,.docx,.txt,.md,.png,.jpg,.jpeg,.webp,text/plain,application/pdf,image/png,image/jpeg,image/webp,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+    <div id="paste">
+      <textarea id="pasteTxt" placeholder="Indsæt græsk tekst her …" data-en-placeholder="Paste Greek text here …" spellcheck="false"></textarea>
+      <div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn primary" id="pasteGo" data-en="Make word list">Lav ordliste</button></div>
+    </div>
+    <div id="status" role="status">Indlæser ordbog …</div>
+    <button class="btn" id="cancelBtn" hidden data-en="Cancel">Afbryd</button>
+  </div>
+  <section class="lib" id="lib" hidden>
+    <div class="libhead"><h2 data-en="My texts">Mine tekster</h2><span class="n" id="libN"></span>
+      <input type="search" id="libQ" placeholder="Søg i dine tekster" data-en-placeholder="Search your texts" aria-label="Søg i dine tekster" data-en-aria-label="Search your texts" hidden></div>
+    <div class="libgrid" id="libList"></div>
+  </section>
+  <footer class="credit"><span>Γλῶσσα v3.2</span><i>·</i><span>Made with <svg viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> for my <svg viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span><i>·</i><span>© 2026 Bharat Rajagopalan</span><span class="webonly" hidden><i>·</i> <a href="about.html" data-en="About">Om Glossa</a> <i>·</i> <a href="privacy.html" data-en="Privacy">Privatliv</a> <i>·</i> <a href="download/Glossa-v3.2.html" download data-en="Download for offline use">Hent til offline brug</a></span></footer>
+</section>
+<div id="pg" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="pgT">
+  <div class="mbox">
+    <h2 id="pgT" data-en="Choose pages">Vælg sider</h2>
+    <p id="pgInfo"></p>
+    <div class="pgr">
+      <label><span data-en="From page">Fra side</span><input type="number" id="pgA" min="1" inputmode="numeric"></label>
+      <label><span data-en="to page">til side</span><input type="number" id="pgB" min="1" inputmode="numeric"></label>
+      <span id="pgCount"></span>
+      <button class="btn" id="pgAll" data-en="All pages">Alle sider</button>
+    </div>
+    <div class="pgv">
+      <figure><canvas id="pgCa" width="300" height="420"></canvas><figcaption id="pgLa"></figcaption></figure>
+      <figure><canvas id="pgCb" width="300" height="420"></canvas><figcaption id="pgLb"></figcaption></figure>
+    </div>
+    <label class="ck"><input type="checkbox" id="pgOcr"> <span data-en="Recognise the text from the page images (for scanned pages)">Genkend teksten fra sidebillederne (til skannede sider)</span></label>
+    <p id="pgNote" style="margin-top:6px"></p>
+    <div class="row"><button class="btn" id="pgCancel" data-en="Cancel">Annuller</button><button class="btn primary" id="pgGo" data-en="Read the pages">Læs siderne</button></div>
+  </div>
+</div>
+
+<div id="tabs" role="tablist">
+  <button role="tab" data-t="text" aria-selected="true" data-en="Text">Tekst</button>
+  <button role="tab" data-t="list" aria-selected="false" data-en="Word list">Ordliste</button>
+</div>
+<main id="app" data-tab="text">
+  <section id="reader">
+    <div id="nav"><div class="info">Klik på et ord i listen eller i teksten.</div></div>
+    <div id="text"><div class="doc g" id="doc"></div></div>
+  </section>
+  <aside id="side">
+    <div id="stats"></div>
+    <div id="tools">
+      <input id="q" type="search" placeholder="Søg (græsk, dansk, engelsk)" aria-label="Søg i ordlisten" data-en-placeholder="Search (Greek, Danish, English)" data-en-aria-label="Search the word list">
+      <label class="ck"><input type="checkbox" id="hideSmall"> <span data-en="Hide small words">Skjul småord</span></label>
+      <span class="brk"></span>
+      <button class="btn primary" id="fcBtn">Flashcards</button>
+      <button class="btn primary" id="qzBtn">Quiz</button>
+      <button class="btn" id="csvBtn" data-en="Save as CSV">Gem som CSV</button>
+    </div>
+    <div id="list"></div>
+    <footer class="credit"><span>Γλῶσσα v3.2</span><i>·</i><span>Made with <svg viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> for my <svg viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span><i>·</i><span>© 2026 Bharat Rajagopalan</span><span class="webonly" hidden><i>·</i> <a href="about.html" data-en="About">Om Glossa</a> <i>·</i> <a href="privacy.html" data-en="Privacy">Privatliv</a> <i>·</i> <a href="download/Glossa-v3.2.html" download data-en="Download for offline use">Hent til offline brug</a></span></footer>
+  </aside>
+</main>
+<div id="fc" hidden role="dialog" aria-modal="true" aria-label="Flashcards">
+  <div class="fctop">
+    <div class="seg" id="fcMode" role="group" aria-label="Korttype" data-en-aria-label="Kind of card">
+      <button data-m="classic" aria-pressed="true" title="Opslagsordet på forsiden, betydningen på bagsiden" data-en-title="The headword on the front, the meaning on the back" data-en="Classic">Klassisk</button>
+      <button data-m="morph" aria-pressed="false" title="Formen fra teksten på forsiden; opslagsord, betydning og bøjning på bagsiden" data-en-title="The form from the text on the front; headword, meaning and morphology on the back" data-en="With morphology">Med morfologi</button>
+      <button data-m="group" aria-pressed="false" title="Alle tekstens former af ét opslagsord samlet på skærmen" data-en-title="All forms of one headword in the text together on screen" data-en="By word">Efter ord</button>
+    </div>
+    <label class="srt"><span data-en="Sort">Sortér</span>
+      <select class="btn" id="fcSort" aria-label="Sortering af kortene" data-en-aria-label="Order of the cards">
+        <option value="fd" data-en="Frequency: high → low">Hyppighed: høj → lav</option>
+        <option value="fa" data-en="Frequency: low → high">Hyppighed: lav → høj</option>
+        <option value="va" data-en="Variation: low → high">Variation: lav → høj</option>
+        <option value="vd" data-en="Variation: high → low">Variation: høj → lav</option>
+      </select>
+    </label>
+    <div class="sp"></div>
+    <label class="ck"><input type="checkbox" id="fcAdj"> <span data-en="with adjectives">med adjektiver</span></label>
+    <label class="ck"><input type="checkbox" id="fcPron"> <span data-en="with pronouns">med pronominer</span></label>
+    <div class="seg lang" role="group" aria-label="Sprog" data-en-aria-label="Language">
+      <button data-lang="da" aria-pressed="false">DA</button>
+      <button data-lang="en" aria-pressed="false">EN</button>
+      <button data-lang="both" aria-pressed="true" data-en="Both">Begge</button>
+    </div>
+    <button class="ib thm" aria-label="Skift mellem lyst og mørkt udseende" title="Lyst / mørkt" data-en-aria-label="Switch between light and dark" data-en-title="Light / dark"></button>
+    <button class="ib" id="fcClose" aria-label="Luk flashcards" data-en-aria-label="Close flashcards">×</button>
+  </div>
+  <div class="fcprog">
+    <button class="btn sm" id="fcFirst" title="Tilbage til det første kort" data-en-title="Back to the first card" data-en="↺ Start over">↺ Forfra</button>
+    <label class="fcpos"><span id="fcUnit">Kort</span><input type="number" id="fcNum" min="1" inputmode="numeric" title="Skriv et nummer og tryk Enter for at springe dertil" data-en-title="Type a number and press Enter to jump there" aria-label="Gå til nummer" data-en-aria-label="Go to number"><span id="fcOf"></span></label>
+    <span id="fcProg"></span>
+    <div class="fcbar" id="fcTrack" title="Klik for at springe. Markerede kort er vist med gult." data-en-title="Click to jump. Marked cards are shown in yellow."><i id="fcBar"></i><span id="fcTicks"></span></div>
+    <button class="btn sm" id="fcMarked" aria-pressed="false" title="Vis kun de markerede kort. Klik igen for at se alle kort." data-en-title="Show only the marked cards. Click again to see all cards."><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" stroke-linejoin="round"/></svg><span class="lbl" data-en="Marked">Markerede</span><span class="cnt" id="fcMarkedN">0</span></button>
+    <button class="btn sm" id="fcUnmark" hidden title="Fjern markeringen fra alle kort" data-en-title="Remove the mark from all cards"><span id="fcUnmarkL">Fjern alle</span></button>
+  </div>
+  <div class="stage" id="fcStage"></div>
+  <div class="fcctl" id="fcCtl">
+    <button class="btn" id="fcPrev" data-en="← Previous">← Forrige</button>
+    <button class="btn" id="fcFlip"><span data-en="Flip the card">Vend kortet</span><span class="kbd" data-en=" (space)"> (mellemrum)</span></button>
+    <button class="btn" id="fcAgain" title="Markér kortet, så du kan øve det igen. Klik igen for at fjerne markeringen." data-en-title="Mark the card to practise it again. Click again to remove the mark."><span id="fcAgainL">Markér</span><span class="kbd"> (A)</span></button>
+    <button class="btn primary" id="fcNext" data-en="Next →">Næste →</button>
+  </div>
+</div>
+<div id="qz" hidden role="dialog" aria-modal="true" aria-label="Quiz">
+  <div class="fctop">
+    <span class="qztitle">Quiz</span>
+    <span id="qzProg" style="font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap"></span>
+    <div class="fcbar"><i id="qzBar"></i></div>
+    <div class="seg lang" role="group" aria-label="Sprog" data-en-aria-label="Language">
+      <button data-lang="da" aria-pressed="false">DA</button>
+      <button data-lang="en" aria-pressed="false">EN</button>
+      <button data-lang="both" aria-pressed="true" data-en="Both">Begge</button>
+    </div>
+    <button class="ib thm" aria-label="Skift mellem lyst og mørkt udseende" title="Lyst / mørkt" data-en-aria-label="Switch between light and dark" data-en-title="Light / dark"></button>
+    <button class="ib" id="qzClose" aria-label="Luk quiz" data-en-aria-label="Close quiz">×</button>
+  </div>
+  <div class="qzbody" id="qzBody"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script id="gdata" type="application/octet-stream"></script>
+<!-- built-in libraries: pdf.js (Apache-2.0), mammoth.js (BSD-2), tesseract.js and tesseract.js-core (Apache-2.0), tessdata grc/dan (Apache-2.0) -->
+
+<script>
+"use strict";
+/* ---------- Greek normalisation (mirrors the build script) ---------- */
+const LET={};"αβγδεζηθικλμνξοπρσςτυφχψωϲ".split("").forEach((c,i)=>LET[c]="abgdezhqiklmncoprsstufxywws"[i]);
+const MARK={"\u0313":")","\u0343":")","\u0314":"(","\u0301":"/","\u0300":"/","\u0342":"=","\u0345":"|","\u0308":"+"};
+const ORD=")(+/=|", APOS="'’ʼ᾽`ʹ′᾿";
+function canon(w){
+  const s=w.toLowerCase().normalize("NFD");let out="",cur=null,marks="",acc=0,apos=false;
+  const flush=()=>{if(cur){let m="";for(const o of ORD)if(marks.includes(o))m+=o;out+=cur+m;}};
+  for(const ch of s){
+    if(LET[ch]){flush();cur=LET[ch];marks="";}
+    else if(MARK[ch]&&cur){const m=MARK[ch];if(m==="/"||m==="="){acc++;if(acc>1)continue;}if(!marks.includes(m))marks+=m;}
+    else if(APOS.includes(ch))apos=true;
+  }
+  flush();return out&&apos?out+"'":out;
+}
+const bare=k=>k.replace(/[)(+\/=|]/g,"");
+const nfc=s=>s.normalize("NFC");
+
+/* ---------- Dictionary ---------- */
+let LEM=[],PAR=[],KEYS=[],ENTS=[],BARE=null,LEMBYKEY=null;
+// WEB: the website build (set by the build script). The dictionary and the readers are then separate files on the
+// site (cached by the service worker for offline use) instead of being packed into this page.
+const WEB=true;
+const DATA_URL="data/dict.2e021faa94.bin";
+async function loadData(){
+  const b64=document.getElementById("gdata").textContent.trim();let u8;
+  if(!b64&&WEB){const r=await fetch(DATA_URL);if(!r.ok)throw new Error("data");u8=new Uint8Array(await r.arrayBuffer());}
+  else{const bin=atob(b64);u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);}
+  const txt=await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+  const [a,p,f]=txt.split("\n\u0000\n");
+  LEM=a.split("\n").map(l=>{const x=l.split("\t");return{d:x[0],pos:x[1],en:x[2],fq:+x[3],x:x[4]||""};});
+  PAR=p.split("\n");
+  let prev="";
+  for(const line of f.split("\n")){
+    const sp=line.indexOf(" ");const c=parseInt(line[0],36);
+    const k=prev.slice(0,c)+line.slice(1,sp<0?undefined:sp);
+    KEYS.push(k);ENTS.push(sp<0?"":line.slice(sp+1));prev=k;
+  }
+  document.getElementById("gdata").textContent="";
+}
+function bsearch(k){let lo=0,hi=KEYS.length-1;while(lo<=hi){const m=(lo+hi)>>1,v=KEYS[m];if(v===k)return m;if(v<k)lo=m+1;else hi=m-1;}return -1;}
+function decode(e){return e?e.split(";").map(s=>{const x=s.split(".");return{l:parseInt(x[0],36),p:x.slice(1).map(v=>parseInt(v,36))};}):[];}
+function lemmaIndex(k){
+  if(!LEMBYKEY){LEMBYKEY=new Map();LEM.forEach((L,i)=>{const c=canon(L.d);if(c&&!LEMBYKEY.has(c))LEMBYKEY.set(c,i);});}
+  return LEMBYKEY.get(k);
+}
+// accent-free key -> indices into KEYS (built on first use; takes about a second)
+function bareIndex(){
+  if(!BARE){BARE=new Map();for(let j=0;j<KEYS.length;j++){const b=bare(KEYS[j]);const a=BARE.get(b);if(a)a.push(j);else BARE.set(b,[j]);}}
+  return BARE;
+}
+let TIS=null;
+function lookup(k){
+  let i=bsearch(k),c=null,how="exact";
+  if(i<0&&k.endsWith("'")){i=bsearch(k.slice(0,-1));}
+  if(i>=0)c=decode(ENTS[i]);
+  else{
+    const hits=bareIndex().get(bare(k));
+    if(hits){
+      how="bare";const sc=new Map(),ps=new Map();
+      for(const j of hits)decode(ENTS[j]).forEach((e,r)=>{sc.set(e.l,(sc.get(e.l)||0)+1/(r+1));if(!ps.has(e.l))ps.set(e.l,e.p);});
+      c=[...sc.entries()].sort((a,b)=>b[1]-a[1]||LEM[b[0]].fq-LEM[a[0]].fq).map(([l])=>({l,p:ps.get(l)}));   // ties: the more common headword
+    }else return{how:"none",c:[]};
+  }
+  if(TIS===null)TIS=lemmaIndex("ti/s");
+  if(k.startsWith("ti/")&&c.length>1){const j=c.findIndex(e=>e.l===TIS);if(j>0)c.unshift(c.splice(j,1)[0]);}
+  return{how,c};
+}
+
+/* ---------- Grammar labels ---------- */
+const GT={pres:["pres.","præs."],imperf:["impf.","impf."],fut:["fut.","fut."],aor:["aor.","aor."],perf:["perf.","perf."],plup:["plpf.","plpf."],futperf:["fut. perf.","fut. perf."],
+ind:["ind.","ind."],subj:["subj.","konj."],opt:["opt.","opt."],imperat:["imper.","imper."],inf:["inf.","inf."],part:["ptc.","ptc."],
+act:["act.","akt."],mid:["mid.","med."],pass:["pass.","pass."],mp:["mid./pass.","med./pass."],
+"1st":["1.","1."],"2nd":["2.","2."],"3rd":["3.","3."],sg:["sg.","sg."],pl:["pl.","pl."],dual:["du.","du."],
+nom:["nom.","nom."],gen:["gen.","gen."],dat:["dat.","dat."],acc:["acc.","akk."],voc:["voc.","vok."],
+masc:["m.","m."],fem:["f.","f."],neut:["n.","n."],comp:["comp.","komp."],superl:["superl.","superl."],
+attic:["Attic","attisk"],epic:["epic","episk"],doric:["Doric","dorisk"],ionic:["Ionic","jonisk"],aeolic:["Aeolic","æolisk"],homeric:["Homeric","homerisk"],prose:["prose","prosa"],poetic:["poetic","poetisk"],
+indeclform:["indecl.","ubøjeligt"],indecl:["indecl.","ubøjeligt"],adverb:["adv.","adv."],adverbial:["adverbial","adverbiel"],prep:["prep.","præp."],conj:["conj.","konj."],particle:["part.","p."],exclam:["interj.","interj."],proclitic:["proclitic","proklitisk"],enclitic:["enclitic","enklitisk"],numeral:["num.","num."],interrog:["interrog.","spørgende"],nu_movable:["+ movable ν","+ ny ephelk."],irreg_comp:["irreg. comp.","uregelm. komp."],irreg_superl:["irreg. superl.","uregelm. superl."],a_priv:["α privative","α privativum"],contr:["contracted","kontraheret"],geog_name:["place name","stednavn"],parad_form:["",""],alphabetic:["letter","bogstav"],iota_intens:["",""],expletive:["",""]};
+const GF={pres:["present","præsens"],imperf:["imperfect","imperfektum"],fut:["future","futurum"],aor:["aorist","aorist"],perf:["perfect","perfektum"],plup:["pluperfect","pluskvamperfektum"],futperf:["future perfect","futurum perfectum"],ind:["indicative","indikativ"],subj:["subjunctive","konjunktiv"],opt:["optative","optativ"],imperat:["imperative","imperativ"],inf:["infinitive","infinitiv"],part:["participle","participium"],act:["active","aktiv"],mid:["middle","medium"],pass:["passive","passiv"],mp:["middle/passive","mediopassiv"],"1st":["1st person","1. person"],"2nd":["2nd person","2. person"],"3rd":["3rd person","3. person"],sg:["singular","singularis"],pl:["plural","pluralis"],dual:["dual","dualis"],nom:["nominative","nominativ"],gen:["genitive","genitiv"],dat:["dative","dativ"],acc:["accusative","akkusativ"],voc:["vocative","vokativ"],masc:["masculine","maskulinum"],fem:["feminine","femininum"],neut:["neuter","neutrum"],comp:["comparative","komparativ"],superl:["superlative","superlativ"],
+  adverb:["adverb","adverbium"],adverbial:["adverbial","adverbiel"],prep:["preposition","præposition"],conj:["conjunction","konjunktion"],particle:["particle","partikel"],numeral:["numeral","numerale"],exclam:["interjection","interjektion"],indecl:["indeclinable","ubøjeligt"],indeclform:["indeclinable","ubøjeligt"],interrog:["interrogative","spørgende"]};
+function lab(p,li,full){
+  const m=p.match(/\[(.*?)\]/),core=p.replace(/\[.*?\]/,"").replace(/\(([^)]*)\)/g,"").trim(),dia=(p.match(/\(([^)]*)\)/)||[])[1];
+  const T=full?GF:GT;
+  let s=core.split(/\s+/).filter(Boolean).map(t=>t.split("/").map(u=>(T[u]||GT[u]||[u,u])[li]).filter(Boolean).join("/")).join(" ");
+  const dl=dia?dia.split(/\s+/).map(u=>(GT[u]||[u,u])[li]).filter(Boolean).join(", "):"";
+  if(dl)s+=" ("+dl+")";
+  if(m)s+=(li?" af ":" of ")+m[1];
+  return s.trim();
+}
+// true when a parse is plain or explicitly Attic (dialect-only parses are shown only as a last resort)
+const isAttic=p=>{const d=p.match(/\(([^)]*)\)/);return !d||!/\b(epic|doric|ionic|aeolic|homeric|poetic)\b/.test(d[1])||/\battic\b/.test(d[1]);};
+// k: the form's key. The dictionary lists -ᾳ forms (οἰκίᾳ) also as nom. pl., a mix-up with -αι; that reading is dropped.
+function cleanParses(ps,k){
+  if(k&&/a\|'?$/.test(k)){const ok=ps.filter(p=>!/^(masc|fem|neut)?[\/a-z]* ?nom\/voc pl\b/.test(p));if(ok.length)ps=ok;}
+  if(ps.some(isAttic))ps=ps.filter(isAttic);
+  const base=new Set(ps.filter(p=>!/\(/.test(p)).map(p=>p.trim()));
+  const out=[];for(const p of ps){const b=p.replace(/\s*\([^)]*\)/g,"").trim();if(/\(/.test(p)&&base.has(b))continue;if(!out.includes(p))out.push(p);}
+  return out;
+}
+
+/* ---------- State ---------- */
+const S={tokens:[],forms:new Map(),groups:[],gmap:new Map(),sel:null,selForm:null,hits:[],cur:-1,lang:"both",hideSmall:false,q:"",open:new Set()};
+const store={get(k,d){try{const v=localStorage.getItem("gfl:"+k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem("gfl:"+k,JSON.stringify(v));}catch(e){}}};
+// Language: DA and Begge give a Danish interface, EN an English one. tr(da,en) picks the text.
+const EN=()=>S.lang==="en";
+const tr=(da,en)=>EN()?en:da;
+let DA=Object.assign({"ὁ": "den, det, de (bestemt artikel); han (som pron.)", "καί": "og; også, endog; både … og", "δέ": "men, og", "εἰμί": "være; eksistere; findes", "αὐτός": "selv; samme (ὁ αὐτός); ham, hende, det (i obl. kasus)", "οὗτος": "denne, dette; han, hun, det", "τε": "og (τε … καί: både … og)", "μέν": "ganske vist (μέν … δέ: på den ene side … på den anden); jo", "οὐ": "ikke", "ἐγώ": "jeg", "ὅς": "som, der (relativ); hvem, hvilken; (hom.) sin egen", "ἐν": "(+ dat.) i, på, blandt; under (om tid)", "εἰς": "(+ akk.) ind i, til, mod", "γάρ": "for, nemlig", "τις": "en eller anden, nogen, noget", "ὡς": "som, ligesom; at; for at; da, efter at; hvor (+ adj.)", "σύ": "du", "ἐπί": "(+ gen.) på, ved; (+ dat.) på, ved, over; (+ akk.) mod, til", "πρός": "(+ gen.) fra, ved; (+ dat.) ved, foruden; (+ akk.) til, mod", "ἀλλά": "men", "ἄν": "(modalpartikel: potentialis/irrealis; ubrugt på dansk); hvis (= ἐάν)", "ἐκ": "(+ gen.) ud af, fra", "ἔχω": "have, holde; (+ adv.) befinde sig; (+ inf.) kunne", "γίγνομαι": "blive, opstå; ske; være", "κατά": "(+ gen.) ned fra, mod; (+ akk.) ned ad, langs, i henhold til", "πᾶς": "al, hel; hver; (pl.) alle", "πολύς": "megen, stor; (pl.) mange", "μή": "ikke (i vilje-, ønske- og betingelsessætninger); at … ikke", "περί": "(+ gen.) om, angående; (+ dat.) omkring; (+ akk.) omkring, ved", "ἄλλος": "anden, andet; øvrig", "ἤ": "eller; end (ved komparativ)", "εἰ": "hvis, om", "φημί": "sige, påstå; sige ja", "ἀνήρ": "mand; ægtemand; menneske", "ποιέω": "gøre; lave, skabe", "πόλις": "by, bystat", "διά": "(+ gen.) gennem; (+ akk.) på grund af", "λέγω": "sige, tale; fortælle; kalde; (oprindelig) samle", "παρά": "(+ gen.) fra; (+ dat.) hos, ved; (+ akk.) hen til, langs, imod", "ὑπό": "(+ gen.) under; af (agens ved passiv); (+ akk.) ind under", "ὅδε": "denne her", "δή": "nu, netop, jo, virkelig, altså", "μετά": "(+ gen.) med, sammen med; (+ akk.) efter", "μέγας": "stor; mægtig", "γε": "i det mindste, netop (fremhæver det foregående ord)", "ὅτι": "at; fordi; (+ sup.) så … som muligt", "ἑαυτοῦ": "sig selv, sin egen", "νῦν": "nu", "οὖν": "altså, derfor; nu", "οὐδείς": "ingen, intet", "ἀπό": "(+ gen.) fra, bort fra", "θεός": "gud, gudinde", "ὦ": "o (ved vokativ, tiltale)", "ἐκεῖνος": "den, hin; han, hun", "ἐπεί": "da, efter at; eftersom", "ἄρα": "altså, så, derfor", "ναῦς": "skib", "λαμβάνω": "tage, gribe; få, modtage", "οὕτως": "således, så", "δίδωμι": "give", "δοκέω": "mene, tro; synes, anses for; δοκεῖ: det besluttes", "ἔτι": "endnu, stadig", "ἔρχομαι": "gå, komme", "παῖς": "barn, dreng, pige; slave", "κακός": "dårlig, ond; fej", "φίλος": "kær; ven", "οἶδα": "vide, kende", "γυνή": "kvinde; hustru", "πρῶτος": "første, forreste", "λόγος": "ord, tale; beretning; fornuft, grund", "πατήρ": "far, fader", "ἄνθρωπος": "menneske", "ἐάν": "hvis (+ konj.)", "καλός": "smuk; god, ædel", "ὅσος": "så stor som, så mange som; hvor stor", "βασιλεύς": "konge", "τοιοῦτος": "sådan, af den slags", "βούλομαι": "ville, ønske", "πόλεμος": "krig", "ὥστε": "så at, således at; derfor", "τότε": "dengang, da", "ἅπας": "al, hel; (pl.) alle tilsammen", "ἕκαστος": "hver, enhver", "χείρ": "hånd; arm", "ἐμός": "min", "φέρω": "bære, bringe; udholde", "χρόνος": "tid", "ὁράω": "se", "σφεῖς": "de; sig", "καλέω": "kalde; tilkalde, indbyde", "ἄρχω": "(+ gen.) begynde; herske over, lede", "ἔργον": "gerning, værk, arbejde", "πράσσω": "gøre, udføre; (+ adv.) have det (godt/dårligt)", "πρότερος": "tidligere, forrige", "νόμος": "skik; lov", "ἅμα": "samtidig; (+ dat.) sammen med", "ποτέ": "engang, nogensinde", "ἀκούω": "høre", "αἱρέω": "tage, erobre; (med.) vælge", "μόνος": "alene, eneste", "ἄγω": "føre, lede; bringe", "πείθω": "overtale; (med./pass.) adlyde, tro", "εἷς": "en, et", "ἤδη": "allerede; nu", "ἀρχή": "begyndelse; herredømme, embede", "δύναμαι": "kunne, være i stand til", "ἕτερος": "den anden (af to); anden", "πάρειμι": "være til stede", "δύναμις": "magt, kraft, evne", "ὑπέρ": "(+ gen.) over, for, på vegne af; (+ akk.) ud over", "δέω": "binde; mangle, trænge til", "μάλα": "meget", "κελεύω": "befale, opfordre", "υἱός": "søn", "ἔπειτα": "derefter, så", "οἷος": "sådan som; hvilken slags", "ἀτάρ": "men", "δεῖ": "det er nødvendigt, man må", "πρᾶγμα": "sag, handling, ting; (pl.) forhold, besvær", "τίθημι": "sætte, stille, lægge; gøre til", "ἐθέλω": "ville, være villig til", "δίκαιος": "retfærdig", "πολέμιος": "fjendtlig; fjende", "ἀεί": "altid", "θυμός": "sind, mod, sjæl; vrede", "ὅτε": "da, når", "εἶμι": "gå (præs. ofte med futurisk betydning)", "ἀγαθός": "god; dygtig, tapper", "ὥσπερ": "ligesom", "οὐδέ": "og ikke, heller ikke; ikke engang", "μηδείς": "ingen, intet", "ἵνα": "for at; hvor", "οἴομαι": "tro, mene", "τυγχάνω": "(+ ptc.) tilfældigvis …, netop …; (+ gen.) opnå, træffe", "ἡμέρα": "dag", "τίς": "hvem? hvad? hvilken?", "μιν": "ham, hende, det (hom.)", "ὅστις": "hvem der end, hvad der end; hvem, hvad (indirekte spørgsmål)", "ἵστημι": "stille, rejse; (intr. aor. ἔστην) stille sig, standse", "σύν": "(+ dat.) med, sammen med", "ἵππος": "hest; (fem. koll.) rytteri", "φαίνω": "vise; (med./pass.) vise sig, synes", "μᾶλλον": "mere, snarere", "μέλλω": "have til hensigt, skulle (til at); tøve", "χώρα": "land, egn; plads", "μάλιστα": "mest, især", "ἀλλήλων": "hinanden", "Λακεδαιμόνιος": "lakedaimonisk, spartansk; spartaner", "νομίζω": "anse for, mene; være vant til", "γιγνώσκω": "erkende, lære at kende, forstå", "δίκη": "ret, retfærdighed; retssag; straf", "ἔνθα": "der; dér hvor; derpå", "ὅπως": "hvordan; for at; at (efter ord for omsorg)", "δύο": "to", "φεύγω": "flygte; være anklaget; være i landflygtighed", "δῆμος": "folk; folkeforsamling; demokrati", "πέμπω": "sende", "χρῆμα": "ting; (pl.) penge, ejendom", "πλείων": "flere, mere, større", "ἡγέομαι": "lede, anføre; mene, anse for", "εὖ": "godt, vel", "καθίστημι": "indsætte, opstille; (intr.) blive, stille sig", "στρατηγός": "hærfører, strateg", "πάλιν": "tilbage; igen", "πέρ": "netop, selv om (forstærkende)", "γῆ": "jord, land", "πλῆθος": "mængde; folket, masse", "παρέχω": "give, skaffe, yde", "συμβαίνω": "ske, indtræffe", "χράω": "give orakelsvar; (med.) bruge", "μέρος": "del, andel", "μήτηρ": "mor, moder", "μάχη": "slag, kamp", "πάσχω": "lide, opleve, få gjort mod sig", "θάλασσα": "hav", "δεινός": "frygtelig; dygtig, flink", "ἦ": "sandelig; (spørgende) mon?", "μήν": "sandelig, dog", "τρόπος": "måde, vis; karakter", "τοσοῦτος": "så stor, så meget; (pl.) så mange", "βάλλω": "kaste, ramme", "ἴδιος": "egen, privat", "καιρός": "rette tidspunkt, lejlighed", "χρή": "man bør, det er nødvendigt", "σός": "din", "ἔπος": "ord; (pl.) epos, digt", "σύμμαχος": "forbundsfælle", "ἀμφί": "(+ gen./akk.) omkring, om", "ἠδέ": "og (poet.)", "τεῖχος": "mur, bymur", "γράφω": "skrive; tegne; anklage (med.)", "οὔτε": "og ikke; οὔτε … οὔτε: hverken … eller", "ἀφικνέομαι": "ankomme, nå frem", "ὀλίγος": "lille, ringe; (pl.) få", "βίος": "liv; levevis; livsgrundlag", "ποταμός": "flod", "πρίν": "før, førend; tidligere", "νύξ": "nat", "τοίνυν": "altså, nu", "μένω": "blive, forblive; vente", "ταχύς": "hurtig", "πλεῖστος": "flest, mest, størst", "θνήσκω": "dø", "ξένος": "fremmed; gæsteven, gæst", "φρήν": "sind, forstand; mellemgulv", "λοιπός": "tilbageværende, resten", "τόπος": "sted", "ἀληθής": "sand", "ἑταῖρος": "kammerat, ven", "ἔοικα": "ligne; synes; (ὡς) ἔοικε: som det synes", "εὐθύς": "straks; lige", "ἀδικέω": "gøre uret, krænke", "ἥκω": "være kommet", "ἱππεύς": "rytter", "ὑπάρχω": "være til stede, findes; begynde", "ἀξιόω": "anse for værdig; kræve, forlange", "ἕνεκα": "(+ gen.) for … skyld, på grund af", "ἀμφότερος": "begge", "ἐάω": "lade, tillade", "κεῖμαι": "ligge; være fastsat", "πολίτης": "borger", "ἀπόλλυμι": "ødelægge, miste; (med.) gå til grunde", "ἔτος": "år", "εὑρίσκω": "finde", "ἄριστος": "bedst, fornemst", "πούς": "fod", "νικάω": "sejre, besejre", "πῶς": "hvordan?", "κοινός": "fælles, offentlig", "βαίνω": "gå, skride", "νέος": "ung; ny", "πρό": "(+ gen.) foran, før; for", "θυγάτηρ": "datter", "σῶμα": "krop, legeme", "κρατέω": "(+ gen.) herske over; (+ akk.) besejre", "τοι": "sandelig, jo", "τέλος": "ende, mål; afgift; (adv.) til sidst", "γένος": "slægt, æt; art", "πυνθάνομαι": "erfare, høre; spørge", "ὄνομα": "navn", "αὖ": "igen; på den anden side", "βάρβαρος": "ikke-græsk, fremmed; barbar", "μαρτυρέω": "vidne, bevidne", "θάνατος": "død", "δῖος": "guddommelig, herlig (poet.)", "ὅταν": "når (+ konj.)", "μάχομαι": "kæmpe", "χάρις": "ynde; tak; gunst", "ὕστερος": "senere", "πατρίς": "fædreland", "ἀδελφός": "bror", "κρίνω": "dømme, bedømme, afgøre", "ἄξιος": "værdig, (+ gen.) værd", "ἀρετή": "dyd, dygtighed, fortræffelighed", "μέντοι": "dog, imidlertid", "μέσος": "midterste, mellem", "δικαστής": "dommer, nævning", "αὖτε": "igen; derimod (poet.)", "οἶκος": "hus, husstand", "πίπτω": "falde", "ὅλος": "hel", "στρατόπεδον": "lejr", "ζάω": "leve", "γνώμη": "mening, opfattelse; forstand", "ὅμοιος": "lig, lignende", "πού": "vel, nok; et sted", "αὖθις": "igen; senere", "διαφθείρω": "ødelægge; bestikke", "ὧδε": "således; her", "βουλεύω": "rådslå, beslutte; (med.) overveje", "βουλή": "råd; plan", "ἴσος": "lige, ens", "λείπω": "forlade, efterlade", "ὁρμάω": "sætte i gang; (intr./med.) styrte frem, bryde op", "ἀποκτείνω": "dræbe", "Καρχηδόνιος": "karthagisk; karthager", "τελευτάω": "fuldende; dø", "ἕπομαι": "følge", "δῶμα": "hus, bolig (poet.)", "παραδίδωμι": "overgive, overlevere", "δείδω": "frygte", "κίνδυνος": "fare", "οἰκία": "hus", "ὄφρα": "for at; så længe som (poet.)", "πολιτεία": "forfatning; borgerret", "ἐχθρός": "fjendtlig; fjende", "πλέω": "sejle", "ὁδός": "vej; rejse", "Ἀργεῖος": "argivisk; argiver", "ἱκνέομαι": "komme, nå", "λαός": "folk, hær (poet.)", "ἀποδίδωμι": "give tilbage, betale; (med.) sælge", "ἀνά": "(+ akk.) op ad, op gennem", "μῦθος": "ord, tale; fortælling, myte", "παρασκευάζω": "forberede, skaffe; (med.) ruste sig", "ἀνάγκη": "nødvendighed, tvang", "μανθάνω": "lære; forstå", "δέχομαι": "modtage", "βοηθέω": "hjælpe, komme til undsætning", "ὅπλον": "redskab; (pl.) våben", "τρεῖς": "tre", "ἄναξ": "herre, hersker", "πρέσβυς": "gammel; (pl. πρέσβεις) gesandter", "σῴζω": "redde, bevare", "ἀφίημι": "sende bort, løslade; opgive", "ἑός": "sin (poet.)", "χράομαι": "(+ dat.) bruge, benytte", "δόρυ": "spyd", "ἐναντίος": "modsat; fjende", "ἀναιρέω": "tage op; ophæve; (orakel) svare", "ἀγών": "kamp, konkurrence; retssag", "μακρός": "lang", "δόμος": "hus (poet.)", "αὐτίκα": "straks", "ἱερόν": "helligdom, tempel; offer", "ἐλπίς": "håb; forventning", "αἰτία": "skyld, årsag; anklage", "χρύσεος": "gylden, af guld", "οἰκεῖος": "egen, hjemlig; slægtning", "λύω": "løse; løslade", "φρονέω": "tænke, have forstand; være sindet", "φύσις": "natur", "πειράω": "forsøge", "προσήκω": "vedkomme; προσήκει: det sømmer sig", "στρατός": "hær", "μέχρι": "indtil", "πεζός": "til fods; fodfolk", "ἑταίρα": "ledsagerske, hetære", "μάρτυς": "vidne", "ψυχή": "sjæl, liv", "ἐλαύνω": "drive, køre; ride, marchere", "ἀποθνήσκω": "dø, blive dræbt", "ἀθάνατος": "udødelig", "δεύτερος": "anden", "γέρων": "gammel mand, olding", "ἡμέτερος": "vor", "πῦρ": "ild", "διαφέρω": "adskille sig; være overlegen; διαφέρει: det gør en forskel", "μικρός": "lille", "κτείνω": "dræbe", "ἔξεστι": "det er tilladt, det er muligt", "ἱκανός": "tilstrækkelig; i stand til", "τρέφω": "ernære, opfostre", "τάσσω": "ordne, opstille; befale", "φράζω": "sige, fortælle; forklare", "ὁμολογέω": "være enig, indrømme", "διδάσκω": "lære (andre), undervise", "ἐνταῦθα": "der, her; da", "εἶτα": "derpå, så", "οἰκέω": "bo, bebo", "πλήν": "(+ gen.) undtagen; men", "τέκνον": "barn", "βία": "magt, vold", "μέγαρον": "sal, hal (poet.)", "τιμή": "ære; pris; straf", "παραγίγνομαι": "komme til, være til stede", "πολλάκις": "ofte", "πρᾶξις": "handling", "διό": "derfor", "ἀντί": "(+ gen.) i stedet for", "τίκτω": "føde, avle", "καίτοι": "og dog", "παύω": "standse; (med.) holde op", "τοιόσδε": "sådan (som følger)", "ἀναγκάζω": "tvinge", "μηδέ": "og ikke, heller ikke; ikke engang", "ἀγορά": "torv; forsamling", "ῥᾴδιος": "let", "φυλάσσω": "vogte, bevogte; (med.) vogte sig for", "νῆσος": "ø", "πάνυ": "ganske, meget", "προερέω": "sige på forhånd", "κατασκευάζω": "indrette, udruste", "στρατεύω": "drage i felten", "φανερός": "synlig, åbenbar", "νόος": "sind, forstand (νοῦς)", "τάλαντον": "talent (vægt/pengeenhed)", "βροτός": "dødelig, menneske", "χωρίον": "sted, egn", "κομίζω": "bringe, føre", "μιμνῄσκω": "minde; (med./pass.) huske", "θαυμάζω": "undre sig over, beundre", "ἄστυ": "by", "φοβέω": "skræmme; (med./pass.) frygte", "κατέχω": "holde tilbage, besidde", "Κορίνθιος": "korinthisk; korinther", "κύριος": "herre; afgørende, gyldig", "τολμάω": "vove", "οὐκέτι": "ikke længere", "ἡγεμών": "leder, fører", "δείκνυμι": "vise", "ἔθνος": "folk, stamme", "τιμάω": "ære; vurdere", "τρέπω": "vende; (med.) vende sig", "μη": "ikke (= μή)", "ὕδωρ": "vand", "συμφέρω": "bringe sammen; συμφέρει: det gavner", "χαλεπός": "vanskelig, svær", "φιλέω": "elske, holde af; plejer at", "κεφαλή": "hoved", "πολεμέω": "føre krig", "θεά": "gudinde", "λανθάνω": "være skjult; (+ ptc.) gøre ubemærket", "ἀφαιρέω": "fratage; (med.) berøve", "ἵημι": "sende, kaste; (med.) ile", "οἴχομαι": "være gået bort, være borte", "στρατιώτης": "soldat", "ὀρθός": "ret, rigtig", "τριάκοντα": "tredive", "αἴτιος": "skyldig, ansvarlig; årsag", "ὑμέτερος": "jeres", "χαίρω": "glæde sig; χαῖρε: hil dig, farvel", "δηλόω": "vise, gøre klart", "βοῦς": "okse, ko", "κατηγορέω": "anklage", "ὅσπερ": "netop den som", "ὄλλυμι": "ødelægge; (med.) gå til grunde", "ἁλίσκομαι": "blive taget, blive fanget; blive dømt", "δυνατός": "mægtig; mulig", "ὄρνυμι": "vække, ophidse; (med.) rejse sig", "πρόσθεν": "foran; før", "ἕως": "indtil; mens", "ἑκάτερος": "hver af to", "πως": "på en eller anden måde", "ἔγχος": "spyd (poet.)", "ὅμως": "dog, alligevel", "τρίτος": "tredje", "δόξα": "mening, formodning; ry, ære", "σαφής": "klar, tydelig", "πολιορκέω": "belejre", "ἀνίστημι": "rejse op; (intr.) rejse sig", "ἡδύς": "sød, behagelig", "διώκω": "forfølge; anklage", "ἐργάζομαι": "arbejde; udføre", "ὄρος": "bjerg", "εἴκοσι": "tyve", "δοῦλος": "slave", "μῆδος": "råd, plan (poet.)", "κλύω": "høre (poet.)", "ὁπότε": "når, da", "δῶρον": "gave", "ἦμαρ": "dag (poet.)", "ἀργύριον": "sølv, penge", "δέκα": "ti", "εὔχομαι": "bede; love; prale", "καταλιμπάνω": "efterlade (= καταλείπω)", "πιστεύω": "stole på, tro", "προστάσσω": "befale, pålægge", "ἀμείβω": "bytte; (med.) svare", "δράω": "gøre, handle", "εἰσέρχομαι": "gå ind", "ὀνομάζω": "nævne, kalde", "παραλαμβάνω": "overtage, modtage", "τελέω": "fuldende, betale", "χαλκός": "bronze, kobber", "ὅρκος": "ed", "φόνος": "mord, drab", "φόβος": "frygt", "κτάομαι": "erhverve, skaffe sig", "θύω": "ofre", "ἐμαυτοῦ": "mig selv", "σχεδόν": "næsten", "ἀμύνω": "afværge; (med.) forsvare sig", "ἀποδείκνυμι": "vise, udnævne", "αἷμα": "blod", "αἰσχρός": "skammelig, grim", "μέλας": "sort, mørk", "μνηστήρ": "frier", "πεδίον": "slette", "μαρτυρία": "vidnesbyrd", "ἄπειμι": "være borte (εἰμί); gå bort (εἶμι)", "πρόσφημι": "tiltale (poet.)", "τάξις": "orden; opstilling, rang", "ἐμβάλλω": "kaste ind; angribe", "παρακαλέω": "tilkalde; opfordre", "ἱστορέω": "undersøge, spørge", "πόνος": "slid, møje", "δαίμων": "guddom, skæbne", "ἐπιδείκνυμι": "fremvise, demonstrere", "ἱερός": "hellig", "καταλαμβάνω": "gribe, indtage; overraske", "μοῖρα": "andel; skæbne", "θεῖος": "guddommelig", "ἥσσων": "ringere, svagere; (+ gen.) underlegen", "στόλος": "ekspedition, flåde", "αἰσθάνομαι": "sanse, bemærke", "σῖτος": "korn, mad", "φάσκω": "påstå", "τύραννος": "enehersker, tyran", "μήτε": "og ikke; μήτε … μήτε: hverken … eller", "ὀφθαλμός": "øje", "παλαιός": "gammel", "πίνω": "drikke", "πω": "endnu (efter negation)", "τεῦχος": "redskab; (pl.) rustning", "ἑτοῖμος": "parat, rede", "φύω": "frembringe; (intr.) vokse, være født", "κύων": "hund", "πύλη": "port", "γοῦν": "i det mindste, i hvert fald", "κόρη": "pige; datter", "μένος": "kraft, mod (poet.)", "τεύχω": "lave, forfærdige (poet.)", "διόπερ": "netop derfor", "συνίστημι": "samle, sætte sammen", "βραχύς": "kort", "ἆρα": "(spørgepartikel)", "ἑκατόν": "hundrede", "στρατιά": "hær", "ὕπατος": "højeste; (rom.) konsul", "ἐφίστημι": "sætte over; (intr.) stå hos, standse", "ἐκπέμπω": "sende ud", "νεκρός": "død; lig", "οἶνος": "vin", "ἐνθάδε": "her, hertil", "πορεύω": "føre; (med.) rejse, marchere", "στράτευμα": "hær", "ἐσθλός": "god, ædel (poet.)", "εἰρήνη": "fred", "κῆρυξ": "herold", "παρίστημι": "stille ved siden af; (intr.) stå hos", "ποῖος": "hvilken slags?", "ἐπίσταμαι": "vide, forstå, kunne", "τρυφή": "luksus, blødagtighed", "ἐλάσσων": "mindre, færre", "τέσσαρες": "fire", "ἀναγκαῖος": "nødvendig", "ὑπολαμβάνω": "tage op; antage, svare", "βασιλεύω": "være konge, herske", "ἐπιτήδειος": "egnet, nyttig; ven; (pl.) fornødenheder", "κρατερός": "stærk (poet.)", "κωλύω": "hindre", "πάλαι": "for længe siden", "ἄδικος": "uretfærdig", "ἄγε": "kom! nu! (opfordring)", "ἀσφαλής": "sikker", "φωνέω": "tale, råbe", "στῆθος": "bryst", "στέφανος": "krans", "πέντε": "fem", "τριήρης": "trireme, krigsskib", "ναυτικός": "sø-, flåde-; flåde", "οὐσία": "formue; væsen", "ἐλεύθερος": "fri", "κινδυνεύω": "være i fare; risikere; (+ inf.) synes at", "ὦμος": "skulder", "ἐπιτίθημι": "lægge på; (med.) angribe", "συμφορά": "ulykke; hændelse", "ἀσπίς": "skjold", "προστίθημι": "tilføje", "παρέρχομαι": "gå forbi; træde frem", "πεντήκοντα": "halvtreds", "ἡδονή": "nydelse, glæde", "μέγεθος": "størrelse", "πλοῖον": "skib, fartøj", "προσαυδάω": "tiltale (poet.)", "ἀναγιγνώσκω": "læse (op); erkende", "διότι": "fordi; at", "ἐνιαυτός": "år", "νέμω": "fordele; (med.) besidde; græsse", "συνάγω": "samle", "ἐπέρχομαι": "komme imod, angribe", "ἐπιχειρέω": "forsøge; angribe", "μυρίος": "utallig; (pl. μύριοι) ti tusind", "ὀξύς": "skarp, hurtig", "χρεία": "brug, behov", "εὐρύς": "bred, vid", "γαμέω": "gifte sig med (om manden)", "ἰσχυρός": "stærk", "νίκη": "sejr", "χωρίς": "(+ gen.) adskilt fra, uden", "ἁμαρτάνω": "(+ gen.) fejle, ramme ved siden af; synde", "ἄρχων": "leder; arkont", "ἀποφαίνω": "vise, erklære", "ἀποκρίνω": "adskille; (med.) svare", "δικάζω": "dømme", "ἀπέρχομαι": "gå bort", "παραπλήσιος": "næsten lig", "νοέω": "tænke, forstå", "ὥρα": "tid, årstid; time", "ἀναβαίνω": "gå op", "ἔπειμι": "være over (εἰμί); gå imod, angribe (εἶμι)", "λιμήν": "havn", "ἄνευ": "(+ gen.) uden", "δέομαι": "(+ gen.) trænge til; bede", "ἔξω": "udenfor", "πίστις": "tillid; tro; troskab; bevis", "ἀγορεύω": "tale (i forsamling)", "αἰτέω": "bede om, forlange", "γάμος": "ægteskab, bryllup", "λαγχάνω": "få ved lodtrækning, få tildelt", "συμβάλλω": "sammenstøde; sammenligne", "τέχνη": "kunst, færdighed", "ὕπνος": "søvn", "ἕ": "ham, hende, sig (poet. refleksiv pron.)", "Ἕλλην": "græker; græsk", "Ἀθηναῖος": "athensk; athener", "ῥωμαῖος": "romersk; romer", "Ἀχαιός": "akhæisk; akhæer, græker (hos Homer)", "Τρώς": "trojaner", "σώζω": "redde, bevare", "μιμνήσκω": "minde; (med./pass.) huske"},store.get("da",{})), OVR=store.get("ovr",{});
+const SMALL=new Set(["article","particle","conj","prep","pron","det","postp","intj"]);
+// word-class tags [en, da] (short, for the list) and card headings (long)
+const POSN={verb:["vb.","vb."],noun:["noun","sb."],adj:["adj.","adj."],adv:["adv.","adv."],name:["name","navn"],pron:["pron.","pron."],prep:["prep.","præp."],conj:["conj.","konj."],particle:["part.","p."],article:["art.","art."],det:["pron.","pron."],num:["num.","num."],intj:["interj.","interj."]};
+// the same, spelled out (tooltip)
+const POSF={verb:["verb","verbum"],noun:["noun","substantiv"],adj:["adjective","adjektiv"],adv:["adverb","adverbium"],name:["proper name","egennavn"],pron:["pronoun","pronomen"],prep:["preposition","præposition"],conj:["conjunction","konjunktion"],particle:["particle","partikel"],article:["article","artikel"],det:["pronoun","pronomen"],num:["numeral","numerale"],intj:["interjection","interjektion"]};
+const POSL={verb:["verb","udsagnsord · verbum"],noun:["noun","navneord · substantiv"],adj:["adjective","tillægsord · adjektiv"],pron:["pronoun","stedord · pronomen"],det:["pronoun","stedord · pronomen"]};
+
+function lemInfo(id){
+  if(typeof id==="number"){const L=LEM[id],G=S.gmap.get(id),low=L.d[0]===L.d[0].toLowerCase(),da=DA[L.d]||"";
+    if(L.pos==="name"&&low)return{d:L.d[0].toUpperCase()+L.d.slice(1),pos:"name",en:L.en,da,fq:L.fq};
+    if(G&&G.name&&low&&L.pos!=="name"){
+      // a common word used as a name (Κῦρος): say so in both languages
+      const e1=(L.en||"").split(" | ")[0],d1=da.split(";")[0];
+      return{d:L.d[0].toUpperCase()+L.d.slice(1),pos:"name",fq:L.fq,nm:true,
+        en:"(proper name"+(e1?"; as common word: "+e1:"")+")",da:"(egennavn"+(d1?"; som almindeligt ord: "+d1:"")+")"};
+    }
+    return{d:L.d,pos:L.pos,en:L.en,da,fq:L.fq};}
+  const f=S.forms.get(id.slice(2));return{d:f?f.surf:id.slice(2),pos:"",en:"",da:"",unk:true};
+}
+
+/* ---------- Text processing ---------- */
+const WRX=/\p{Script=Greek}[\p{Script=Greek}\p{M}]*['’ʼ]?/gu;
+function process(raw){
+  raw=nfc(raw.replace(/\r\n?/g,"\n").replace(/([\p{L}])-\n(\p{L})/gu,"$1$2"));
+  const doc=document.getElementById("doc");doc.textContent="";
+  S.tokens=[];S.forms=new Map();S.raw=raw;
+  const frag=document.createDocumentFragment();let last=0,m;WRX.lastIndex=0;
+  while((m=WRX.exec(raw))){
+    let w=m[0];const k=canon(w);if(!k)continue;
+    if(m.index>last)frag.appendChild(document.createTextNode(raw.slice(last,m.index)));
+    const sp=document.createElement("span");sp.className="w";sp.textContent=w;sp.dataset.i=S.tokens.length;frag.appendChild(sp);
+    let j=m.index-1;while(j>=0&&/[\s"“”«»(\[]/.test(raw[j]))j--;
+    const upper=w[0]!==w[0].toLowerCase(),start=j<0||/[.;·;!?:]/.test(raw[j]);
+    S.tokens.push({k,el:sp,cap:upper&&!start,mid:!start,p:m.index,q:m.index+w.length});
+    let F=S.forms.get(k);
+    if(!F){const r=lookup(k);F={k,surf:w.toLowerCase().replace(/[’ʼ']$/,"’"),n:0,how:r.how,c:r.c};S.forms.set(k,F);}
+    F.n++;last=m.index+w.length;
+  }
+  if(last<raw.length)frag.appendChild(document.createTextNode(raw.slice(last)));
+  doc.appendChild(frag);
+  regroup();
+}
+function chosen(F){
+  if(OVR[F.k]!==undefined)return OVR[F.k];
+  if(F.c.length)return F.c[0].l;
+  return "u:"+F.k;
+}
+function regroup(){
+  const gm=new Map();
+  for(const F of S.forms.values()){
+    const id=chosen(F);F.id=id;
+    const key=id;F.gk=key;F._ana=F._v=null;   // cached analyses and variation depend on the chosen headword
+    let G=gm.get(key);if(!G){G={key,id,forms:[],n:0,toks:[]};gm.set(key,G);}
+    G.forms.push(F);G.n+=F.n;
+  }
+  S.tokens.forEach((t,i)=>{const G=gm.get(S.forms.get(t.k).gk);G.toks.push(i);G.cap=(G.cap||0)+(t.cap?1:0);G.mid=(G.mid||0)+(t.mid?1:0);t.el.classList.toggle("u",String(G.key).startsWith("u:"));});
+  S.gmap=gm;
+  S.groups=[...gm.values()].sort((a,b)=>b.n-a.n||(lemInfo(a.id).d<lemInfo(b.id).d?-1:1));
+  S.groups.forEach((G,i)=>{G.rank=i+1;G.forms.sort((a,b)=>b.n-a.n);G.name=G.cap>0&&G.cap*2>=G.mid;});
+  if(S.sel!==null&&!gm.has(S.sel)){S.sel=null;S.selForm=null;}
+  renderStats();renderList();if(S.sel!==null)select(S.sel,S.selForm,S.cur>=0?S.hits[S.cur]:null,true);else renderNav();
+}
+
+/* ---------- Rendering ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=n=>n.toLocaleString(EN()?"en-GB":"da-DK");
+function glossHTML(I,short){
+  const L=S.lang,out=[],en=I.en?(short?I.en.split(" | ").slice(0,2).join("; "):I.en.replace(/ \| /g,"; ")):"";
+  // the chosen language first; fall back to the other one (tagged) when a meaning is missing
+  const showDa=I.da&&(L!=="en"||!en),showEn=en&&(L!=="da"||!I.da);
+  if(showDa)out.push(`<span class="da">${L!=="da"?'<span class="tag">DA</span>':""}${esc(I.da)}</span>`);
+  if(showEn)out.push(`<span>${L!=="en"?'<span class="tag">EN</span>':""}${esc(en)}</span>`);
+  if(I.unk)out.push(`<span>${tr("ikke genkendt","not recognised")}</span>`);
+  return out.join("<br>");
+}
+function renderStats(){
+  const N=S.tokens.length,known=S.groups.filter(G=>!String(G.key).startsWith("u:")).reduce((a,G)=>a+G.n,0);
+  const real=S.groups.filter(G=>!String(G.key).startsWith("u:"));
+  let cum=0;const pts=[];real.forEach((G,i)=>{cum+=G.n;pts.push(cum/N);});
+  const cov=n=>pts.length?Math.round(100*pts[Math.min(n,pts.length)-1]):0;
+  const W=150,H=46,maxX=Math.max(1,pts.length);
+  const step=Math.max(1,Math.floor(pts.length/120));let d="";
+  for(let i=0;i<pts.length;i+=step){const x=(Math.log(i+1)/Math.log(maxX+1))*W,y=H-pts[i]*H;d+=(d?"L":"M")+x.toFixed(1)+" "+y.toFixed(1);}
+  $("stats").innerHTML=`<div class="nums"><div><b>${fmt(N)}</b>${tr("ord i alt","words in total")}</div><div><b>${fmt(real.length)}</b>${tr("opslagsord","headwords")}</div><div><b>${N?Math.round(100*known/N):0} %</b>${tr("genkendt","recognised")}</div></div>
+  <div id="cov"><svg width="${W}" height="${H}" viewBox="0 -2 ${W} ${H+4}" aria-label="${tr("Dækning af teksten","Coverage of the text")}"><path d="M0 ${H}H${W}" stroke="var(--line)"/><path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2"/></svg>
+  <div>${tr("De 20 hyppigste ord dækker","The 20 most frequent words cover")} <b style="color:var(--ink)">${cov(20)} %</b> ${tr("af teksten, de 100 hyppigste","of the text, the 100 most frequent")} <b style="color:var(--ink)">${cov(100)} %</b>.</div></div>`;
+}
+function visibleGroups(){
+  const q=S.q.trim().toLowerCase(),qk=canon(q),qb=bare(qk);
+  return S.groups.filter(G=>{
+    const I=lemInfo(G.id);
+    if(S.hideSmall&&SMALL.has(I.pos))return false;
+    if(!q)return true;
+    if(qk&&(bare(canon(I.d)).includes(qb)||G.forms.some(F=>bare(F.k).includes(qb))))return true;
+    return (I.en+" "+I.da).toLowerCase().includes(q);
+  });
+}
+function renderList(){
+  const vg=visibleGroups(),max=S.groups.length?S.groups[0].n:1,N=S.tokens.length||1;
+  const known=vg.filter(G=>!String(G.key).startsWith("u:")),unk=vg.filter(G=>String(G.key).startsWith("u:"));
+  let h="";
+  for(const G of known)h+=rowHTML(G,max,N);
+  if(unk.length){h+=`<div class="sec">${tr(`Ikke genkendt (${unk.length}): navne, sjældne ord eller tekstfejl`,`Not recognised (${unk.length}): names, rare words or errors in the text`)}</div>`;for(const G of unk)h+=rowHTML(G,max,N);}
+  if(!vg.length)h=`<div class="empty">${tr("Ingen ord matcher søgningen.","No words match the search.")}</div>`;
+  $("list").innerHTML=h;
+}
+function rowHTML(G,max,N){
+  const I=lemInfo(G.id),open=S.open.has(String(G.key)),sel=String(S.sel)===String(G.key);
+  const pos=(POSN[I.pos]||["",""])[S.lang==="en"?0:1],posT=(POSF[I.pos]||["",""])[S.lang==="en"?0:1];
+  return `<div class="r${open?" open":""}${sel?" sel":""}" data-g="${esc(G.key)}">
+  <div class="rh"><div class="rk">${G.rank}</div>
+  <div><div class="lm">${esc(I.d)}${pos?`<span class="pos" title="${posT}">${pos}</span>`:""}</div><div class="gl">${glossHTML(I,true)}</div></div>
+  <div class="ct">${G.n}<small>${(100*G.n/N).toFixed(1)} %</small><div class="bar" style="width:${Math.max(4,40*G.n/max)}px"></div></div>
+  <div class="car" aria-hidden="true">›</div></div>
+  <div class="fx">${open?formsHTML(G):""}</div></div>`;
+}
+function formsHTML(G){
+  const I=lemInfo(G.id);let h="";
+  // the row shows two English meanings at most; list the rest here (only when English is being shown at all)
+  if(I.en&&(S.lang!=="da"||!I.da)&&I.en.split(" | ").length>2)h+=`<div class="gl" style="padding:0 8px 6px">${esc(I.en.replace(/ \| /g,"; "))}</div>`;
+  for(const F of G.forms){
+    const as=typeof F.id==="number"?analyses(F):[],pos=typeof F.id==="number"?LEM[F.id].pos:"";
+    let pl="";
+    const li=S.lang==="da"?[1]:S.lang==="en"?[0]:[1,0];
+    if(as.length){pl=as.slice(0,4).map(a=>`<span title="${esc(li.map(l=>formLabel(a,l,pos,false)).join(" / "))}">${li.map(l=>esc(formLabel(a,l,pos,true))).join(" · ")}</span>`).join("")+(as.length>4?`<span>+${as.length-4}</span>`:"");}
+    else if(F.how==="bare")pl=`<span>${tr("accenter afviger fra ordbogen","accents differ from the dictionary")}</span>`;
+    const alts=F.c.filter(x=>x.l!==F.id).slice(0,4);
+    const altH=(alts.length||OVR[F.k]!==undefined)?`<div class="alt">${alts.length?tr("Kan også være: ","Could also be: ")+alts.map(x=>`<button data-reassign="${esc(F.k)}" data-to="${x.l}">${esc(LEM[x.l].d)}</button>`).join(" "):""}${OVR[F.k]!==undefined?` <button data-reset="${esc(F.k)}" style="font:12px var(--ui)">${tr("nulstil","reset")}</button>`:""}</div>`:"";
+    h+=`<div class="f${S.selForm===F.k?" sel":""}" data-form="${esc(F.k)}"><div class="fg">${esc(F.surf)}</div><div class="fc">${F.n}</div>${pl?`<div class="fp">${pl}</div>`:""}${altH}</div>`;
+  }
+  if(typeof G.id==="number")h+=`<div class="links"><a href="https://ordnet.dk/gdo/ordbog/${encodeURIComponent(I.d)}" target="_blank" rel="noopener">${tr("Græsk-Dansk Ordbog","Greek-Danish dictionary")}</a><a href="https://logeion.uchicago.edu/${encodeURIComponent(I.d)}" target="_blank" rel="noopener">${tr("Logeion (LSJ m.fl.)","Logeion (LSJ and others)")}</a><a href="https://www.perseus.tufts.edu/hopper/morph?l=${encodeURIComponent(I.d)}&la=greek" target="_blank" rel="noopener">Perseus</a></div>`;
+  return h;
+}
+function renderNav(){
+  const nav=$("nav");
+  if(CROP.on){cropNav();return;}
+  if(S.sel===null){nav.innerHTML=`<div class="info">${tr("Klik på et ord i listen eller i teksten. Piletaster ← → springer mellem forekomster.","Click a word in the list or in the text. The arrow keys ← → jump between occurrences.")}</div>`;return;}
+  const G=S.gmap.get(S.sel),I=lemInfo(G.id);
+  let fi="";
+  if(S.cur>=0){const t=S.tokens[S.hits[S.cur]],F=S.forms.get(t.k),e=F.c.find(x=>x.l===F.id);
+    const as=e?analyses(F).slice(0,2):[],li=S.lang==="en"?0:1,pos=LEM[F.id]?LEM[F.id].pos:"";
+    fi=`<b class="g" style="font-size:17px">${esc(t.el.textContent)}</b> ${as.length?`<span title="${esc(as.map(a=>formLabel(a,li,pos,false)).join(" / "))}">${esc(as.map(a=>formLabel(a,li,pos,true)).join(" / "))}</span>`:""} — `;}
+  const g=S.lang==="en"||!I.da?(I.en||"").split(" | ")[0]:I.da;
+  nav.innerHTML=`<span class="lem">${esc(I.d)}</span><div class="info">${fi}${esc(g||"")}${S.selForm?` <b>(${tr("kun formen","only the form")} ${esc(S.forms.get(S.selForm).surf)})</b>`:""}</div>
+  ${typeof G.id==="number"?`<a class="gdo" href="https://ordnet.dk/gdo/ordbog/${encodeURIComponent(LEM[G.id].d)}" target="_blank" rel="noopener" title="${tr("Slå op i Græsk-Dansk Ordbog (ordnet.dk)","Look up in the Greek-Danish dictionary (ordnet.dk)")}">${tr("Ordbog","Dictionary")}</a>`:""}<span class="pos">${S.cur+1} / ${S.hits.length}</span>
+  <button class="ib" id="prev" aria-label="${tr("Forrige forekomst","Previous occurrence")}">‹</button><button class="ib" id="next" aria-label="${tr("Næste forekomst","Next occurrence")}">›</button><button class="ib" id="clr" aria-label="${tr("Ryd valg","Clear selection")}">×</button>`;
+  $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);$("clr").onclick=clearSel;
+}
+function clearHL(){document.querySelectorAll(".w.h,.w.c").forEach(e=>e.classList.remove("h","c"));}
+function clearSel(){clearHL();S.sel=null;S.selForm=null;S.hits=[];S.cur=-1;renderNav();renderList();}
+function select(gk,formK,tokIdx,silent){
+  const G=S.gmap.get(gk);if(!G)return;
+  clearHL();S.sel=gk;S.selForm=formK||null;
+  S.hits=formK?G.toks.filter(i=>S.tokens[i].k===formK):G.toks.slice();
+  S.hits.forEach(i=>S.tokens[i].el.classList.add("h"));
+  S.cur=tokIdx!=null&&S.hits.includes(tokIdx)?S.hits.indexOf(tokIdx):0;
+  goto(S.cur,!silent);
+  if(!silent){S.open.add(String(gk));renderList();const r=document.querySelector(`.r[data-g="${CSS.escape(String(gk))}"]`);if(r&&!isVisible(r,$("list")))r.scrollIntoView({block:"center"});}
+}
+function isVisible(el,box){const a=el.getBoundingClientRect(),b=box.getBoundingClientRect();return a.top>=b.top&&a.bottom<=b.bottom;}
+function goto(i,scroll){
+  document.querySelectorAll(".w.c").forEach(e=>e.classList.remove("c"));
+  if(!S.hits.length){S.cur=-1;renderNav();return;}
+  S.cur=(i+S.hits.length)%S.hits.length;const el=S.tokens[S.hits[S.cur]].el;el.classList.add("c");
+  if(scroll&&!isVisible(el,$("text")))el.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  renderNav();
+}
+function step(d){if(S.hits.length){goto(S.cur+d,true);if(innerWidth<=900)setTab("text");}}
+
+/* ---------- Export ---------- */
+function exportCSV(){
+  const q=s=>`"${String(s||"").replace(/"/g,'""')}"`;const N=S.tokens.length;
+  const rows=[(EN()?["rank","headword","count","share %","Danish","English","forms"]:["rang","opslagsord","antal","andel %","dansk","engelsk","former"]).join(";")];
+  for(const G of S.groups){const I=lemInfo(G.id);rows.push([G.rank,q(I.d),G.n,(100*G.n/N).toFixed(2),q(I.da),q((I.en||"").replace(/ \| /g,"; ")),q(G.forms.map(F=>F.surf+" ("+F.n+")").join(", "))].join(";"));}
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+rows.join("\n")],{type:"text/csv;charset=utf-8"}));a.download=tr("ordliste.csv","wordlist.csv");document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
+}
+
+/* ---------- Input ---------- */
+function loadScript(src){return new Promise((res,rej)=>{if(document.querySelector(`script[src="${src}"]`))return res();const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=()=>{s.remove();rej(new Error("load"));};document.head.appendChild(s);});}
+// status and toast take the Danish text and, optionally, the English one; the status line follows a language switch
+let STAT=["",""];
+function status(da,en){STAT=[da,en===undefined?da:en];$("status").textContent=STAT[EN()?1:0];}
+function toast(da,en){const e=$("toast");e.textContent=EN()&&en!==undefined?en:da;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2600);}
+let READY=false;
+// keepFull: the text is an excerpt of S.full (set by the crop tool); otherwise a new text replaces everything
+// meta: {name, kind} for a new text · {session} to reopen a saved one · {same:true} when the whole text of the open session comes back
+async function start(raw,keepFull,meta){
+  if(!READY){status("Ordbogen indlæses stadig …","The dictionary is still loading …");return;}
+  const greek=(raw.match(WRX)||[]).length;
+  if(!greek){status("Fandt ingen græske ord i teksten.","Found no Greek words in the text.");return;}
+  status("Analyserer …","Analysing …");await new Promise(r=>setTimeout(r,20));
+  S.sel=null;S.selForm=null;S.open=new Set();S.hits=[];S.cur=-1;
+  if(!keepFull)S.full=null;
+  CROP.on=false;CROP.a=CROP.b=null;document.body.classList.remove("cropping");
+  process(raw);
+  $("start").style.display="none";$("app").classList.add("on");$("newBtn").hidden=false;
+  document.body.classList.add("hasapp");setTab("text");cropBtn();status("");
+  $("text").scrollTop=0;$("list").scrollTop=0;
+  sessAfterStart(keepFull,meta);
+}
+const DEMO=`Δαρείου καὶ Παρυσάτιδος γίγνονται παῖδες δύο, πρεσβύτερος μὲν Ἀρταξέρξης, νεώτερος δὲ Κῦρος. ἐπεὶ δὲ ἠσθένει Δαρεῖος καὶ ὑπώπτευε τελευτὴν τοῦ βίου, ἐβούλετο τὼ παῖδε ἀμφοτέρω παρεῖναι. ὁ μὲν οὖν πρεσβύτερος παρὼν ἐτύγχανε· Κῦρον δὲ μεταπέμπεται ἀπὸ τῆς ἀρχῆς ἧς αὐτὸν σατράπην ἐποίησε, καὶ στρατηγὸν δὲ αὐτὸν ἀπέδειξε πάντων ὅσοι εἰς Καστωλοῦ πεδίον ἁθροίζονται. ἀναβαίνει οὖν ὁ Κῦρος λαβὼν Τισσαφέρνην ὡς φίλον, καὶ τῶν Ἑλλήνων ἔχων ὁπλίτας ἀνέβη τριακοσίους, ἄρχοντα δὲ αὐτῶν Ξενίαν Παρράσιον.
+
+Ἐπεὶ δὲ ἐτελεύτησε Δαρεῖος καὶ κατέστη εἰς τὴν βασιλείαν Ἀρταξέρξης, Τισσαφέρνης διαβάλλει τὸν Κῦρον πρὸς τὸν ἀδελφὸν ὡς ἐπιβουλεύοι αὐτῷ. ὁ δὲ πείθεταί τε καὶ συλλαμβάνει Κῦρον ὡς ἀποκτενῶν· ἡ δὲ μήτηρ ἐξαιτησαμένη αὐτὸν ἀποπέμπει πάλιν ἐπὶ τὴν ἀρχήν. ὁ δ᾽ ὡς ἀπῆλθε κινδυνεύσας καὶ ἀτιμασθείς, βουλεύεται ὅπως μήποτε ἔτι ἔσται ἐπὶ τῷ ἀδελφῷ, ἀλλά, ἢν δύνηται, βασιλεύσει ἀντ᾽ ἐκείνου. Παρύσατις μὲν δὴ ἡ μήτηρ ὑπῆρχε τῷ Κύρῳ, φιλοῦσα αὐτὸν μᾶλλον ἢ τὸν βασιλεύοντα Ἀρταξέρξην.
+
+(Xenofon, Anabasis 1.1.1–4)`;
+
+/* ---------- Events ---------- */
+function setTab(t){$("app").dataset.tab=t;document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));}
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(b)setTab(b.dataset.t);};
+$("pick").onclick=()=>$("file").click();
+$("file").onchange=e=>{const fs=[...e.target.files];e.target.value="";openFiles(fs);};
+$("pasteBtn").onclick=()=>{$("paste").style.display="block";$("pasteTxt").focus();};
+$("pasteGo").onclick=()=>start($("pasteTxt").value,false,{kind:"paste"});
+$("demo").onclick=()=>start(DEMO,false,{kind:"demo",name:"Xenofon, Anabasis 1.1.1–4"});
+$("newBtn").onclick=()=>{saveNow();$("app").classList.remove("on");$("start").style.display="grid";document.body.classList.remove("hasapp");$("newBtn").hidden=true;$("cropBtn").hidden=true;$("sessName").textContent="";$("paste").style.display="none";$("pasteTxt").value="";CROP.on=false;status("");clearSel();contBtn();renderLib();$("start").scrollTop=0;};
+// "continue with last text" button on the start screen: opens the most recently used saved text
+function contBtn(){
+  const last=sessRecent()[0];let b=$("contBtn");
+  if(!last){if(b)b.remove();return;}
+  if(!b){b=document.createElement("button");b.className="btn";b.id="contBtn";b.dataset.en="Continue with the last text";b.dataset.da="Fortsæt med sidste tekst";b.textContent=tr(b.dataset.da,b.dataset.en);document.querySelector(".drop .row").appendChild(b);}
+  b.onclick=()=>{const l=sessRecent()[0];if(l)openSession(l.id);};
+}
+const drop=$("drop");
+["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over");}));
+["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over");}));
+drop.addEventListener("drop",e=>openFiles(e.dataTransfer.files));
+$("doc").onclick=e=>{const w=e.target.closest(".w");if(!w)return;const i=+w.dataset.i,F=S.forms.get(S.tokens[i].k);
+  if(CROP.on){cropClick(i);return;}
+  if(String(S.sel)===String(F.gk)&&!S.selForm){goto(S.hits.indexOf(i),false);return;}select(F.gk,null,i);};
+$("list").onclick=e=>{
+  const ra=e.target.closest("[data-reassign]");if(ra){OVR[ra.dataset.reassign]=+ra.dataset.to;store.set("ovr",OVR);const to=+ra.dataset.to;S.open.add(String(to));S.sel=null;regroup();select(to);toast("Formen er flyttet","The form has been moved");return;}
+  const rs=e.target.closest("[data-reset]");if(rs){delete OVR[rs.dataset.reset];store.set("ovr",OVR);regroup();return;}
+  if(e.target.closest("a"))return;
+  const f=e.target.closest(".f");const r=e.target.closest(".r");if(!r)return;
+  const gk=r.dataset.g,key=/^\d+$/.test(gk)?+gk:gk;
+  if(f){const fk=f.dataset.form;if(S.selForm===fk&&String(S.sel)===gk){select(key);}else select(key,fk);if(innerWidth<=900)setTab("text");return;}
+  if(e.target.closest(".rh")){
+    if(String(S.sel)===gk&&!S.selForm){if(S.open.has(gk))S.open.delete(gk);else S.open.add(gk);renderList();}
+    else{select(key);}
+  }
+};
+let qt;$("q").oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value;renderList();saveSoon();},120);};
+$("hideSmall").onchange=e=>{S.hideSmall=e.target.checked;renderList();saveSoon();};
+$("text").addEventListener("scroll",()=>saveSoon(),{passive:true});
+// light / dark: follows the system until the user picks one
+const ICON={moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
+  sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>'};
+const isDark=()=>(document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))==="dark";
+function setTheme(t){
+  if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme;
+  document.querySelectorAll(".thm").forEach(b=>b.innerHTML=isDark()?ICON.sun:ICON.moon);
+}
+document.querySelectorAll(".thm").forEach(b=>b.onclick=()=>{const t=isDark()?"light":"dark";store.set("theme",t);setTheme(t);});
+// DA / EN / Begge: one setting, shown in the header and inside flashcards and quiz.
+// It chooses the language of the meanings and grammar terms; EN also turns the whole interface English.
+// Fixed texts in the page carry their English version in data-en (and data-en-title / -aria-label / -placeholder).
+function applyLang(){
+  const en=EN();document.documentElement.lang=en?"en":"da";
+  document.title=document.title.replace(/·.*/,"· "+(en?"Greek word list":"græsk ordliste"));
+  document.querySelectorAll("[data-en]").forEach(el=>{if(el.dataset.da==null)el.dataset.da=el.textContent;el.textContent=en?el.dataset.en:el.dataset.da;});
+  for(const a of ["title","aria-label","placeholder"])document.querySelectorAll(`[data-en-${a}]`).forEach(el=>{
+    if(!el.hasAttribute("data-da-"+a))el.setAttribute("data-da-"+a,el.getAttribute(a)||"");
+    el.setAttribute(a,el.getAttribute((en?"data-en-":"data-da-")+a));
+  });
+  $("status").textContent=STAT[en?1:0];
+}
+function setLang(l){
+  S.lang=l;store.set("lang",l);
+  document.querySelectorAll("[data-lang]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.lang===l));
+  applyLang();
+  if(S.groups.length){renderStats();renderList();renderNav();if(!$("newBtn").hidden)cropBtn();}
+  if(FC.on)fcRender();
+  if(QZ.on)qzRender();
+  renderLib();
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+$("csvBtn").onclick=exportCSV;
+document.addEventListener("keydown",e=>{
+  if(e.target.matches("input,textarea,select")||e.ctrlKey||e.metaKey||e.altKey||FC.on||QZ.on)return;
+  if(e.key==="ArrowRight"||e.key==="j"){if(S.hits.length){e.preventDefault();step(1);}}
+  else if(e.key==="ArrowLeft"||e.key==="k"){if(S.hits.length){e.preventDefault();step(-1);}}
+  else if(e.key==="Escape"){if(CROP.on)cropEnd();else clearSel();}
+});
+/* ---------- Input: files, page range, scanned pages (text recognition), excerpt ---------- */
+// Everything runs in the browser. The PDF reader and the recognition engine are fetched from a CDN
+// the first time they are needed; the document itself is never sent anywhere.
+const LIBP="lib/";   // website build: folder with the readers
+const PDFJS="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+const MAMMOTH="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js";
+const TESS="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
+const OCR_LANG="grc+dan";                       // Ancient Greek + Danish, so that Danish notes are not read as Greek letters
+const OCR_WIDTH=2200;                           // pixels a page is rendered to before recognition (about 260 dpi for A4)
+const OCR_SURE=70;                              // confidence (0-100) above which a page is taken as read the right way up
+const IMG_RX=/\.(png|jpe?g|webp|gif|bmp)$/i;
+class Stop extends Error{}                      // the user cancelled
+class Msg extends Error{constructor(da,en){super(da);this.en=en;}}   // a message meant for the user (Danish, English)
+const BUSY={on:false,rej:null,kill:null,worker:null,prog:null,rot:0,conf:[]};
+const greekLetters=s=>(s.match(/\p{Script=Greek}/gu)||[]).length;
+const guard=p=>Promise.race([p,BUSY.kill]);     // makes any wait end at once when the user cancels
+
+function busy(on){
+  BUSY.on=on;$("cancelBtn").hidden=!on;
+  ["pick","pasteBtn","demo","contBtn"].forEach(id=>{if($(id))$(id).disabled=on;});
+  if(on){BUSY.kill=new Promise((_,rej)=>BUSY.rej=rej);BUSY.kill.catch(()=>{});}
+}
+
+/* ---------- Built-in libraries (work offline) ---------- */
+// The PDF reader (pdf.js), the Word reader (mammoth.js) and the text recognition (tesseract.js with its
+// engine and the Ancient Greek and Danish language data) are stored inside this file, gzip-compressed.
+// They are unpacked the first time they are needed. If that fails, the program falls back to the internet.
+const LIB={};
+async function libBytes(id){
+  if(LIB[id])return LIB[id];
+  const el=document.getElementById("lib-"+id);if(!el||!el.textContent.trim())throw new Error("nolib");
+  const bin=atob(el.textContent.trim()),u8=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+  const out=el.dataset.gz==="1"?new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()):u8;
+  el.textContent="";return LIB[id]=out;
+}
+async function libURL(id,type){const k="url:"+id;return LIB[k]||(LIB[k]=URL.createObjectURL(new Blob([await libBytes(id)],{type})));}
+async function libScript(id){
+  if(LIB["run:"+id])return;
+  const s=document.createElement("script");s.textContent=new TextDecoder().decode(await libBytes(id));document.head.appendChild(s);
+  LIB["run:"+id]=1;
+}
+// The text-recognition worker, built as one self-contained script: the browser does not let a worker started
+// from a local file load further scripts, so the engine, its loader and the language data go inside it.
+const libRaw=id=>{const el=document.getElementById("lib-"+id);const t=el&&el.textContent.trim();if(!t)throw new Error("nolib");return t;};
+async function tessWorkerURL(){
+  if(LIB.tw)return LIB.tw;
+  const core=new TextDecoder().decode(await libBytes("tcore")),worker=new TextDecoder().decode(await libBytes("tworker"));
+  const parts=['self.__G={wasm:"',libRaw("twasm"),'",grc:"',libRaw("grc"),'",dan:"',libRaw("dan"),'"};\n',
+`(()=>{const b64=s=>{const t=atob(s),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u;};
+self.__gunzip=u=>new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();self.__b64=b64;
+const f=self.fetch.bind(self);
+self.fetch=(u,o)=>{const p="https://glossa.local/lang/",x=String(u),k=x.startsWith(p)?x.slice(p.length).split(".")[0]:"";return k&&self.__G[k]?Promise.resolve(new Response(b64(self.__G[k]))):f(u,o);};})();\n`,
+    core,
+`\n;(()=>{const C=self.TesseractCore;self.TesseractCore=o=>self.__gunzip(self.__b64(self.__G.wasm)).then(b=>C(Object.assign({},o,{wasmBinary:b})));})();\n`,
+    worker];
+  return LIB.tw=URL.createObjectURL(new Blob(parts,{type:"text/javascript"}));
+}
+// If a built-in part does not work: online, say so and fetch it from the internet (the old way); offline, ask to connect.
+// what: [Danish, English] name of the part.
+const timeLimit=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),ms))]);
+function fallbackOnline(what){
+  if(navigator.onLine===false)throw new Msg(`Den indbyggede ${what[0]} kunne ikke startes i denne browser. Forbind computeren til internettet og prøv igen; så hentes den fra nettet i stedet.`,
+    `The built-in ${what[1]} could not be started in this browser. Connect the computer to the internet and try again; it will then be fetched from the internet instead.`);
+  toast(`Den indbyggede ${what[0]} virkede ikke. Henter den fra internettet i stedet …`,`The built-in ${what[1]} did not work. Fetching it from the internet instead …`);
+}
+// WebAssembly SIMD: needed by the built-in recognition engine (all current browsers have it)
+const SIMD=(()=>{try{return WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]));}catch(e){return false;}})();
+
+/* ----- text recognition ----- */
+async function ocrWorker(){
+  if(!BUSY.worker){
+    status("Starter tekstgenkendelsen …","Starting the text recognition …");
+    const logger=m=>{if(BUSY.prog)BUSY.prog(m);};
+    let w=null;
+    if(WEB)try{                                  // on the website: the engine and language data are files on the same site
+      await guard(loadScript(LIBP+"tesseract/tesseract.min.js"));
+      const abs=p=>new URL(LIBP+p,location.href).href;
+      w=await guard(timeLimit(Tesseract.createWorker(OCR_LANG,1,{workerPath:abs("tesseract/worker.min.js"),corePath:abs("tesseract/"),langPath:abs("lang"),logger}),60000));
+    }catch(e){if(e instanceof Stop)throw e;w=null;}
+    else if(SIMD)try{                            // built in: no internet needed (a time limit in case the engine hangs)
+      await libScript("tess");
+      w=await guard(timeLimit(Tesseract.createWorker(OCR_LANG,1,{workerPath:await tessWorkerURL(),workerBlobURL:false,langPath:"https://glossa.local/lang",cacheMethod:"none",logger}),60000));
+    }catch(e){if(e instanceof Stop)throw e;w=null;}
+    if(!w){                                      // fallback: fetch the engine from the internet
+      fallbackOnline(["tekstgenkendelse","text recognition"]);
+      status("Henter tekstgenkendelsen fra internettet …","Fetching the text recognition from the internet …");
+      if(typeof Tesseract==="undefined")await guard(loadScript(TESS));
+      w=await guard(Tesseract.createWorker(OCR_LANG,1,{logger}));
+    }
+    BUSY.worker=w;
+  }
+  return BUSY.worker;
+}
+// Lines -> running text: a larger gap than usual starts a new paragraph, a hyphen at a line end is joined.
+// Before that, handwritten notes are left out (see ocrKeep).
+function ocrText(data){
+  const lines=ocrKeep((data.lines||[]).filter(l=>l.text.trim()));
+  if(!lines.length)return (data.lines&&data.lines.length)?"":(data.text||"").trim();
+  const gaps=[];
+  for(let i=1;i<lines.length;i++){const g=lines[i].bbox.y0-lines[i-1].bbox.y0;if(g>0)gaps.push(g);}
+  gaps.sort((a,b)=>a-b);
+  const med=gaps.length?gaps[gaps.length>>1]:0;
+  let out="";
+  lines.forEach((l,i)=>{
+    const t=l.text.trim();
+    if(i){
+      const g=l.bbox.y0-lines[i-1].bbox.y0;
+      if(g<0||(med&&g>1.6*med))out+="\n\n";
+      else if(/\p{L}[-‐]$/u.test(out)&&/^\p{L}/u.test(t))out=out.slice(0,-1);
+      else out+=" ";
+    }
+    out+=t;
+  });
+  return out;
+}
+/* ----- handwritten notes ----- */
+// The printed Greek text gives the page its measures: letter height H, the text column L..R and the line spacing.
+// A line that is not printed Greek is dropped when it looks like a note: squeezed in between two printed lines,
+// outside the text column, of a very different size, unsure (low confidence), or only marks. Words that stick out
+// of a printed line (into the margin, or above / below it) are dropped too. Printed Danish (notes, headings) stays.
+const letters=s=>(s.match(/\p{L}/gu)||[]).length,gLet=s=>(s.match(/(?=\p{L})\p{Script=Greek}/gu)||[]).length;   // gLet: Greek letters, not accent marks
+const median=xs=>{const a=xs.filter(x=>x>0).sort((p,q)=>p-q);return a.length?a[a.length>>1]:0;};
+function ocrKeep(lines){
+  const isBody=l=>{const n=letters(l.text),g=gLet(l.text);return g>=4&&g>=.5*n&&l.confidence>=55;};
+  const body=lines.filter(isBody);
+  if(body.length<2)return lines;                 // too little printed Greek to measure the page by
+  const wh=w=>w.bbox.y1-w.bbox.y0,H=median(body.flatMap(l=>(l.words||[]).filter(w=>gLet(w.text)).map(wh)))||median(body.map(l=>l.bbox.y1-l.bbox.y0));
+  const xs0=body.map(l=>l.bbox.x0).sort((a,b)=>a-b),xs1=body.map(l=>l.bbox.x1).sort((a,b)=>a-b);
+  const L=xs0[Math.floor(xs0.length*.1)],R=xs1[Math.min(xs1.length-1,Math.floor(xs1.length*.9))],col=Math.max(1,R-L);
+  const by=body.map(l=>l.bbox.y0).sort((a,b)=>a-b),sp=median(by.slice(1).map((y,i)=>y-by[i]));
+  const near=y=>Math.min(...by.map(b=>Math.abs(b-y)));
+  const out=[];
+  for(const l of lines){
+    const ws=l.words||[],cx=(l.bbox.x0+l.bbox.x1)/2,w=l.bbox.x1-l.bbox.x0;
+    if(isBody(l)){
+      // words of a printed line that lie in the margin or well above / below the line
+      const mid=median(ws.map(x=>(x.bbox.y0+x.bbox.y1)/2+1))-1;
+      const keep=ws.filter(x=>{
+        const out=x.bbox.x0>R+.8*H||x.bbox.x1<L-.3*H,off=Math.abs((x.bbox.y0+x.bbox.y1)/2-mid)>.6*H;
+        return !((out||off)&&(!gLet(x.text)||x.confidence<70));
+      });
+      out.push(keep.length===ws.length||!ws.length?l:{...l,text:keep.map(x=>x.text).join(" ")});
+      continue;
+    }
+    const n=letters(l.text),hh=median(ws.filter(x=>letters(x.text)).map(wh))||(l.bbox.y1-l.bbox.y0);
+    const squeezed=sp>1.25*H&&near(l.bbox.y0)<.6*sp;
+    const margin=cx<L||cx>R;
+    const size=hh<.55*H||hh>1.7*H;
+    const offset=l.bbox.x0>L+.4*col&&w<.5*col&&l.confidence<85;
+    if(!n||l.confidence<65||squeezed||margin||size||offset)continue;
+    out.push(l);
+  }
+  return out;
+}
+/* ----- punctuation the recognition gets wrong ----- */
+// · (ano teleia) is often read as an apostrophe or a colon, which turns εἶπεν· into an "elided" word.
+// An elided word never ends in a vowel, ν or ς, and Greek texts do not use the colon: both become ·.
+// Guillemets « » read as letters (κ, χ, ν …) are put back, but only when that turns an unknown word into a known one.
+const G_LET="\\p{Script=Greek}\\p{M}";
+const knownW=w=>{const k=canon(w);return !!k&&lookup(k).how!=="none";};
+const GQ_OPEN=new Set(["κ","ϰ","χ","Κ","x","X","K","<","‹","«"]),GQ_CLOSE=new Set(["ν","γ","Ν",">","›","»"]);
+function ocrFix(t){
+  t=nfc(t).replace(/<<|‹‹/g,"«").replace(/>>|››/g,"»");
+  // ano teleia
+  t=t.replace(new RegExp(`([${G_LET}]+)([’'ʼ᾽:])(?=\\s|$|«)(?=\\s*(\\S?))`,"gu"),(m,w,p,nx)=>{
+    const base=w.normalize("NFD").replace(/\p{M}/gu,"").slice(-1).toLowerCase();
+    if(p===":")return !nx||nx==="«"||/\p{Script=Greek}/u.test(nx)?w+"·":m;   // a colon in Danish notes stays
+    return /[αεηιουωνςϲ]/.test(base)?w+"·":m;
+  });
+  t=t.replace(new RegExp(`([${G_LET}]+)"(?=\\s*«)`,"gu"),"$1·");
+  // guillemets
+  let open=0;
+  return t.split(/(\s+)/).map((tok,i,arr)=>{
+    if(/^\s*$/.test(tok))return tok;
+    const m=tok.match(/^([(\["“«]*)(.*?)([.,;·!?)\]"”»]*)$/u),pre=m[1],post=m[3];let core=m[2];
+    open+=(pre.match(/«/g)||[]).length;
+    const one=core&&[...core].length<=2;
+    if(one&&[...core].every(c=>GQ_OPEN.has(c))&&/\p{Script=Greek}/u.test(arr[i+2]||""))core="«";
+    else if(one&&[...core].every(c=>GQ_CLOSE.has(c))&&open>0&&i>1)core="»";
+    else if(greekLetters(core)>=3&&!knownW(core)){
+      const ch=[...core];
+      if(GQ_OPEN.has(ch[0])&&knownW(ch.slice(1).join("")))core="«"+ch.slice(1).join("");
+      else if(open>0&&GQ_CLOSE.has(ch[ch.length-1])&&knownW(ch.slice(0,-1).join("")))core=ch.slice(0,-1).join("")+"»";
+    }
+    open+=(core.match(/«/g)||[]).length-(core.match(/»/g)||[]).length-(post.match(/»/g)||[]).length;if(open<0)open=0;
+    return pre+core+post;
+  }).join("");
+}
+function turned(cv,deg){                         // a copy of the page image rotated by 90, 180 or 270 degrees
+  const c=document.createElement("canvas"),side=deg%180!==0;c.width=side?cv.height:cv.width;c.height=side?cv.width:cv.height;
+  const x=c.getContext("2d");x.translate(c.width/2,c.height/2);x.rotate(deg*Math.PI/180);x.drawImage(cv,-cv.width/2,-cv.height/2);
+  return c;
+}
+// Recognise one page image. A page that reads poorly may lie on its side: try the other rotations and keep the best.
+// label: [Danish, English] text for the status line.
+async function ocr(cv,label){
+  const w=await ocrWorker(),first=BUSY.rot||0;
+  let best=null;
+  for(const deg of [first,...[0,90,270,180].filter(d=>d!==first)]){
+    const say=pc=>status(label[0]+(best?" (prøver at dreje siden)":"")+" …"+pc,label[1]+(best?" (trying to turn the page)":"")+" …"+pc);
+    BUSY.prog=m=>{if(m.status==="recognizing text")say(` ${Math.round(100*m.progress)} %`);};
+    say("");
+    const r=await guard(w.recognize(deg?turned(cv,deg):cv));
+    if(!best||r.data.confidence>best.data.confidence){best=r;best.deg=deg;}
+    if(r.data.confidence>=OCR_SURE)break;
+  }
+  BUSY.prog=null;BUSY.rot=best.deg;BUSY.conf.push(Math.round(best.data.confidence));
+  return ocrFix(ocrText(best.data));
+}
+
+/* ----- PDF ----- */
+async function pdfOpen(file){
+  try{
+    if(WEB){await guard(loadScript(LIBP+"pdf.min.js"));pdfjsLib.GlobalWorkerOptions.workerSrc=LIBP+"pdf.worker.min.js";}   // on the website
+    else{await libScript("pdf");pdfjsLib.GlobalWorkerOptions.workerSrc=await libURL("pdfw","text/javascript");}            // built in
+  }
+  catch(e){fallbackOnline(["PDF-læser","PDF reader"]);await guard(loadScript(PDFJS+"pdf.min.js"));await guard(loadScript(PDFJS+"pdf.worker.min.js"));pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+"pdf.worker.min.js";}
+  return guard(pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise);
+}
+async function pdfLayer(page){                  // the text the PDF itself carries (empty for a scan)
+  const c=await page.getTextContent();
+  return c.items.map(it=>it.str+(it.hasEOL?"\n":"")).join("");
+}
+async function pdfHasImage(page){
+  const ops=await page.getOperatorList(),O=pdfjsLib.OPS;
+  return ops.fnArray.some(f=>f===O.paintImageXObject||f===O.paintJpegXObject||f===O.paintImageMaskXObject||f===O.paintInlineImageXObject);
+}
+async function pdfCanvas(page,width,cv){
+  const v1=page.getViewport({scale:1}),vp=page.getViewport({scale:width/v1.width});
+  cv=cv||document.createElement("canvas");cv.width=Math.round(vp.width);cv.height=Math.round(vp.height);
+  await page.render({canvasContext:cv.getContext("2d"),viewport:vp}).promise;
+  return cv;
+}
+// A page counts as scanned when it shows an image but offers (almost) no Greek text to select.
+async function pdfScanned(page){return greekLetters(await pdfLayer(page))<20&&await pdfHasImage(page);}
+
+// Dialog: which pages, and whether to recognise the text from the page images. Resolves to {a,b,force}.
+function pickPages(pdf,name,scanned){
+  const n=pdf.numPages,A=$("pgA"),B=$("pgB");
+  $("pgInfo").textContent=tr(`${name} har ${n} sider. Vælg den første og den sidste side, du vil bruge.`,`${name} has ${n} pages. Choose the first and the last page you want to use.`);
+  A.max=B.max=n;A.value=1;B.value=n;$("pgOcr").checked=scanned;
+  $("pgNote").textContent=scanned
+    ?tr("Siderne ser ud til at være skannede. Teksten genkendes automatisk; regn med nogle sekunder pr. side. Siderne forlader ikke din computer.",
+        "The pages look scanned. The text is recognised automatically; expect a few seconds per page. The pages never leave your computer.")
+    :tr("Sæt flueben, hvis PDF’ens eget tekstlag er dårligt (fx forkerte accenter), eller hvis nogle sider er skannede.",
+        "Tick the box if the PDF’s own text layer is poor (wrong accents, for instance) or if some pages are scanned.");
+  const val=()=>{let a=Math.min(n,Math.max(1,parseInt(A.value)||1)),b=Math.min(n,Math.max(1,parseInt(B.value)||n));if(b<a)[a,b]=[b,a];return{a,b};};
+  let seq=0;
+  const preview=async()=>{                       // small pictures of the first and last chosen page
+    const my=++seq,{a,b}=val();
+    $("pgCount").textContent=b-a+1===1?tr("1 side","1 page"):`${b-a+1} ${tr("sider","pages")}`;
+    for(const [p,id,cap] of [[a,"pgCa","pgLa"],[b,"pgCb","pgLb"]]){
+      try{const page=await pdf.getPage(p);if(my!==seq)return;await pdfCanvas(page,300,$(id));$(cap).textContent=`${tr("Side","Page")} ${p}`;}catch(e){}
+    }
+  };
+  let t;A.oninput=B.oninput=()=>{clearTimeout(t);t=setTimeout(preview,250);};
+  A.onkeydown=B.onkeydown=e=>{if(e.key==="Enter")$("pgGo").click();};
+  $("pgAll").onclick=()=>{A.value=1;B.value=n;preview();};
+  $("pg").hidden=false;preview();A.focus();A.select();
+  return new Promise((res,rej)=>{
+    const close=()=>{$("pg").hidden=true;seq++;};
+    $("pgGo").onclick=()=>{close();res({...val(),force:$("pgOcr").checked});};
+    $("pgCancel").onclick=PG.cancel=()=>{close();rej(new Stop());};
+  });
+}
+const PG={cancel:null};
+async function readPdf(file){
+  const pdf=await pdfOpen(file),n=pdf.numPages;
+  let a=1,b=n,force=false;
+  if(n>1){
+    status("Ser på siderne …","Looking at the pages …");
+    let scanned=true;                            // look at up to three pages to suggest the right setting
+    for(const p of [...new Set([1,Math.ceil(n/2),n])])if(!await guard(pdfScanned(await pdf.getPage(p)))){scanned=false;break;}
+    status("");
+    ({a,b,force}=await pickPages(pdf,file.name,scanned));
+  }
+  const out=[];let failed=0;
+  for(let p=a;p<=b;p++){
+    const page=await guard(pdf.getPage(p)),k=p-a+1,m=b-a+1;
+    status(`Læser side ${k} af ${m} …`,`Reading page ${k} of ${m} …`);
+    let txt=await guard(pdfLayer(page));
+    if(force||(greekLetters(txt)<20&&await guard(pdfHasImage(page)))){
+      try{txt=await ocr(await guard(pdfCanvas(page,OCR_WIDTH)),[`Genkender tekst på side ${k} af ${m}`,`Recognising text on page ${k} of ${m}`]);}
+      catch(e){if(e instanceof Stop)throw e;failed++;if(!greekLetters(out.join("")+txt))throw e;}   // keep going if other pages gave text
+    }
+    out.push(txt.trim());
+  }
+  if(failed)toast(`${failed} ${failed===1?"side":"sider"} kunne ikke genkendes`,`${failed} ${failed===1?"page":"pages"} could not be recognised`);
+  return out.filter(Boolean).join("\n\n");
+}
+
+/* ----- any file ----- */
+// A photo as the browser shows it (phones store the rotation separately), at most 3000 px on the long side.
+async function imgCanvas(file){
+  let bmp;
+  try{bmp=await createImageBitmap(file,{imageOrientation:"from-image"});}catch(e){throw new Msg("Billedet kunne ikke læses. Gem det som JPG eller PNG.","The picture could not be read. Save it as JPG or PNG.");}
+  const k=Math.min(1,3000/Math.max(bmp.width,bmp.height)),cv=document.createElement("canvas");
+  cv.width=Math.round(bmp.width*k);cv.height=Math.round(bmp.height*k);
+  cv.getContext("2d").drawImage(bmp,0,0,cv.width,cv.height);
+  return cv;
+}
+async function readFiles(files){
+  const imgs=files.filter(f=>IMG_RX.test(f.name)||/^image\/(png|jpeg|webp|gif|bmp)$/.test(f.type));
+  if(imgs.length){                               // photos of pages: recognise them in file-name order
+    imgs.sort((x,y)=>x.name.localeCompare(y.name,undefined,{numeric:true}));
+    const out=[];
+    for(let i=0;i<imgs.length;i++)out.push(await ocr(await guard(imgCanvas(imgs[i])),imgs.length>1
+      ?[`Genkender tekst på billede ${i+1} af ${imgs.length}`,`Recognising text in picture ${i+1} of ${imgs.length}`]:["Genkender tekst på billedet","Recognising text in the picture"]));
+    return out.filter(Boolean).join("\n\n");
+  }
+  const file=files[0],name=file.name.toLowerCase();
+  status(`Læser ${file.name} …`,`Reading ${file.name} …`);
+  if(name.endsWith(".pdf"))return readPdf(file);
+  if(name.endsWith(".docx")){
+    try{if(WEB)await guard(loadScript(LIBP+"mammoth.browser.min.js"));else await libScript("mammoth");}catch(e){fallbackOnline(["Word-læser","Word reader"]);await guard(loadScript(MAMMOTH));}   // built in; internet only as a fallback
+    return (await guard(mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()}))).value;
+  }
+  if(name.endsWith(".doc"))throw new Msg("Gamle .doc-filer kan ikke læses. Gem som .docx eller PDF.","Old .doc files cannot be read. Save as .docx or PDF.");
+  if(/\.(heic|heif|tiff?)$/.test(name))throw new Msg("Det billedformat kan ikke læses. Gem billedet som JPG eller PNG.","That picture format cannot be read. Save the picture as JPG or PNG.");
+  return file.text();
+}
+async function openFiles(files){
+  files=[...(files||[])];if(!files.length||BUSY.on)return;
+  if(!READY){status("Ordbogen indlæses stadig …","The dictionary is still loading …");return;}
+  busy(true);BUSY.rot=0;BUSY.conf=[];
+  let raw=null,msg=["",""];
+  try{raw=await readFiles(files);}
+  catch(err){
+    msg=err instanceof Stop?["Afbrudt.","Cancelled."]:err instanceof Msg?[err.message,err.en]
+      :err.message==="load"||navigator.onLine===false?["Den indbyggede læser virkede ikke, og den kunne heller ikke hentes fra internettet. Tjek internetforbindelsen og prøv igen, eller brug en nyere Chrome, Edge, Firefox eller Safari.","The built-in reader did not work, and it could not be fetched from the internet either. Check the internet connection and try again, or use a newer Chrome, Edge, Firefox or Safari."]
+      :["Filen kunne ikke læses.","The file could not be read."];
+  }
+  if(BUSY.worker){BUSY.worker.terminate();BUSY.worker=null;}   // frees a lot of memory
+  BUSY.prog=null;busy(false);
+  if(raw==null){status(...msg);return;}
+  if(!greekLetters(raw)){status("Fandt ingen græske ord i filen.","Found no Greek words in the file.");return;}
+  await start(raw,false,{kind:"file",name:files[0].name.replace(/\.[^.]+$/,"")+(files.length>1?` (+${files.length-1})`:"")});
+}
+$("cancelBtn").onclick=()=>{if(BUSY.rej)BUSY.rej(new Stop());};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("pg").hidden&&PG.cancel){e.stopImmediatePropagation();PG.cancel();}},true);
+
+/* ---------- Excerpt: use only the part between two words ---------- */
+const CROP={on:false,a:null,b:null};
+function cropBtn(){const b=$("cropBtn");b.hidden=false;b.textContent=CROP.on?tr("Annuller udsnit","Cancel excerpt"):S.full?tr("Hele teksten","Whole text"):tr("Udsnit","Excerpt");
+  b.title=S.full?tr("Vis hele teksten igen","Show the whole text again"):tr("Brug kun en del af teksten: vælg første og sidste ord","Use only part of the text: choose the first and the last word");}
+function cropMark(){
+  document.querySelectorAll(".w.x").forEach(e=>e.classList.remove("x"));
+  if(CROP.a==null)return;
+  for(let i=CROP.a;i<=(CROP.b==null?CROP.a:CROP.b);i++)S.tokens[i].el.classList.add("x");
+}
+function cropNav(){
+  const n=CROP.b==null?0:CROP.b-CROP.a+1;
+  $("nav").innerHTML=`<div class="info"><b>${tr("Udsnit","Excerpt")}:</b> ${CROP.a==null?tr("klik på det første ord, du vil have med.","click the first word you want to include.")
+    :CROP.b==null?tr("klik nu på det sidste ord.","now click the last word."):tr(`${fmt(n)} ord valgt. Klik på et andet ord for at flytte begyndelsen eller slutningen.`,`${fmt(n)} words chosen. Click another word to move the beginning or the end.`)}</div>
+   <button class="btn primary" id="cropGo"${n?"":" disabled"}>${tr("Brug udsnittet","Use the excerpt")}</button><button class="btn" id="cropNo">${tr("Annuller","Cancel")}</button>`;
+  $("cropGo").onclick=cropApply;$("cropNo").onclick=cropEnd;
+}
+function cropStart(){clearSel();CROP.on=true;CROP.a=CROP.b=null;document.body.classList.add("cropping");setTab("text");cropBtn();cropNav();}
+function cropEnd(){CROP.on=false;CROP.a=CROP.b=null;document.body.classList.remove("cropping");cropMark();cropBtn();renderNav();}
+function cropClick(i){
+  if(CROP.a==null||i<CROP.a)CROP.a=i;           // before the start: move the start; otherwise set or move the end
+  else CROP.b=i;
+  cropMark();cropNav();
+}
+function cropApply(){
+  const raw=S.raw;let s=S.tokens[CROP.a].p,e=S.tokens[CROP.b].q;
+  while(s>0&&/["“«(\[]/.test(raw[s-1]))s--;                       // keep an opening quote or bracket
+  while(e<raw.length&&!/\s/.test(raw[e])&&!/\p{Script=Greek}/u.test(raw[e]))e++;   // and the punctuation after the last word
+  const full=S.full||raw;
+  document.body.classList.remove("cropping");
+  S.full=full;start(raw.slice(s,e),true);
+}
+$("cropBtn").onclick=()=>{
+  if(CROP.on)cropEnd();
+  else if(S.full){const f=S.full;start(f,false,{same:true});}
+  else cropStart();
+};
+/* ---------- Morphology: structured analyses, labels, declension, variation ---------- */
+// Terminology: aspect (the stem) and tense are separate axes. Only the indicative has a tense;
+// the future is a tense without an aspect, and the future perfect is the future of the perfect stem.
+// To rename a term, change it in these tables; everything else reads from them.   [en, da]
+const ASPECT={pres:["imperfective","imperfektiv"],imperf:["imperfective","imperfektiv"],aor:["aorist","aorist"],
+  perf:["perfect","perfektiv"],plup:["perfect","perfektiv"],fut:["",""],futperf:["perfect","perfektiv"]};
+const TEMPUS={pres:["present","præsens"],imperf:["past (imperfect)","præteritum (imperfektum)"],aor:["past","præteritum"],
+  perf:["present (perfect)","præsens (perfektum)"],plup:["past (pluperfect)","præteritum (pluskvamperfektum)"],
+  fut:["future","futurum"],futperf:["future (future perfect)","futurum (futurum perfectum)"]};
+// short forms, used in the quiz (the full term is shown as a tooltip)
+// the future perfect is written as one tense, "fut. perf.", with no separate aspect in the short form
+const ASPECT_S={pres:["impf.","impf."],imperf:["impf.","impf."],aor:["aor.","aor."],perf:["perf.","perf."],plup:["perf.","perf."],fut:["",""],futperf:["",""]};
+const TEMPUS_S={pres:["pres.","præs."],imperf:["past","præt."],aor:["past","præt."],perf:["pres.","præs."],plup:["past","præt."],fut:["fut.","fut."],futperf:["fut. perf.","fut. perf."]};
+const FIELD={asp:["Aspect","Aspekt"],dia:["Voice","Diatese"],mod:["Mood","Modus"],tem:["Tense","Tempus"],num:["Number","Numerus"],per:["Person","Person"],
+  gen:["Gender","Køn"],tal:["Number","Tal"],cas:["Case","Kasus"],kom:["Comparison","Komparation"],dek:["Declension","Deklination"]};
+const FORDER=["asp","dia","mod","tem","num","per","gen","tal","cas","kom","dek"];
+const M_T=["pres","imperf","fut","aor","perf","plup","futperf"],M_M=["ind","subj","opt","imperat","inf","part"],M_V=["act","mid","mp","pass"],
+  M_P=["1st","2nd","3rd"],M_N=["sg","dual","pl"],M_G=["masc","fem","neut"],M_D=["comp","superl"],
+  M_C=["nom","voc","acc","gen","dat"],        // Danish order of the cases
+  M_CE=["nom","gen","dat","acc","voc"];       // English order
+const LI=()=>S.lang==="en"?0:1;
+
+// one Morpheus parse string -> fields
+function parseMorph(p){
+  const o={t:"",m:"",v:"",pe:"",n:"",deg:"",g:[],c:[],sup:"",raw:p};
+  const sup=p.match(/\[(.*?)\]/);if(sup)o.sup=sup[1];
+  for(const tok of p.replace(/\[.*?\]/,"").replace(/\([^)]*\)/g,"").split(/\s+/).filter(Boolean)){
+    const u=tok.split("/"),h=u[0];
+    if(M_T.includes(h))o.t=h;else if(M_M.includes(h))o.m=h;else if(M_V.includes(h))o.v=h;
+    else if(M_P.includes(h))o.pe=h;else if(M_N.includes(h))o.n=h;else if(M_D.includes(h))o.deg=h;
+    else if(M_G.includes(h))o.g=u;else if(M_C.includes(h))o.c=u;
+  }
+  o.kind=o.m==="inf"?"inf":o.m==="part"?"part":o.m?"fin":(o.c.length||o.n)?"nom":"other";
+  return o;
+}
+const rk=(arr,v)=>{const i=arr.indexOf(v);return i<0?9:i;};
+const anaRank=a=>[rk(M_T,a.t),rk(M_M,a.m),rk(M_V,a.v),rk(M_N,a.n),rk(M_P,a.pe),rk(M_G,a.g[0]),rk(M_C,a.c[0])];
+const cmpRank=(x,y)=>{for(let i=0;i<x.length;i++)if(x[i]!==y[i])return x[i]-y[i];return 0;};
+
+// All readings of a form under its chosen headword, merged so that e.g. "masc dat sg" + "neut dat sg"
+// become one reading (m./n. dat. sg.). The merge is exact: nothing is generalised.
+function analyses(F){
+  if(F._ana)return F._ana;
+  const e=F.c.find(x=>x.l===F.id),ps=e?cleanParses(e.p.map(i=>PAR[i]),F.k):[];
+  const byBase=new Map(),other=[];
+  for(const p of ps){
+    const o=parseMorph(p);
+    if(o.kind==="other"){other.push(o);continue;}
+    if(o.pe&&!o.m)o.g=[];                       // ἐγώ, σύ: gender says nothing
+    const base=[o.t,o.m,o.v,o.pe,o.n,o.deg,o.sup].join("|");
+    let B=byBase.get(base);if(!B){B={o,gc:new Map(),mf:false};byBase.set(base,B);}
+    if(o.g.includes("masc")&&o.g.includes("fem"))B.mf=true;   // one form for both genders (two-ending adjectives)
+    for(const g of (o.g.length?o.g:[""])){let s=B.gc.get(g);if(!s){s=new Set();B.gc.set(g,s);}(o.c.length?o.c:[""]).forEach(c=>s.add(c));}
+  }
+  const out=[];
+  for(const B of byBase.values()){
+    // "acc pl" next to "fem acc pl" adds nothing
+    const real=[...B.gc.keys()].filter(Boolean);
+    if(real.length&&B.gc.has("")){const all=new Set(real.flatMap(g=>[...B.gc.get(g)]));if([...B.gc.get("")].every(c=>all.has(c)))B.gc.delete("");}
+    // genders with the same set of cases share one reading
+    const byCases=new Map();
+    for(const [g,cs] of B.gc){const key=M_C.filter(c=>cs.has(c)).join("/");if(!byCases.has(key))byCases.set(key,[]);byCases.get(key).push(g);}
+    for(const [ck,gs] of byCases)out.push({...B.o,g:M_G.filter(g=>gs.includes(g)),c:ck?ck.split("/"):[],mf:B.mf,fb:bare(F.k)});
+  }
+  out.sort((a,b)=>cmpRank(anaRank(a),anaRank(b)));
+  return F._ana=out.length?out:other.slice(0,1);
+}
+
+/* ----- labels ----- */
+const caseList=(a,l)=>(l?M_C:M_CE).filter(c=>a.c.includes(c));
+const ARTG={"ὁ":"masc","ἡ":"fem","τό":"neut"};
+function declOf(L){                             // 1, 2, 3 or 0 (unknown); read off the genitive singular
+  if(!L||L.pos!=="noun"||!L.x)return 0;
+  const gen=bare(canon(L.x.split("|")[1]||"")),nom=bare(canon(L.d));
+  if(!gen)return 0;
+  if(/ou$/.test(gen))return /(hs|as)$/.test(nom)?1:/(os|on|ous|oun)$/.test(nom)?2:0;
+  if(/(hs|as)$/.test(gen))return /[ah]$/.test(nom)?1:0;
+  if(/w$/.test(gen))return /ws$/.test(nom)?2:0;
+  if(/(os|ws|ous)$/.test(gen))return 3;
+  return 0;
+}
+// Declension(s) of one reading as a sorted list of 1, 2, 3 (empty when unknown or not applicable).
+// Nouns: from the genitive. Participles and adjectives: by gender (λύων 3rd, λύουσα 1st, λυόμενος 2nd).
+function anaDecl(a,L){
+  if(!L)return [];
+  const out=new Set(),gs=a.g.filter(Boolean);
+  if(a.kind==="part"){
+    const menos=a.v==="mid"||a.v==="mp"||(a.v==="pass"&&a.t!=="aor");   // -μενος, -μένη, -μενον
+    for(const g of gs)out.add(g==="fem"?1:menos?2:3);
+  }else if(a.kind==="nom"&&L.pos==="noun"){const d=declOf(L);if(d)out.add(d);}
+  else if(a.kind==="nom"&&L.pos==="adj"){
+    const b=lemBare(L);let m=0,f=0;            // declension of the masculine/neuter forms and of the feminine forms
+    if(a.deg==="superl"||(a.deg==="comp"&&/ter/.test(a.fb||"")))[m,f]=[2,1];   // -τατος, -τερος
+    else if(a.deg==="comp")[m,f]=[3,3];                                    // βελτίων, μείζων
+    else if(/^(polus|megas)$/.test(b));                                    // mixed declension: say nothing
+    else if(/ous$/.test(b))[m,f]=[2,1];                                    // χρυσοῦς -ῆ -οῦν
+    else if(/os$/.test(b))[m,f]=[2,a.mf?2:1];                              // ἀγαθός -ή -όν; two endings: ἄδικος -ον
+    else if(/(hs|wn)$/.test(b))[m,f]=[3,3];                                // ἀληθής, εὐδαίμων
+    else if(/(us|eis|pas|melas|talas)$/.test(b))[m,f]=[3,1];               // ἡδύς -εῖα -ύ, πᾶς πᾶσα πᾶν
+    if(m)for(const g of gs)out.add(g==="fem"?f:m);
+  }
+  return [...out].sort();
+}
+const declText=(ds,l,short)=>!ds.length?"":l?ds.join("./")+(short?". dekl.":". deklination"):ds.map(d=>["1st","2nd","3rd"][d-1]).join("/")+(short?" decl.":" declension");
+function anaFields(a,pos){
+  if(a.kind==="fin")return["asp","dia","mod","tem","num","per"];
+  if(a.kind==="inf")return a.t==="fut"?["asp","dia","mod","tem"]:["asp","dia","mod"];
+  if(a.kind==="part")return a.t==="fut"?["asp","dia","mod","tem","gen","tal","cas","dek"]:["asp","dia","mod","gen","tal","cas","dek"];
+  if(pos==="noun")return["gen","tal","cas","dek"];
+  if(pos==="adj")return["gen","tal","cas","kom","dek"];
+  return a.pe?["per","tal","cas"]:["gen","tal","cas"];
+}
+// field -> text for one reading (l: 0 English, 1 Danish; L: headword record, for the gender and declension of nouns)
+function anaVals(a,l,L){
+  const v={},J=xs=>xs.map(x=>GF[x][l]).join(" / ");
+  if(a.t&&ASPECT[a.t][l])v.asp=ASPECT[a.t][l];
+  if(a.v)v.dia=GF[a.v][l];
+  if(a.m)v.mod=GF[a.m][l];
+  if(a.t&&(a.m==="ind"||a.t==="fut"||a.t==="futperf"))v.tem=TEMPUS[a.t][l];
+  if(a.n)v.num=v.tal=GF[a.n][l];
+  if(a.pe)v.per=GF[a.pe][l];
+  let g=a.g;
+  if(!g.length&&L&&L.pos==="noun"&&L.x)g=L.x.split("|")[0].split("/").map(x=>ARTG[x]).filter(Boolean);
+  if(g.length)v.gen=J(g);
+  if(a.c.length)v.cas=J(caseList(a,l));
+  v.kom=a.deg?GF[a.deg][l]:["positive","positiv"][l];
+  const ds=anaDecl(a,L);if(ds.length)v.dek=declText(ds,l);
+  return v;
+}
+// one-line label, used in the quiz. Full: "imperfektiv aktiv indikativ præsens 3. person singularis";
+// short: "impf. akt. ind. præs. 3. sg."
+function anaLabel(a,l,pos,short){
+  const T=short?GT:GF,w=x=>x?T[x][l]:"",tense=a.t&&(a.m==="ind"||a.t==="fut"||a.t==="futperf");
+  const asp=a.t?(short?ASPECT_S:ASPECT)[a.t][l]:"",tem=tense?(short?TEMPUS_S:TEMPUS)[a.t][l]:"";
+  const cas=caseList(a,l).map(w).join("/"),gen=a.g.map(w).join("/");
+  if(a.kind==="fin")return [asp,w(a.v),w(a.m),tem,w(a.pe),w(a.n)].filter(Boolean).join(" ");
+  if(a.kind==="inf")return [asp,w(a.v),w(a.m),tem].filter(Boolean).join(" ");
+  if(a.kind==="part")return [asp,w(a.v),w(a.m),tem].filter(Boolean).join(" ")+", "+[gen,cas,w(a.n)].filter(Boolean).join(" ");
+  if(pos==="noun")return [cas,w(a.n)].filter(Boolean).join(" ");
+  return [a.pe?w(a.pe):gen,cas,w(a.n),w(a.deg)].filter(Boolean).join(" ");
+}
+// Label of one reading for the word list and the bar above the text. short: "impf. akt. ind. præs. 3. sg.",
+// "m. akk. sg."; long (tooltip): "imperfektiv aktiv indikativ præsens 3. person singularis".
+function formLabel(a,l,pos,short){
+  if(a.kind==="other")return lab(a.raw,l,!short);
+  const T=short?GT:GF;let s;
+  if(a.kind==="nom")s=[a.pe?T[a.pe][l]:a.g.map(x=>T[x][l]).join("/"),caseList(a,l).map(x=>T[x][l]).join("/"),a.n?T[a.n][l]:"",a.deg?T[a.deg][l]:""].filter(Boolean).join(" ");
+  else s=anaLabel(a,l,pos,short);
+  const dia0=(a.raw.match(/\(([^)]*)\)/)||[])[1],dia=dia0&&!/\battic\b/.test(dia0)?dia0:"",dl=dia?dia.split(/\s+/).map(u=>(GT[u]||[u,u])[l]).filter(Boolean).join(", "):"";
+  if(dl)s+=" ("+dl+")";
+  if(a.sup)s+=(l?" af ":" of ")+a.sup;
+  return s;
+}
+
+// table for the back of a card
+function morphHTML(F,G){
+  const all=analyses(F),L=LEM[G.id],pos=L.pos,l=LI(),both=S.lang==="both";
+  if(!all.length)return `<div class="mnote">${tr("Ingen bøjningsanalyse i ordbogen.","No analysis in the dictionary.")}</div>`;
+  if(all[0].kind==="other")return `<div class="mnote">${esc(lab(all[0].raw,l,true))}</div>`;
+  // aspect and tense rows are always shown for verbs ("–" when a form has none); other rows only when known
+  const as=all.slice(0,3),keys=FORDER.filter(k=>as.some(a=>anaFields(a,pos).includes(k)&&(anaVals(a,l,L)[k]||k==="asp"||k==="tem")));
+  const cell=(a,k)=>{
+    if(!anaFields(a,pos).includes(k))return "–";
+    const v=anaVals(a,l,L)[k]||"–",e=both?anaVals(a,0,L)[k]||"":"";
+    return esc(v)+(e&&e!==v?`<small>${esc(e)}</small>`:"");
+  };
+  let h=`<table class="mt">`;
+  if(as.length>1)h+=`<thead><tr><th></th>${as.map((a,i)=>`<th>${i?tr("eller","or"):tr("enten","either")}</th>`).join("")}</tr></thead>`;
+  h+=keys.map(k=>`<tr><th>${FIELD[k][l]}</th>${as.map(a=>`<td>${cell(a,k)}</td>`).join("")}</tr>`).join("")+`</table>`;
+  const sup=as.find(a=>a.sup),notes=[];
+  if(sup)notes.push(tr("af stammen ","from the stem ")+`<span class="g">${esc(sup.sup)}</span>`);
+  if(all.length>3)notes.push(tr(`+ ${all.length-3} andre mulige analyser`,`+ ${all.length-3} more possible readings`));
+  if(notes.length)h+=`<div class="mnote">${notes.join(" · ")}</div>`;
+  return h;
+}
+
+/* ----- variation: how different a form looks from its headword (0 = same, 1 = unrecognisable) ----- */
+function levd(a,b){
+  let prev=[...Array(b.length+1).keys()];
+  for(let i=1;i<=a.length;i++){const cur=[i];for(let j=1;j<=b.length;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=cur;}
+  return prev[b.length];
+}
+function lcsub(a,b){                            // longest run of letters the two words share
+  let best=0,prev=new Array(b.length+1).fill(0);
+  for(let i=1;i<=a.length;i++){const cur=[0];for(let j=1;j<=b.length;j++){cur[j]=a[i-1]===b[j-1]?prev[j-1]+1:0;if(cur[j]>best)best=cur[j];}prev=cur;}
+  return best;
+}
+const lemBare=L=>bare(canon(L.d));
+function stemLen(L){                            // letters of the headword that belong to the stem, not the ending
+  let s=lemBare(L);
+  if(L.pos==="verb"){
+    const m=s.match(/^(.*?)(aomai|eomai|oomai|omai|amai|umi|hmi|wmi|aw|ew|ow|mai|mi|w)$/);
+    if(m)s=m[1];else if(s.length>2)s=s.replace(/[aehiouw]$/,"");
+  }else{
+    s=s.replace(/[sn]$/,"");
+    if(s.length>2)s=s.replace(/[aehiouw]$/,"");
+  }
+  return Math.max(2,s.length);
+}
+// 65 %: how much of the stem is still visible; 35 %: share of letters that changed (accents ignored)
+function vari(a,b,R){
+  const run=lcsub(a,b),keep=run>=2?Math.min(1,run/R):0;
+  return .65*(1-keep)+.35*levd(a,b)/Math.max(a.length,b.length,1);
+}
+const formBare=F=>bare(F.k).replace(/'$/,"");
+function formVar(F,G){
+  if(F._v==null){const L=LEM[G.id];F._v=vari(lemBare(L),formBare(F),stemLen(L));}
+  return F._v;
+}
+function groupVar(G){                           // mean difference between every pair of: headword + its forms in the text
+  if(G._v==null){
+    const L=LEM[G.id],R=stemLen(L),xs=[...new Set([lemBare(L),...G.forms.map(formBare)])];
+    let s=0,n=0;for(let i=0;i<xs.length;i++)for(let j=i+1;j<xs.length;j++){s+=vari(xs[i],xs[j],R);n++;}
+    G._v=n?s/n:0;
+  }
+  return G._v;
+}
+const varLevel=v=>v<.2?1:v<.5?2:3;
+function lvlHTML(v){
+  const n=varLevel(v),name=[tr("lav","low"),tr("middel","medium"),tr("høj","high")][n-1];
+  return `<span class="lvl l${n}" title="Variation: ${name}" aria-label="Variation: ${name}"><i></i><i></i><i></i></span>`;
+}
+/* ---------- Flashcards ---------- */
+// mode: classic (headword -> meaning) | morph (form from the text -> headword, meaning, morphology)
+//       | group (all forms of one headword on screen as mini cards)
+// sort: fd/fa = frequency high->low / low->high, va/vd = variation low->high / high->low
+// again: marked cards, Map headword key -> Set(form keys) | null (whole word) · view: "all" | "marked" (only the marked cards)
+const FC={on:false,mode:"classic",sort:"fd",deck:[],i:0,j:0,flip:false,flips:new Set(),again:new Map(),view:"all",src:null,pend:null,pendJ:0};
+
+function fcGroups(){
+  const k=new Set(["noun","verb"]);
+  if($("fcAdj").checked)k.add("adj");
+  if($("fcPron").checked){k.add("pron");k.add("det");}
+  return S.groups.filter(G=>typeof G.id==="number"&&!G.name&&k.has(lemInfo(G.id).pos));
+}
+// deck items: classic {G} · morph {G,F} · group {G,Fs}.  In the marked view only the marked cards are dealt.
+function fcBuild(){
+  const dir=FC.sort==="fd"||FC.sort==="vd"?-1:1,byVar=FC.sort[0]==="v",keep=FC.view==="marked"?FC.again:null,K=G=>String(G.key);
+  let gs=fcGroups();if(keep)gs=gs.filter(G=>keep.has(K(G)));
+  const formsOf=G=>G.forms.filter(F=>!keep||!keep.get(K(G))||keep.get(K(G)).has(F.k))
+    .sort((a,b)=>dir*(byVar?formVar(a,G)-formVar(b,G):a.n-b.n)||b.n-a.n||(a.k<b.k?-1:1));
+  if(FC.mode==="morph"){
+    const cs=[];gs.forEach(G=>formsOf(G).forEach(F=>cs.push({G,F})));
+    return cs.sort((a,b)=>dir*(byVar?formVar(a.F,a.G)-formVar(b.F,b.G):(a.F.n-b.F.n||a.G.n-b.G.n))||a.G.rank-b.G.rank||b.F.n-a.F.n);
+  }
+  gs=gs.slice().sort((a,b)=>dir*(byVar?groupVar(a)-groupVar(b):a.n-b.n)||a.rank-b.rank);
+  return gs.map(G=>FC.mode==="group"?{G,Fs:formsOf(G)}:{G});
+}
+const fcTotal=()=>FC.mode==="group"?FC.deck.reduce((a,x)=>a+x.Fs.length,0):FC.deck.length;
+const fcAgainN=()=>[...FC.again.values()].reduce((a,s)=>a+(s?s.size:1),0);
+function fcReset(){FC.deck=fcBuild();FC.i=FC.j=0;FC.flip=false;FC.flips.clear();}
+function fcSyncUI(){
+  document.querySelectorAll("#fcMode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===FC.mode));
+  $("fcSort").value=FC.sort;
+}
+// Opening again (after the text view or the quiz) carries on at the same card; fresh=true or a new text starts over.
+function fcOpen(fresh){
+  if(FC.src!==S.groups){                         // new text, excerpt or regrouping: deal again (marks are kept), at the saved card if any
+    FC.src=S.groups;fcReset();
+    if(fresh!==true&&FC.pend!=null&&FC.deck.length){FC.i=Math.min(FC.pend,FC.deck.length-1);FC.j=FC.mode==="group"?Math.min(FC.pendJ||0,FC.deck[FC.i].Fs.length-1):0;}
+    FC.pend=null;
+  }else if(fresh===true||!FC.deck.length)fcReset();
+  if(FC.view==="marked"&&!FC.deck.length){FC.view="all";fcReset();}
+  if(!FC.deck.length){toast("Ingen navneord eller udsagnsord i teksten","No nouns or verbs in the text");return;}
+  FC.on=true;$("fc").hidden=false;fcSyncUI();fcRender("inR");if(FC.i<FC.deck.length)$("fcFlip").focus();
+}
+function fcClose(){saveNow();FC.on=false;$("fc").hidden=true;}
+
+/* ----- marks ----- */
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>';
+function fcIsMarked(G,F){const s=FC.again.get(String(G.key));return s!==undefined&&(!F||s===null||s.has(F.k));}
+const fcItemMarked=c=>c.Fs?c.Fs.some(F=>fcIsMarked(c.G,F)):fcIsMarked(c.G,FC.mode==="classic"?null:c.F);
+const flagHTML=on=>on?`<div class="flag">${STAR}${tr("Markeret","Marked")}</div>`:"";
+/* ----- card markup ----- */
+function cardText(G){
+  const I=lemInfo(G.id),L=LEM[G.id];
+  let head=esc(I.d);
+  if(I.pos==="noun"&&L.x){const [art,gen]=L.x.split("|");head=esc(I.d)+(gen?`, ${esc(gen)}`:"")+(art?` <small>${esc(art)}</small>`:"");}
+  const en=(I.en||"").split(" | ").slice(0,3).join("; ");
+  const showDA=I.da&&(S.lang!=="en"||!en),main=showDA?I.da:en,sub=showDA&&S.lang==="both"?en:"";
+  return{I,L,head,main,sub,kind:(POSL[I.pos]||["",""])[LI()],none:tr("(ingen betydning i ordbogen)","(no meaning in the dictionary)"),
+    link:`<a class="fclink" href="https://ordnet.dk/gdo/ordbog/${encodeURIComponent(L.d)}" target="_blank" rel="noopener">${tr("Slå op i Græsk-Dansk Ordbog","Look up in the Greek-Danish dictionary")}</a>`};
+}
+const hint=()=>`<div class="hint">${tr("Klik eller tryk mellemrum for at vende","Click or press space to flip")}</div>`;
+const inText=n=>`${n}× ${tr("i teksten","in the text")}`;
+function cardClassic(G,flip){
+  const t=cardText(G),seen=G.forms.slice(0,6).map(F=>`<span>${esc(F.surf)}</span>${F.n}×`).join(" ");
+  return `<div class="card${flip?" flip":""}" id="fcCard">
+   <div class="face front">${flagHTML(fcIsMarked(G,null))}<div class="kind">${t.kind}</div><div class="big">${esc(t.I.d)}</div>${hint()}</div>
+   <div class="face back">${flagHTML(fcIsMarked(G,null))}<div class="kind">${inText(G.n)} · ${tr(`nr. ${G.rank} i ordlisten`,`no. ${G.rank} in the word list`)}</div><div class="head">${t.head}</div>
+    <div class="mda">${esc(t.main||t.none)}</div>${t.sub?`<div class="men">${esc(t.sub)}</div>`:""}
+    <div class="seen">${tr("I teksten","In the text")}: ${seen}</div>${t.link}</div></div>`;
+}
+// front: the form as it stands in the text; back: headword, meaning, morphology, the other forms (clickable)
+function cardMorph(G,F,flip,id){
+  const t=cardText(G),len=Math.max(7,[...F.surf].length),it=FC.deck[FC.i];
+  const canGo=k=>FC.mode==="group"?it.Fs.some(x=>x.k===k):FC.deck.some(c=>c.G===G&&c.F.k===k);
+  const sib=G.forms.filter(x=>x!==F).slice(0,12);
+  const sibs=sib.length?`<div class="sibs">${tr("Andre former i teksten:","Other forms in the text:")}${sib.map(x=>canGo(x.k)
+    ?`<button class="chip" data-go="${esc(x.k)}">${esc(x.surf)}</button>`:`<span class="chip">${esc(x.surf)}</span>`).join("")}</div>`:"";
+  return `<div class="card m${flip?" flip":""}"${id?` id="${id}"`:""} style="--len:${len}">
+   <div class="face front">${flagHTML(fcIsMarked(G,F))}<div class="kind">${t.kind}</div>${lvlHTML(formVar(F,G))}<div class="big">${esc(F.surf)}</div>${hint()}</div>
+   <div class="face back">${flagHTML(fcIsMarked(G,F))}<div class="kind">${inText(F.n)} · ${tr("opslagsordet","the headword")} ${G.n}×</div><div class="in">
+    <div class="head">${t.head}</div><div class="mda${(t.main||"").length>70?" long":""}">${esc(t.main||t.none)}</div>${t.sub?`<div class="men">${esc(t.sub)}</div>`:""}
+    ${morphHTML(F,G)}${sibs}${t.link}</div></div></div>`;
+}
+
+/* ----- rendering ----- */
+// position: card number (classic, with morphology) or word number (by word), editable to jump
+function fcProgress(){
+  const n=FC.deck.length,g=FC.mode==="group",done=FC.i>=n,num=$("fcNum");
+  $("fcUnit").textContent=g?tr("Ord","Word"):tr("Kort","Card");
+  num.max=n;if(document.activeElement!==num)num.value=done?n:FC.i+1;
+  $("fcOf").textContent="/ "+n;
+  $("fcProg").textContent=g&&!done?`· form ${FC.j+1} / ${FC.deck[FC.i].Fs.length}`:"";
+  $("fcBar").style.width=(100*Math.min(FC.i,n)/(n||1))+"%";
+  // marks: count in the toggle button, yellow ticks in the bar, and the Markér / Fjern markering button
+  const a=fcAgainN(),mb=$("fcMarked"),mv=FC.view==="marked";
+  $("fcMarkedN").textContent=a;mb.classList.toggle("has",a>0);
+  const ub=$("fcUnmark");ub.hidden=!a;if(!ub.classList.contains("sure"))$("fcUnmarkL").textContent=tr("Fjern alle","Remove all");mb.setAttribute("aria-pressed",String(mv));mb.disabled=!a&&!mv;
+  mb.querySelector(".lbl").textContent=mv?tr("Kun markerede","Marked only"):tr("Markerede","Marked");
+  let tk="";FC.deck.forEach((c,k)=>{if(fcItemMarked(c))tk+=`<b style="left:${(100*(k+.5)/(n||1)).toFixed(3)}%"${k===FC.i?' class="on"':""}></b>`;});
+  $("fcTicks").innerHTML=tk;
+  const cur=FC.deck[FC.i],on=!!cur&&(FC.mode==="group"?fcIsMarked(cur.G,cur.Fs[FC.j]):fcItemMarked(cur));
+  $("fcAgainL").textContent=on?tr("Fjern markering","Remove mark"):tr("Markér","Mark");$("fcAgain").classList.toggle("on",on);
+  saveSoon();
+}
+function fcRender(anim){
+  const n=FC.deck.length,st=$("fcStage");anim=anim||"";
+  fcProgress();
+  if(FC.i>=n){
+    const a=fcAgainN(),mv=FC.view==="marked";$("fcCtl").style.visibility="hidden";
+    st.innerHTML=`<div class="done"><b>${tr("Færdig","Done")}</b><div>${tr(`${fcTotal()} ${mv?"markerede ":""}kort gennemgået${a&&!mv?`, ${a} markeret til øvelse`:""}`,`${fcTotal()} ${mv?"marked ":""}cards done${a&&!mv?`, ${a} marked for practice`:""}`)}.</div>
+    <div class="fcctl">${a&&!mv?`<button class="btn primary" id="fcRedo">${tr(`Øv de ${a} markerede`,`Practise the ${a} marked`)}</button>`:""}${mv?`<button class="btn primary" id="fcAll">${tr("Tilbage til alle kort","Back to all cards")}</button>`:""}<button class="btn" id="fcRestart">${tr("Start forfra","Start over")}</button><button class="btn" id="fcEnd">${tr("Luk","Close")}</button></div></div>`;
+    if($("fcRedo"))$("fcRedo").onclick=()=>fcMarkedView(true);
+    if($("fcAll"))$("fcAll").onclick=()=>fcMarkedView(false);
+    $("fcRestart").onclick=()=>fcOpen(true);$("fcEnd").onclick=fcClose;return;
+  }
+  $("fcCtl").style.visibility="";
+  const it=FC.deck[FC.i],G=it.G;
+  if(FC.mode==="group"){
+    const t=cardText(G),k=it.Fs.length;
+    st.innerHTML=`<div class="grp ${anim}"><div class="ghead"><b>${t.head}</b><span>${t.kind} · ${k} ${k===1?"form":tr("former","forms")} · ${inText(G.n)}</span>
+      <a href="https://ordnet.dk/gdo/ordbog/${encodeURIComponent(t.L.d)}" target="_blank" rel="noopener" title="${tr("Slå op i Græsk-Dansk Ordbog (ordnet.dk)","Look up in the Greek-Danish dictionary (ordnet.dk)")}">${tr("Ordbog","Dictionary")}</a></div>
+      <div class="grid" id="fcGrid">${it.Fs.map((F,j)=>`<div class="slot${j===FC.j?" cur":""}" data-j="${j}" style="--d:${j}"><div class="cardbox mini">${cardMorph(G,F,FC.flips.has(F.k))}</div></div>`).join("")}</div></div>`;
+    fcLayout();return;
+  }
+  st.innerHTML=`<div class="cardbox ${anim}">${FC.mode==="morph"?cardMorph(G,it.F,FC.flip,"fcCard"):cardClassic(G,FC.flip)}</div>`;
+}
+// mini cards: as large as possible while all fit, same proportions as the single big card
+function fcLayout(){
+  const grid=$("fcGrid");if(!grid||!FC.on)return;
+  const st=$("fcStage"),W=st.clientWidth-6,Ht=st.clientHeight,ar=st.clientWidth/Ht,gap=parseFloat(getComputedStyle(grid).gap)||12;
+  const H=Ht-grid.previousElementSibling.offsetHeight-12,n=grid.children.length;
+  let w=0;
+  for(let c=1;c<=n;c++){const r=Math.ceil(n/c);w=Math.max(w,Math.min((W-gap*(c-1))/c,((H-gap*(r-1))/r)*ar));}
+  w=Math.max(w,Math.min(W,110));                // below this the grid scrolls instead of shrinking further
+  grid.style.setProperty("--cw",Math.floor(w)+"px");grid.style.setProperty("--ch",Math.floor(w/ar)+"px");
+  fcZoom();
+}
+// A small mini card is hard to read once turned: the current one grows to a readable size while its back is up.
+const ZOOM_W=540;
+function fcZoom(){
+  const grid=$("fcGrid");if(!grid)return;
+  const st=$("fcStage"),ar=st.clientWidth/st.clientHeight,g=grid.getBoundingClientRect(),Fs=FC.deck[FC.i].Fs;
+  [...grid.children].forEach((s,j)=>{
+    const b=s.getBoundingClientRect(),on=j===FC.j&&FC.flips.has(Fs[j].k)&&b.width<ZOOM_W-20;
+    s.classList.toggle("open",on);
+    if(!on){["--zw","--zh","--zx","--zy"].forEach(p=>s.style.removeProperty(p));return;}
+    const w=Math.min(ZOOM_W,g.width),h=Math.min(w/ar,g.height);
+    // centred on the slot, but pushed back inside the grid at the edges
+    const x=Math.max(g.left,Math.min(g.right-w,b.left+b.width/2-w/2)),y=Math.max(g.top,Math.min(g.bottom-h,b.top+b.height/2-h/2));
+    s.style.setProperty("--zw",w+"px");s.style.setProperty("--zh",h+"px");
+    s.style.setProperty("--zx",(x-b.left)+"px");s.style.setProperty("--zy",(y-b.top)+"px");
+  });
+}
+function fcCur(pulse){                           // move the highlight to mini card FC.j
+  const grid=$("fcGrid");if(!grid)return;
+  [...grid.children].forEach((b,j)=>{b.classList.toggle("cur",j===FC.j);b.classList.remove("pulse");});
+  const b=grid.children[FC.j];
+  if(pulse){void b.offsetWidth;b.classList.add("pulse");}
+  if(!isVisible(b,grid))b.scrollIntoView({block:"nearest"});
+  fcZoom();fcProgress();
+}
+
+/* ----- actions ----- */
+function fcToggle(){
+  if(FC.i>=FC.deck.length)return;
+  if(FC.mode==="group"){
+    const F=FC.deck[FC.i].Fs[FC.j],on=!FC.flips.has(F.k);
+    if(on)FC.flips.add(F.k);else FC.flips.delete(F.k);
+    $("fcGrid").children[FC.j].querySelector(".card").classList.toggle("flip",on);fcZoom();return;
+  }
+  FC.flip=!FC.flip;const c=$("fcCard");if(c)c.classList.toggle("flip",FC.flip);
+}
+// one step in the deck: next/previous card, or next/previous word in the grouped view (last: land on its last mini card)
+function fcPage(d,last){
+  const n=FC.deck.length,i=Math.max(0,Math.min(n,FC.i+d));if(i===FC.i)return;
+  FC.i=i;FC.flip=false;FC.flips.clear();
+  FC.j=last&&FC.mode==="group"&&i<n?FC.deck[i].Fs.length-1:0;
+  fcRender(d>0?"inR":"inL");
+}
+const fcMove=d=>fcPage(d);                       // the Forrige / Næste buttons
+// arrow keys: left/right = card (or mini card, running on into the neighbouring word); up/down = flip, or the row above/below
+function fcArrow(dx,dy){
+  const n=FC.deck.length;
+  if(FC.mode!=="group"||FC.i>=n){if(dx)fcPage(dx);else fcToggle();return;}
+  const len=FC.deck[FC.i].Fs.length,slots=[...$("fcGrid").children];
+  if(dx){const j=FC.j+dx;if(j>=0&&j<len){FC.j=j;fcCur();}else fcPage(dx,dx<0);return;}
+  const cols=slots.filter(s=>s.offsetTop===slots[0].offsetTop).length,j=FC.j+dy*cols;   // cards per row
+  if(j>=0&&j<len){FC.j=j;fcCur();}
+  else if(dy>0&&Math.floor(FC.j/cols)<Math.floor((len-1)/cols)){FC.j=len-1;fcCur();}     // shorter last row
+}
+function fcJump(k){                              // go to card (or word) number k, counted from 1
+  const n=FC.deck.length;if(!n||!(k>=1))return fcProgress();
+  const i=Math.min(n-1,Math.round(k)-1),d=i>=FC.i?"inR":"inL";
+  FC.i=i;FC.j=0;FC.flip=false;FC.flips.clear();fcRender(d);
+}
+function fcGo(k){                                // jump to the card of another form of the same headword
+  const it=FC.deck[FC.i];
+  if(FC.mode==="group"){
+    const j=it.Fs.findIndex(F=>F.k===k);if(j<0)return;
+    FC.j=j;FC.flips.delete(k);$("fcGrid").children[j].querySelector(".card").classList.remove("flip");fcCur(true);return;
+  }
+  const i=FC.deck.findIndex(c=>c.G===it.G&&c.F&&c.F.k===k);if(i<0)return;
+  const d=i>FC.i?"inR":"inL";FC.i=i;FC.flip=false;fcRender(d);
+}
+// A (or the button): mark the card and go on; on a marked card it removes the mark and stays.
+function fcAgain(){
+  if(FC.i>=FC.deck.length)return;
+  const it=FC.deck[FC.i],G=it.G,k=String(G.key),F=FC.mode==="classic"?null:(it.F||(it.Fs&&it.Fs[FC.j]));
+  if(fcIsMarked(G,F)){
+    if(!F)FC.again.delete(k);
+    else{let st=FC.again.get(k);if(st===null)st=new Set(G.forms.map(x=>x.k));st.delete(F.k);if(st.size)FC.again.set(k,st);else FC.again.delete(k);}
+    toast("Markering fjernet","Mark removed");fcRender("");return;
+  }
+  if(!F)FC.again.set(k,null);
+  else{if(!FC.again.get(k))FC.again.set(k,new Set());FC.again.get(k).add(F.k);}
+  toast("Markeret til øvelse","Marked for practice");
+  if(FC.mode==="group"){fcRender("");fcArrow(1,0);}else fcPage(1);
+}
+// remove every mark: the first click asks, the second removes (the question goes away again after 4 s)
+function fcUnmarkAll(){
+  const ub=$("fcUnmark"),a=fcAgainN();if(!a)return;
+  if(!ub.classList.contains("sure")){
+    ub.classList.add("sure");$("fcUnmarkL").textContent=tr(`Fjern alle ${a}?`,`Remove all ${a}?`);
+    clearTimeout(ub._t);ub._t=setTimeout(()=>{ub.classList.remove("sure");fcProgress();},4000);return;
+  }
+  clearTimeout(ub._t);ub.classList.remove("sure");
+  const cur=FC.deck[FC.i],G=cur&&cur.G,F=cur&&(cur.F||(cur.Fs&&cur.Fs[FC.j]));
+  FC.again.clear();
+  if(FC.view==="marked"){                        // back to all cards, at the same word
+    FC.view="all";fcReset();
+    if(G){const i=FC.deck.findIndex(c=>c.G===G&&(!c.F||!F||c.F===F));if(i>=0){FC.i=i;if(FC.mode==="group"&&F)FC.j=Math.max(0,FC.deck[i].Fs.indexOf(F));}}
+  }
+  toast(tr(`Markeringen er fjernet fra ${a} kort`,`The mark has been removed from ${a} cards`));
+  fcRender("");
+}
+// switch between all cards and only the marked ones; keeps the current word where it can
+function fcMarkedView(on){
+  if(on===undefined)on=FC.view!=="marked";
+  if(on&&!fcAgainN())return;
+  const cur=FC.deck[FC.i],G=cur&&cur.G,F=cur&&(cur.F||(cur.Fs&&cur.Fs[FC.j]));
+  FC.view=on?"marked":"all";fcReset();
+  if(on&&!FC.deck.length){FC.view="all";fcReset();}
+  if(G){let i=FC.deck.findIndex(c=>c.G===G&&(!c.F||!F||c.F===F));if(i<0)i=FC.deck.findIndex(c=>c.G===G);
+    if(i>=0){FC.i=i;if(FC.mode==="group"&&F)FC.j=Math.max(0,FC.deck[i].Fs.indexOf(F));}}
+  toast(on?tr(`Kun de markerede kort (${fcTotal()})`,`Only the marked cards (${fcTotal()})`):tr("Alle kort","All cards"));
+  fcRender("inR");if(FC.i<FC.deck.length)$("fcFlip").focus();
+}
+// Mode or word classes changed: keep the current word if possible. Sorting changed (first=true): start at the first card.
+function fcRebuild(first){
+  const cur=FC.deck[FC.i],G=cur&&cur.G,F=cur&&(cur.F||(cur.Fs&&cur.Fs[FC.j]));
+  fcReset();
+  if(G&&first!==true){
+    let i=FC.deck.findIndex(c=>c.G===G&&(!c.F||!F||c.F===F));
+    if(i<0)i=FC.deck.findIndex(c=>c.G===G);
+    if(i>=0){FC.i=i;if(FC.mode==="group"&&F)FC.j=Math.max(0,FC.deck[i].Fs.indexOf(F));}
+  }
+  store.set("fc",{mode:FC.mode,sort:FC.sort,adj:$("fcAdj").checked,pron:$("fcPron").checked});
+  fcSyncUI();fcRender("inR");
+  if(FC.i<FC.deck.length)$("fcFlip").focus();   // so space and the arrow keys act on the cards again
+}
+
+/* ----- events ----- */
+$("fcBtn").onclick=()=>fcOpen();$("fcClose").onclick=fcClose;$("fcPrev").onclick=()=>fcMove(-1);$("fcNext").onclick=()=>fcMove(1);
+$("fcFlip").onclick=fcToggle;$("fcAgain").onclick=fcAgain;$("fcMarked").onclick=()=>fcMarkedView();$("fcUnmark").onclick=fcUnmarkAll;
+$("fcAdj").onchange=$("fcPron").onchange=()=>fcRebuild();
+$("fcSort").onchange=e=>{FC.sort=e.target.value;fcRebuild(true);};
+$("fcFirst").onclick=()=>{fcJump(1);$("fcFlip").focus();};
+$("fcNum").onchange=e=>{const k=+e.target.value;e.target.blur();fcJump(k);if(FC.i<FC.deck.length)$("fcFlip").focus();};
+$("fcNum").onfocus=e=>e.target.select();
+$("fcTrack").onclick=e=>{const r=e.currentTarget.getBoundingClientRect();fcJump(1+Math.floor((e.clientX-r.left)/r.width*FC.deck.length));};
+$("fcMode").onclick=e=>{const b=e.target.closest("button");if(b&&b.dataset.m!==FC.mode){FC.mode=b.dataset.m;fcRebuild();}};
+$("fcStage").onclick=e=>{
+  if(e.target.closest("a"))return;               // dictionary link: opens, does not flip the card
+  const go=e.target.closest("[data-go]");if(go){fcGo(go.dataset.go);return;}
+  const mini=e.target.closest(".slot");
+  if(mini){FC.j=+mini.dataset.j;fcCur();fcToggle();return;}
+  if(e.target.closest(".card"))fcToggle();
+};
+addEventListener("resize",fcLayout);
+document.addEventListener("keydown",e=>{
+  if(!FC.on||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==="Escape"){e.stopImmediatePropagation();fcClose();return;}
+  if(e.target.matches("select,input[type=number]"))return;   // arrows and digits belong to the sort menu and the number box
+  const arrow={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[e.key];
+  if(e.key===" "||e.key==="Enter"){if(e.target.matches("input,a")||e.target.closest(".fctop,.fcprog,.done"))return;e.preventDefault();e.stopImmediatePropagation();fcToggle();}
+  else if(arrow){e.preventDefault();e.stopImmediatePropagation();fcArrow(arrow[0],arrow[1]);}
+  else if(e.key==="Home"||e.key==="End"){e.preventDefault();e.stopImmediatePropagation();fcJump(e.key==="Home"?1:FC.deck.length);}
+  else if(e.key==="a"||e.key==="A"){e.stopImmediatePropagation();fcAgain();}
+  else if(e.key==="m"||e.key==="M"){e.stopImmediatePropagation();fcMarkedView();}
+},true);
+(()=>{const p=store.get("fc",{});                // remember the last set-up
+  if(["classic","morph","group"].includes(p.mode))FC.mode=p.mode;
+  if(["fd","fa","va","vd"].includes(p.sort))FC.sort=p.sort;
+  $("fcAdj").checked=!!p.adj;$("fcPron").checked=!!p.pron;fcSyncUI();})();
+/* ---------- Quiz ---------- */
+// "Vælg formen" and "Vælg bøjningen" ask only headwords that occur in at least two distinguishable forms in the text
+// (otherwise the answer is given away); "Skriv formen" also asks words that occur in one form only.
+// type 1: morphology given, pick the form · type 2: form given, pick the morphology · type 3: morphology given, type the form
+const QZ={on:false,view:"setup",cls:"both",type:1,count:10,pick:"freq",picked:[],qs:[],ans:{},res:null,warned:false,src:null};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+
+// "atoms" = the smallest readings (one case, one gender ...). Two forms can be told apart only if their atoms differ.
+function qzAtoms(a,noun){
+  const out=[],cs=a.c.length?a.c:[""],gs=noun||!a.g.length?[""]:a.g;
+  for(const g of gs)for(const c of cs)out.push(noun?c+"|"+a.n:[a.t,a.m,a.v,a.pe,a.n,g,c].join("|"));
+  return out;
+}
+const noVoc=a=>a.c.includes("nom")?{...a,c:a.c.filter(c=>c!=="voc")}:a;   // nom. = vok. is not worth a separate answer
+// Rows for one headword: its forms in the text, grouped so that every row has a reading no other row shares.
+function qzClasses(G){
+  if(G._qz)return G._qz;
+  const noun=LEM[G.id].pos==="noun",cls=[];
+  for(const F of G.forms){
+    if(F.how!=="exact"||F.k.endsWith("'"))continue;   // accent-guessed or elided (δ’, οἶδ’): not a fair question
+    const as=analyses(F).filter(a=>a.kind!=="other").map(noVoc);
+    if(!as.length||as.some(a=>(a.kind==="nom")!==noun||(noun&&(!a.n||a.deg))))continue;
+    if(!noun&&as.length>2)continue;              // too many readings to ask about fairly
+    const atoms=new Set(as.flatMap(a=>qzAtoms(a,noun))),key=[...atoms].sort().join(";");
+    const same=cls.find(c=>c.key===key);
+    if(same){same.forms.push(F);continue;}       // spelling variants of the same form share a row
+    if(cls.some(c=>[...atoms].some(x=>c.atoms.has(x))))continue;   // partly the same as another row: ambiguous, leave out
+    cls.push({key,atoms,as,forms:[F],noun,L:LEM[G.id],rank:noun?[rk(M_N,as[0].n),rk(M_C,as[0].c[0])]:anaRank(as[0])});   // nouns: number, then case
+  }
+  return G._qz=cls.sort((a,b)=>cmpRank(a.rank,b.rank));
+}
+// Label of a row, in short terms ("impf. akt. ind. præs. 3. sg."); long=true spells them out (used as tooltip).
+// html=true puts each alternative reading on its own line. Participles carry their declension.
+function qzLabel(c,l,html,long){
+  const or=l?"eller":"or",join=xs=>html?xs.map(esc).join(`<small>${or}</small>`):xs.join(` ${or} `),T=long?GF:GT;
+  if(!c.noun)return join(c.as.map(a=>{const d=a.kind==="part"?declText(anaDecl(a,c.L),l,!long):"";return anaLabel(a,l,"verb",!long)+(d?" · "+d:"");}));
+  const byN={};for(const x of c.atoms){const [cs,n]=x.split("|");(byN[n]=byN[n]||[]).push(cs);}
+  return join(M_N.filter(n=>byN[n]).map(n=>(l?M_C:M_CE).filter(x=>byN[n].includes(x)).map(x=>T[x][l]).join("/")+" "+T[n][l]));
+}
+const qzMin=t=>(t===3?1:2);   // rows a headword needs for this kind of task
+const qzOK=(G,pos,t=QZ.type)=>typeof G.id==="number"&&!G.name&&LEM[G.id].pos===pos&&qzClasses(G).length>=qzMin(t);
+const qzPool=()=>S.groups.filter(G=>(QZ.cls!=="verb"&&qzOK(G,"noun"))||(QZ.cls!=="noun"&&qzOK(G,"verb")));
+
+/* ----- building a quiz ----- */
+function qzStart(){
+  let pool=qzPool();if(!pool.length)return;
+  if(QZ.pick==="var")pool=pool.slice().sort((a,b)=>groupVar(b)-groupVar(a)||a.rank-b.rank);
+  else if(QZ.pick==="rand")pool=shuffle(pool.slice());
+  QZ.picked=QZ.count?pool.slice(0,QZ.count):pool;
+  qzMake();
+}
+function qzMake(){                               // same words, fresh order of the choices (also used by "Prøv igen")
+  QZ.qs=QZ.picked.map(G=>{
+    const rows=qzClasses(G),q={G,rows};
+    // the choices are exactly the answers of this question, each to be used once
+    if(QZ.type===1)q.opts=shuffle(rows.flatMap(c=>c.forms.map(F=>({v:F.k,t:F.surf,key:c.key}))));
+    if(QZ.type===2)q.opts=shuffle(rows.slice());
+    return q;
+  });
+  QZ.ans={};QZ.res=null;QZ.warned=false;QZ.view="run";qzRender();$("qzBody").scrollTop=0;
+}
+const qzRows=()=>QZ.qs.flatMap((q,qi)=>q.rows.map((c,ri)=>({id:qi+":"+ri,q,c})));
+
+/* ----- typing Greek ----- */
+const B2G={a:"α",b:"β",g:"γ",d:"δ",e:"ε",z:"ζ",h:"η",q:"θ",i:"ι",k:"κ",l:"λ",m:"μ",n:"ν",c:"ξ",o:"ο",p:"π",r:"ρ",s:"σ",t:"τ",u:"υ",f:"φ",x:"χ",y:"ψ",w:"ω"};
+const toGreek=s=>s.replace(/[a-zA-Z]/g,ch=>B2G[ch.toLowerCase()]||"").replace(/ς(?=\p{L})/gu,"σ").replace(/σ(?![\p{L}\p{M}])/gu,"ς");
+// Is the typed word (accents ignored) some other correct form of this headword for this row? Checked in the full dictionary.
+function qzDict(b,id,c){
+  for(const j of bareIndex().get(b)||[])for(const e of decode(ENTS[j]))if(e.l===id)for(const pi of e.p){
+    const o=noVoc(parseMorph(PAR[pi]));if(o.kind==="other")continue;
+    if(qzAtoms(o,c.noun).some(x=>c.atoms.has(x)))return true;
+  }
+  return false;
+}
+
+/* ----- grading ----- */
+function qzSubmit(){
+  const rows=qzRows(),blank=rows.filter(r=>!(QZ.ans[r.id]||"").trim()).length;
+  if(blank&&!QZ.warned){QZ.warned=true;toast(`${blank} ubesvarede. Klik Aflevér igen for at aflevere alligevel.`,`${blank} unanswered. Click Submit again to hand in anyway.`);return;}
+  const res={score:0,total:rows.length,rows:{}};
+  for(const {id,q,c} of rows){
+    const v=(QZ.ans[id]||"").trim();let ok=false,alt=false;
+    if(QZ.type===1)ok=q.opts.some(o=>o.v===v&&o.key===c.key);
+    else if(QZ.type===2)ok=v===c.key;
+    else if(v){
+      const b=bare(canon(v)).replace(/'$/,"");
+      ok=c.forms.some(F=>formBare(F)===b);
+      if(!ok&&b)ok=alt=qzDict(b,q.G.id,c);
+    }
+    res.rows[id]={ok,alt};if(ok)res.score++;
+  }
+  QZ.res=res;qzRender();$("qzBody").scrollTop=0;
+}
+
+/* ----- rendering ----- */
+function qzProgress(){
+  const n=qzRows().length,run=QZ.view==="run";
+  const done=run?Object.values(QZ.ans).filter(v=>(v||"").trim()).length:0;
+  $("qzProg").textContent=!run?"":QZ.res?`${tr("Resultat","Result")}: ${QZ.res.score} / ${QZ.res.total}`:`${done} / ${n} ${tr("besvaret","answered")}`;
+  $("qzBar").style.width=(run&&n?100*(QZ.res?QZ.res.score:done)/n:0)+"%";
+  saveSoon();
+}
+function qzSetupHTML(){
+  const cnt=p=>S.groups.filter(G=>qzOK(G,p)).length,nn=cnt("noun"),nv=cnt("verb"),avail=QZ.cls==="noun"?nn:QZ.cls==="verb"?nv:nn+nv;
+  const seg=(o,opts)=>`<div class="seg" data-o="${o}">${opts.map(([v,t])=>`<button data-v="${v}" aria-pressed="${String(QZ[o])===String(v)}">${t}</button>`).join("")}</div>`;
+  const types=[[1,tr("Vælg formen","Choose the form"),tr("Bøjningen er givet. Vælg den rigtige form på en liste.","The morphology is given. Choose the right form from a list.")],
+    [2,tr("Vælg bøjningen","Choose the morphology"),tr("Formen er givet. Vælg den rigtige bøjning på en liste.","The form is given. Choose the right morphology from a list.")],
+    [3,tr("Skriv formen","Type the form"),tr("Bøjningen er givet. Skriv selv formen.","The morphology is given. Type the form yourself.")]];
+  return `<div class="qzcard"><h2>Quiz</h2>
+   <p class="qsub">${QZ.type===3?tr("Øv bøjningen af tekstens substantiver og verber. Aflevér, når du er færdig, og se dine svar bagefter.","Practise the inflection of the nouns and verbs in the text. Submit when you are done, and review your answers afterwards.")
+     :tr("Øv bøjningen af de ord, der står i flere forskellige former i teksten. Aflevér, når du er færdig, og se dine svar bagefter.","Practise the inflection of the words that occur in several different forms in the text. Submit when you are done, and review your answers afterwards.")}</p>
+   <div class="qopt"><span>${tr("Ordklasse","Word class")}</span>${seg("cls",[["noun",`${tr("Substantiver","Nouns")} (${nn})`],["verb",`${tr("Verber","Verbs")} (${nv})`],["both",tr("Begge","Both")]])}</div>
+   <div class="qopt"><span>${tr("Opgavetype","Kind of task")}</span><div class="qtypes" data-o="type">${types.map(([v,t,d])=>`<button data-v="${v}" aria-pressed="${QZ.type===v}"><b>${t}</b>${d}</button>`).join("")}</div></div>
+   <div class="qopt"><span>${tr("Antal ord","Number of words")}</span>${seg("count",[[5,"5"],[10,"10"],[20,"20"],[0,tr("Alle","All")]])}</div>
+   <div class="qopt"><span>${tr("Udvalg","Selection")}</span>${seg("pick",[["freq",tr("Hyppigste først","Most frequent first")],["var",tr("Størst variation først","Greatest variation first")],["rand",tr("Tilfældige","Random")]])}</div>
+   <div class="qgo"><button class="btn primary" data-act="start" id="qzStart"${avail?"":" disabled"}>Start quiz</button>
+    <span>${avail?(QZ.type===3?tr(`${avail} ord i teksten kan bruges, også dem, der kun står i én form`,`${avail} words in the text can be used, also those that occur in one form only`)
+        :tr(`${avail} ord i teksten har flere former`,`${avail} words in the text have several forms`))
+        +(QZ.count&&avail>QZ.count?tr(`; quizzen bruger ${QZ.count} af dem`,`; the quiz uses ${QZ.count} of them`):"")+"."
+      :QZ.type===3?tr("Ingen ord af denne slags kan bruges i quizzen.","No words of this kind can be used in the quiz.")
+      :tr("Ingen ord af denne slags står i flere forskellige former i teksten.","No words of this kind occur in several different forms in the text.")}</span></div></div>`;
+}
+function qzRunHTML(){
+  const l=LI(),R=QZ.res,dis=R?" disabled":"";
+  const inst=[tr("Vælg den form, der passer til bøjningen.","Choose the form that fits the morphology."),tr("Vælg den bøjning, der passer til formen.","Choose the morphology that fits the form."),
+    tr("Skriv den form, der passer til bøjningen.","Type the form that fits the morphology.")][QZ.type-1];
+  const btns=`<button class="btn primary" data-act="retry">${tr("Prøv igen","Try again")}</button><button class="btn" data-act="new">${tr("Ny quiz","New quiz")}</button><button class="btn" data-act="close">${tr("Luk","Close")}</button>`;
+  let h="";
+  if(R)h+=`<div class="qres"><div class="num">${R.score} / ${R.total}<small>${R.total?Math.round(100*R.score/R.total):0} %</small></div>
+    <p>${tr("Rigtige svar er markeret med grønt. Ved forkerte svar står det rigtige ved siden af.","Correct answers are marked in green. Next to a wrong answer you will find the right one.")}</p><div class="qend">${btns}</div></div>`;
+  else if(QZ.type===3)h+=`<p class="qhint">${tr("<b>Accenter er ikke nødvendige.</b> Uden græsk tastatur kan du skrive med latinske bogstaver; de bliver til græske, mens du skriver","<b>Accents are not needed.</b> Without a Greek keyboard you can type Latin letters; they turn into Greek as you type")} (q = θ, h = η, c = ξ, x = χ, y = ψ, w = ω).</p>`;
+  QZ.qs.forEach((q,qi)=>{
+    const t=cardText(q.G),pts=R?q.rows.filter((c,ri)=>R.rows[qi+":"+ri].ok).length+" / ":"";
+    const dek=declText(q.rows[0].noun?[declOf(t.L)].filter(Boolean):[],l,true);   // nouns: the declension belongs to the word
+    const dekT=declText(q.rows[0].noun?[declOf(t.L)].filter(Boolean):[],l,false);
+    h+=`<section class="qq"><header><span>${tr("Spørgsmål","Question")} ${qi+1}</span><span>${pts}${q.rows.length} ${tr("point",q.rows.length===1?"point":"points")}</span></header>
+     <div class="qlem">${t.head}${dek?`<small class="qdek" title="${dekT}">${dek}</small>`:""}<span>${esc(t.main||"")}</span></div><div class="qinst">${inst}</div>`;
+    q.rows.forEach((c,ri)=>{
+      const id=qi+":"+ri,val=QZ.ans[id]||"",r=R&&R.rows[id],forms=c.forms.map(F=>esc(F.surf)).join(" / "),tip=esc(qzLabel(c,l,false,true));
+      const opt0=`<option value="">${tr("Vælg …","Choose …")}</option>`;
+      let left=`<div class="ql" title="${tip}">${qzLabel(c,l,true)}</div>`,ctl,right=`<b class="g">${forms}</b>`;
+      if(QZ.type===1)ctl=`<select class="g" data-id="${id}"${dis}>${opt0}${q.opts.map((o,n)=>`<option value="${esc(o.v)}" data-n="${n}"${o.v===val?" selected":""}>${esc(o.t)}</option>`).join("")}</select>`;
+      else if(QZ.type===2){
+        left=`<div class="ql g">${esc(c.forms[0].surf)}</div>`;right=`<b title="${tip}">${qzLabel(c,l,true)}</b>`;
+        ctl=`<select data-id="${id}"${dis}>${opt0}${q.opts.map((o,n)=>`<option value="${esc(o.key)}" data-n="${n}" title="${esc(qzLabel(o,l,false,true))}"${o.key===val?" selected":""}>${esc(qzLabel(o,l))}</option>`).join("")}</select>`;
+      }else ctl=`<input class="g" type="text" data-id="${id}" value="${esc(val)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="grc" aria-label="${esc(qzLabel(c,l))}"${dis}>`;
+      let fb="";
+      if(r&&r.ok)fb=`<span class="qmark">✓</span>`+(QZ.type===3?(r.alt?tr("også rigtigt; i teksten: ","also correct; in the text: "):"")+right:"");
+      else if(r)fb=`<span class="qmark">✗</span>${tr("Rigtigt svar: ","Correct answer: ")}${right}`;
+      h+=`<div class="qrow${r?r.ok?" ok":" bad":""}">${left}<div class="qa">${ctl}</div><div class="qfb">${fb}</div></div>`;
+    });
+    h+=`</section>`;
+  });
+  return h+`<div class="qend">${R?btns:`<span></span><button class="btn" data-act="new">${tr("Ny quiz","New quiz")}</button><button class="btn primary" data-act="submit" id="qzSubmit">${tr("Aflevér","Submit")}</button>`}</div>`;
+}
+// Within a question every choice is used once: a choice taken by another row is greyed out and moved to the bottom.
+function qzSync(sec){
+  const sels=[...sec.querySelectorAll("select[data-id]")],used=new Set(sels.map(s=>s.value).filter(Boolean));
+  for(const s of sels){
+    const v=s.value,taken=o=>o.value!==v&&used.has(o.value);
+    [...s.options].slice(1).sort((a,b)=>taken(a)-taken(b)||a.dataset.n-b.dataset.n).forEach(o=>{o.disabled=taken(o);s.appendChild(o);});
+    s.value=v;
+  }
+}
+function qzRender(){
+  $("qzBody").innerHTML=QZ.view==="setup"?qzSetupHTML():qzRunHTML();
+  if(QZ.view==="run"&&!QZ.res)document.querySelectorAll("#qzBody .qq").forEach(qzSync);
+  qzProgress();
+}
+function qzOpen(){
+  if(QZ.src!==S.groups){QZ.src=S.groups;QZ.view="setup";QZ.qs=[];QZ.ans={};QZ.res=null;}   // new text or regrouped: start over
+  QZ.on=true;$("qz").hidden=false;qzRender();
+}
+function qzClose(){saveNow();QZ.on=false;$("qz").hidden=true;}
+
+/* ----- events ----- */
+$("qzBtn").onclick=qzOpen;$("qzClose").onclick=qzClose;
+$("qzBody").onclick=e=>{
+  const o=e.target.closest("[data-o] button");
+  if(o){const k=o.parentNode.dataset.o,v=o.dataset.v;QZ[k]=k==="type"||k==="count"?+v:v;
+    store.set("qz",{cls:QZ.cls,type:QZ.type,count:QZ.count,pick:QZ.pick});qzRender();return;}
+  const a=e.target.closest("[data-act]");if(!a)return;
+  ({start:qzStart,submit:qzSubmit,retry:qzMake,close:qzClose,new:()=>{QZ.view="setup";qzRender();$("qzBody").scrollTop=0;}})[a.dataset.act]();
+};
+$("qzBody").addEventListener("input",e=>{
+  const el=e.target;if(!el.dataset.id)return;
+  if(el.matches("input")&&!e.isComposing){const v=toGreek(el.value);if(v!==el.value)el.value=v;}
+  QZ.ans[el.dataset.id]=el.value;QZ.warned=false;
+  if(el.matches("select"))qzSync(el.closest(".qq"));
+  qzProgress();
+});
+document.addEventListener("keydown",e=>{if(QZ.on&&e.key==="Escape"){e.stopImmediatePropagation();qzClose();}},true);
+(()=>{const p=store.get("qz",{});
+  if(["noun","verb","both"].includes(p.cls))QZ.cls=p.cls;
+  if([1,2,3].includes(p.type))QZ.type=p.type;
+  if([0,5,10,20].includes(p.count))QZ.count=p.count;
+  if(["freq","var","rand"].includes(p.pick))QZ.pick=p.pick;})();
+/* ---------- Saved texts (sessions) ---------- */
+// Every text you load becomes a saved session: the text (and an excerpt, if any), the flashcards (kind, order,
+// position, marked cards), the quiz (set-up, questions, answers, result) and the reading view (search, small words, scroll).
+// Stored in the browser (IndexedDB; localStorage if that is not available). Nothing leaves the computer.
+let IDB=null,SESS=[],CUR=null,saveT=null;
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function hashText(t){let h=5381;for(let i=0;i<t.length;i++)h=(h*33+t.charCodeAt(i))|0;return (h>>>0).toString(36)+"."+t.length;}
+const sessRecent=()=>SESS.slice().sort((a,b)=>(b.used||0)-(a.used||0));
+function autoName(raw){const ws=raw.match(WRX)||[];return ws.slice(0,5).join(" ")+(ws.length>5?" …":"");}
+function dbOpen(){return new Promise(res=>{
+  try{const r=indexedDB.open("glossa",1);r.onupgradeneeded=()=>r.result.createObjectStore("sessions",{keyPath:"id"});
+    r.onsuccess=()=>{IDB=r.result;res();};r.onerror=r.onblocked=()=>res();}catch(e){res();}
+  setTimeout(res,3000);
+});}
+const dbTx=(mode,f)=>new Promise((res,rej)=>{const t=IDB.transaction("sessions",mode),r=f(t.objectStore("sessions"));t.oncomplete=()=>res(r&&r.result);t.onerror=t.onabort=()=>rej(t.error);});
+async function dbAll(){
+  if(IDB)try{return await dbTx("readonly",st=>st.getAll());}catch(e){}
+  const out=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith("gfl:s:"))try{out.push(JSON.parse(localStorage.getItem(k)));}catch(e){}}}catch(e){}
+  return out;
+}
+async function dbPut(s){
+  const v=JSON.parse(JSON.stringify(s));
+  if(IDB)try{await dbTx("readwrite",st=>st.put(v));return true;}catch(e){}
+  try{localStorage.setItem("gfl:s:"+s.id,JSON.stringify(v));return true;}
+  catch(e){toast("Der er ikke plads til at gemme teksten. Slet nogle gamle tekster under Mine tekster.","There is no room to save the text. Delete some old texts under My texts.");return false;}
+}
+async function dbDel(id){if(IDB)try{await dbTx("readwrite",st=>st.delete(id));}catch(e){}try{localStorage.removeItem("gfl:s:"+id);}catch(e){}}
+
+// state of the open text -> CUR
+function sessCollect(){
+  const s=CUR;if(!s||!S.raw)return;
+  s.full=S.full||S.raw;s.raw=S.full?S.raw:null;
+  s.words=S.tokens.length;s.heads=S.groups.filter(G=>!String(G.key).startsWith("u:")).length;
+  const live=FC.src===S.groups;
+  s.fc={mode:FC.mode,sort:FC.sort,adj:$("fcAdj").checked,pron:$("fcPron").checked,view:FC.view,
+    i:live?FC.i:(FC.pend||0),j:live?FC.j:(FC.pendJ||0),marks:[...FC.again].map(([k,v])=>[k,v?[...v]:null]),n:fcAgainN()};
+  s.qz={cls:QZ.cls,type:QZ.type,count:QZ.count,pick:QZ.pick,view:QZ.view,picked:QZ.view==="run"?QZ.picked.map(G=>String(G.key)):[],
+    ans:QZ.view==="run"?QZ.ans:{},res:QZ.view==="run"?QZ.res:null,score:QZ.res?[QZ.res.score,QZ.res.total]:(s.qz&&s.qz.score)||null};
+  s.ui={hideSmall:S.hideSmall,q:S.q,scroll:$("text").scrollTop};
+  s.used=Date.now();
+}
+function saveNow(){clearTimeout(saveT);saveT=null;if(!CUR||!document.body.classList.contains("hasapp"))return;sessCollect();dbPut(CUR);}
+function saveSoon(){if(!CUR)return;clearTimeout(saveT);saveT=setTimeout(saveNow,700);}
+// When the page closes, the database write may not finish in time, so a copy goes to localStorage too (synchronous);
+// sessBoot picks it up next time if it is newer than the saved one.
+function saveFinal(){
+  if(!CUR||!document.body.classList.contains("hasapp"))return;
+  saveNow();
+  try{localStorage.setItem("gfl:pending",JSON.stringify(CUR));}catch(e){}
+}
+addEventListener("pagehide",saveFinal);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)saveFinal();});
+
+function sessReset(){                            // a different text: flashcards and quiz start from scratch
+  FC.again=new Map();FC.view="all";FC.src=null;FC.deck=[];FC.pend=null;FC.pendJ=0;FC.i=FC.j=0;
+  QZ.src=null;QZ.view="setup";QZ.qs=[];QZ.picked=[];QZ.ans={};QZ.res=null;
+  S.q="";$("q").value="";
+}
+function sessApply(s){                           // saved state -> flashcards, quiz, reading view
+  const f=s.fc||{},q=s.qz||{},u=s.ui||{};
+  FC.again=new Map((f.marks||[]).map(([k,v])=>[k,v?new Set(v):null]));
+  if(["classic","morph","group"].includes(f.mode))FC.mode=f.mode;
+  if(["fd","fa","va","vd"].includes(f.sort))FC.sort=f.sort;
+  if(f.adj!=null)$("fcAdj").checked=!!f.adj;
+  if(f.pron!=null)$("fcPron").checked=!!f.pron;
+  FC.view=f.view==="marked"?"marked":"all";FC.pend=f.i||0;FC.pendJ=f.j||0;FC.src=null;fcSyncUI();
+  if(["noun","verb","both"].includes(q.cls))QZ.cls=q.cls;
+  if([1,2,3].includes(q.type))QZ.type=q.type;
+  if([0,5,10,20].includes(q.count))QZ.count=q.count;
+  if(["freq","var","rand"].includes(q.pick))QZ.pick=q.pick;
+  if(q.view==="run"&&q.picked&&q.picked.length){
+    const gs=q.picked.map(k=>S.gmap.get(/^\d+$/.test(k)?+k:k)).filter(Boolean);
+    if(gs.length){QZ.picked=gs;QZ.src=S.groups;qzMake();QZ.ans=q.ans||{};QZ.res=q.res||null;QZ.warned=false;}
+  }
+  S.hideSmall=!!u.hideSmall;$("hideSmall").checked=S.hideSmall;S.q=u.q||"";$("q").value=S.q;renderList();
+  const y=u.scroll||0;requestAnimationFrame(()=>{$("text").scrollTop=y;});
+}
+// called at the end of start(): which session does this text belong to?
+function sessAfterStart(keepFull,meta){
+  meta=meta||{};
+  if(meta.session){CUR=meta.session;sessReset();sessApply(CUR);}
+  else if(!keepFull&&!meta.same){
+    const h=hashText(S.raw),old=SESS.find(x=>x.hash===h);
+    if(old){CUR=old;sessReset();sessApply(old);
+      toast("Teksten lå allerede i Mine tekster. Den er åbnet med dine gemte kort og din quiz.","This text was already in My texts. It has been opened with your saved cards and quiz.");}
+    else{CUR={id:newId(),name:meta.name||autoName(S.raw),kind:meta.kind||"paste",created:Date.now(),used:Date.now(),hash:h};SESS.push(CUR);sessReset();}
+  }
+  $("sessName").textContent=CUR?CUR.name:"";
+  saveNow();
+}
+async function openSession(id){
+  const s=SESS.find(x=>x.id===id);if(!s||BUSY.on)return;
+  if(!READY){status("Ordbogen indlæses stadig …","The dictionary is still loading …");return;}
+  S.full=s.raw?s.full:null;
+  await start(s.raw||s.full,!!s.raw,{session:s});
+}
+async function sessBoot(){
+  await dbOpen();
+  SESS=(await dbAll()).filter(s=>s&&s.id&&s.full);
+  try{                                           // a copy written while the page was closing
+    const p=JSON.parse(localStorage.getItem("gfl:pending")||"null");
+    if(p&&p.id&&p.full){const i=SESS.findIndex(x=>x.id===p.id);
+      if(i<0||(p.used||0)>(SESS[i].used||0)){if(i<0)SESS.push(p);else SESS[i]=p;await dbPut(p);}}
+    localStorage.removeItem("gfl:pending");
+  }catch(e){}
+  // a text from version 3.1 and earlier ("Fortsæt med sidste tekst") becomes the first saved text
+  const old=store.get("text",null);
+  if(old&&!SESS.length){
+    const full=store.get("full",null)||old,t=Date.now();
+    const s={id:newId(),name:autoName(full),kind:"legacy",created:t,used:t,hash:hashText(nfc(full)),full,raw:full===old?null:old,words:(old.match(WRX)||[]).length,heads:0};
+    SESS.push(s);if(await dbPut(s)){try{localStorage.removeItem("gfl:text");localStorage.removeItem("gfl:full");}catch(e){}}
+  }
+}
+
+/* ----- the library on the start screen ----- */
+const ICO={ren:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
+  del:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>'};
+const LOC=()=>EN()?"en-GB":"da-DK";
+function fmtWhen(ts){
+  const d=new Date(ts),now=new Date(),day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime();
+  const dd=Math.round((day(now)-day(d))/864e5),hm=d.toLocaleTimeString(LOC(),{hour:"2-digit",minute:"2-digit"});
+  if(dd<=0)return tr("i dag kl. ","today at ")+hm;
+  if(dd===1)return tr("i går kl. ","yesterday at ")+hm;
+  if(dd<7)return tr(`for ${dd} dage siden`,`${dd} days ago`);
+  return d.toLocaleDateString(LOC(),{day:"numeric",month:"short",year:"numeric"});
+}
+const fmtFull=ts=>new Date(ts).toLocaleString(LOC(),{dateStyle:"long",timeStyle:"short"});
+function sessCard(s){
+  const cur=CUR&&CUR.id===s.id,m=(s.fc&&s.fc.n)||0,qs=s.qz&&s.qz.score;
+  const meta=[`${fmt(s.words||0)} ${tr("ord","words")}`];
+  if(s.heads)meta.push(`${fmt(s.heads)} ${tr("opslagsord","headwords")}`);
+  if(m)meta.push(`<span class="mk">★ ${m} ${m===1?tr("markeret kort","marked card"):tr("markerede kort","marked cards")}</span>`);
+  if(qs)meta.push(`${tr("Quiz","Quiz")}: ${qs[0]} / ${qs[1]}`);
+  const tags=(s.raw?`<span class="tag" title="${tr("Du arbejder med et udsnit af teksten","You are working with an excerpt of the text")}">${tr("Udsnit","Excerpt")}</span>`:"")
+    +(s.kind==="demo"?`<span class="tag">${tr("eksempel","example")}</span>`:s.kind==="paste"?`<span class="tag">${tr("indsat","pasted")}</span>`:"");
+  return `<div class="sess${cur?" cur":""}" data-id="${esc(s.id)}" tabindex="0" role="button" aria-label="${esc(tr("Åbn ","Open ")+s.name)}">
+   <div class="sn"><span class="${greekLetters(s.name)?"g":""}">${esc(s.name)}</span></div>${tags?`<div class="tags">${tags}</div>`:""}
+   <div class="sm">${meta.map(x=>`<span>${x}</span>`).join("")}</div>
+   <div class="st"><span title="${esc(fmtFull(s.used))}">${tr("Sidst brugt","Last used")} ${fmtWhen(s.used)}</span><span title="${esc(fmtFull(s.created))}">${tr("Oprettet","Created")} ${fmtWhen(s.created)}</span>${cur?`<span class="cur-l">${tr("Sidst åbnet","Opened last")}</span>`:""}</div>
+   <div class="sa"><button data-act="ren" title="${tr("Omdøb","Rename")}" aria-label="${tr("Omdøb","Rename")}">${ICO.ren}</button><button data-act="del" title="${tr("Slet","Delete")}" aria-label="${tr("Slet","Delete")}">${ICO.del}</button></div></div>`;
+}
+function renderLib(){
+  const lib=$("lib");if(!lib||!READY)return;
+  const all=sessRecent(),qv=($("libQ").value||"").trim().toLowerCase(),qk=bare(canon(qv));
+  lib.hidden=!all.length;$("libQ").hidden=all.length<6&&!qv;
+  $("libN").textContent=all.length===1?tr("1 tekst","1 text"):tr(`${all.length} tekster`,`${all.length} texts`);
+  const list=qv?all.filter(s=>(s.name||"").toLowerCase().includes(qv)||(qk&&bare(canon(s.name||"")).includes(qk))):all;
+  $("libList").innerHTML=list.length?list.map(sessCard).join(""):`<div class="libempty">${tr("Ingen tekster matcher søgningen.","No texts match the search.")}</div>`;
+}
+function sessRename(card,s){
+  const sn=card.querySelector(".sn");sn.innerHTML=`<input type="text" value="${esc(s.name)}" aria-label="${tr("Nyt navn","New name")}">`;
+  const inp=sn.querySelector("input");inp.focus();inp.select();
+  let done=false;const fin=ok=>{if(done)return;done=true;const v=inp.value.trim();if(ok&&v&&v!==s.name){s.name=v;dbPut(s);if(CUR===s)$("sessName").textContent=v;}renderLib();};
+  inp.onkeydown=e=>{e.stopPropagation();if(e.key==="Enter")fin(true);else if(e.key==="Escape")fin(false);};
+  inp.onblur=()=>fin(true);inp.onclick=e=>e.stopPropagation();
+}
+async function sessDelete(id){
+  SESS=SESS.filter(x=>x.id!==id);if(CUR&&CUR.id===id)CUR=null;
+  await dbDel(id);renderLib();contBtn();toast("Teksten er slettet","The text has been deleted");
+}
+$("libList").onclick=e=>{
+  const card=e.target.closest(".sess");if(!card||e.target.closest("input"))return;
+  const s=SESS.find(x=>x.id===card.dataset.id);if(!s)return;
+  const act=e.target.closest("[data-act]");
+  if(act&&act.dataset.act==="del"){
+    if(act.classList.contains("sure"))sessDelete(s.id);
+    else{act.classList.add("sure");act.textContent=tr("Slet?","Delete?");act.title=tr("Klik igen for at slette","Click again to delete");setTimeout(()=>{if(act.isConnected&&act.classList.contains("sure"))renderLib();},4000);}
+    return;
+  }
+  if(act&&act.dataset.act==="ren"){sessRename(card,s);return;}
+  openSession(s.id);
+};
+$("libList").onkeydown=e=>{const c=e.target.closest(".sess");if(c&&e.target===c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openSession(c.dataset.id);}};
+$("libQ").oninput=renderLib;
+
+/* ---------- Website: offline cache, install ---------- */
+if(WEB){
+  document.querySelectorAll(".webonly").forEach(e=>e.hidden=false);
+  if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+  let deferred=null;
+  addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installBtn").hidden=false;});
+  addEventListener("appinstalled",()=>{$("installBtn").hidden=true;deferred=null;});
+  $("installBtn").onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$("installBtn").hidden=true;};
+}
+
+/* ---------- Boot ---------- */
+(async()=>{
+  setTheme(store.get("theme",null));
+  const lang=store.get("lang","both");S.lang=lang;document.querySelectorAll("[data-lang]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.lang===lang));
+  status("Indlæser ordbog …","Loading the dictionary …");applyLang();
+  try{await loadData();READY=true;try{await sessBoot();}catch(e){}}catch(e){status("Ordbogen kunne ikke indlæses i denne browser. Prøv en nyere Chrome, Edge, Firefox eller Safari.","The dictionary could not be loaded in this browser. Try a newer Chrome, Edge, Firefox or Safari.");return;}
+  const a=LEM.length,b=KEYS.length;
+  status(`Ordbog klar: ${a.toLocaleString("da-DK")} opslagsord, ${b.toLocaleString("da-DK")} bøjningsformer.`,
+    `Dictionary ready: ${a.toLocaleString("en-GB")} headwords, ${b.toLocaleString("en-GB")} inflected forms.`);
+  contBtn();renderLib();
+})();
+</script>
+</body>
+</html>
