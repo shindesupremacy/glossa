@@ -590,6 +590,7 @@ span.chip{color:var(--muted)}
   .qzcard,.qq,.qres{padding:16px}
   .grid{gap:8px}
 }
+.guidehint{margin:14px 0 0;font-size:14px}.guidehint a{color:var(--accent,inherit)}
 </style>
 <script>try{var t=JSON.parse(localStorage.getItem("gfl:theme"));if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
@@ -618,6 +619,7 @@ span.chip{color:var(--muted)}
       <button class="btn" id="installBtn" hidden data-en="Install as app" title="Installér Glossa, så den åbner som et program og virker uden internet" data-en-title="Install Glossa so it opens as an app and works without the internet">Installér som app</button>
       <button class="btn" id="demo" data-en="Try with Xenophon">Prøv med Xenofon</button>
     </div>
+    <p class="webonly guidehint" hidden><a href="guide-da.html" data-href-en="guide.html" data-en="New here? Read how to use Glossa">Ny her? Læs hvordan du bruger Glossa</a></p>
     <input type="file" id="file" multiple accept=".pdf,.docx,.txt,.md,.png,.jpg,.jpeg,.webp,text/plain,application/pdf,image/png,image/jpeg,image/webp,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
     <div id="paste">
       <textarea id="pasteTxt" placeholder="Indsæt græsk tekst her …" data-en-placeholder="Paste Greek text here …" spellcheck="false"></textarea>
@@ -631,7 +633,7 @@ span.chip{color:var(--muted)}
       <input type="search" id="libQ" placeholder="Søg i dine tekster" data-en-placeholder="Search your texts" aria-label="Søg i dine tekster" data-en-aria-label="Search your texts" hidden></div>
     <div class="libgrid" id="libList"></div>
   </section>
-  <footer class="credit"><span>Γλῶσσα v3.2</span><i>·</i><span>Made with <svg viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> for my <svg viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span><i>·</i><span>© 2026 Bharat Rajagopalan</span><span class="webonly" hidden><i>·</i> <a href="about.html" data-en="About">Om Glossa</a> <i>·</i> <a href="privacy.html" data-en="Privacy">Privatliv</a> <i>·</i> <a href="download/Glossa-v3.2.html" download data-en="Download for offline use">Hent til offline brug</a></span></footer>
+  <footer class="credit"><span>Γλῶσσα v3.2</span><i>·</i><span>Made with <svg viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> for my <svg viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span><i>·</i><span>© 2026 Bharat Rajagopalan</span><span class="webonly" hidden><i>·</i> <a href="guide-da.html" data-href-en="guide.html" data-en="Guide">Vejledning</a> <i>·</i> <a href="about.html" data-en="About">Om Glossa</a> <i>·</i> <a href="privacy.html" data-en="Privacy">Privatliv</a> <i>·</i> <a href="download/Glossa-v3.2.html" download data-en="Download for offline use">Hent til offline brug</a></span></footer>
 </section>
 <div id="pg" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="pgT">
   <div class="mbox">
@@ -673,7 +675,7 @@ span.chip{color:var(--muted)}
       <button class="btn" id="csvBtn" data-en="Save as CSV">Gem som CSV</button>
     </div>
     <div id="list"></div>
-    <footer class="credit"><span>Γλῶσσα v3.2</span><i>·</i><span>Made with <svg viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> for my <svg viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span><i>·</i><span>© 2026 Bharat Rajagopalan</span><span class="webonly" hidden><i>·</i> <a href="about.html" data-en="About">Om Glossa</a> <i>·</i> <a href="privacy.html" data-en="Privacy">Privatliv</a> <i>·</i> <a href="download/Glossa-v3.2.html" download data-en="Download for offline use">Hent til offline brug</a></span></footer>
+    <footer class="credit"><span>Γλῶσσα v3.2</span><i>·</i><span>Made with <svg viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> for my <svg viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span><i>·</i><span>© 2026 Bharat Rajagopalan</span><span class="webonly" hidden><i>·</i> <a href="guide-da.html" data-href-en="guide.html" data-en="Guide">Vejledning</a> <i>·</i> <a href="about.html" data-en="About">Om Glossa</a> <i>·</i> <a href="privacy.html" data-en="Privacy">Privatliv</a> <i>·</i> <a href="download/Glossa-v3.2.html" download data-en="Download for offline use">Hent til offline brug</a></span></footer>
   </aside>
 </main>
 <div id="fc" hidden role="dialog" aria-modal="true" aria-label="Flashcards">
@@ -1115,6 +1117,7 @@ function applyLang(){
   const en=EN();document.documentElement.lang=en?"en":"da";
   document.title=document.title.replace(/·.*/,"· "+(en?"Greek word list":"græsk ordliste"));
   document.querySelectorAll("[data-en]").forEach(el=>{if(el.dataset.da==null)el.dataset.da=el.textContent;el.textContent=en?el.dataset.en:el.dataset.da;});
+  document.querySelectorAll("[data-href-en]").forEach(el=>{if(el.dataset.hrefDa==null)el.dataset.hrefDa=el.getAttribute("href");el.setAttribute("href",en?el.dataset.hrefEn:el.dataset.hrefDa);});
   for(const a of ["title","aria-label","placeholder"])document.querySelectorAll(`[data-en-${a}]`).forEach(el=>{
     if(!el.hasAttribute("data-da-"+a))el.setAttribute("data-da-"+a,el.getAttribute(a)||"");
     el.setAttribute(a,el.getAttribute((en?"data-en-":"data-da-")+a));
