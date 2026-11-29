@@ -381,6 +381,17 @@ label.ck{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute
   #text .doc{font-size:19px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* ===== tips for new users (one at a time, each shown once; can be turned off) ===== */
+.tip{position:fixed;z-index:60;max-width:300px;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 14px 10px;font-size:14px;line-height:1.45;box-shadow:0 8px 28px rgba(0,0,0,.25)}
+.tip::before{content:"";position:absolute;left:var(--ax,24px);width:12px;height:12px;background:inherit;transform:rotate(45deg);margin-left:-6px}
+.tip.below::before{top:-6px}.tip.above::before{bottom:-6px}
+.tip .tr{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:8px}
+.tip button{font-size:13px;border-radius:7px;padding:4px 10px;border:1px solid transparent;background:var(--bg);color:var(--ink);font-weight:600}
+.tip button.off{background:none;color:inherit;opacity:.75;font-weight:400;text-decoration:underline;padding:4px 2px;margin-right:auto}
+.tip button:hover{opacity:1}
+#tipsT{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:9px 12px 4px;color:var(--muted);font-size:13px;cursor:pointer}
+#tipsT:hover{color:var(--accent)}
 /* ===== v6 additions: theme button, credits, card modes, quiz ===== */
 .ib svg{width:17px;height:17px;display:block}
 select.btn{padding:5px 8px;max-width:100%}
@@ -633,6 +644,7 @@ span.chip{color:var(--muted)}
       <a role="menuitem" class="hlink" target="_blank" rel="noopener" data-web="download/Glossa%20manual%20v3.2.pdf" data-off="https://glossagreek.com/download/Glossa%20manual%20v3.2.pdf"><b data-en="User manual (PDF)">Brugermanual (PDF)</b><small data-en="Danish and English, 77 pages, to read or print">Dansk og engelsk, 77 sider, til at læse eller printe</small></a>
       <a role="menuitem" class="hlink" target="_blank" rel="noopener" data-web="https://forms.gle/bn3EnFBMxshNeYF8A" data-off="https://forms.gle/bn3EnFBMxshNeYF8A"><b data-en="Send feedback">Send feedback</b><small data-en="A mistake, an idea, or just hello. You can stay anonymous.">En fejl, en idé eller bare et hej. Du kan være anonym.</small></a>
       <p class="offnote" data-en="These open on the internet.">Disse åbner på internettet.</p>
+      <button role="menuitem" id="tipsT" type="button"></button>
     </div>
   </div>
   <button class="ib thm" id="themeBtn" aria-label="Skift mellem lyst og mørkt udseende" title="Lyst / mørkt" data-en-aria-label="Switch between light and dark" data-en-title="Light / dark"></button>
@@ -1146,6 +1158,7 @@ function applyLang(){
     el.setAttribute(a,el.getAttribute((en?"data-en-":"data-da-")+a));
   });
   $("status").textContent=STAT[en?1:0];
+  if(typeof tipUI==="function"&&$("tipsT")){tipUI();if(tipBox)tipHide();}
 }
 function setLang(l){
   S.lang=l;store.set("lang",l);
@@ -2454,7 +2467,7 @@ if(WEB){
 })();
 
 /* ----- help menu ----- */
-function helpLinks(){const en=S.lang==="en";document.querySelectorAll("#helpMenu .hlink").forEach(a=>{const d=a.dataset,k=WEB?"web":"off";a.href=(en&&d[k+"En"])||d[k];});
+function helpLinks(){const en=S.lang==="en";document.querySelectorAll("#helpMenu a.hlink").forEach(a=>{const d=a.dataset,k=WEB?"web":"off";a.href=(en&&d[k+"En"])||d[k];});
   document.querySelector("#helpMenu .offnote").hidden=WEB;}
 function helpToggle(open){const m=$("helpMenu"),b=$("helpBtn");open=open??m.hidden;if(open)helpLinks();m.hidden=!open;b.setAttribute("aria-expanded",open);
   if(open){m.style.cssText="";const r=m.getBoundingClientRect();if(r.left<8||r.right>innerWidth-8){const br=b.getBoundingClientRect();m.style.cssText=`position:fixed;left:12px;right:12px;width:auto;top:${Math.round(br.bottom+8)}px`;}}}
@@ -2462,6 +2475,67 @@ $("helpBtn").onclick=e=>{e.stopPropagation();helpToggle();};
 document.addEventListener("click",e=>{if(!e.target.closest(".helpw"))helpToggle(false);});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("helpMenu").hidden)helpToggle(false);});
 $("helpMenu").addEventListener("click",e=>{if(e.target.closest("a"))setTimeout(()=>helpToggle(false),0);});
+
+
+/* ----- tips for new users: small hints that appear as you go, each once. "Turn off tips" stops all of them
+   (and hides the "New here?" link); the ? menu turns them back on. ----- */
+const TIPS=[
+ {id:"start",at:()=>vis($("start"))&&READY&&$("pg").hidden&&vis($("demo")),el:()=>$("demo"),
+  da:"Ny her? Prøv med eksempelteksten, eller vælg din egen fil eller indsæt en tekst.",
+  en:"New here? Try it with the example text, or choose your own file or paste a text."},
+ {id:"lib",at:()=>vis($("start"))&&READY&&vis($("lib"))&&tipSeen("start"),el:()=>$("lib").querySelector("h2"),
+  da:"Dine tekster gemmes her, kun i denne browser. Klik på en for at åbne den igen.",
+  en:"Your texts are saved here, in this browser only. Click one to open it again."},
+ {id:"list",at:()=>appOn()&&!S.sel,el:()=>vis($("list"))?$("list"):document.querySelector('#tabs [data-t="list"]'),
+  da:"Ordlisten: alle ord i teksten samlet under deres opslagsord, de hyppigste først. Klik på et ord.",
+  en:"The word list: every word in the text gathered under its headword, most frequent first. Click a word."},
+ {id:"nav",at:()=>appOn()&&S.sel!=null&&vis($("nav")),el:()=>$("nav"),
+  da:"Alle steder, hvor ordet står, er markeret i teksten. Spring mellem dem med pilene eller ← →. Du kan også klikke på et ord i teksten.",
+  en:"Every place the word occurs is marked in the text. Jump between them with the arrows or ← →. You can also click a word in the text."},
+ {id:"practise",at:()=>appOn()&&tipSeen("nav")&&vis($("fcBtn")),el:()=>$("fcBtn"),
+  da:"Øv ordene med flashcards eller en quiz, når du er klar. Hele vejledningen finder du under ? øverst.",
+  en:"Practise the words with flashcards or a quiz when you are ready. The full guide is under ? at the top."},
+ {id:"fc",at:()=>!$("fc").hidden&&vis($("fcFlip")),el:()=>$("fcFlip"),overlay:true,
+  da:"Vend kortet med mellemrumstasten. Tryk A for at markere de kort, du vil øve igen, og vis så kun de markerede.",
+  en:"Flip the card with the space bar. Press A to mark cards you want to practise again, then show only the marked ones."},
+ {id:"qz",at:()=>!$("qz").hidden&&vis($("qzBody")),el:()=>$("qzBody"),overlay:true,
+  da:"Vælg slags spørgsmål og hvor mange, og start quizzen.",
+  en:"Choose the kind of questions and how many, then start the quiz."}
+];
+function vis(el){return !!el&&el.getClientRects().length>0&&getComputedStyle(el).visibility!=="hidden";}
+function appOn(){return $("app").classList.contains("on")&&$("fc").hidden&&$("qz").hidden&&$("pg").hidden;}
+function tipState(){return store.get("tips",{off:false,seen:[]});}
+function tipSeen(id){return tipState().seen.includes(id);}
+var tipCur=null,tipBox=null;
+function tipDone(off){const s=tipState();if(tipCur&&!s.seen.includes(tipCur.id))s.seen.push(tipCur.id);if(off)s.off=true;store.set("tips",s);tipHide();tipUI();
+  if(off)toast("Tips er slået fra. Du kan slå dem til igen under ?.","Tips are off. You can turn them back on under ?.");}
+function tipHide(){if(tipBox)tipBox.remove();tipBox=null;tipCur=null;}
+function tipPlace(){if(!tipBox||!tipCur)return;const el=tipCur.el();if(!vis(el)){tipHide();return;}
+  const r=el.getBoundingClientRect(),w=tipBox.offsetWidth,h=tipBox.offsetHeight,cx=Math.max(r.left,Math.min(r.right,r.left+Math.min(r.width/2,60)));
+  let below=r.bottom+h+14<innerHeight||r.top-h-14<0,top=below?r.bottom+10:r.top-h-10;
+  if(tipCur.id==="list"&&r.height>200){below=true;top=Math.min(r.top+50,innerHeight-h-10);}
+  top=Math.max(8,Math.min(top,innerHeight-h-8));
+  const left=Math.max(8,Math.min(cx-28,innerWidth-w-8));
+  tipBox.className="tip "+(below?"below":"above");tipBox.style.top=Math.round(top)+"px";tipBox.style.left=Math.round(left)+"px";
+  tipBox.style.setProperty("--ax",Math.max(16,Math.min(w-16,cx-left))+"px");}
+function tipShow(T){tipCur=T;tipBox=document.createElement("div");tipBox.className="tip below";tipBox.setAttribute("role","status");
+  tipBox.innerHTML=`<div></div><div class="tr"><button class="off" type="button"></button><button class="ok" type="button"></button></div>`;
+  tipBox.firstChild.textContent=tr(T.da,T.en);
+  const off=tipBox.querySelector(".off"),ok=tipBox.querySelector(".ok");off.textContent=tr("Slå tips fra","Turn off tips");ok.textContent=tr("Forstået","Got it");
+  off.onclick=e=>{e.stopPropagation();tipDone(true);};ok.onclick=e=>{e.stopPropagation();tipDone(false);};
+  document.body.appendChild(tipBox);tipPlace();}
+function tipTick(){const s=tipState();
+  if(s.off){if(tipBox)tipHide();return;}
+  if(tipCur){if(!tipCur.at())tipHide();else{tipPlace();return;}}
+  if(!$("helpMenu").hidden)return;
+  const T=TIPS.find(T=>!s.seen.includes(T.id)&&T.at());if(T)tipShow(T);}
+function tipUI(){const off=tipState().off;$("tipsT").textContent=off?tr("Slå tips til igen","Turn tips back on"):tr("Slå tips fra","Turn off tips");
+  const g=document.querySelector(".guidehint");if(g)g.style.display=off?"none":"";}
+$("tipsT").onclick=e=>{e.stopPropagation();const s=tipState();if(s.off){s.off=false;s.seen=[];}else s.off=true;store.set("tips",s);tipHide();tipUI();helpToggle(false);
+  if(s.off)toast("Tips er slået fra.","Tips are off.");else toast("Tips er slået til igen.","Tips are back on.");};
+// a tip stays put if its target moves; any new step (a click, a key) is the user doing something, so look again then
+setInterval(tipTick,600);addEventListener("resize",tipPlace);document.addEventListener("scroll",tipPlace,true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&tipBox)tipDone(false);});
 
 /* ----- the title goes back to the start screen (same as "My texts"; the open text is saved) ----- */
 function goHome(){if(!$("newBtn").hidden)$("newBtn").click();else{$("start").scrollTop=0;window.scrollTo(0,0);}}
