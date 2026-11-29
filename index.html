@@ -654,7 +654,7 @@ span.chip{color:var(--muted)}
     </div>
   </div>
   <button class="ib thm" id="themeBtn" aria-label="Skift mellem lyst og mørkt udseende" title="Lyst / mørkt" data-en-aria-label="Switch between light and dark" data-en-title="Light / dark"></button>
-  <button class="btn" id="editBtn" hidden data-en="Edit text" title="Ret teksten (fx fejl fra skanningen) eller skriv videre" data-en-title="Fix the text (e.g. scanning mistakes) or add to it">Ret tekst</button>
+  <button class="btn" id="editBtn" hidden>Ret tekst</button>
   <button class="btn" id="cropBtn" hidden>Udsnit</button>
   <button class="btn" id="newBtn" hidden data-en="My texts" title="Tilbage til startskærmen: læg en ny tekst ind, eller åbn en af dine gemte tekster" data-en-title="Back to the start screen: load a new text, or open one of your saved texts">Mine tekster</button>
 </header>
@@ -687,8 +687,8 @@ span.chip{color:var(--muted)}
 </section>
 <div id="ed" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="edT">
   <div class="mbox edbox">
-    <h2 id="edT" data-en="Edit text">Ret tekst</h2>
-    <p data-en="Fix mistakes from scanning, remove what you do not need, or write more. The word list is made again from the new text; your flashcard marks are kept.">Ret fejl fra skanningen, fjern det du ikke skal bruge, eller skriv videre. Ordlisten laves igen ud fra den nye tekst; dine markeringer i flashcards bliver gemt.</p>
+    <h2 id="edT">Ret tekst</h2>
+    <p id="edInfo"></p>
     <textarea id="edTxt" class="g" spellcheck="false" aria-labelledby="edT"></textarea>
     <p id="edNote" role="status"></p>
     <div class="row"><button class="btn" id="edCancel" data-en="Cancel">Annuller</button><button class="btn primary" id="edGo" data-en="Update word list">Opdater ordlisten</button></div>
@@ -1543,7 +1543,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("pg").hidden&&PG
 
 /* ---------- Excerpt: use only the part between two words ---------- */
 const CROP={on:false,a:null,b:null};
-function cropBtn(){const b=$("cropBtn");b.hidden=false;b.textContent=CROP.on?tr("Annuller udsnit","Cancel excerpt"):S.full?tr("Hele teksten","Whole text"):tr("Udsnit","Excerpt");
+function cropBtn(){edBtn();const b=$("cropBtn");b.hidden=false;b.textContent=CROP.on?tr("Annuller udsnit","Cancel excerpt"):S.full?tr("Hele teksten","Whole text"):tr("Udsnit","Excerpt");
   b.title=S.full?tr("Vis hele teksten igen","Show the whole text again"):tr("Brug kun en del af teksten: vælg første og sidste ord","Use only part of the text: choose the first and the last word");}
 function cropMark(){
   document.querySelectorAll(".w.x").forEach(e=>e.classList.remove("x"));
@@ -2500,18 +2500,36 @@ $("helpMenu").addEventListener("click",e=>{if(e.target.closest("a"))setTimeout((
 
 
 
-/* ----- edit the text: fix scanning mistakes or write more; the same saved text is updated ----- */
-function edOpen(){if(CROP.on)cropEnd();const m=$("ed");$("edTxt").value=S.full||S.raw||"";$("edNote").textContent="";m.hidden=false;
+/* ----- edit the text: fix scanning mistakes or write more; the same saved text is updated.
+   With an excerpt open, only the excerpt is edited and put back in its place in the whole text. ----- */
+function edBtn(){const b=$("editBtn"),x=!!S.full;
+  b.textContent=x?tr("Ret udsnit","Edit excerpt"):tr("Ret tekst","Edit text");
+  b.title=x?tr("Ret teksten i udsnittet; resten af teksten forbliver som den er","Edit the text of the excerpt; the rest of the text stays as it is")
+           :tr("Ret teksten (fx fejl fra skanningen) eller skriv videre","Fix the text (e.g. scanning mistakes) or add to it");}
+function edOpen(){if(CROP.on)cropEnd();const x=!!S.full;
+  $("edT").textContent=x?tr("Ret udsnit","Edit excerpt"):tr("Ret tekst","Edit text");
+  $("edInfo").textContent=x?tr("Her retter du kun udsnittet. Det sættes tilbage på sin plads i hele teksten, og resten af teksten forbliver som den er.","You are editing only the excerpt. It goes back in its place in the whole text, and the rest of the text stays as it is.")
+    :tr("Ret fejl fra skanningen, fjern det du ikke skal bruge, eller skriv videre. Ordlisten laves igen ud fra den nye tekst; dine markeringer i flashcards bliver gemt.","Fix mistakes from scanning, remove what you do not need, or write more. The word list is made again from the new text; your flashcard marks are kept.");
+  $("edGo").textContent=tr("Opdater ordlisten","Update word list");$("edCancel").textContent=tr("Annuller","Cancel");
+  $("edTxt").value=S.raw||"";$("edNote").textContent="";$("ed").hidden=false;
   const ta=$("edTxt");ta.focus();ta.setSelectionRange(0,0);ta.scrollTop=0;}
 function edClose(){$("ed").hidden=true;}
 async function edGo(){
   const v=$("edTxt").value;
   if(!(v.match(WRX)||[]).length){$("edNote").textContent=tr("Der er ingen græske ord i teksten.","There are no Greek words in the text.");return;}
-  if(v===(S.full||S.raw)){edClose();return;}
+  if(v===S.raw){edClose();return;}
   edClose();saveNow();
-  await start(v,false,{same:true});
-  if(CUR){CUR.hash=hashText(S.raw);saveNow();}
-  toast("Teksten er opdateret.","The text has been updated.");
+  if(S.full){                                   // excerpt: put the edited part back into the whole text
+    const full=S.full,i=full.indexOf(S.raw);
+    S.full=i<0?full:full.slice(0,i)+v+full.slice(i+S.raw.length);
+    await start(v,true);
+    if(CUR){CUR.hash=hashText(S.full);saveNow();}
+    toast("Udsnittet er opdateret.","The excerpt has been updated.");
+  }else{
+    await start(v,false,{same:true});
+    if(CUR){CUR.hash=hashText(S.raw);saveNow();}
+    toast("Teksten er opdateret.","The text has been updated.");
+  }
 }
 $("editBtn").onclick=edOpen;$("edCancel").onclick=edClose;$("edGo").onclick=edGo;
 $("ed").addEventListener("click",e=>{if(e.target===$("ed"))edClose();});
