@@ -280,6 +280,12 @@ header h1 span{font:400 13px var(--ui);color:var(--muted);margin-left:8px}
 #nav .gdo{font-size:13px;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:5px 10px;white-space:nowrap}
 #nav .gdo:hover{border-color:var(--accent)}
 #nav .pos{font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
+.helpw{position:relative}
+.helpm{position:absolute;right:0;top:40px;z-index:60;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.14);padding:6px;width:min(300px,86vw)}
+.helpm a{display:block;padding:9px 11px;border-radius:8px;text-decoration:none;color:inherit}.helpm a:hover,.helpm a:focus{background:var(--bg)}
+.helpm b{display:block;font-weight:600}.helpm small{display:block;color:var(--muted);font-size:12.5px;line-height:1.35;margin-top:1px}
+.helpm .offnote{margin:4px 11px 6px;font-size:12px;color:var(--muted)}
+#helpBtn{font-weight:700}
 .ib{border:1px solid var(--line);background:var(--panel);border-radius:8px;width:32px;height:32px;display:grid;place-items:center;font-size:16px;line-height:1}
 .ib:hover{border-color:var(--accent)}
 #text{flex:1;overflow:auto;padding:28px clamp(18px,4vw,56px) 80px}
@@ -618,6 +624,14 @@ span.chip{color:var(--muted)}
     <button data-lang="da" aria-pressed="false" title="Dansk" data-en-title="Danish">DA</button>
     <button data-lang="en" aria-pressed="false" title="English: hele programmet på engelsk" data-en-title="English">EN</button>
     <button data-lang="both" aria-pressed="true" title="Dansk, med betydninger og grammatik også på engelsk" data-en-title="Danish, with meanings and grammar in English as well" data-en="Both">Begge</button>
+  </div>
+  <div class="helpw">
+    <button class="ib" id="helpBtn" aria-haspopup="true" aria-expanded="false" aria-label="Hjælp og vejledning" data-en-aria-label="Help and guide" title="Hjælp og vejledning" data-en-title="Help and guide">?</button>
+    <div class="helpm" id="helpMenu" hidden role="menu">
+      <a role="menuitem" class="hlink" target="_blank" rel="noopener" data-web="guide-da.html" data-web-en="guide.html" data-off="https://glossagreek.com/guide-da.html" data-off-en="https://glossagreek.com/guide.html"><b data-en="How to use Glossa">Sådan bruger du Glossa</b><small data-en="Quick start and the full guide, as a web page">Hurtig start og hele vejledningen som webside</small></a>
+      <a role="menuitem" class="hlink" target="_blank" rel="noopener" data-web="download/Glossa%20manual%20v3.2.pdf" data-off="https://glossagreek.com/download/Glossa%20manual%20v3.2.pdf"><b data-en="User manual (PDF)">Brugermanual (PDF)</b><small data-en="Danish and English, 77 pages, to read or print">Dansk og engelsk, 77 sider, til at læse eller printe</small></a>
+      <p class="offnote" data-en="Opens on glossagreek.com (needs the internet).">Åbner på glossagreek.com (kræver internet).</p>
+    </div>
   </div>
   <button class="ib thm" id="themeBtn" aria-label="Skift mellem lyst og mørkt udseende" title="Lyst / mørkt" data-en-aria-label="Switch between light and dark" data-en-title="Light / dark"></button>
   <button class="btn" id="cropBtn" hidden>Udsnit</button>
@@ -2436,6 +2450,16 @@ if(WEB){
     `Dictionary ready: ${a.toLocaleString("en-GB")} headwords, ${b.toLocaleString("en-GB")} inflected forms.`);
   contBtn();renderLib();
 })();
+
+/* ----- help menu ----- */
+function helpLinks(){const en=S.lang==="en";document.querySelectorAll("#helpMenu .hlink").forEach(a=>{const d=a.dataset,k=WEB?"web":"off";a.href=(en&&d[k+"En"])||d[k];});
+  document.querySelector("#helpMenu .offnote").hidden=WEB;}
+function helpToggle(open){const m=$("helpMenu"),b=$("helpBtn");open=open??m.hidden;if(open)helpLinks();m.hidden=!open;b.setAttribute("aria-expanded",open);
+  if(open){m.style.cssText="";const r=m.getBoundingClientRect();if(r.left<8||r.right>innerWidth-8){const br=b.getBoundingClientRect();m.style.cssText=`position:fixed;left:12px;right:12px;width:auto;top:${Math.round(br.bottom+8)}px`;}}}
+$("helpBtn").onclick=e=>{e.stopPropagation();helpToggle();};
+document.addEventListener("click",e=>{if(!e.target.closest(".helpw"))helpToggle(false);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("helpMenu").hidden)helpToggle(false);});
+$("helpMenu").addEventListener("click",e=>{if(e.target.closest("a"))setTimeout(()=>helpToggle(false),0);});
 </script>
 </body>
 </html>
