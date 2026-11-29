@@ -248,7 +248,8 @@ button{cursor:pointer}
 .g{font-family:var(--greek)}
 
 header{display:flex;align-items:center;gap:12px;padding:10px 18px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
-header h1{font:700 20px/1 var(--greek);margin:0;letter-spacing:.01em}
+header h1{font:700 20px/1 var(--greek);margin:0;letter-spacing:.01em;cursor:pointer;border-radius:6px}
+header h1:hover{color:var(--accent)}header h1:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 header h1 span{font:400 13px var(--ui);color:var(--muted);margin-left:8px}
 .sp{flex:1}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
@@ -617,7 +618,7 @@ span.chip{color:var(--muted)}
 </head>
 <body>
 <header>
-  <h1>Γλῶσσα <span data-en="Greek word list · v3.2">græsk ordliste · v3.2</span></h1>
+  <h1 id="homeTitle" role="link" tabindex="0" title="Til startskærmen" data-en-title="To the start screen">Γλῶσσα <span data-en="Greek word list · v3.2">græsk ordliste · v3.2</span></h1>
   <span class="sessname" id="sessName" title="Den åbne tekst. Omdøb den under Mine tekster." data-en-title="The open text. Rename it under My texts."></span>
   <div class="sp"></div>
   <div class="seg" role="group" aria-label="Sprog" data-en-aria-label="Language">
@@ -2460,6 +2461,11 @@ $("helpBtn").onclick=e=>{e.stopPropagation();helpToggle();};
 document.addEventListener("click",e=>{if(!e.target.closest(".helpw"))helpToggle(false);});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("helpMenu").hidden)helpToggle(false);});
 $("helpMenu").addEventListener("click",e=>{if(e.target.closest("a"))setTimeout(()=>helpToggle(false),0);});
+
+/* ----- the title goes back to the start screen (same as "My texts"; the open text is saved) ----- */
+function goHome(){if(!$("newBtn").hidden)$("newBtn").click();else{$("start").scrollTop=0;window.scrollTo(0,0);}}
+$("homeTitle").onclick=goHome;
+$("homeTitle").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();goHome();}};
 </script>
 </body>
 </html>
