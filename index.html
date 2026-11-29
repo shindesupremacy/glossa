@@ -382,6 +382,12 @@ label.ck{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
+
+/* ===== edit the text ===== */
+.edbox{width:min(820px,100%)}
+#edTxt{width:100%;min-height:min(55vh,460px);resize:vertical;font-size:18px;line-height:1.6;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+#edNote{margin:8px 0 10px;min-height:1em;color:var(--unk)}
+#ed .row{display:flex;gap:8px;justify-content:flex-end}
 /* ===== tips for new users (one at a time, each shown once; can be turned off) ===== */
 .tip{position:fixed;z-index:60;max-width:300px;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 14px 10px;font-size:14px;line-height:1.45;box-shadow:0 8px 28px rgba(0,0,0,.25)}
 .tip::before{content:"";position:absolute;left:var(--ax,24px);width:12px;height:12px;background:inherit;transform:rotate(45deg);margin-left:-6px}
@@ -648,6 +654,7 @@ span.chip{color:var(--muted)}
     </div>
   </div>
   <button class="ib thm" id="themeBtn" aria-label="Skift mellem lyst og mørkt udseende" title="Lyst / mørkt" data-en-aria-label="Switch between light and dark" data-en-title="Light / dark"></button>
+  <button class="btn" id="editBtn" hidden data-en="Edit text" title="Ret teksten (fx fejl fra skanningen) eller skriv videre" data-en-title="Fix the text (e.g. scanning mistakes) or add to it">Ret tekst</button>
   <button class="btn" id="cropBtn" hidden>Udsnit</button>
   <button class="btn" id="newBtn" hidden data-en="My texts" title="Tilbage til startskærmen: læg en ny tekst ind, eller åbn en af dine gemte tekster" data-en-title="Back to the start screen: load a new text, or open one of your saved texts">Mine tekster</button>
 </header>
@@ -658,14 +665,14 @@ span.chip{color:var(--muted)}
     <p data-en="Drop a text here: PDF (scanned ones too), Word (.docx), a text file or a photo of a page.">Slip en tekst her: PDF (også skannet), Word (.docx), tekstfil eller et foto af en side.</p>
     <div class="row">
       <button class="btn primary" id="pick" data-en="Choose file">Vælg fil</button>
-      <button class="btn" id="pasteBtn" data-en="Paste text">Indsæt tekst</button>
+      <button class="btn" id="pasteBtn" data-en="Paste or type text">Indsæt eller skriv tekst</button>
       <button class="btn" id="installBtn" hidden data-en="Install as app" title="Installér Glossa, så den åbner som et program og virker uden internet" data-en-title="Install Glossa so it opens as an app and works without the internet">Installér som app</button>
       <button class="btn" id="demo" data-en="Try with Xenophon">Prøv med Xenofon</button>
     </div>
     <p class="webonly guidehint" hidden><a href="guide-da.html" data-href-en="guide.html" data-en="New here? Read how to use Glossa">Ny her? Læs hvordan du bruger Glossa</a></p>
     <input type="file" id="file" multiple accept=".pdf,.docx,.txt,.md,.png,.jpg,.jpeg,.webp,text/plain,application/pdf,image/png,image/jpeg,image/webp,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
     <div id="paste">
-      <textarea id="pasteTxt" placeholder="Indsæt græsk tekst her …" data-en-placeholder="Paste Greek text here …" spellcheck="false"></textarea>
+      <textarea id="pasteTxt" placeholder="Indsæt eller skriv græsk tekst her … (accenter er valgfrie)" data-en-placeholder="Paste or type Greek text here … (accents are optional)" spellcheck="false"></textarea>
       <div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn primary" id="pasteGo" data-en="Make word list">Lav ordliste</button></div>
     </div>
     <div id="status" role="status">Indlæser ordbog …</div>
@@ -678,6 +685,15 @@ span.chip{color:var(--muted)}
   </section>
   <footer class="credit"><span>Γλῶσσα v3.2</span><i>·</i><span>Made with <svg viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> for my <svg viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span><i>·</i><span>© 2026 Bharat Rajagopalan</span><span class="webonly" hidden><i>·</i> <a href="guide-da.html" data-href-en="guide.html" data-en="Guide">Vejledning</a> <i>·</i> <a href="about.html" data-en="About">Om Glossa</a> <i>·</i> <a href="updates.html" data-en="Updates">Opdateringer</a> <i>·</i> <a href="privacy.html" data-en="Privacy">Privatliv</a> <i>·</i> <a href="download/Glossa-v3.2.html" download data-en="Download for offline use">Hent til offline brug</a></span></footer>
 </section>
+<div id="ed" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="edT">
+  <div class="mbox edbox">
+    <h2 id="edT" data-en="Edit text">Ret tekst</h2>
+    <p data-en="Fix mistakes from scanning, remove what you do not need, or write more. The word list is made again from the new text; your flashcard marks are kept.">Ret fejl fra skanningen, fjern det du ikke skal bruge, eller skriv videre. Ordlisten laves igen ud fra den nye tekst; dine markeringer i flashcards bliver gemt.</p>
+    <textarea id="edTxt" class="g" spellcheck="false" aria-labelledby="edT"></textarea>
+    <p id="edNote" role="status"></p>
+    <div class="row"><button class="btn" id="edCancel" data-en="Cancel">Annuller</button><button class="btn primary" id="edGo" data-en="Update word list">Opdater ordlisten</button></div>
+  </div>
+</div>
 <div id="pg" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="pgT">
   <div class="mbox">
     <h2 id="pgT" data-en="Choose pages">Vælg sider</h2>
@@ -837,15 +853,21 @@ function bareIndex(){
 }
 let TIS=null;
 function lookup(k){
-  let i=bsearch(k),c=null,how="exact";
+  // a word typed without any accents or breathings is looked up among all accented forms (the bare keys in the data are often stray abbreviations)
+  let i=bare(k.replace(/'$/,""))===k.replace(/'$/,"")&&bareIndex().has(bare(k))?-1:bsearch(k),c=null,how="exact";
   if(i<0&&k.endsWith("'")){i=bsearch(k.slice(0,-1));}
   if(i>=0)c=decode(ENTS[i]);
   else{
     const hits=bareIndex().get(bare(k));
     if(hits){
       how="bare";const sc=new Map(),ps=new Map();
-      for(const j of hits)decode(ENTS[j]).forEach((e,r)=>{sc.set(e.l,(sc.get(e.l)||0)+1/(r+1));if(!ps.has(e.l))ps.set(e.l,e.p);});
-      c=[...sc.entries()].sort((a,b)=>b[1]-a[1]||LEM[b[0]].fq-LEM[a[0]].fq).map(([l])=>({l,p:ps.get(l)}));   // ties: the more common headword
+      const best=new Map();
+      for(const j of hits)decode(ENTS[j]).forEach((e,r)=>{
+        // a plain Attic reading counts fully; dialect-only, unparsed or crasis readings count less
+        let q=e.p.some(i=>PAR[i])?(e.p.some(i=>PAR[i]&&isAttic(PAR[i]))?1:0.5):0.2;if(KEYS[j].endsWith(")"))q*=0.5;if(bare(canon(LEM[e.l].d))===bare(k))q*=1.5;   // the word is the headword itself (ουν -> οὖν)
+        sc.set(e.l,(sc.get(e.l)||0)+q/(r+1));best.set(e.l,Math.max(best.get(e.l)||0,q/(r+1)));if(!ps.has(e.l))ps.set(e.l,e.p);});
+      const w=l=>best.get(l)*Math.log(LEM[l].fq+2)+0.01*sc.get(l);   // its best reading, weighted by how common the headword is (typed without accents: και -> καί, not κεἰ = καὶ εἰ)
+      c=[...sc.keys()].sort((a,b)=>w(b)-w(a)).map(l=>({l,p:ps.get(l)}));
     }else return{how:"none",c:[]};
   }
   if(TIS===null)TIS=lemmaIndex("ti/s");
@@ -1088,7 +1110,7 @@ async function start(raw,keepFull,meta){
   CROP.on=false;CROP.a=CROP.b=null;document.body.classList.remove("cropping");
   process(raw);
   $("start").style.display="none";$("app").classList.add("on");$("newBtn").hidden=false;
-  document.body.classList.add("hasapp");setTab("text");cropBtn();status("");
+  document.body.classList.add("hasapp");setTab("text");cropBtn();$("editBtn").hidden=false;status("");
   $("text").scrollTop=0;$("list").scrollTop=0;
   sessAfterStart(keepFull,meta);
 }
@@ -1106,7 +1128,7 @@ $("file").onchange=e=>{const fs=[...e.target.files];e.target.value="";openFiles(
 $("pasteBtn").onclick=()=>{$("paste").style.display="block";$("pasteTxt").focus();};
 $("pasteGo").onclick=()=>start($("pasteTxt").value,false,{kind:"paste"});
 $("demo").onclick=()=>start(DEMO,false,{kind:"demo",name:"Xenofon, Anabasis 1.1.1–4"});
-$("newBtn").onclick=()=>{saveNow();$("app").classList.remove("on");$("start").style.display="grid";document.body.classList.remove("hasapp");$("newBtn").hidden=true;$("cropBtn").hidden=true;$("sessName").textContent="";$("paste").style.display="none";$("pasteTxt").value="";CROP.on=false;status("");clearSel();contBtn();renderLib();$("start").scrollTop=0;};
+$("newBtn").onclick=()=>{saveNow();$("app").classList.remove("on");$("start").style.display="grid";document.body.classList.remove("hasapp");$("newBtn").hidden=true;$("cropBtn").hidden=true;$("editBtn").hidden=true;$("sessName").textContent="";$("paste").style.display="none";$("pasteTxt").value="";CROP.on=false;status("");clearSel();contBtn();renderLib();$("start").scrollTop=0;};
 // "continue with last text" button on the start screen: opens the most recently used saved text
 function contBtn(){
   const last=sessRecent()[0];let b=$("contBtn");
@@ -2477,6 +2499,25 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("helpMenu").hidd
 $("helpMenu").addEventListener("click",e=>{if(e.target.closest("a"))setTimeout(()=>helpToggle(false),0);});
 
 
+
+/* ----- edit the text: fix scanning mistakes or write more; the same saved text is updated ----- */
+function edOpen(){if(CROP.on)cropEnd();const m=$("ed");$("edTxt").value=S.full||S.raw||"";$("edNote").textContent="";m.hidden=false;
+  const ta=$("edTxt");ta.focus();ta.setSelectionRange(0,0);ta.scrollTop=0;}
+function edClose(){$("ed").hidden=true;}
+async function edGo(){
+  const v=$("edTxt").value;
+  if(!(v.match(WRX)||[]).length){$("edNote").textContent=tr("Der er ingen græske ord i teksten.","There are no Greek words in the text.");return;}
+  if(v===(S.full||S.raw)){edClose();return;}
+  edClose();saveNow();
+  await start(v,false,{same:true});
+  if(CUR){CUR.hash=hashText(S.raw);saveNow();}
+  toast("Teksten er opdateret.","The text has been updated.");
+}
+$("editBtn").onclick=edOpen;$("edCancel").onclick=edClose;$("edGo").onclick=edGo;
+$("ed").addEventListener("click",e=>{if(e.target===$("ed"))edClose();});
+$("edTxt").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();edGo();}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("ed").hidden){e.stopImmediatePropagation();edClose();}},true);
+
 /* ----- tips for new users: small hints that appear as you go, each once. "Turn off tips" stops all of them
    (and hides the "New here?" link); the ? menu turns them back on. ----- */
 const TIPS=[
@@ -2503,7 +2544,7 @@ const TIPS=[
   en:"Choose the kind of questions and how many, then start the quiz."}
 ];
 function vis(el){return !!el&&el.getClientRects().length>0&&getComputedStyle(el).visibility!=="hidden";}
-function appOn(){return $("app").classList.contains("on")&&$("fc").hidden&&$("qz").hidden&&$("pg").hidden;}
+function appOn(){return $("app").classList.contains("on")&&$("fc").hidden&&$("qz").hidden&&$("pg").hidden&&$("ed").hidden;}
 function tipState(){return store.get("tips",{off:false,seen:[]});}
 function tipSeen(id){return tipState().seen.includes(id);}
 var tipCur=null,tipBox=null;
