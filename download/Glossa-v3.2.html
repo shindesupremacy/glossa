@@ -1251,6 +1251,9 @@ function applyLang(){
   document.title=document.title.replace(/·.*/,"· "+(en?"Greek word list":"græsk ordliste"));
   document.querySelectorAll("[data-en]").forEach(el=>{if(el.dataset.da==null)el.dataset.da=el.textContent;el.textContent=en?el.dataset.en:el.dataset.da;});
   document.querySelectorAll("[data-href-en]").forEach(el=>{if(el.dataset.hrefDa==null)el.dataset.hrefDa=el.getAttribute("href");el.setAttribute("href",en?el.dataset.hrefEn:el.dataset.hrefDa);});
+  // the file on your own computer: links to the website's pages go to glossagreek.com, in a new tab
+  if(!WEB)document.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute("href");
+    if(/^(?:[\w-]+\.html|download\/)/.test(h)){a.setAttribute("href","https://glossagreek.com/"+h);a.target="_blank";a.rel="noopener";}});
   for(const a of ["title","aria-label","placeholder"])document.querySelectorAll(`[data-en-${a}]`).forEach(el=>{
     if(!el.hasAttribute("data-da-"+a))el.setAttribute("data-da-"+a,el.getAttribute(a)||"");
     el.setAttribute(a,el.getAttribute((en?"data-en-":"data-da-")+a));
