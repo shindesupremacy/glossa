@@ -392,7 +392,8 @@ label.ck{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute
 .links .rep{color:var(--muted);margin-left:auto;padding-right:8px}.links .rep:hover{color:var(--accent)}
 .fcrep{display:block;margin-top:10px;font-size:12.5px;color:var(--muted);text-decoration:none}.fcrep:hover{color:var(--accent)}
 .card.m .fcrep{font-size:max(11px,1.1cqw);margin-top:max(6px,.8cqw)}
-.cardbox.mini .fcrep{display:none}
+.cardbox.mini .fcrep{display:none}.slot.open .cardbox.mini .fcrep{display:block}   /* the turned, enlarged mini card has it too */
+.ghead a.rep{margin-left:0;color:var(--muted)}.ghead a.rep:hover{color:var(--accent)}
 .qrep{font-size:12px;color:var(--muted);text-decoration:none;margin-right:10px}.qrep:hover{color:var(--accent)}
 /* ===== tips: a short tour per screen, one tip at a time; each shown once; can be skipped or turned off ===== */
 .tip{position:fixed;z-index:1000;width:min(320px,calc(100vw - 16px));background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 14px 10px;font-size:14px;line-height:1.45;
@@ -2026,7 +2027,7 @@ function fcRender(anim){
   if(FC.mode==="group"){
     const t=cardText(G),k=it.Fs.length;
     st.innerHTML=`<div class="grp ${anim}"><div class="ghead"><b>${t.head}</b><span>${t.kind} · ${k} ${k===1?"form":tr("former","forms")} · ${inText(G.n)}</span>
-      <a href="${gdoURL(t.L.d)}" target="_blank" rel="noopener" title="${tr("Slå op i Græsk-Dansk Ordbog (ordnet.dk)","Look up in the Greek-Danish dictionary (ordnet.dk)")}">${tr("Ordbog","Dictionary")}</a></div>
+      <a href="${gdoURL(t.L.d)}" target="_blank" rel="noopener" title="${tr("Slå op i Græsk-Dansk Ordbog (ordnet.dk)","Look up in the Greek-Danish dictionary (ordnet.dk)")}">${tr("Ordbog","Dictionary")}</a>${repLink("rep",G,(it.Fs[FC.j]||it.Fs[0]).k,null,"flashcards")}</div>
       <div class="grid" id="fcGrid">${it.Fs.map((F,j)=>`<div class="slot${j===FC.j?" cur":""}" data-j="${j}" style="--d:${j}"><div class="cardbox mini">${cardMorph(G,F,FC.flips.has(F.k))}</div></div>`).join("")}</div></div>`;
     fcLayout();return;
   }
@@ -2064,6 +2065,7 @@ function fcCur(pulse){                           // move the highlight to mini c
   [...grid.children].forEach((b,j)=>{b.classList.toggle("cur",j===FC.j);b.classList.remove("pulse");});
   const b=grid.children[FC.j];
   if(pulse){void b.offsetWidth;b.classList.add("pulse");}
+  const rp=document.querySelector("#fcStage .ghead .rep"),it=FC.deck[FC.i];if(rp&&it&&it.Fs[FC.j])rp.href=repURL(it.G,it.Fs[FC.j].k,null,"flashcards");
   if(!isVisible(b,grid))b.scrollIntoView({block:"nearest"});
   fcZoom();fcProgress();
 }
