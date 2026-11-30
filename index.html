@@ -400,6 +400,15 @@ label.ck{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute
 /* ===== Berg 1885 meanings ===== */
 .bergtag{display:inline-block;font:500 10px var(--ui);color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-left:5px;vertical-align:1px;cursor:help}
 .msrc{font:500 11px var(--ui);color:var(--muted);margin-top:6px;letter-spacing:.02em}
+/* "Doesn't look right?" links */
+.rep svg,.fcrep svg,.qrep svg{vertical-align:-2px;margin-right:4px}
+#nav .gdo.rep{color:var(--muted)}#nav .gdo.rep:hover{color:var(--accent)}
+@media (max-width:1500px){#nav .gdo.rep span{display:none}#nav .gdo.rep svg{margin:0}}   /* the bar keeps room for the meaning; the flag has a tooltip */
+.links .rep{color:var(--muted);margin-left:auto;padding-right:8px}.links .rep:hover{color:var(--accent)}
+.fcrep{display:block;margin-top:10px;font-size:12.5px;color:var(--muted);text-decoration:none}.fcrep:hover{color:var(--accent)}
+.card.m .fcrep{font-size:max(11px,1.1cqw);margin-top:max(6px,.8cqw)}
+.cardbox.mini .fcrep{display:none}
+.qrep{font-size:12px;color:var(--muted);text-decoration:none;margin-right:10px}.qrep:hover{color:var(--accent)}
 /* ===== tips: a short tour per screen, one tip at a time; each shown once; can be skipped or turned off ===== */
 .tip{position:fixed;z-index:1000;width:min(320px,calc(100vw - 16px));background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 14px 10px;font-size:14px;line-height:1.45;
   box-shadow:0 14px 40px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.04);animation:tipIn .22s cubic-bezier(.2,.8,.3,1) both;pointer-events:none}
@@ -688,7 +697,7 @@ span.chip{color:var(--muted)}
     <button class="ib" id="helpBtn" aria-haspopup="true" aria-expanded="false" aria-label="Hjælp og vejledning" data-en-aria-label="Help and guide" title="Hjælp og vejledning" data-en-title="Help and guide">?</button>
     <div class="helpm" id="helpMenu" hidden role="menu">
       <a role="menuitem" class="hlink" target="_blank" rel="noopener" data-web="guide-da.html" data-web-en="guide.html" data-off="https://glossagreek.com/guide-da.html" data-off-en="https://glossagreek.com/guide.html"><b data-en="How to use Glossa">Sådan bruger du Glossa</b><small data-en="Quick start and the full guide, as a web page">Hurtig start og hele vejledningen som webside</small></a>
-      <a role="menuitem" class="hlink" target="_blank" rel="noopener" data-web="download/Glossa%20manual%20v3.2.pdf" data-off="https://glossagreek.com/download/Glossa%20manual%20v3.2.pdf"><b data-en="User manual (PDF)">Brugermanual (PDF)</b><small data-en="Danish and English, 78 pages, to read or print">Dansk og engelsk, 78 sider, til at læse eller printe</small></a>
+      <a role="menuitem" class="hlink" target="_blank" rel="noopener" data-web="download/Glossa%20manual%20v3.2.pdf" data-off="https://glossagreek.com/download/Glossa%20manual%20v3.2.pdf"><b data-en="User manual (PDF)">Brugermanual (PDF)</b><small data-en="Danish and English, 87 pages, to read or print">Dansk og engelsk, 87 sider, til at læse eller printe</small></a>
       <a role="menuitem" class="hlink" target="_blank" rel="noopener" data-web="https://forms.gle/bn3EnFBMxshNeYF8A" data-off="https://forms.gle/bn3EnFBMxshNeYF8A"><b data-en="Send feedback">Send feedback</b><small data-en="A mistake, an idea, or just hello. You can stay anonymous.">En fejl, en idé eller bare et hej. Du kan være anonym.</small></a>
       <p class="offnote" data-en="These open on the internet.">Disse åbner på internettet.</p>
       <button role="menuitem" class="mi first" id="tipsHere" type="button"></button>
@@ -1117,7 +1126,8 @@ function formsHTML(G){
     const altH=(alts.length||OVR[F.k]!==undefined)?`<div class="alt">${alts.length?tr("Kan også være: ","Could also be: ")+alts.map(x=>`<button data-reassign="${esc(F.k)}" data-to="${x.l}">${esc(LEM[x.l].d)}</button>`).join(" "):""}${OVR[F.k]!==undefined?` <button data-reset="${esc(F.k)}" style="font:12px var(--ui)">${tr("nulstil","reset")}</button>`:""}</div>`:"";
     h+=`<div class="f${S.selForm===F.k?" sel":""}" data-form="${esc(F.k)}"><div class="fg">${esc(F.surf)}</div><div class="fc">${F.n}</div>${pl?`<div class="fp">${pl}</div>`:""}${altH}</div>`;
   }
-  if(typeof G.id==="number")h+=`<div class="links"><a href="${gdoURL(I.d)}" target="_blank" rel="noopener">${tr("Græsk-Dansk Ordbog","Greek-Danish dictionary")}</a><a href="https://logeion.uchicago.edu/${encodeURIComponent(I.d)}" target="_blank" rel="noopener">${tr("Logeion (LSJ m.fl.)","Logeion (LSJ and others)")}</a><a href="https://www.perseus.tufts.edu/hopper/morph?l=${encodeURIComponent(I.d)}&la=greek" target="_blank" rel="noopener">Perseus</a></div>`;
+  if(typeof G.id==="number")h+=`<div class="links"><a href="${gdoURL(I.d)}" target="_blank" rel="noopener">${tr("Græsk-Dansk Ordbog","Greek-Danish dictionary")}</a><a href="https://logeion.uchicago.edu/${encodeURIComponent(I.d)}" target="_blank" rel="noopener">${tr("Logeion (LSJ m.fl.)","Logeion (LSJ and others)")}</a><a href="https://www.perseus.tufts.edu/hopper/morph?l=${encodeURIComponent(I.d)}&la=greek" target="_blank" rel="noopener">Perseus</a>${repLink("rep",G,S.selForm,null,tr("ordlisten","the word list"))}</div>`;
+  else h+=`<div class="links">${repLink("rep",G,S.selForm,null,tr("ordlisten","the word list"))}</div>`;
   return h;
 }
 function renderNav(){
@@ -1131,7 +1141,7 @@ function renderNav(){
     fi=`<b class="g" style="font-size:17px">${esc(t.el.textContent)}</b> ${as.length?`<span title="${esc(as.map(a=>formLabel(a,li,pos,false)).join(" / "))}">${esc(as.map(a=>formLabel(a,li,pos,true)).join(" / "))}</span>`:""} — `;}
   const g=S.lang==="en"||!I.da?(I.en||"").split(" | ")[0]:I.da;
   nav.innerHTML=`<span class="lem">${esc(I.d)}</span><div class="info">${fi}${esc(g||"")}${S.selForm?` <b>(${tr("kun formen","only the form")} ${esc(S.forms.get(S.selForm).surf)})</b>`:""}</div>
-  ${typeof G.id==="number"?`<a class="gdo" href="${gdoURL(LEM[G.id].d)}" target="_blank" rel="noopener" title="${tr("Slå op i Græsk-Dansk Ordbog (ordnet.dk)","Look up in the Greek-Danish dictionary (ordnet.dk)")}">${tr("Ordbog","Dictionary")}</a>`:""}<span class="pos">${S.cur+1} / ${S.hits.length}</span>
+  ${typeof G.id==="number"?`<a class="gdo" href="${gdoURL(LEM[G.id].d)}" target="_blank" rel="noopener" title="${tr("Slå op i Græsk-Dansk Ordbog (ordnet.dk)","Look up in the Greek-Danish dictionary (ordnet.dk)")}">${tr("Ordbog","Dictionary")}</a>`:""}${repLink("gdo rep",G,S.selForm,S.cur>=0?S.hits[S.cur]:null,tr("teksten","the text"))}<span class="pos">${S.cur+1} / ${S.hits.length}</span>
   <button class="ib" id="prev" aria-label="${tr("Forrige forekomst","Previous occurrence")}">‹</button><button class="ib" id="next" aria-label="${tr("Næste forekomst","Next occurrence")}">›</button><button class="ib" id="clr" aria-label="${tr("Ryd valg","Clear selection")}">×</button>`;
   $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);$("clr").onclick=clearSel;
 }
@@ -1925,6 +1935,32 @@ function fcIsMarked(G,F){const s=FC.again.get(String(G.key));return s!==undefine
 const fcItemMarked=c=>c.Fs?c.Fs.some(F=>fcIsMarked(c.G,F)):fcIsMarked(c.G,FC.mode==="classic"?null:c.F);
 const flagHTML=on=>on?`<div class="flag">${STAR}${tr("Markeret","Marked")}</div>`:"";
 /* ----- card markup ----- */
+/* ----- "Doesn't look right?": opens the feedback form with the word already filled in (headword, the meaning shown,
+   where it comes from, the form and the words around it). Nothing is sent until the person presses Submit in the form. ----- */
+const FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSci2XMRA-2pOR5OA8_F2nmZsPeNKeHWY0s6paGS_HpcRJAtWw/viewform";
+const FLAG='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>';
+function repURL(G,formK,ti,where){
+  const da=S.lang!=="en",T=(a,b)=>da?a:b,id=G&&typeof G.id==="number"?G.id:null,I=id!=null?lemInfo(id):null;
+  const F=formK?S.forms.get(formK):(ti!=null&&S.tokens[ti]?S.forms.get(S.tokens[ti].k):null);
+  if(ti==null&&F&&G)ti=G.toks.find(i=>S.tokens[i].k===F.k);
+  if(ti==null&&G&&G.toks)ti=G.toks[0];
+  const L=[];
+  if(I){L.push(`${T("Ord","Word")}: ${I.d}${(POSL[I.pos]||["",""])[da?1:0]?` (${(POSL[I.pos]||["",""])[da?1:0]})`:""}`);
+    L.push(`${T("Dansk betydning i Glossa","Danish meaning in Glossa")}: ${I.da||"—"}${I.da?` (${I.berg?"Berg 1885":T("skrevet til Glossa","written for Glossa")})`:""}`);
+    L.push(`${T("Engelsk betydning","English meaning")}: ${(I.en||"—").split(" | ").slice(0,3).join("; ")}`);}
+  else L.push(T("Ord, Glossa ikke genkendte","A word Glossa did not recognise"));
+  if(F){const as=typeof F.id==="number"?analyses(F).slice(0,3):[],pos=typeof F.id==="number"?LEM[F.id].pos:"";
+    L.push(`${T("Form i teksten","Form in the text")}: ${F.surf}${as.length?" — "+as.map(a=>formLabel(a,da?1:0,pos,true)).join(" / "):""}`);}
+  if(ti!=null&&S.tokens[ti]){const a=Math.max(0,ti-8),b=Math.min(S.tokens.length,ti+9);
+    L.push(`${T("Sammenhæng","Context")}: ${a>0?"… ":""}${S.tokens.slice(a,b).map((x,k)=>a+k===ti?`[${x.el.textContent}]`:x.el.textContent).join(" ")}${b<S.tokens.length?" …":""}`);}
+  if(CUR&&CUR.name)L.push(`${T("Tekst","Text")}: ${CUR.name}`);
+  L.push(`${T("Fundet i","Found in")}: ${where} · Glossa v3.2 ${WEB?"web":"offline"} · ${new Date().toISOString().slice(0,10)}`);
+  L.push("",T("Hvad ser forkert ud? ","What doesn't look right? "));
+  return FORM_URL+"?usp=pp_url&entry.1970123018="+encodeURIComponent("A mistake in a word or form")+"&entry.1024970786="+encodeURIComponent(L.join("\n"));
+}
+const repLabel=()=>tr("Ser det forkert ud?","Doesn't look right?");
+const repTitle=()=>tr("Fortæl os om en fejl i dette ord. Formularen åbner med ordet udfyldt; intet sendes, før du trykker Indsend.","Tell us about a mistake in this word. The form opens with the word filled in; nothing is sent until you press Submit.");
+function repLink(cls,G,formK,ti,where){return `<a class="${cls}" href="${esc(repURL(G,formK,ti,where))}" target="_blank" rel="noopener" title="${esc(repTitle())}">${FLAG}<span>${repLabel()}</span></a>`;}
 function cardText(G){
   const I=lemInfo(G.id),L=LEM[G.id];
   let head=esc(I.d);
@@ -1942,7 +1978,7 @@ function cardClassic(G,flip){
    <div class="face front">${flagHTML(fcIsMarked(G,null))}<div class="kind">${t.kind}</div><div class="big">${esc(t.I.d)}</div>${hint()}</div>
    <div class="face back">${flagHTML(fcIsMarked(G,null))}<div class="kind">${inText(G.n)} · ${tr(`nr. ${G.rank} i ordlisten`,`no. ${G.rank} in the word list`)}</div><div class="head">${t.head}</div>
     <div class="mda">${esc(t.main||t.none)}</div>${t.sub?`<div class="men">${esc(t.sub)}</div>`:""}${t.src?`<div class="msrc">${t.src}</div>`:""}
-    <div class="seen">${tr("I teksten","In the text")}: ${seen}</div>${t.link}</div></div>`;
+    <div class="seen">${tr("I teksten","In the text")}: ${seen}</div>${t.link}${repLink("fcrep",G,null,null,"flashcards")}</div></div>`;
 }
 // front: the form as it stands in the text; back: headword, meaning, morphology, the other forms (clickable)
 function cardMorph(G,F,flip,id){
@@ -1955,7 +1991,7 @@ function cardMorph(G,F,flip,id){
    <div class="face front">${flagHTML(fcIsMarked(G,F))}<div class="kind">${t.kind}</div>${lvlHTML(formVar(F,G))}<div class="big">${esc(F.surf)}</div>${hint()}</div>
    <div class="face back">${flagHTML(fcIsMarked(G,F))}<div class="kind">${inText(F.n)} · ${tr("opslagsordet","the headword")} ${G.n}×</div><div class="in">
     <div class="head">${t.head}</div><div class="mda${(t.main||"").length>70?" long":""}">${esc(t.main||t.none)}</div>${t.sub?`<div class="men">${esc(t.sub)}</div>`:""}${t.src?`<div class="msrc">${t.src}</div>`:""}
-    ${morphHTML(F,G)}${sibs}${t.link}</div></div></div>`;
+    ${morphHTML(F,G)}${sibs}${t.link}${repLink("fcrep",G,F.k,null,"flashcards")}</div></div></div>`;
 }
 
 /* ----- rendering ----- */
@@ -2314,7 +2350,7 @@ function qzRunHTML(){
     const t=cardText(q.G),pts=R?q.rows.filter((c,ri)=>R.rows[qi+":"+ri].ok).length+" / ":"";
     const dek=declText(q.rows[0].noun?[declOf(t.L)].filter(Boolean):[],l,true);   // nouns: the declension belongs to the word
     const dekT=declText(q.rows[0].noun?[declOf(t.L)].filter(Boolean):[],l,false);
-    h+=`<section class="qq"><header><span>${tr("Spørgsmål","Question")} ${qi+1}</span><span>${pts}${q.rows.length} ${tr("point",q.rows.length===1?"point":"points")}</span></header>
+    h+=`<section class="qq"><header><span>${tr("Spørgsmål","Question")} ${qi+1}</span><span>${R?repLink("qrep",q.G,null,null,"quiz")+" ":""}${pts}${q.rows.length} ${tr("point",q.rows.length===1?"point":"points")}</span></header>
      <div class="qlem">${t.head}${dek?`<small class="qdek" title="${dekT}">${dek}</small>`:""}<span>${esc(t.main||"")}</span></div><div class="qinst">${inst}</div>`;
     q.rows.forEach((c,ri)=>{
       const id=qi+":"+ri,val=QZ.ans[id]||"",r=R&&R.rows[id],forms=c.forms.map(F=>esc(F.surf)).join(" / "),tip=esc(qzLabel(c,l,false,true));
@@ -2707,6 +2743,10 @@ const TIPS=[
   t:["Slå op i ordbogen","Look it up"],
   da:"Åbner ordet i Græsk-Dansk Ordbog på ordnet.dk, med hele artiklen.",
   en:"Opens the word in the Greek-Danish dictionary at ordnet.dk, with the full entry."},
+ {id:"r_rep",ctx:"reader",el:()=>q1("#nav .rep"),if:()=>S.sel!=null,
+  t:["Ser noget forkert ud?","Something look wrong?"],
+  da:"Er en betydning, en bøjning eller et opslagsord forkert, så tryk på flaget. Feedbackformularen åbner med ordet udfyldt; skriv bare, hvad der er galt. Intet sendes, før du trykker Indsend.",
+  en:"If a meaning, a form or a headword is wrong, press the flag. The feedback form opens with the word filled in; just write what is wrong. Nothing is sent until you press Submit."},
  {id:"practise",ctx:"reader",el:()=>$("fcBtn"),
   t:["Øv ordene","Practise the words"],
   da:"Flashcards til gloserne og en quiz i bøjningen, begge lavet af netop denne tekst.",
