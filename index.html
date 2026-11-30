@@ -400,19 +400,44 @@ label.ck{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute
 /* ===== Berg 1885 meanings ===== */
 .bergtag{display:inline-block;font:500 10px var(--ui);color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-left:5px;vertical-align:1px;cursor:help}
 .msrc{font:500 11px var(--ui);color:var(--muted);margin-top:6px;letter-spacing:.02em}
-#bergSp{display:block;width:100%;text-align:left;background:none;border:0;padding:4px 12px 9px;color:var(--muted);font-size:13px;cursor:pointer}
-#bergSp:hover{color:var(--accent)}
-/* ===== tips for new users (one at a time, each shown once; can be turned off) ===== */
-.tip{position:fixed;z-index:60;max-width:300px;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 14px 10px;font-size:14px;line-height:1.45;box-shadow:0 8px 28px rgba(0,0,0,.25)}
+/* ===== tips: a short tour per screen, one tip at a time; each shown once; can be skipped or turned off ===== */
+.tip{position:fixed;z-index:1000;width:min(320px,calc(100vw - 16px));background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 14px 10px;font-size:14px;line-height:1.45;
+  box-shadow:0 14px 40px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.04);animation:tipIn .22s cubic-bezier(.2,.8,.3,1) both;pointer-events:none}
+.tip button,.tip a{pointer-events:auto}            /* a tip never blocks the words under it, only its own buttons take clicks */
 .tip::before{content:"";position:absolute;left:var(--ax,24px);width:12px;height:12px;background:inherit;transform:rotate(45deg);margin-left:-6px}
-.tip.below::before{top:-6px}.tip.above::before{bottom:-6px}
-.tip{pointer-events:none}.tip button{pointer-events:auto}   /* a hint never blocks the words under it */
-.tip .tr{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:8px}
-.tip button{font-size:13px;border-radius:7px;padding:4px 10px;border:1px solid transparent;background:var(--bg);color:var(--ink);font-weight:600}
-.tip button.off{background:none;color:inherit;opacity:.75;font-weight:400;text-decoration:underline;padding:4px 2px;margin-right:auto}
-.tip button:hover{opacity:1}
-#tipsT{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:9px 12px 4px;color:var(--muted);font-size:13px;cursor:pointer}
-#tipsT:hover{color:var(--accent)}
+.tip.below::before{top:-6px}.tip.above::before{bottom:-6px}.tip.free::before{display:none}
+.tip .th{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.tip .ti{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff}
+.tip .ti svg{width:13px;height:13px}
+.tip .tt{font-weight:700;font-size:14px;flex:1;min-width:0}
+.tip .tn{font:600 11px var(--ui);opacity:.6;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tip .tx{background:none;border:0;color:inherit;opacity:.6;font-size:18px;line-height:1;padding:0 2px;cursor:pointer}
+.tip .tx:hover{opacity:1}
+.tip .tb{opacity:.92}
+.tip kbd{display:inline-block;font:600 11.5px/1.5 var(--ui);padding:0 6px;border-radius:5px;background:rgba(127,127,127,.28);border-bottom:2px solid rgba(127,127,127,.45);margin:0 1px;white-space:nowrap}
+.tip .tr{display:flex;gap:6px;justify-content:flex-end;align-items:center;margin-top:10px}
+.tip .tr button{font-size:13px;border-radius:8px;padding:5px 11px;border:1px solid transparent;background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer}
+.tip .tr button.bk{background:none;color:inherit;border-color:rgba(127,127,127,.5);font-weight:500}
+.tip .tr button.off{background:none;color:inherit;opacity:.7;font-weight:400;text-decoration:underline;padding:5px 2px;margin-right:auto;border:0}
+.tip .tr button:hover{opacity:1;filter:brightness(1.08)}
+.tip .dots{display:flex;gap:4px;margin-right:auto}
+.tip .dots i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.25}.tip .dots i.on{opacity:.9;width:14px;border-radius:3px}
+.tip.sheet{left:50%!important;top:50%!important;transform:translate(-50%,-50%);width:min(440px,calc(100vw - 24px));max-height:82vh;overflow:auto;pointer-events:auto;animation:none}
+.tip.sheet h4{margin:12px 0 4px;font:700 12px var(--ui);text-transform:uppercase;letter-spacing:.06em;opacity:.6}
+.tip.sheet dl{display:grid;grid-template-columns:minmax(130px,auto) 1fr;gap:5px 12px;margin:0;align-items:baseline}
+.tip.sheet dt{white-space:nowrap}.tip.sheet dd{margin:0;opacity:.92}
+.tipring{position:fixed;z-index:999;pointer-events:none;border-radius:10px;box-shadow:0 0 0 2px var(--accent),0 0 0 6px color-mix(in srgb,var(--accent) 25%,transparent);animation:tipPulse 1.6s ease-in-out infinite}
+@keyframes tipIn{from{opacity:0;transform:translateY(6px) scale(.97)}}
+@keyframes tipPulse{50%{box-shadow:0 0 0 2px var(--accent),0 0 0 10px color-mix(in srgb,var(--accent) 8%,transparent)}}
+@media (prefers-reduced-motion:reduce){.tip,.tipring{animation:none}}
+.helpm .mi{display:block;width:100%;text-align:left;background:none;border:0;padding:7px 12px;color:var(--muted);font-size:13px;cursor:pointer;border-radius:8px}
+.helpm .mi:hover,.helpm .mi:focus{color:var(--accent);background:var(--bg)}
+.helpm .mi.first{border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:4px;padding-top:10px}
+#tipsT,#bergSp{display:block;width:100%;text-align:left;background:none;border:0;padding:7px 12px;color:var(--muted);font-size:13px;cursor:pointer;border-radius:8px}
+#tipsT:hover,#bergSp:hover{color:var(--accent);background:var(--bg)}
+.mbox{position:relative}.mbox>.helpw{position:absolute;top:14px;right:14px}.mbox>.helpw .helpm{top:36px}
+.mbox>h2{padding-right:44px}
+@media (pointer:coarse){#keysBtn{display:none}}
 /* ===== v6 additions: theme button, credits, card modes, quiz ===== */
 .ib svg{width:17px;height:17px;display:block}
 select.btn{padding:5px 8px;max-width:100%}
@@ -630,7 +655,8 @@ span.chip{color:var(--muted)}
   .fctop .sp{display:none}
   #fc .fctop>*{order:2}
   #fc .fctop>#fcMode{order:0}
-  #fc .fctop>#fcClose{order:1;margin-left:auto}
+  #fc .fctop>#fcClose{order:1}
+  #fc .fctop>.helpw{order:1;margin-left:auto}
   .fctop>.srt{flex:1 1 100%}
   .fctop>.srt select{flex:1}
   #fc .fctop>.lang{margin-left:auto}
@@ -665,6 +691,8 @@ span.chip{color:var(--muted)}
       <a role="menuitem" class="hlink" target="_blank" rel="noopener" data-web="download/Glossa%20manual%20v3.2.pdf" data-off="https://glossagreek.com/download/Glossa%20manual%20v3.2.pdf"><b data-en="User manual (PDF)">Brugermanual (PDF)</b><small data-en="Danish and English, 78 pages, to read or print">Dansk og engelsk, 78 sider, til at læse eller printe</small></a>
       <a role="menuitem" class="hlink" target="_blank" rel="noopener" data-web="https://forms.gle/bn3EnFBMxshNeYF8A" data-off="https://forms.gle/bn3EnFBMxshNeYF8A"><b data-en="Send feedback">Send feedback</b><small data-en="A mistake, an idea, or just hello. You can stay anonymous.">En fejl, en idé eller bare et hej. Du kan være anonym.</small></a>
       <p class="offnote" data-en="These open on the internet.">Disse åbner på internettet.</p>
+      <button role="menuitem" class="mi first" id="tipsHere" type="button"></button>
+      <button role="menuitem" class="mi" id="keysBtn" type="button"></button>
       <button role="menuitem" id="tipsT" type="button"></button>
       <button role="menuitem" id="bergSp" type="button"></button>
     </div>
@@ -703,6 +731,7 @@ span.chip{color:var(--muted)}
 </section>
 <div id="ed" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="edT">
   <div class="mbox edbox">
+    <div class="helpw"><button class="ib hq" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Hjælp og tips" data-en-aria-label="Help and tips" title="Hjælp og tips" data-en-title="Help and tips">?</button></div>
     <h2 id="edT">Ret tekst</h2>
     <p id="edInfo"></p>
     <textarea id="edTxt" class="g" spellcheck="false" aria-labelledby="edT"></textarea>
@@ -712,6 +741,7 @@ span.chip{color:var(--muted)}
 </div>
 <div id="pg" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="pgT">
   <div class="mbox">
+    <div class="helpw"><button class="ib hq" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Hjælp og tips" data-en-aria-label="Help and tips" title="Hjælp og tips" data-en-title="Help and tips">?</button></div>
     <h2 id="pgT" data-en="Choose pages">Vælg sider</h2>
     <p id="pgInfo"></p>
     <div class="pgr">
@@ -777,6 +807,7 @@ span.chip{color:var(--muted)}
       <button data-lang="both" aria-pressed="true" data-en="Both">Begge</button>
     </div>
     <button class="ib thm" aria-label="Skift mellem lyst og mørkt udseende" title="Lyst / mørkt" data-en-aria-label="Switch between light and dark" data-en-title="Light / dark"></button>
+    <div class="helpw"><button class="ib hq" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Hjælp og tips" data-en-aria-label="Help and tips" title="Hjælp og tips" data-en-title="Help and tips">?</button></div>
     <button class="ib" id="fcClose" aria-label="Luk flashcards" data-en-aria-label="Close flashcards">×</button>
   </div>
   <div class="fcprog">
@@ -806,6 +837,7 @@ span.chip{color:var(--muted)}
       <button data-lang="both" aria-pressed="true" data-en="Both">Begge</button>
     </div>
     <button class="ib thm" aria-label="Skift mellem lyst og mørkt udseende" title="Lyst / mørkt" data-en-aria-label="Switch between light and dark" data-en-title="Light / dark"></button>
+    <div class="helpw"><button class="ib hq" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Hjælp og tips" data-en-aria-label="Help and tips" title="Hjælp og tips" data-en-title="Help and tips">?</button></div>
     <button class="ib" id="qzClose" aria-label="Luk quiz" data-en-aria-label="Close quiz">×</button>
   </div>
   <div class="qzbody" id="qzBody"></div>
@@ -839,7 +871,7 @@ let LEM=[],PAR=[],KEYS=[],ENTS=[],BARE=null,LEMBYKEY=null;
 // WEB: the website build (set by the build script). The dictionary and the readers are then separate files on the
 // site (cached by the service worker for offline use) instead of being packed into this page.
 const WEB=true;
-const DATA_URL="data/dict.3583365e62.bin";
+const DATA_URL="data/dict.6718d765ec.bin";
 async function loadData(){
   const b64=document.getElementById("gdata").textContent.trim();let u8;
   if(!b64&&WEB){const r=await fetch(DATA_URL);if(!r.ok)throw new Error("data");u8=new Uint8Array(await r.arrayBuffer());}
@@ -2046,14 +2078,25 @@ function fcGo(k){                                // jump to the card of another 
   const i=FC.deck.findIndex(c=>c.G===it.G&&c.F&&c.F.k===k);if(i<0)return;
   const d=i>FC.i?"inR":"inL";FC.i=i;FC.flip=false;fcRender(d);
 }
-// A (or the button): mark the card and go on; on a marked card it removes the mark and stays.
+// A (or the button): mark the card and go on; on a marked card it removes the mark and stays
+// (in the view of only the marked cards it removes the card from the view and shows the next marked one).
 function fcAgain(){
   if(FC.i>=FC.deck.length)return;
   const it=FC.deck[FC.i],G=it.G,k=String(G.key),F=FC.mode==="classic"?null:(it.F||(it.Fs&&it.Fs[FC.j]));
   if(fcIsMarked(G,F)){
     if(!F)FC.again.delete(k);
     else{let st=FC.again.get(k);if(st===null)st=new Set(G.forms.map(x=>x.k));st.delete(F.k);if(st.size)FC.again.set(k,st);else FC.again.delete(k);}
-    toast("Markering fjernet","Mark removed");fcRender("");return;
+    toast("Markering fjernet","Mark removed");
+    if(FC.view==="marked"){                      // showing only marked cards: the unmarked one leaves, the next marked one comes up
+      const i=FC.i,j=FC.j;FC.deck=fcBuild();FC.flip=false;FC.flips.clear();
+      if(!FC.deck.length){FC.view="all";fcReset();const n=FC.deck.findIndex(c=>c.G===G);if(n>=0)FC.i=n;
+        toast(tr("Ingen markerede kort tilbage. Alle kort vises.","No marked cards left. Showing all cards."));fcRender("inR");return;}
+      if(FC.mode==="group"){const n=FC.deck.findIndex(c=>c.G===G);
+        if(n>=0){FC.i=n;FC.j=Math.min(j,FC.deck[n].Fs.length-1);}else{FC.i=i<FC.deck.length?i:0;FC.j=0;}}
+      else{FC.i=i<FC.deck.length?i:0;FC.j=0;}            // it was the last one: start from the first marked card again
+      fcRender("inR");return;
+    }
+    fcRender("");return;
   }
   if(!F)FC.again.set(k,null);
   else{if(!FC.again.get(k))FC.again.set(k,new Set());FC.again.get(k).add(F.k);}
@@ -2533,11 +2576,18 @@ if(WEB){
 /* ----- help menu ----- */
 function helpLinks(){const en=S.lang==="en";document.querySelectorAll("#helpMenu a.hlink").forEach(a=>{const d=a.dataset,k=WEB?"web":"off";a.href=(en&&d[k+"En"])||d[k];});
   document.querySelector("#helpMenu .offnote").hidden=WEB;}
-function helpToggle(open){const m=$("helpMenu"),b=$("helpBtn");open=open??m.hidden;if(open)helpLinks();m.hidden=!open;b.setAttribute("aria-expanded",open);
-  if(open){m.style.cssText="";const r=m.getBoundingClientRect();if(r.left<8||r.right>innerWidth-8){const br=b.getBoundingClientRect();m.style.cssText=`position:fixed;left:12px;right:12px;width:auto;top:${Math.round(br.bottom+8)}px`;}}}
-$("helpBtn").onclick=e=>{e.stopPropagation();helpToggle();};
+// one help menu, shown under the ? of whichever window you are in (the menu moves to that button)
+function helpBtnHere(){const c=typeof ctxNow==="function"?ctxNow():"start";return ({fc:q1("#fc .hq"),qz:q1("#qz .hq"),ed:q1("#ed .hq"),pg:q1("#pg .hq")})[c]||$("helpBtn");}
+var helpCur=null;
+function helpToggle(open,btn){const m=$("helpMenu");btn=btn||helpCur||$("helpBtn");open=open??(m.hidden||btn!==helpCur);
+  if(open){if(m.parentElement!==btn.parentElement)btn.parentElement.appendChild(m);helpCur=btn;helpLinks();if(typeof tipUI==="function")tipUI();
+}
+  m.hidden=!open;document.querySelectorAll(".helpw>.ib").forEach(b=>b.setAttribute("aria-expanded",String(open&&b===btn)));
+  if(open){if(tipBox&&!tipBox.classList.contains("sheet"))tipHide();m.style.cssText="";const r=m.getBoundingClientRect();if(r.left<8||r.right>innerWidth-8||r.bottom>innerHeight-4){const br=btn.getBoundingClientRect();m.style.cssText=`position:fixed;left:12px;right:12px;width:auto;top:${Math.round(br.bottom+8)}px;max-height:calc(100vh - ${Math.round(br.bottom+20)}px);overflow:auto`;}}}
+$("helpBtn").onclick=e=>{e.stopPropagation();helpToggle(undefined,$("helpBtn"));};
+document.querySelectorAll(".hq").forEach(b=>b.onclick=e=>{e.stopPropagation();helpToggle(undefined,b);});
 document.addEventListener("click",e=>{if(!e.target.closest(".helpw"))helpToggle(false);});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("helpMenu").hidden)helpToggle(false);});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("helpMenu").hidden){e.stopImmediatePropagation();helpToggle(false);(helpCur||$("helpBtn")).focus();}},true);
 $("helpMenu").addEventListener("click",e=>{if(e.target.closest("a"))setTimeout(()=>helpToggle(false),0);});
 
 
@@ -2585,73 +2635,285 @@ $("bergSp").onclick=e=>{e.stopPropagation();store.set("bergsp",bergOrig()?"moder
   if(S.groups.length){renderList();renderNav();}if(FC.on)fcRender();if(QZ.on)qzRender();
   toast(bergOrig()?"Berg vises nu med original stavning fra 1885.":"Berg vises nu med moderne stavning.",bergOrig()?"Berg is now shown in the original 1885 spelling.":"Berg is now shown in modern spelling.");};
 
-/* ----- tips for new users: small hints that appear as you go, each once. "Turn off tips" stops all of them
-   (and hides the "New here?" link); the ? menu turns them back on. ----- */
+/* ----- tips: a short tour for each screen (start, my texts, the text and word list, an excerpt, editing,
+   choosing pages, flashcards, quiz). One tip at a time, pointing at the thing it is about; Next / Back walk the tour,
+   × hides the rest of this screen's tips, "Turn off tips" stops them all. The ? menu (in every window) shows a
+   screen's tips again. [[X]] in a text is a key. On a phone (no keyboard) the text without keys is used. ----- */
+const COARSE=()=>matchMedia("(pointer:coarse)").matches;
+const q1=s=>document.querySelector(s);
+function ctxNow(){
+  if(!$("ed").hidden)return "ed";if(!$("pg").hidden)return "pg";if(!$("fc").hidden)return "fc";if(!$("qz").hidden)return "qz";
+  if(typeof CROP!=="undefined"&&CROP.on)return "crop";if($("app").classList.contains("on"))return "reader";return "start";}
+const CTXN={start:["Startskærmen","The start screen"],reader:["Teksten og ordlisten","The text and the word list"],crop:["Udsnit","Excerpt"],
+  ed:["Ret tekst","Edit text"],pg:["Vælg sider","Choose pages"],fc:["Flashcards","Flashcards"],qz:["Quiz","Quiz"]};
+const qzView=v=>!$("qz").hidden&&typeof QZ!=="undefined"&&(v==="res"?QZ.view==="run"&&!!QZ.res:v==="run"?QZ.view==="run"&&!QZ.res:QZ.view!=="run");
 const TIPS=[
- {id:"start",at:()=>vis($("start"))&&READY&&$("pg").hidden&&vis($("demo")),el:()=>$("demo"),
-  da:"Ny her? Prøv med eksempelteksten, eller vælg din egen fil eller indsæt en tekst.",
-  en:"New here? Try it with the example text, or choose your own file or paste a text."},
- {id:"lib",at:()=>vis($("start"))&&READY&&vis($("lib"))&&tipSeen("start"),el:()=>$("lib").querySelector("h2"),
-  da:"Dine tekster gemmes her, kun i denne browser. Klik på en for at åbne den igen.",
-  en:"Your texts are saved here, in this browser only. Click one to open it again."},
- {id:"list",at:()=>appOn()&&!S.sel,el:()=>vis($("list"))?$("list"):document.querySelector('#tabs [data-t="list"]'),
-  da:"Ordlisten: alle ord i teksten samlet under deres opslagsord, de hyppigste først. Klik på et ord.",
-  en:"The word list: every word in the text gathered under its headword, most frequent first. Click a word.",
+ // start screen
+ {id:"start",ctx:"start",el:()=>$("demo"),if:()=>READY&&$("pg").hidden,
+  t:["Begynd her","Start here"],
+  da:"Prøv Glossa på et kort stykke Xenofon. Det tager to sekunder, og du kan altid komme tilbage hertil.",
+  en:"Try Glossa on a short passage of Xenophon. It takes two seconds, and you can always come back here."},
+ {id:"s_file",ctx:"start",el:()=>$("pick"),if:()=>READY,
+  t:["Din egen tekst","Your own text"],
+  da:"Vælg en PDF (også skannede), en Word-fil eller et foto af en side. Du kan også bare slippe filen her på skærmen.",
+  en:"Choose a PDF (scanned ones too), a Word file or a photo of a page. You can also just drop the file on this screen.",
+  daT:"Vælg en PDF (også skannede), en Word-fil eller et foto af en side, også et, du tager nu med kameraet.",
+  enT:"Choose a PDF (scanned ones too), a Word file or a photo of a page, also one you take with the camera now."},
+ {id:"s_paste",ctx:"start",el:()=>$("pasteBtn"),if:()=>READY,
+  t:["Indsæt eller skriv","Paste or type"],
+  da:"Indsæt græsk fra hvor som helst, eller skriv det selv. Accenter er valgfrie.",
+  en:"Paste Greek from anywhere, or type it yourself. Accents are optional."},
+ {id:"s_lang",ctx:"start",el:()=>q1("header .seg"),
+  t:["Dansk, engelsk eller begge","Danish, English or both"],
+  da:"Skift sprog for hele programmet. Begge viser dansk med de engelske betydninger og grammatikken ved siden af.",
+  en:"Switch the language of the whole app. Both shows Danish, with the English meanings and grammar alongside."},
+ {id:"s_help",ctx:"start",el:()=>$("helpBtn"),
+  t:["Hjælp er altid lige her","Help is always right here"],
+  da:"Knappen ? findes i alle vinduer: vejledningen, manualen, feedback og disse tips igen. Lyst eller mørkt skifter du med knappen ved siden af.",
+  en:"The ? button is in every window: the guide, the manual, feedback and these tips again. The button next to it switches between light and dark."},
+ {id:"lib",ctx:"start",el:()=>$("lib").querySelector("h2"),if:()=>READY&&vis($("lib")),
+  t:["Dine tekster","Your texts"],
+  da:"Alt, hvad du åbner, gemmes her, kun i denne browser. Intet bliver sendt nogen steder hen. Klik på en tekst for at fortsætte, hvor du slap.",
+  en:"Everything you open is saved here, in this browser only. Nothing is sent anywhere. Click a text to carry on where you left off.",
+  daT:"Alt, hvad du åbner, gemmes her, kun i denne browser. Intet bliver sendt nogen steder hen. Tryk på en tekst for at fortsætte, hvor du slap.",
+  enT:"Everything you open is saved here, in this browser only. Nothing is sent anywhere. Tap a text to carry on where you left off."},
+ {id:"l_act",ctx:"start",el:()=>q1("#libList .sess .sa"),if:()=>READY&&vis($("lib")),
+  t:["Omdøb eller slet","Rename or delete"],
+  da:"Giv en tekst et bedre navn med blyanten. Skraldespanden sletter den; tryk to gange, så du ikke kommer til det ved et uheld.",
+  en:"Give a text a better name with the pencil. The bin deletes it; press it twice, so it never happens by accident."},
+ {id:"l_q",ctx:"start",el:()=>$("libQ"),if:()=>READY&&vis($("libQ")),
+  t:["Find en tekst","Find a text"],da:"Søg i dine tekster efter navn.",en:"Search your texts by name."},
+ // the text and the word list
+ {id:"list",ctx:"reader",el:()=>vis($("list"))?$("list"):q1('#tabs [data-t="list"]'),if:()=>!S.sel,big:true,
+  t:["Ordlisten","The word list"],
+  da:"Alle ord i teksten samlet under deres opslagsord, de hyppigste først, med dansk og engelsk betydning. Klik på et ord.",
+  en:"Every word in the text gathered under its headword, most frequent first, with Danish and English meanings. Click a word.",
   daT:"Tryk på Ordliste for at se alle ord i teksten samlet under deres opslagsord, de hyppigste først. Du kan også trykke på et ord i teksten.",
-  enT:"Tap Word list to see every word in the text gathered under its headword, most frequent first. You can also tap a word in the text."},
- {id:"nav",at:()=>appOn()&&S.sel!=null&&vis($("nav")),el:()=>$("nav"),
-  da:"Alle steder, hvor ordet står, er markeret i teksten. Spring mellem dem med pilene eller ← →. Du kan også klikke på et ord i teksten.",
-  en:"Every place the word occurs is marked in the text. Jump between them with the arrows or ← →. You can also click a word in the text.",
-  daT:"Alle steder, hvor ordet står, er markeret i teksten. Spring mellem dem med pilene. Du kan også trykke på et ord i teksten.",
-  enT:"Every place the word occurs is marked in the text. Jump between them with the arrows. You can also tap a word in the text."},
- {id:"practise",at:()=>appOn()&&tipSeen("nav")&&vis($("fcBtn")),el:()=>$("fcBtn"),
-  da:"Øv ordene med flashcards eller en quiz, når du er klar. Hele vejledningen finder du under ? øverst.",
-  en:"Practise the words with flashcards or a quiz when you are ready. The full guide is under ? at the top."},
- {id:"fc",at:()=>!$("fc").hidden&&vis($("fcFlip")),el:()=>$("fcFlip"),overlay:true,
-  da:"Vend kortet med mellemrumstasten. Tryk A for at markere de kort, du vil øve igen, og vis så kun de markerede.",
-  en:"Flip the card with the space bar. Press A to mark cards you want to practise again, then show only the marked ones.",
-  daT:"Tryk på kortet for at vende det. Markér de kort, du vil øve igen, og vis så kun de markerede.",
-  enT:"Tap the card to flip it. Mark the cards you want to practise again, then show only the marked ones."},
- {id:"qz",at:()=>!$("qz").hidden&&vis($("qzStart")),el:()=>$("qzStart"),overlay:true,
-  da:"Vælg slags spørgsmål og hvor mange, og start quizzen.",
-  en:"Choose the kind of questions and how many, then start the quiz."}
+  enT:"Tap Word list to see every word in the text gathered under its headword, most frequent first. You can also tap a word in the text.",
+  alt:()=>!vis($("list"))},
+ {id:"r_click",ctx:"reader",el:()=>q1("#doc .w[data-i]"),if:()=>!S.sel&&vis($("doc")),
+  t:["Klik på et hvilket som helst ord","Click any word"],
+  da:"Klik på et ord i teksten for at se opslagsord, betydning, grammatik og alle de steder, ordet står.",
+  en:"Click a word in the text to see its headword, meaning and grammar, and every place it occurs.",
+  daT:"Tryk på et ord i teksten for at se opslagsord, betydning, grammatik og alle de steder, ordet står.",
+  enT:"Tap a word in the text to see its headword, meaning and grammar, and every place it occurs."},
+ {id:"nav",ctx:"reader",el:()=>$("nav"),if:()=>S.sel!=null&&vis($("nav")),
+  t:["Alle forekomster","Every occurrence"],
+  da:"Alle steder, ordet står, er markeret i teksten. Spring mellem dem med pilene eller [[←]] [[→]]. [[Esc]] fjerner markeringen.",
+  en:"Every place the word occurs is marked in the text. Jump between them with the arrows or [[←]] [[→]]. [[Esc]] clears it.",
+  daT:"Alle steder, ordet står, er markeret i teksten. Spring mellem dem med pilene. × fjerner markeringen.",
+  enT:"Every place the word occurs is marked in the text. Jump between them with the arrows. × clears it."},
+ {id:"r_dict",ctx:"reader",el:()=>q1("#nav .gdo"),if:()=>S.sel!=null,
+  t:["Slå op i ordbogen","Look it up"],
+  da:"Åbner ordet i Græsk-Dansk Ordbog på ordnet.dk, med hele artiklen.",
+  en:"Opens the word in the Greek-Danish dictionary at ordnet.dk, with the full entry."},
+ {id:"practise",ctx:"reader",el:()=>$("fcBtn"),
+  t:["Øv ordene","Practise the words"],
+  da:"Flashcards til gloserne og en quiz i bøjningen, begge lavet af netop denne tekst.",
+  en:"Flashcards for the vocabulary and a quiz on the inflection, both made from this very text."},
+ {id:"r_row",ctx:"reader",el:()=>q1("#list .r:not(.open) .rh"),if:()=>vis($("list"))&&!q1("#list .r.open"),
+  t:["Fold et ord ud","Open up a word"],
+  da:"Klik på en række for at se alle ordets former i teksten med deres bøjning og links til flere ordbøger. Klik på en form for kun at markere den.",
+  en:"Click a row to see all the word's forms in the text with their grammar, and links to more dictionaries. Click a form to mark only that form.",
+  daT:"Tryk på en række for at se alle ordets former i teksten med deres bøjning og links til flere ordbøger. Tryk på en form for kun at markere den.",
+  enT:"Tap a row to see all the word's forms in the text with their grammar, and links to more dictionaries. Tap a form to mark only that form."},
+ {id:"r_alt",ctx:"reader",el:()=>q1("#list .alt button"),
+  t:["Forkert opslagsord?","Wrong headword?"],
+  da:"Nogle former kan komme af flere ord. Har Glossa valgt forkert, så vælg det rigtige her. Dit valg huskes.",
+  en:"Some forms can come from more than one word. If Glossa chose wrongly, pick the right one here. Your choice is remembered."},
+ {id:"r_berg",ctx:"reader",el:()=>q1("#list .r .bergtag"),
+  t:["Fra en ordbog fra 1885","From an 1885 dictionary"],
+  da:"Betydninger med dette mærke kommer fra Bergs græsk-danske ordbog fra 1885. Under ? kan du vælge den gamle eller den moderne stavemåde.",
+  en:"Meanings with this label come from Berg's Greek-Danish dictionary of 1885. Under ? you can choose the old or the modern spelling."},
+ {id:"r_edit",ctx:"reader",el:()=>$("editBtn"),
+  t:["Ret teksten","Fix the text"],
+  da:"Fejl fra skanningen? Ret dem her, eller skriv videre, og ordlisten bliver opdateret.",
+  en:"Mistakes from the scan? Fix them here, or keep typing, and the word list is updated."},
+ {id:"r_crop",ctx:"reader",el:()=>$("cropBtn"),
+  t:["Kun ét stykke","Just one passage"],
+  da:"Lav et udsnit: vælg første og sidste ord, så bruger ordlisten, flashcards og quizzen kun den del. Hele teksten er der stadig.",
+  en:"Make an excerpt: pick the first and the last word, and the word list, flashcards and quiz use only that part. The whole text stays."},
+ {id:"r_q",ctx:"reader",el:()=>$("q"),
+  t:["Søg i ordlisten","Search the word list"],
+  da:"Søg på græsk (accenter er valgfrie), dansk eller engelsk.",
+  en:"Search in Greek (accents optional), Danish or English."},
+ {id:"r_small",ctx:"reader",el:()=>$("hideSmall").closest("label"),
+  t:["Kun de ord, der er værd at lære","Just the words worth learning"],
+  da:"Skjul småord skjuler artikler, partikler, pronominer og lignende, så resten træder frem.",
+  en:"Hide small words hides articles, particles, pronouns and the like, so the rest stands out."},
+ {id:"r_stats",ctx:"reader",el:()=>$("stats"),
+  t:["Teksten i tal","The text in numbers"],
+  da:"Hvor lang teksten er, hvor mange forskellige ord den har, og hvor meget af den de hyppigste ord dækker.",
+  en:"How long the text is, how many different words it has, and how much of it the most frequent words cover."},
+ {id:"r_csv",ctx:"reader",el:()=>$("csvBtn"),
+  t:["Tag listen med","Take the list with you"],
+  da:"Gem ordlisten som en regnearksfil (CSV) til Excel, Numbers, Google Sheets eller Anki.",
+  en:"Save the word list as a spreadsheet file (CSV) for Excel, Numbers, Google Sheets or Anki."},
+ {id:"r_my",ctx:"reader",el:()=>$("newBtn"),
+  t:["Mine tekster","My texts"],
+  da:"Tilbage til startskærmen for at åbne en anden tekst. Denne er gemt, også hvor du er nået til.",
+  en:"Back to the start screen to open another text. This one is saved, including where you were."},
+ // excerpt
+ {id:"c_pick",ctx:"crop",el:()=>$("nav"),
+  t:["Vælg stykket","Pick the passage"],
+  da:"Klik på stykkets første ord og så på det sidste, og tryk Brug udsnittet. [[Esc]] annullerer.",
+  en:"Click the first word of the passage, then the last, and press Use the excerpt. [[Esc]] cancels.",
+  daT:"Tryk på stykkets første ord og så på det sidste, og tryk Brug udsnittet.",
+  enT:"Tap the first word of the passage, then the last, and press Use the excerpt."},
+ // edit
+ {id:"e_txt",ctx:"ed",el:()=>$("edTxt"),
+  t:["Ret frit","Edit freely"],
+  da:"Ret fejl fra skanningen, slet linjer, eller skriv en helt ny tekst. [[Ctrl]] + [[Enter]] opdaterer ordlisten.",
+  en:"Fix mistakes from the scan, delete lines, or type a whole new text. [[Ctrl]] + [[Enter]] updates the word list.",
+  daT:"Ret fejl fra skanningen, slet linjer, eller skriv en helt ny tekst. Tryk så Opdater ordlisten.",
+  enT:"Fix mistakes from the scan, delete lines, or type a whole new text. Then press Update word list."},
+ // choose pages
+ {id:"p_range",ctx:"pg",el:()=>q1("#pg .pgr"),
+  t:["Kun de sider, du skal bruge","Only the pages you need"],
+  da:"Vælg et sideinterval. Store PDF'er går meget hurtigere, når Glossa kun læser nogle få sider.",
+  en:"Choose a range of pages. Big PDFs go much faster when Glossa only reads a few pages."},
+ {id:"p_ocr",ctx:"pg",el:()=>$("pgOcr").closest("label"),
+  t:["Skannede sider","Scanned pages"],
+  da:"Er PDF'en en skanning (billeder af sider), så sæt hak her. Glossa læser da teksten fra billederne; det tager lidt længere tid.",
+  en:"If the PDF is a scan (pictures of pages), tick this. Glossa then reads the text from the images; it takes a little longer."},
+ // flashcards
+ {id:"fc",ctx:"fc",el:()=>$("fcFlip"),if:()=>vis($("fcFlip")),
+  t:["Vend kortet","Flip the card"],
+  da:"Klik på kortet eller tryk [[Mellemrum]] for at vende det. [[←]] [[→]] går til forrige og næste kort.",
+  en:"Click the card or press [[Space]] to flip it. [[←]] [[→]] go to the previous and next card.",
+  daT:"Tryk på kortet for at vende det. Brug Forrige og Næste for at skifte kort.",
+  enT:"Tap the card to flip it. Use Previous and Next to move between cards."},
+ {id:"f_mark",ctx:"fc",el:()=>$("fcAgain"),if:()=>vis($("fcAgain")),
+  t:["Markér de svære","Mark the hard ones"],
+  da:"[[A]] markerer et kort, du vil øve igen. Stjernen øverst ([[M]]) viser kun de markerede; fjerner du markeringen dér, forsvinder kortet fra bunken.",
+  en:"[[A]] marks a card you want to practise again. The star at the top ([[M]]) shows only the marked ones; unmark a card there and it leaves the pile.",
+  daT:"Markér et kort, du vil øve igen. Stjernen øverst viser kun de markerede; fjerner du markeringen dér, forsvinder kortet fra bunken.",
+  enT:"Mark a card you want to practise again. The star at the top shows only the marked ones; unmark a card there and it leaves the pile."},
+ {id:"f_mode",ctx:"fc",el:()=>$("fcMode"),
+  t:["Tre slags kort","Three kinds of cards"],
+  da:"Klassisk: ord → betydning. Med bøjning: formen fra teksten → opslagsord og grammatik. Efter ord: alle former af ét ord samlet.",
+  en:"Classic: word → meaning. With morphology: the form from the text → headword and grammar. By word: all the forms of one word together."},
+ {id:"f_sort",ctx:"fc",el:()=>$("fcSort"),
+  t:["Rækkefølgen","The order"],
+  da:"De hyppigste ord først, eller de ord, der står i flest forskellige former.",
+  en:"The most frequent words first, or the words that occur in the most different forms."},
+ {id:"f_more",ctx:"fc",el:()=>$("fcAdj").closest("label"),
+  t:["Flere ord i bunken","More words in the pile"],
+  da:"Tag adjektiver og pronominer med; som standard er det substantiver og verber.",
+  en:"Include adjectives and pronouns; by default it is nouns and verbs."},
+ {id:"f_jump",ctx:"fc",el:()=>$("fcTrack"),
+  t:["Spring rundt","Jump around"],
+  da:"Klik på linjen eller skriv et kortnummer. [[Home]] og [[End]] går til første og sidste kort. Gule streger er markerede kort.",
+  en:"Click the bar or type a card number. [[Home]] and [[End]] go to the first and last card. Yellow ticks are marked cards.",
+  daT:"Tryk på linjen eller skriv et kortnummer for at springe. Gule streger er markerede kort.",
+  enT:"Tap the bar or type a card number to jump. Yellow ticks are marked cards."},
+ // quiz
+ {id:"qz",ctx:"qz",el:()=>$("qzStart"),if:()=>qzView("setup"),
+  t:["Byg din quiz","Build your quiz"],
+  da:"Vælg ordklasse, slags opgave, hvor mange ord og hvilke, og tryk Start quiz.",
+  en:"Choose the word class, the kind of task, how many words and which, then press Start quiz."},
+ {id:"q_types",ctx:"qz",el:()=>q1("#qzBody .qtypes"),if:()=>qzView("setup"),
+  t:["Tre sværhedsgrader","Three levels"],
+  da:"Vælg formen, vælg bøjningen, eller skriv selv formen, den sværeste. Når du skriver, bliver latinske bogstaver til græske.",
+  en:"Choose the form, choose the morphology, or type the form yourself, the hardest. When you type, Latin letters turn into Greek."},
+ {id:"q_run",ctx:"qz",el:()=>q1("#qzBody .qq"),if:()=>qzView("run"),
+  t:["I dit eget tempo","At your own pace"],
+  da:"Svar i den rækkefølge, du vil. Intet bliver rettet, før du trykker Aflevér nederst.",
+  en:"Answer in any order you like. Nothing is marked until you press Submit at the bottom."},
+ {id:"q_res",ctx:"qz",el:()=>q1("#qzBody .qres"),if:()=>qzView("res"),
+  t:["Dit resultat","Your result"],
+  da:"Grønt er rigtigt; ved et forkert svar står det rigtige ved siden af. Prøv igen med de samme ord, eller lav en ny quiz.",
+  en:"Green is right; next to a wrong answer you see the right one. Try again with the same words, or make a new quiz."}
 ];
 function vis(el){return !!el&&el.getClientRects().length>0&&getComputedStyle(el).visibility!=="hidden";}
 function appOn(){return $("app").classList.contains("on")&&$("fc").hidden&&$("qz").hidden&&$("pg").hidden&&$("ed").hidden;}
-function tipState(){return store.get("tips",{off:false,seen:[]});}
+function tipState(){const s=store.get("tips",{off:false,seen:[]});s.seen=s.seen||[];return s;}
 function tipSeen(id){return tipState().seen.includes(id);}
-var tipCur=null,tipBox=null;
-function tipDone(off){const s=tipState();if(tipCur&&!s.seen.includes(tipCur.id))s.seen.push(tipCur.id);if(off)s.off=true;store.set("tips",s);tipHide();tipUI();
-  if(off)toast("Tips er slået fra. Du kan slå dem til igen under ?.","Tips are off. You can turn them back on under ?.");}
-function tipHide(){if(tipBox)tipBox.remove();tipBox=null;tipCur=null;}
-function tipPlace(){if(!tipBox||!tipCur)return;const el=tipCur.el();if(!vis(el)){tipHide();return;}
+function tipOK(T){if(T.ctx!==ctxNow())return false;try{if(T.if&&!T.if())return false;return vis(T.el());}catch(e){return false;}}
+const tipTour=ctx=>TIPS.filter(T=>T.ctx===ctx&&tipOK(T));
+const tipFmt=s=>esc(s).replace(/\[\[(.+?)\]\]/g,"<kbd>$1</kbd>");
+var tipCur=null,tipBox=null,tipRing=null;
+function tipHide(){if(tipBox)tipBox.remove();if(tipRing)tipRing.remove();tipBox=tipRing=null;tipCur=null;}
+function tipMark(ids){const s=tipState();for(const id of ids)if(!s.seen.includes(id))s.seen.push(id);store.set("tips",s);}
+function tipNext(){if(!tipCur)return;const tour=tipTour(tipCur.ctx),i=tour.indexOf(tipCur);tipMark([tipCur.id]);
+  const s=tipState(),N=tour.slice(i+1).find(T=>!s.seen.includes(T.id));tipHide();if(N)tipShow(N);}
+function tipBack(){if(!tipCur)return;const tour=tipTour(tipCur.ctx),i=tour.indexOf(tipCur);if(i>0){tipHide();tipShow(tour[i-1]);}}
+function tipSkipScreen(){if(!tipCur)return;const c=tipCur.ctx;tipMark(TIPS.filter(T=>T.ctx===c).map(T=>T.id));tipHide();
+  toast(tr("Tips til denne skærm er skjult. Du kan se dem igen under ?.","Tips for this screen are hidden. You can see them again under ?."));}
+function tipDone(off){if(off){const s=tipState();s.off=true;store.set("tips",s);tipHide();tipUI();toast("Tips er slået fra. Slå dem til igen under ?.","Tips are off. Turn them back on under ?.");}else tipNext();}
+const BULB='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2l.1.7h4.8l.1-.7c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg>';
+function tipShow(T){
+  tipCur=T;const tour=tipTour(T.ctx),i=Math.max(0,tour.indexOf(T)),n=tour.length;
+  const alt=T.daT&&(T.alt?T.alt():COARSE());
+  tipBox=document.createElement("div");tipBox.className="tip below";tipBox.setAttribute("role","dialog");tipBox.setAttribute("aria-label",tr("Tip","Tip"));
+  const dots=n>1&&n<=9?`<span class="dots" aria-hidden="true">${tour.map((x,k)=>`<i${k===i?' class="on"':""}></i>`).join("")}</span>`:"";
+  tipBox.innerHTML=`<div class="th"><span class="ti">${BULB}</span><span class="tt">${esc(tr(T.t[0],T.t[1]))}</span>${n>1?`<span class="tn">${i+1} / ${n}</span>`:""}
+    <button class="tx" type="button" title="${tr("Skjul tips til denne skærm","Hide tips for this screen")}" aria-label="${tr("Skjul tips til denne skærm","Hide tips for this screen")}">×</button></div>
+    <div class="tb">${tipFmt(alt?tr(T.daT,T.enT):tr(T.da,T.en))}</div>
+    <div class="tr">${i===0?`<button class="off" type="button">${tr("Slå tips fra","Turn off tips")}</button>`:dots}
+    ${i>0?`<button class="bk" type="button">${tr("← Tilbage","← Back")}</button>`:""}
+    <button class="ok" type="button">${i<n-1?tr("Næste →","Next →"):tr("Forstået","Got it")}</button></div>`;
+  const on=(s,f)=>{const b=tipBox.querySelector(s);if(b)b.onclick=e=>{e.stopPropagation();f();};};
+  on(".off",()=>tipDone(true));on(".ok",tipNext);on(".bk",tipBack);on(".tx",tipSkipScreen);
+  document.body.appendChild(tipBox);
+  tipRing=document.createElement("div");tipRing.className="tipring";document.body.appendChild(tipRing);
+  tipPlace();}
+function tipPlace(){if(!tipBox||!tipCur)return;if(tipBox.classList.contains("sheet"))return;const el=tipCur.el();if(!vis(el)){tipHide();return;}
   const r=el.getBoundingClientRect(),w=tipBox.offsetWidth,h=tipBox.offsetHeight,cx=Math.max(r.left,Math.min(r.right,r.left+Math.min(r.width/2,60)));
   let below=r.bottom+h+14<innerHeight||r.top-h-14<0,top=below?r.bottom+10:r.top-h-10;
-  if(tipCur.id==="list"&&r.height>200){below=true;top=Math.min(r.top+50,innerHeight-h-10);}
+  if((tipCur.big||r.height>innerHeight*.5)&&r.height>200){below=true;top=Math.min(r.top+50,innerHeight-h-10);}
   top=Math.max(8,Math.min(top,innerHeight-h-8));
   const left=Math.max(8,Math.min(cx-28,innerWidth-w-8));
   tipBox.className="tip "+(below?"below":"above");tipBox.style.top=Math.round(top)+"px";tipBox.style.left=Math.round(left)+"px";
-  tipBox.style.setProperty("--ax",Math.max(16,Math.min(w-16,cx-left))+"px");}
-function tipShow(T){tipCur=T;tipBox=document.createElement("div");tipBox.className="tip below";tipBox.setAttribute("role","status");
-  tipBox.innerHTML=`<div></div><div class="tr"><button class="off" type="button"></button><button class="ok" type="button"></button></div>`;
-  // on a phone the word list is behind its tab, and there is no keyboard: say what to tap instead
-  const alt=T.daT&&(T.id==="list"?!vis($("list")):matchMedia("(pointer:coarse)").matches);
-  tipBox.firstChild.textContent=alt?tr(T.daT,T.enT):tr(T.da,T.en);
-  const off=tipBox.querySelector(".off"),ok=tipBox.querySelector(".ok");off.textContent=tr("Slå tips fra","Turn off tips");ok.textContent=tr("Forstået","Got it");
-  off.onclick=e=>{e.stopPropagation();tipDone(true);};ok.onclick=e=>{e.stopPropagation();tipDone(false);};
-  document.body.appendChild(tipBox);tipPlace();}
+  tipBox.style.setProperty("--ax",Math.max(16,Math.min(w-16,cx-left))+"px");
+  // the ring marks what the tip is about; not for big areas (the whole list) or things off screen
+  const big=r.width*r.height>innerWidth*innerHeight*.3,off=r.bottom<0||r.top>innerHeight;
+  if(tipRing){tipRing.style.display=big||off?"none":"";const p=5;
+    const L=Math.max(2,r.left-p),T=Math.max(2,r.top-p),R=Math.min(innerWidth-2,r.right+p),B=Math.min(innerHeight-2,r.bottom+p);   // kept inside the screen
+    Object.assign(tipRing.style,{left:Math.round(L)+"px",top:Math.round(T)+"px",width:Math.round(R-L)+"px",height:Math.round(B-T)+"px"});}}
 function tipTick(){const s=tipState();
-  if(s.off){if(tipBox)tipHide();return;}
-  if(tipCur){if(!tipCur.at())tipHide();else{tipPlace();return;}}
+  if(s.off){if(tipBox&&!tipBox.classList.contains("sheet"))tipHide();return;}
+  if(tipBox&&tipBox.classList.contains("sheet"))return;
+  if(tipCur){if(!tipOK(tipCur))tipHide();else{tipPlace();return;}}
   if(!$("helpMenu").hidden)return;
-  const T=TIPS.find(T=>!s.seen.includes(T.id)&&T.at());if(T)tipShow(T);}
-function tipUI(){const off=tipState().off;$("tipsT").textContent=off?tr("Slå tips til igen","Turn tips back on"):tr("Slå tips fra","Turn off tips");
+  const T=tipTour(ctxNow()).find(T=>!s.seen.includes(T.id));if(T)tipShow(T);}
+// ? menu: this screen's tips again (turns tips on, if they were off)
+function tipsHere(){const c=ctxNow(),s=tipState();s.off=false;s.seen=s.seen.filter(id=>!TIPS.some(T=>T.ctx===c&&T.id===id));store.set("tips",s);
+  helpToggle(false);tipHide();tipUI();const T=tipTour(c)[0];
+  if(T)tipShow(T);else toast(tr("Ingen tips til det, der er på skærmen lige nu.","No tips for what is on the screen right now."));}
+// ? menu: the keys, for the screen you are on first
+const KEYS_SHEET=[
+ ["reader",[["← →","J K",["Forrige / næste forekomst af ordet","Previous / next place the word occurs"]],["Esc","",["Fjern markeringen, eller annullér et udsnit","Clear the selection, or cancel an excerpt"]]]],
+ ["fc",[["Mellemrum|Space","Enter",["Vend kortet","Flip the card"]],["← →","",["Forrige / næste kort","Previous / next card"]],["↑ ↓","",["Vend kortet (Efter ord: rækken over / under)","Flip the card (By word: the row above / below)"]],
+   ["A","",["Markér kortet / fjern markeringen","Mark the card / remove the mark"]],["M","",["Kun de markerede kort / alle kort","Only the marked cards / all cards"]],["Home End","",["Første / sidste kort","First / last card"]],["Esc","",["Luk flashcards","Close flashcards"]]]],
+ ["qz",[["Tab","",["Næste svarfelt","Next answer field"]],["Esc","",["Luk quizzen","Close the quiz"]]]],
+ ["ed",[["Ctrl Enter","⌘ Enter",["Opdater ordlisten","Update the word list"]],["Esc","",["Annullér","Cancel"]]]],
+ ["pg",[["Enter","",["Læs siderne","Read the pages"]],["Esc","",["Annullér","Cancel"]]]],
+ ["start",[["Enter","",["Åbn den valgte tekst under Mine tekster","Open the chosen text under My texts"]]]],
+ ["all",[["?","",["Åbn hjælpemenuen","Open the help menu"]],["Esc","",["Luk tip, menu eller vindue","Close a tip, menu or window"]]]]
+];
+function keysSheet(){helpToggle(false);tipHide();const c=ctxNow(),en=S.lang==="en",K=s=>s.split(" ").map(k=>`<kbd>${esc(k.split("|")[en&&k.includes("|")?1:0])}</kbd>`).join(" ");
+  const order=KEYS_SHEET.slice().sort((a,b)=>(b[0]===c)-(a[0]===c)||(a[0]==="all")-(b[0]==="all"));
+  const nm={...CTXN,all:["Overalt","Everywhere"]};
+  tipBox=document.createElement("div");tipBox.className="tip sheet";tipBox.setAttribute("role","dialog");tipBox.setAttribute("aria-label",tr("Tastaturgenveje","Keyboard shortcuts"));
+  tipBox.innerHTML=`<div class="th"><span class="ti">${BULB}</span><span class="tt">${tr("Tastaturgenveje","Keyboard shortcuts")}</span><button class="tx" type="button" aria-label="${tr("Luk","Close")}">×</button></div>`+
+    order.map(([k,rows])=>`<h4>${esc(tr(nm[k][0],nm[k][1]))}</h4><dl>${rows.map(([a,b,d])=>`<dt>${K(a)}${b?` ${tr("el.","or")} ${K(b)}`:""}</dt><dd>${esc(tr(d[0],d[1]))}</dd>`).join("")}</dl>`).join("");
+  tipBox.querySelector(".tx").onclick=e=>{e.stopPropagation();tipHide();};
+  document.body.appendChild(tipBox);tipCur={ctx:c,el:()=>document.body};tipBox.querySelector(".tx").focus();}
+function tipUI(){const off=tipState().off;$("tipsT").textContent=off?tr("Slå tips til igen","Turn tips back on"):tr("Slå alle tips fra","Turn off all tips");
+  $("tipsHere").textContent=tr("Vis tips til denne skærm","Show tips for this screen");$("keysBtn").textContent=tr("Tastaturgenveje","Keyboard shortcuts");
   const g=document.querySelector(".guidehint");if(g)g.style.display=off?"none":"";}
 $("tipsT").onclick=e=>{e.stopPropagation();const s=tipState();if(s.off){s.off=false;s.seen=[];}else s.off=true;store.set("tips",s);tipHide();tipUI();helpToggle(false);
   if(s.off)toast("Tips er slået fra.","Tips are off.");else toast("Tips er slået til igen.","Tips are back on.");};
+$("tipsHere").onclick=e=>{e.stopPropagation();tipsHere();};
+$("keysBtn").onclick=e=>{e.stopPropagation();keysSheet();};
 // a tip stays put if its target moves; any new step (a click, a key) is the user doing something, so look again then
 setInterval(tipTick,600);document.addEventListener("click",()=>setTimeout(tipTick,30),true);addEventListener("resize",tipPlace);document.addEventListener("scroll",tipPlace,true);
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&tipBox)tipDone(false);});
+// Esc closes the tip first (before it would close the window under it); ? opens the help menu of the window you are in
+addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&tipBox){e.stopImmediatePropagation();e.preventDefault();if(tipBox.classList.contains("sheet"))tipHide();else tipNext();return;}
+  if(e.key==="?"&&!e.target.matches("input,textarea,select,[contenteditable]")){e.preventDefault();e.stopImmediatePropagation();helpToggle(undefined,helpBtnHere());}
+},true);
 
 /* ----- the title goes back to the start screen (same as "My texts"; the open text is saved) ----- */
 function goHome(){if(!$("newBtn").hidden)$("newBtn").click();else{$("start").scrollTop=0;window.scrollTo(0,0);}}
