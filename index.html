@@ -881,14 +881,14 @@ let LEM=[],PAR=[],KEYS=[],ENTS=[],BARE=null,LEMBYKEY=null;
 // WEB: the website build (set by the build script). The dictionary and the readers are then separate files on the
 // site (cached by the service worker for offline use) instead of being packed into this page.
 const WEB=true;
-const DATA_URL="data/dict.6718d765ec.bin";
+const DATA_URL="data/dict.74a004f4c5.bin";
 async function loadData(){
   const b64=document.getElementById("gdata").textContent.trim();let u8;
   if(!b64&&WEB){const r=await fetch(DATA_URL);if(!r.ok)throw new Error("data");u8=new Uint8Array(await r.arrayBuffer());}
   else{const bin=atob(b64);u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);}
   const txt=await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
   const [a,p,f]=txt.split("\n\u0000\n");
-  LEM=a.split("\n").map(l=>{const x=l.split("\t");return{d:x[0],pos:x[1],en:x[2],fq:+x[3],x:x[4]||"",bg:x[5]||""};});
+  LEM=a.split("\n").map(l=>{const x=l.split("\t");return{d:x[0],pos:x[1],en:x[2],fq:+x[3],x:x[4]||"",bg:x[5]||"",od:x[6]||""};});
   PAR=p.split("\n");
   let prev="";
   for(const line of f.split("\n")){
@@ -992,6 +992,8 @@ function bergModern(s,isName){
   return s;
 }
 const BERG_TAG=()=>` <span class="bergtag" title="${tr("Fra Carl Berg, Græsk-Dansk Ordbog til Skolebrug (1885)","From Carl Berg, Græsk-Dansk Ordbog til Skolebrug (1885)")}">Berg</span>`;
+const GDO_NAME=()=>tr("Græsk-Dansk Ordbog","the Greek-Danish Dictionary");
+const GDO_TAG=()=>` <span class="bergtag" title="${tr("Fra Græsk-Dansk Ordbog (ordnet.dk/gdo) · © Det Danske Sprog- og Litteraturselskab · brugt med tilladelse","From Græsk-Dansk Ordbog (ordnet.dk/gdo) · © the Society for Danish Language and Literature · used with permission")}">DSL</span>`;
 const bergOrig=()=>store.get("bergsp","modern")==="orig";
 function bergText(L){if(!L.bg)return"";return bergOrig()?L.bg:bergModern(L.bg,L.pos==="name"||L.d[0]!==L.d[0].toLowerCase());}
 // Græsk-Dansk Ordbog on ordnet.dk finds words by their Latin transliteration (λόγος -> logos, ἔνειμι -> eneimi)
@@ -1004,15 +1006,15 @@ function gdoSlug(w){
 }
 const gdoURL=w=>`https://ordnet.dk/gdo/ordbog/${encodeURIComponent(gdoSlug(w))}`;
 function lemInfo(id){
-  if(typeof id==="number"){const L=LEM[id],G=S.gmap.get(id),low=L.d[0]===L.d[0].toLowerCase(),berg=!DA[L.d]&&!!L.bg,da=DA[L.d]||bergText(L);
-    if(L.pos==="name"&&low)return{d:L.d[0].toUpperCase()+L.d.slice(1),pos:"name",en:L.en,da,fq:L.fq,berg};
+  if(typeof id==="number"){const L=LEM[id],G=S.gmap.get(id),low=L.d[0]===L.d[0].toLowerCase(),gdo=!DA[L.d]&&!!L.od,berg=!DA[L.d]&&!L.od&&!!L.bg,da=DA[L.d]||L.od||bergText(L);
+    if(L.pos==="name"&&low)return{d:L.d[0].toUpperCase()+L.d.slice(1),pos:"name",en:L.en,da,fq:L.fq,berg,gdo};
     if(G&&G.name&&low&&L.pos!=="name"){
       // a common word used as a name (Κῦρος): say so in both languages
       const e1=(L.en||"").split(" | ")[0],d1=da.split(";")[0];
       return{d:L.d[0].toUpperCase()+L.d.slice(1),pos:"name",fq:L.fq,nm:true,
         en:"(proper name"+(e1?"; as common word: "+e1:"")+")",da:"(egennavn"+(d1?"; som almindeligt ord: "+d1:"")+")"};
     }
-    return{d:L.d,pos:L.pos,en:L.en,da,fq:L.fq,berg};}
+    return{d:L.d,pos:L.pos,en:L.en,da,fq:L.fq,berg,gdo};}
   const f=S.forms.get(id.slice(2));return{d:f?f.surf:id.slice(2),pos:"",en:"",da:"",unk:true};
 }
 
@@ -1067,7 +1069,7 @@ function glossHTML(I,short){
   const L=S.lang,out=[],en=I.en?(short?I.en.split(" | ").slice(0,2).join("; "):I.en.replace(/ \| /g,"; ")):"";
   // the chosen language first; fall back to the other one (tagged) when a meaning is missing
   const showDa=I.da&&(L!=="en"||!en),showEn=en&&(L!=="da"||!I.da);
-  if(showDa)out.push(`<span class="da">${L!=="da"?'<span class="tag">DA</span>':""}${esc(I.da)}${I.berg?BERG_TAG():""}</span>`);
+  if(showDa)out.push(`<span class="da">${L!=="da"?'<span class="tag">DA</span>':""}${esc(I.da)}${I.berg?BERG_TAG():I.gdo?GDO_TAG():""}</span>`);
   if(showEn)out.push(`<span>${L!=="en"?'<span class="tag">EN</span>':""}${esc(en)}</span>`);
   if(I.unk)out.push(`<span>${tr("ikke genkendt","not recognised")}</span>`);
   return out.join("<br>");
@@ -1950,7 +1952,7 @@ function repURL(G,formK,ti,where){
   if(ti==null&&G&&G.toks)ti=G.toks[0];
   const L=[];
   if(I){L.push(`${T("Ord","Word")}: ${I.d}${(POSL[I.pos]||["",""])[da?1:0]?` (${(POSL[I.pos]||["",""])[da?1:0]})`:""}`);
-    L.push(`${T("Dansk betydning i Glossa","Danish meaning in Glossa")}: ${I.da||"—"}${I.da?` (${I.berg?"Berg 1885":T("skrevet til Glossa","written for Glossa")})`:""}`);
+    L.push(`${T("Dansk betydning i Glossa","Danish meaning in Glossa")}: ${I.da||"—"}${I.da?` (${I.berg?"Berg 1885":I.gdo?"Græsk-Dansk Ordbog, DSL":T("skrevet til Glossa","written for Glossa")})`:""}`);
     L.push(`${T("Engelsk betydning","English meaning")}: ${(I.en||"—").split(" | ").slice(0,3).join("; ")}`);}
   else L.push(T("Ord, Glossa ikke genkendte","A word Glossa did not recognise"));
   if(F){const as=typeof F.id==="number"?analyses(F).slice(0,3):[],pos=typeof F.id==="number"?LEM[F.id].pos:"";
@@ -1970,7 +1972,7 @@ function cardText(G){
   let head=esc(I.d);
   if(I.pos==="noun"&&L.x){const [art,gen]=L.x.split("|");head=esc(I.d)+(gen?`, ${esc(gen)}`:"")+(art?` <small>${esc(art)}</small>`:"");}
   const en=(I.en||"").split(" | ").slice(0,3).join("; ");
-  const showDA=I.da&&(S.lang!=="en"||!en),main=showDA?I.da:en,sub=showDA&&S.lang==="both"?en:"",src=showDA&&I.berg?tr("Berg 1885","Berg 1885"):"";
+  const showDA=I.da&&(S.lang!=="en"||!en),main=showDA?I.da:en,sub=showDA&&S.lang==="both"?en:"",src=showDA&&I.berg?tr("Berg 1885","Berg 1885"):showDA&&I.gdo?tr("Græsk-Dansk Ordbog · DSL","Greek-Danish Dictionary · DSL"):"";
   return{I,L,head,main,sub,src,kind:(POSL[I.pos]||["",""])[LI()],none:tr("(ingen betydning i ordbogen)","(no meaning in the dictionary)"),
     link:`<a class="fclink" href="${gdoURL(L.d)}" target="_blank" rel="noopener">${tr("Slå op i Græsk-Dansk Ordbog","Look up in the Greek-Danish dictionary")}</a>`};
 }
@@ -2766,7 +2768,11 @@ const TIPS=[
   t:["Forkert opslagsord?","Wrong headword?"],
   da:"Nogle former kan komme af flere ord. Har Glossa valgt forkert, så vælg det rigtige her. Dit valg huskes.",
   en:"Some forms can come from more than one word. If Glossa chose wrongly, pick the right one here. Your choice is remembered."},
- {id:"r_berg",ctx:"reader",el:()=>q1("#list .r .bergtag"),
+ {id:"r_gdo",ctx:"reader",el:()=>[...document.querySelectorAll("#list .r .bergtag")].find(e=>e.textContent==="DSL"),
+  t:["Fra Græsk-Dansk Ordbog","From the Greek-Danish Dictionary"],
+  da:"Betydninger med mærket DSL kommer fra Græsk-Dansk Ordbog på ordnet.dk, udgivet af Det Danske Sprog- og Litteraturselskab og brugt med tilladelse. Klik Ordbog for hele artiklen.",
+  en:"Meanings marked DSL come from Græsk-Dansk Ordbog at ordnet.dk, published by the Society for Danish Language and Literature (DSL) and used with permission. Click Dictionary for the full entry."},
+ {id:"r_berg",ctx:"reader",el:()=>[...document.querySelectorAll("#list .r .bergtag")].find(e=>e.textContent==="Berg"),
   t:["Fra en ordbog fra 1885","From an 1885 dictionary"],
   da:"Betydninger med dette mærke kommer fra Bergs græsk-danske ordbog fra 1885. Under ? kan du vælge den gamle eller den moderne stavemåde.",
   en:"Meanings with this label come from Berg's Greek-Danish dictionary of 1885. Under ? you can choose the old or the modern spelling."},
