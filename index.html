@@ -333,8 +333,8 @@ label.ck{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute
 .f .fp span{display:inline-block;margin-right:10px}
 .alt{grid-column:1/-1;font-size:12px;color:var(--muted)}
 .alt button{border:0;background:none;color:var(--accent);padding:0 3px;font:15px var(--greek);text-decoration:underline;text-underline-offset:3px}
-.links{display:flex;gap:14px;font-size:12px;margin-top:6px;padding-left:8px}
-.links a,.links button{color:var(--accent);background:none;border:0;padding:0;font-size:12px;text-decoration:none}
+.links{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;margin-top:6px;padding-left:8px}
+.links a,.links button{color:var(--accent);background:none;border:0;padding:0;font-size:12px;text-decoration:none;white-space:nowrap}
 .empty{padding:24px 16px;color:var(--muted);font-size:13px}
 .sec{padding:14px 16px 6px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line);background:var(--bg)}
 #tabs{display:none}
@@ -363,6 +363,8 @@ label.ck{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute
 .back .seen span{font:17px var(--greek);color:var(--ink);margin:0 4px}
 .fclink{margin-top:18px;font-size:14px;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:8px 14px}
 .fclink:hover{border-color:var(--accent)}
+.fclinks{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.ghead a.wk{margin-left:0}
 .fcctl{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
 .fcctl .btn{padding:10px 18px;font-size:14px}
 .done{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:14px;text-align:center}
@@ -1005,6 +1007,9 @@ function gdoSlug(w){
   return s;
 }
 const gdoURL=w=>`https://ordnet.dk/gdo/ordbog/${encodeURIComponent(gdoSlug(w))}`;
+// Wiktionary: page titles have no macrons or breves; the English meanings in Glossa come from there
+const wikURL=w=>`https://en.wiktionary.org/wiki/${encodeURIComponent(w.normalize('NFD').replace(/[\u0304\u0306]/g,'').normalize('NFC'))}#Ancient_Greek`;
+const WIK_T=()=>tr("Slå op i Wiktionary (engelske betydninger)","Look up in Wiktionary (English meanings)");
 function lemInfo(id){
   if(typeof id==="number"){const L=LEM[id],G=S.gmap.get(id),low=L.d[0]===L.d[0].toLowerCase(),gdo=!DA[L.d]&&!!L.od,berg=!DA[L.d]&&!L.od&&!!L.bg,da=DA[L.d]||L.od||bergText(L);
     if(L.pos==="name"&&low)return{d:L.d[0].toUpperCase()+L.d.slice(1),pos:"name",en:L.en,da,fq:L.fq,berg,gdo};
@@ -1129,7 +1134,7 @@ function formsHTML(G){
     const altH=(alts.length||OVR[F.k]!==undefined)?`<div class="alt">${alts.length?tr("Kan også være: ","Could also be: ")+alts.map(x=>`<button data-reassign="${esc(F.k)}" data-to="${x.l}">${esc(LEM[x.l].d)}</button>`).join(" "):""}${OVR[F.k]!==undefined?` <button data-reset="${esc(F.k)}" style="font:12px var(--ui)">${tr("nulstil","reset")}</button>`:""}</div>`:"";
     h+=`<div class="f${S.selForm===F.k?" sel":""}" data-form="${esc(F.k)}"><div class="fg">${esc(F.surf)}</div><div class="fc">${F.n}</div>${pl?`<div class="fp">${pl}</div>`:""}${altH}</div>`;
   }
-  if(typeof G.id==="number")h+=`<div class="links"><a href="${gdoURL(I.d)}" target="_blank" rel="noopener">${tr("Græsk-Dansk Ordbog","Greek-Danish dictionary")}</a><a href="https://logeion.uchicago.edu/${encodeURIComponent(I.d)}" target="_blank" rel="noopener">${tr("Logeion (LSJ m.fl.)","Logeion (LSJ and others)")}</a><a href="https://www.perseus.tufts.edu/hopper/morph?l=${encodeURIComponent(I.d)}&la=greek" target="_blank" rel="noopener">Perseus</a>${repLink("rep",G,S.selForm,null,tr("ordlisten","the word list"))}</div>`;
+  if(typeof G.id==="number")h+=`<div class="links"><a href="${gdoURL(I.d)}" target="_blank" rel="noopener">${tr("Græsk-Dansk Ordbog","Greek-Danish dictionary")}</a><a href="${wikURL(I.d)}" target="_blank" rel="noopener" title="${WIK_T()}">Wiktionary</a><a href="https://logeion.uchicago.edu/${encodeURIComponent(I.d)}" target="_blank" rel="noopener">${tr("Logeion (LSJ m.fl.)","Logeion (LSJ and others)")}</a><a href="https://www.perseus.tufts.edu/hopper/morph?l=${encodeURIComponent(I.d)}&la=greek" target="_blank" rel="noopener">Perseus</a>${repLink("rep",G,S.selForm,null,tr("ordlisten","the word list"))}</div>`;
   else h+=`<div class="links">${repLink("rep",G,S.selForm,null,tr("ordlisten","the word list"))}</div>`;
   return h;
 }
@@ -1144,7 +1149,7 @@ function renderNav(){
     fi=`<b class="g" style="font-size:17px">${esc(t.el.textContent)}</b> ${as.length?`<span title="${esc(as.map(a=>formLabel(a,li,pos,false)).join(" / "))}">${esc(as.map(a=>formLabel(a,li,pos,true)).join(" / "))}</span>`:""} — `;}
   const g=S.lang==="en"||!I.da?(I.en||"").split(" | ")[0]:I.da;
   nav.innerHTML=`<span class="lem">${esc(I.d)}</span><div class="info">${fi}${esc(g||"")}${S.selForm?` <b>(${tr("kun formen","only the form")} ${esc(S.forms.get(S.selForm).surf)})</b>`:""}</div>
-  ${typeof G.id==="number"?`<a class="gdo" href="${gdoURL(LEM[G.id].d)}" target="_blank" rel="noopener" title="${tr("Slå op i Græsk-Dansk Ordbog (ordnet.dk)","Look up in the Greek-Danish dictionary (ordnet.dk)")}">${tr("Ordbog","Dictionary")}</a>`:""}${repLink("gdo rep",G,S.selForm,S.cur>=0?S.hits[S.cur]:null,tr("teksten","the text"))}<span class="pos">${S.cur+1} / ${S.hits.length}</span>
+  ${typeof G.id==="number"?`<a class="gdo" href="${gdoURL(LEM[G.id].d)}" target="_blank" rel="noopener" title="${tr("Slå op i Græsk-Dansk Ordbog (ordnet.dk)","Look up in the Greek-Danish dictionary (ordnet.dk)")}">${tr("Ordbog","Dictionary")}</a><a class="gdo" href="${wikURL(LEM[G.id].d)}" target="_blank" rel="noopener" title="${WIK_T()}">Wiktionary</a>`:""}${repLink("gdo rep",G,S.selForm,S.cur>=0?S.hits[S.cur]:null,tr("teksten","the text"))}<span class="pos">${S.cur+1} / ${S.hits.length}</span>
   <button class="ib" id="prev" aria-label="${tr("Forrige forekomst","Previous occurrence")}">‹</button><button class="ib" id="next" aria-label="${tr("Næste forekomst","Next occurrence")}">›</button><button class="ib" id="clr" aria-label="${tr("Ryd valg","Clear selection")}">×</button>`;
   $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);$("clr").onclick=clearSel;
 }
@@ -1974,7 +1979,7 @@ function cardText(G){
   const en=(I.en||"").split(" | ").slice(0,3).join("; ");
   const showDA=I.da&&(S.lang!=="en"||!en),main=showDA?I.da:en,sub=showDA&&S.lang==="both"?en:"",src=showDA&&I.berg?tr("Berg 1885","Berg 1885"):showDA&&I.gdo?tr("Græsk-Dansk Ordbog · DSL","Greek-Danish Dictionary · DSL"):"";
   return{I,L,head,main,sub,src,kind:(POSL[I.pos]||["",""])[LI()],none:tr("(ingen betydning i ordbogen)","(no meaning in the dictionary)"),
-    link:`<a class="fclink" href="${gdoURL(L.d)}" target="_blank" rel="noopener">${tr("Slå op i Græsk-Dansk Ordbog","Look up in the Greek-Danish dictionary")}</a>`};
+    link:`<div class="fclinks"><a class="fclink" href="${gdoURL(L.d)}" target="_blank" rel="noopener">${tr("Slå op i Græsk-Dansk Ordbog","Look up in the Greek-Danish dictionary")}</a><a class="fclink" href="${wikURL(L.d)}" target="_blank" rel="noopener" title="${WIK_T()}">Wiktionary</a></div>`};
 }
 const hint=()=>`<div class="hint">${matchMedia("(pointer:coarse)").matches?tr("Tryk for at vende","Tap to flip"):tr("Klik eller tryk mellemrum for at vende","Click or press space to flip")}</div>`;
 const inText=n=>`${n}× ${tr("i teksten","in the text")}`;
@@ -2036,7 +2041,7 @@ function fcRender(anim){
   if(FC.mode==="group"){
     const t=cardText(G),k=it.Fs.length;
     st.innerHTML=`<div class="grp ${anim}"><div class="ghead"><b>${t.head}</b><span>${t.kind} · ${k} ${k===1?"form":tr("former","forms")} · ${inText(G.n)}</span>
-      <a href="${gdoURL(t.L.d)}" target="_blank" rel="noopener" title="${tr("Slå op i Græsk-Dansk Ordbog (ordnet.dk)","Look up in the Greek-Danish dictionary (ordnet.dk)")}">${tr("Ordbog","Dictionary")}</a>${repLink("rep",G,(it.Fs[FC.j]||it.Fs[0]).k,null,"flashcards")}</div>
+      <a href="${gdoURL(t.L.d)}" target="_blank" rel="noopener" title="${tr("Slå op i Græsk-Dansk Ordbog (ordnet.dk)","Look up in the Greek-Danish dictionary (ordnet.dk)")}">${tr("Ordbog","Dictionary")}</a><a class="wk" href="${wikURL(t.L.d)}" target="_blank" rel="noopener" title="${WIK_T()}">Wiktionary</a>${repLink("rep",G,(it.Fs[FC.j]||it.Fs[0]).k,null,"flashcards")}</div>
       <div class="grid" id="fcGrid">${it.Fs.map((F,j)=>`<div class="slot${j===FC.j?" cur":""}" data-j="${j}" style="--d:${j}"><div class="cardbox mini">${cardMorph(G,F,FC.flips.has(F.k))}</div></div>`).join("")}</div></div>`;
     fcLayout();return;
   }
