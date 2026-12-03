@@ -1952,7 +1952,7 @@ function repURL(G,formK,ti,where){
   if(ti==null&&G&&G.toks)ti=G.toks[0];
   const L=[];
   if(I){L.push(`${T("Ord","Word")}: ${I.d}${(POSL[I.pos]||["",""])[da?1:0]?` (${(POSL[I.pos]||["",""])[da?1:0]})`:""}`);
-    L.push(`${T("Dansk betydning i Glossa","Danish meaning in Glossa")}: ${I.da||"—"}${I.da?` (${I.berg?"Berg 1885":I.gdo?"Græsk-Dansk Ordbog, DSL":T("skrevet til Glossa","written for Glossa")})`:""}`);
+    L.push(`${T("Dansk betydning i Glossa","Danish meaning in Glossa")}: ${I.da||"—"}${I.da?` (${I.berg?"Berg 1885":I.gdo?"Græsk-Dansk Ordbog, DSL":T("skrevet til Glossa, kontrolleret mod Græsk-Dansk Ordbog","written for Glossa, checked against Græsk-Dansk Ordbog")})`:""}`);
     L.push(`${T("Engelsk betydning","English meaning")}: ${(I.en||"—").split(" | ").slice(0,3).join("; ")}`);}
   else L.push(T("Ord, Glossa ikke genkendte","A word Glossa did not recognise"));
   if(F){const as=typeof F.id==="number"?analyses(F).slice(0,3):[],pos=typeof F.id==="number"?LEM[F.id].pos:"";
