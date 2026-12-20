@@ -348,6 +348,8 @@ label.ck{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute
 .back .seen span{font:17px var(--greek);color:var(--ink);margin:0 4px}
 .fclink{margin-top:18px;font-size:14px;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:8px 14px}
 .fclink:hover{border-color:var(--accent)}
+.btn.pulse{animation:pulse 1.2s ease-in-out 4;border-color:var(--accent)}
+@keyframes pulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 25%,transparent)}}
 .fclinks{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .ghead a.wk{margin-left:0}
 .fcctl{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
@@ -692,6 +694,9 @@ span.chip{color:var(--muted)}
       <button role="menuitem" class="mi" id="keysBtn" type="button"></button>
       <button role="menuitem" id="tipsT" type="button"></button>
       <button role="menuitem" id="bergSp" type="button"></button>
+      <button role="menuitem" class="mi first" id="expBtn" type="button" data-en="Save my texts as a file" title="Alle dine gemte tekster med kort og quiz i én fil, fx for at flytte dem til appen eller en anden computer" data-en-title="All your saved texts with cards and quiz in one file, e.g. to move them to the app or another computer">Gem mine tekster som fil</button>
+      <button role="menuitem" class="mi" id="impBtn" type="button" data-en="Load texts from a file" title="Hent tekster fra en fil gemt med Gem mine tekster som fil" data-en-title="Load texts from a file saved with Save my texts as a file">Hent tekster fra fil</button>
+      <input type="file" id="impFile" accept=".json,application/json" hidden>
     </div>
   </div>
   <button class="ib thm" id="themeBtn" aria-label="Skift mellem lyst og mørkt udseende" title="Lyst / mørkt" data-en-aria-label="Switch between light and dark" data-en-title="Light / dark"></button>
@@ -1180,7 +1185,7 @@ function loadScript(src){return new Promise((res,rej)=>{if(document.querySelecto
 // status and toast take the Danish text and, optionally, the English one; the status line follows a language switch
 let STAT=["",""];
 function status(da,en){STAT=[da,en===undefined?da:en];$("status").textContent=STAT[EN()?1:0];}
-function toast(da,en){const e=$("toast");e.textContent=EN()&&en!==undefined?en:da;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2600);}
+function toast(da,en,ms){const e=$("toast");e.textContent=EN()&&en!==undefined?en:da;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),ms||2600);}
 let READY=false;
 // keepFull: the text is an excerpt of S.full (set by the crop tool); otherwise a new text replaces everything
 // meta: {name, kind} for a new text · {session} to reopen a saved one · {same:true} when the whole text of the open session comes back
@@ -2592,14 +2597,63 @@ $("libList").onclick=e=>{
 $("libList").onkeydown=e=>{const c=e.target.closest(".sess");if(c&&e.target===c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openSession(c.dataset.id);}};
 $("libQ").oninput=renderLib;
 
+/* ---------- Move saved texts between the file, the app and other computers ---------- */
+$("expBtn").onclick=async()=>{
+  try{sessCollect();if(CUR&&CUR.full)await dbPut(CUR);}catch(e){}
+  const all=(await dbAll()).filter(s=>s&&s.id&&s.full);
+  if(!all.length){toast("Du har ingen gemte tekster endnu.","You have no saved texts yet.");return;}
+  const blob=new Blob([JSON.stringify({glossa:"texts",v:1,saved:new Date().toISOString(),sessions:all})],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`Glossa ${tr("mine tekster","my texts")} ${new Date().toISOString().slice(0,10)}.json`;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  toast(`${all.length} ${all.length===1?"tekst":"tekster"} gemt i filen. Åbn den med Hent tekster fra fil.`,`${all.length} ${all.length===1?"text":"texts"} saved in the file. Open it with Load texts from a file.`,5000);
+};
+$("impBtn").onclick=()=>$("impFile").click();
+$("impFile").onchange=async e=>{
+  const f=e.target.files[0];e.target.value="";if(!f)return;
+  let d=null;try{d=JSON.parse(await f.text());}catch(err){}
+  const list=d&&d.glossa==="texts"&&Array.isArray(d.sessions)?d.sessions.filter(s=>s&&s.id&&typeof s.full==="string"):null;
+  if(!list){toast("Filen er ikke en Glossa-tekstfil.","The file is not a Glossa texts file.",4000);return;}
+  if(!IDB)await dbOpen();
+  let n=0;
+  for(const s of list){                         // keep whichever copy was used last
+    const i=SESS.findIndex(x=>x.id===s.id);
+    if(i>=0&&(SESS[i].used||0)>=(s.used||0))continue;
+    if(await dbPut(s)){if(i>=0)SESS[i]=s;else SESS.push(s);n++;}
+  }
+  renderLib();
+  toast(n?`${n} ${n===1?"tekst":"tekster"} hentet. De står under Mine tekster.`:"Alle teksterne fandtes allerede.",n?`${n} ${n===1?"text":"texts"} loaded. They are under My texts.`:"All the texts were already here.",5000);
+};
+
 /* ---------- Website: offline cache, install ---------- */
+if(!WEB){
+  // the downloaded file cannot be installed itself: the button sends you to the website, where Glossa installs as an app
+  const b=$("installBtn");b.hidden=false;
+  b.title=tr("Den hentede fil åbner i browseren. Som app (eget vindue og ikon, virker uden internet, opdaterer sig selv) installeres Glossa fra glossagreek.com.","The downloaded file opens in the browser. As an app (own window and icon, works offline, updates itself) Glossa installs from glossagreek.com.");
+  b.onclick=()=>window.open("https://glossagreek.com/?install","_blank","noopener");
+}
 if(WEB){
   document.querySelectorAll(".webonly").forEach(e=>e.hidden=false);
   if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
   let deferred=null;
   addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installBtn").hidden=false;});
   addEventListener("appinstalled",()=>{$("installBtn").hidden=true;deferred=null;});
-  $("installBtn").onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$("installBtn").hidden=true;};
+  $("installBtn").onclick=async()=>{if(!deferred){installHelp();return;}deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$("installBtn").hidden=true;};
+  // how to install where the browser has no install prompt (Safari, Firefox, or already installed)
+  window.installHelp=()=>{
+    const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),
+      saf=/Safari/.test(ua)&&!/Chrome|Chromium|Edg|Firefox|FxiOS|CriOS/.test(ua),ff=/Firefox|FxiOS/.test(ua),
+      app=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+    if(app)return toast("Glossa kører allerede som app.","Glossa is already running as an app.",5000);
+    if(ios)return toast("Tryk Del og så Føj til hjemmeskærm.","Tap Share, then Add to Home Screen.",9000);
+    if(saf)return toast("I Safari: menuen Arkiv → Føj til Dock.","In Safari: the File menu → Add to Dock.",9000);
+    if(ff)return toast("Firefox kan ikke installere apps. Åbn glossagreek.com i Chrome eller Edge, og klik Installér som app.","Firefox cannot install apps. Open glossagreek.com in Chrome or Edge and click Install as app.",10000);
+    toast("Klik installér-ikonet i højre side af adresselinjen. Er Glossa allerede installeret, finder du den i Start-menuen eller Programmer.","Click the install icon at the right of the address bar. If Glossa is already installed, you find it in the Start menu or Applications.",10000);
+  };
+  if(/[?&]install\b/.test(location.search)){            // came from the downloaded file's Installér som app button
+    $("installBtn").hidden=false;
+    setTimeout(()=>{$("installBtn").classList.add("pulse");
+      if(!deferred)installHelp();else toast("Klik Installér som app for at få Glossa som et program.","Click Install as app to get Glossa as a program.",8000);},1800);
+  }
 }
 
 /* ---------- Boot ---------- */
