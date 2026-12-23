@@ -871,6 +871,20 @@ button.fclink{background:none;font-family:inherit;cursor:pointer}
   #fc,#qz{padding-top:8px;padding-bottom:8px}#fc .fctop{flex-wrap:nowrap;margin-bottom:6px}#fc .fctop>.ck,#fc .fctop>.lang,#fc .fctop>.thm,#fc .fctop>.srt span,#fc .fcprog{display:none}#fc .fctop>.srt{order:0;flex:0 1 230px;margin-left:8px}#fc .fctop>.srt select{padding:4px 8px}.fcctl{margin-top:8px}.fcctl .btn{padding:6px 14px}
   body:not(.cropping) #nav .info{max-height:20vh}}
 @media print{.card .face{visibility:visible}}
+.inkl{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}#inkm{z-index:0}#ink{z-index:2}#doc{position:relative;z-index:1}#sbs{z-index:1}
+.inkm #text,.inkm #doc,.inkm #doc *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.inkm #text,.inkm #doc .w,.inkm .sb{cursor:crosshair}.anm #text{touch-action:pan-x pan-y pinch-zoom}.inkm #doc{touch-action:pan-x pan-y pinch-zoom}#text.fing,#text.fing *{touch-action:none}.inkm #doc .w:hover:not(.h):not(.c):not(.hl){background:none}
+#doc.lk .w.wg::after{font-size:.58em}#doc.lk .w.nu::after,#doc.lk .w.no::before,#doc.lk .ph.nu::after,#doc.lk .ph.no::before{font-size:.605em;padding:.05em .26em}#doc.lk .w.nu,#doc.lk .w.no,#doc.lk .w.wg,#doc.lk .ph{margin-left:.105em;margin-right:.105em}
+#doc.roomy{line-height:2.75;margin-left:0}
+#inkb{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:68ch;margin:0 auto 14px;padding:7px 7px 7px 12px;border:1px solid var(--line);border-radius:11px;background:var(--panel);font-size:13px;color:var(--muted)}#inkb[hidden]{display:none}
+#inksel{position:absolute;z-index:6;border:1.6px dashed var(--accent);border-radius:10px;background:color-mix(in srgb,var(--accent) 7%,transparent);cursor:move;touch-action:none}#inksel[hidden]{display:none}.ib2{position:absolute;top:calc(100% + 8px);display:flex;gap:7px;align-items:center;padding:5px 8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 26px rgba(0,0,0,.2);white-space:nowrap;cursor:default}.ib2.up{top:auto;bottom:calc(100% + 8px)}.ib2 .pen{width:30px;height:30px}
+.isl>div{display:flex;align-items:center;gap:3px}.isl .hnt{font-size:12.5px;color:var(--muted);padding:0 8px;white-space:nowrap}
+.szs{display:inline-flex;gap:1px;margin-right:6px}.szs button{width:32px;height:34px;border:0;background:none;border-radius:9px;display:grid;place-items:center;color:var(--ink);cursor:pointer}.szs button i{display:block;border-radius:50%;background:currentColor}.szs button[aria-pressed="true"]{background:var(--hit);color:var(--accent)}
+#auP{position:fixed;z-index:90;width:300px;max-width:calc(100vw - 16px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 44px rgba(0,0,0,.26);padding:10px}#auP[hidden]{display:none}#auP h3{font:600 14px var(--ui);margin:4px 8px 6px}#auP p{font-size:12px;color:var(--muted);margin:8px 8px 4px}
+#auP button{display:flex;align-items:center;gap:11px;width:100%;border:0;background:none;color:var(--ink);text-align:left;padding:8px;border-radius:9px;font-size:14px;cursor:pointer;min-height:40px}#auP button:hover{background:var(--bg)}#auP button span{flex:1}#auP button b{font:400 16px/1.2 var(--greek);padding:1px 6px;border-radius:5px}
+.sw{width:36px;height:22px;border-radius:11px;background:var(--line);position:relative;flex:none;transition:background .15s}.sw::after{content:"";position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .15s}[aria-checked="true"] .sw{background:var(--accent)}[aria-checked="true"] .sw::after{transform:translateX(14px)}
+@media (max-width:1500px){.isl{flex-wrap:wrap;justify-content:center;row-gap:2px;max-width:100%}.isl .g2{order:9;flex:0 0 100%;justify-content:center;border-top:1px solid var(--line);padding-top:4px}.isl .g1+.g2+.g3{margin:0}}
+@media (max-width:700px){#anbar{padding:6px}.isl{border-radius:14px;padding:4px;row-gap:3px;width:100%}.isl .g1,.isl .g3{gap:0}.isl .g1 .dv,.isl .g3>.dv:first-child{display:none}.isl .g1 .tl{min-width:0;width:calc((100vw - 92px)/9);padding:0}.isl .g3 .tl{min-width:0;width:32px;padding:0}.isl .tl svg{width:20px;height:20px}.isl .g2{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}.isl .g2::-webkit-scrollbar{display:none}.isl .g2>*{flex:none}.isl .g2 .pen{width:30px;height:30px}}
+@media print{.inkl,#inksel,#auP{display:none!important}}
 </style>
 <script>try{var t=JSON.parse(localStorage.getItem("gfl:theme"));if(t)document.documentElement.dataset.theme=t;var u=JSON.parse(localStorage.getItem("gfl:tint"));if(u)document.documentElement.dataset.tint=u;}catch(e){}</script>
 </head>
@@ -889,7 +903,7 @@ button.fclink{background:none;font-family:inherit;cursor:pointer}
     <button class="ib" id="helpBtn" aria-haspopup="true" aria-expanded="false" aria-label="Hjælp og vejledning" data-en-aria-label="Help and guide" title="Hjælp og vejledning" data-en-title="Help and guide">?</button>
     <div class="helpm" id="helpMenu" hidden role="menu">
       <a role="menuitem" class="hlink" target="_blank" rel="noopener" data-web="guide-da.html" data-web-en="guide.html" data-off="https://glossagreek.com/guide-da.html" data-off-en="https://glossagreek.com/guide.html"><b data-en="How to use Glossa">Sådan bruger du Glossa</b><small data-en="Quick start and the full guide, as a web page">Hurtig start og hele vejledningen som webside</small></a>
-      <a role="menuitem" class="hlink" target="_blank" rel="noopener" data-web="download/Glossa%20manual.pdf" data-off="https://glossagreek.com/download/Glossa%20manual.pdf"><b data-en="User manual (PDF)">Brugermanual (PDF)</b><small data-en="Danish and English, 28 pages, to read or print">Dansk og engelsk, 28 sider, til at læse eller printe</small></a>
+      <a role="menuitem" class="hlink" target="_blank" rel="noopener" data-web="download/Glossa%20manual.pdf" data-off="https://glossagreek.com/download/Glossa%20manual.pdf"><b data-en="User manual (PDF)">Brugermanual (PDF)</b><small data-en="Danish and English, 30 pages, to read or print">Dansk og engelsk, 30 sider, til at læse eller printe</small></a>
       <a role="menuitem" class="hlink" target="_blank" rel="noopener" data-web="https://forms.gle/bn3EnFBMxshNeYF8A" data-off="https://forms.gle/bn3EnFBMxshNeYF8A"><b data-en="Send feedback">Send feedback</b><small data-en="A mistake, an idea, or just hello. You can stay anonymous.">En fejl, en idé eller bare et hej. Du kan være anonym.</small></a>
       <p class="offnote" data-en="These open on the internet.">Disse åbner på internettet.</p>
       <div class="tints" role="group"><span data-en="Colour theme">Farvetema</span><button type="button" data-tint="" title="Blå" data-en-title="Blue" aria-label="Blå" data-en-aria-label="Blue"><i style="background:#1F5F8B"></i></button><button type="button" data-tint="pink" title="Pink" data-en-title="Pink" aria-label="Pink" data-en-aria-label="Pink"><i style="background:#D9548F"></i></button><button type="button" data-tint="purple" title="Lilla" data-en-title="Purple" aria-label="Lilla" data-en-aria-label="Purple"><i style="background:#7E4FCB"></i></button></div>
@@ -2399,7 +2413,7 @@ function repURL(G,formK,ti,where){
   if(ti!=null&&S.tokens[ti]){const a=Math.max(0,ti-8),b=Math.min(S.tokens.length,ti+9);
     L.push(`${T("Sammenhæng","Context")}: ${a>0?"… ":""}${S.tokens.slice(a,b).map((x,k)=>a+k===ti?`[${x.el.textContent}]`:x.el.textContent).join(" ")}${b<S.tokens.length?" …":""}`);}
   if(CUR&&CUR.name)L.push(`${T("Tekst","Text")}: ${CUR.name}`);
-  L.push(`${T("Fundet i","Found in")}: ${where} · Glossa 8.2 ${WEB?"web":"offline"} · ${new Date().toISOString().slice(0,10)}`);
+  L.push(`${T("Fundet i","Found in")}: ${where} · Glossa 9.0 ${WEB?"web":"offline"} · ${new Date().toISOString().slice(0,10)}`);
   L.push("",T("Hvad ser forkert ud? ","What doesn't look right? "));
   return FORM_URL+"?usp=pp_url&entry.1970123018="+encodeURIComponent("A mistake in a word or form")+"&entry.1024970786="+encodeURIComponent(L.join("\n"));
 }
@@ -2995,7 +3009,7 @@ function sessCard(s){
   const meta=[`${fmt(s.words||0)} ${tr("ord","words")}`];
   if(s.heads)meta.push(`${fmt(s.heads)} ${tr("opslagsord","headwords")}`);
   if(m)meta.push(`<span class="mk">★ ${m} ${m===1?tr("markeret kort","marked card"):tr("markerede kort","marked cards")}</span>`);
-  const an=(s.nt||[]).length+(s.hl||[]).length+(s.sb||[]).length;if(an)meta.push(`✎ ${fmt(an)} ${an===1?tr("note","note"):tr("noter","notes")}`);
+  const an=(s.nt||[]).length+(s.hl||[]).length+(s.sb||[]).length;if((s.ink||[]).length)meta.push(tr("håndskrift","handwriting"));if(an)meta.push(`✎ ${fmt(an)} ${an===1?tr("note","note"):tr("noter","notes")}`);
   if(qs)meta.push(`${tr("Quiz","Quiz")}: ${qs[0]} / ${qs[1]}`);
   const tags=(s.raw?`<span class="tag" title="${tr("Du arbejder med et udsnit af teksten","You are working with an excerpt of the text")}">${tr("Udsnit","Excerpt")}</span>`:"")
     +(s.kind==="demo"?`<span class="tag">${tr("eksempel","example")}</span>`:s.kind==="paste"?`<span class="tag">${tr("indsat","pasted")}</span>`:"");
@@ -5524,7 +5538,7 @@ $("rvSize").oninput=e=>{RV.size=+e.target.value;rvSave();};
 $("rvLh").onclick=e=>{const b=e.target.closest("button");if(b){RV.lh=+b.dataset.v;rvSave();}};
 $("rvGl").onclick=e=>{const b=e.target.closest("button");if(b){RV.gl=b.dataset.v;rvSave();wgApply();}};
 $("rvBr").onclick=e=>{const b=e.target.closest("button");if(!b||!CUR)return;S.br=CUR.br=b.dataset.v;reshow();rvUI();};
-$("rvPrint").onclick=()=>{rvToggle(false);tipHide();setTimeout(()=>print(),60);};
+$("rvPrint").onclick=()=>{rvToggle(false);tipHide();if(CUR&&(CUR.ink||[]).length){EX.f="pdf";exOpen();toast("Tekst med håndskrift udskrives som PDF. Gem den, og udskriv.","Text with handwriting prints as a PDF. Save it, then print.",4500);return;}setTimeout(()=>print(),60);};
 document.addEventListener("click",e=>{if(!$("rvPop").hidden&&!e.target.closest("#rbar"))rvToggle(false);});
 rvApply();
 
@@ -5621,7 +5635,7 @@ $("trWord").onclick=()=>{const a=document.createElement("a");a.href=URL.createOb
 const MINE=store.get("mine",{}),PENS=[["Gul","Yellow"],["Grøn","Green"],["Blå","Blue"],["Pink","Pink"],["Lilla","Purple"],["Orange","Orange"],["Rød","Red"],["Turkis","Teal"],["Brun","Brown"],["Grå","Grey"]];
 const okCol=c=>Number.isInteger(c)&&c>=1&&c<=10||/^#[0-9a-f]{6}$/.test(c),kv=c=>typeof c==="number"?`var(--k${c})`:`color-mix(in srgb,${c} 42%,var(--panel))`,qv=c=>typeof c==="number"?`var(--q${c})`:c,colOf=x=>/^#/.test(x)?x:+x;
 let PLAB=store.get("pens",{});
-const AN={live:false,on:false,tool:store.get("tool","m"),col:Object.assign({m:1,u:3,t:7,n:0,b:3},store.get("cols",{})),fav:store.get("fav",[1,2,3,4,5]),off:0,un:[],re:[],np:null,drag:null};
+const AN={live:false,on:false,tool:store.get("tool","m"),col:Object.assign({m:1,u:3,t:7,n:0,b:3,p:0,h:1},store.get("cols",{})),fav:store.get("fav",[1,2,3,4,5]),off:0,un:[],re:[],np:null,drag:null};
 const anKeys=t=>{const r=[];for(const m of nfc(t).matchAll(WRX)){const k=canon(m[0]);if(k)r.push(k);}return r;};
 const penName=c=>PLAB[c]||(typeof c==="number"?PENS[c-1][EN()?1:0]:c);
 const gkOf=i=>S.forms.get(S.tokens[i].k).gk,mineKey=gk=>typeof gk==="number"?LEM[gk].d:gk;
@@ -5647,22 +5661,23 @@ function anMap(A,B){                              // old word number -> new one 
 function anSync(){                                // after a text is shown: find its words again
   AN.live=false;anClose(true);AN.sp=null;AN.b1=null;$("sp").hidden=true;if(!CUR)return;
   if(AN.cur!==CUR.id){AN.cur=CUR.id;AN.un=[];AN.re=[];}
-  CUR.hl=CUR.hl||[];CUR.nt=CUR.nt||[];CUR.sb=CUR.sb||[];
+  CUR.hl=CUR.hl||[];CUR.nt=CUR.nt||[];CUR.sb=CUR.sb||[];CUR.ink=CUR.ink||[];INK.last=null;INK.page=false;inkUnsel();
   const K=S.full?anKeys(S.full):S.tokens.map(t=>t.k);AN.off=0;
   if(S.full){const p=S.full.indexOf(S.raw);AN.off=p>0?anKeys(S.full.slice(0,p)).length:0;}
   const old=CUR.anK?CUR.anK.split(" "):null;
-  if(old&&(CUR.hl.length||CUR.nt.length||CUR.sb.length)&&CUR.anK!==K.join(" ")){
+  if(old&&(CUR.hl.length||CUR.nt.length||CUR.sb.length||CUR.ink.length)&&CUR.anK!==K.join(" ")){
     const M=anMap(old,K),mv=x=>{let a=-1,b=-1;for(let i=x.a;i<=x.b&&i<M.length;i++)if(M[i]>=0){if(a<0)a=M[i];b=M[i];}return a<0?null:[a,b];};
     CUR.hl=CUR.hl.map(x=>{const r=mv(x);return r&&{...x,a:r[0],b:r[1]};}).filter(Boolean);
     CUR.nt=CUR.nt.map(x=>{if(x.a<0)return x;const r=mv(x);return r?{...x,a:r[0],b:r[1]}:{...x,a:-1,b:-1};});
     CUR.sb=CUR.sb.map(x=>{const r=x.a<0?null:mv(x);return r&&{...x,a:r[0],b:r[1]};}).filter(Boolean);
+    const m1=i=>{for(let d=0;d<M.length;d++){if(M[i-d]>=0)return M[i-d];if(M[i+d]>=0)return M[i+d];}return 0;};CUR.ink=CUR.ink.map(s=>{const r={...s,a:m1(s.a)};if(s.b!=null){const b=m1(s.b);if(b>r.a)r.b=b;else{delete r.b;delete r.bx;}}return r;});
     AN.un=[];AN.re=[];
   }
   CUR.anK=K.join(" ");fgSync();AN.live=true;if(RV.gl==="n")wgApply();anDraw();anUI();
 }
-const anState=()=>JSON.stringify([CUR.hl,CUR.nt,MINE,CUR.sb]);
+const anState=()=>JSON.stringify([CUR.hl,CUR.nt,MINE,CUR.sb,inkVer()]);
 function anSnap(){AN.un.push(anState());if(AN.un.length>80)AN.un.shift();AN.re=[];}
-function anLoad(s){const [h,n,m,b]=JSON.parse(s);CUR.hl=h;CUR.nt=n;CUR.sb=b||[];for(const k in MINE)delete MINE[k];Object.assign(MINE,m);mineSave();}
+function anLoad(s){const [h,n,m,b,v]=JSON.parse(s);if(v&&INKV.has(v))CUR.ink=INKV.get(v);CUR.hl=h;CUR.nt=n;CUR.sb=b||[];for(const k in MINE)delete MINE[k];Object.assign(MINE,m);mineSave();}
 function anUndo(re){const A=re?AN.re:AN.un,B=re?AN.un:AN.re;if(!CUR||!A.length)return;anClose(true);B.push(anState());anLoad(A.pop());anDone();}
 function mineSave(){store.set("mine",MINE);}
 function anDone(){anDraw();anUI();saveSoon();if(S.groups.length)renderList();if(!$("my").hidden)myDraw();}
@@ -5697,7 +5712,7 @@ function anDraw(){
       if(w.offsetWidth>doc.clientWidth*.92&&doc.clientWidth){w.replaceWith(...q.childNodes);ok=false;}else for(let i=a;i<=b;i++)taken.add(i);}
     if(!ok){const s=document.createElement("span");s.className="nn";s.dataset.n=++num;s.dataset.nt=n.id;if(n.i)s.style.setProperty("--note",qv(n.i));AN.nums.push([num,n]);y.after(s);}
   }
-  sbDraw();
+  sbDraw();inkDraw();
   $("prn").innerHTML=AN.nums.map(([k,n])=>`<div>${k}. ${esc([n.o,n.u].filter(Boolean).join(" · "))}</div>`).join("");
 }
 const anText=(a,b)=>{let s="";for(let i=a;i<=b;i++){const e=tokEl(i);if(!e)continue;s+=e.textContent;if(i<b){const f=S.tokens[i-AN.off],g=S.tokens[i+1-AN.off];s+=g?S.raw.slice(f.q,g.p).replace(/\s+/g," "):" ";}}return s;};
@@ -5725,7 +5740,7 @@ const anTokAt=(x,y)=>{let e=document.elementFromPoint(x,y);e=e&&e.closest?e.clos
   for(let i=from;i<to;i++){const r=S.tokens[i].el.getBoundingClientRect();if(y<r.top-6||y>r.bottom+6)continue;const d=x<r.left?r.left-x:x>r.right?x-r.right:0;if(d<bd){bd=d;best=i;}}return bd<60?best:-1;};
 function anPrev(){document.querySelectorAll("#doc .pv").forEach(e=>{e.classList.remove("pv");e.style.removeProperty("--p");});if(AN.b1!=null&&tokEl(AN.b1))tokEl(AN.b1).classList.add("pv");
   if(!AN.drag)return;const a=Math.min(AN.drag.a,AN.drag.b),b=Math.max(AN.drag.a,AN.drag.b),c="mut".includes(AN.tool)?kv(AN.col[AN.tool]):"var(--hit)";for(let i=a;i<=b;i++){S.tokens[i].el.classList.add("pv");S.tokens[i].el.style.setProperty("--p",c);}}
-$("doc").addEventListener("pointerdown",e=>{if(!AN.on||CROP.on||e.button||e.target.closest(".trx,.nn"))return;const i=anTokAt(e.clientX,e.clientY);if(i<0)return;if(e.pointerType==="mouse")e.preventDefault();anClose();AN.drag={a:i,b:i,id:e.pointerId};anPrev();});
+$("doc").addEventListener("pointerdown",e=>{if(!AN.on||isInk()||CROP.on||e.button||e.target.closest(".trx,.nn"))return;const i=anTokAt(e.clientX,e.clientY);if(i<0)return;if(e.pointerType==="mouse")e.preventDefault();anClose();AN.drag={a:i,b:i,id:e.pointerId};anPrev();});
 addEventListener("pointermove",e=>{if(!AN.drag||e.pointerId!==AN.drag.id)return;const i=anTokAt(e.clientX,e.clientY);if(i>=0&&i!==AN.drag.b){AN.drag.b=i;anPrev();}});
 addEventListener("pointerup",e=>{if(!AN.drag||e.pointerId!==AN.drag.id)return;const {a,b}=AN.drag;AN.drag=null;anPrev();anPaint(Math.min(a,b)+AN.off,Math.max(a,b)+AN.off);});
 addEventListener("pointercancel",e=>{if(AN.drag){AN.drag=null;anPrev();}});
@@ -5812,22 +5827,25 @@ document.addEventListener("pointerdown",e=>{if(AN.np&&!e.target.closest("#np,#pa
 addEventListener("resize",()=>{if(AN.live){anDraw();if(AN.np)npPlace();}});
 
 /* ----- the toolbar: tools, your colours, undo; every tool remembers its own colour ----- */
-const SV=(p,x)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"${x||""}>${p}</svg>`,
+const ICP=0||(()=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.200-4.800L16 4.400a2 2 0 0 1 2.800 0l.8.8a2 2 0 0 1 0 2.800L8.800 18.800z"/><path d="M14 6.500l3.500 3.500"/><path d="M12 21.500c2-1.600 3.500.6 5.200-.4 1-.6 1.800-1 2.800-.4" stroke="var(--dot,currentColor)" stroke-width="2.300"/></svg>`)(),SV=(p,x)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"${x||""}>${p}</svg>`,
  ICM=SV('<path d="M9 14l-3 3v2h4l2-2"/><path d="M9 14l7.500-9.500 4 4L12 17z"/><path d="M3 22h14" stroke="var(--dot,currentColor)" stroke-width="3"/>'),ICU=SV('<path d="M7 4v7a5 5 0 0 0 10 0V4"/><path d="M5 20.500h14" stroke="var(--dot,currentColor)" stroke-width="3"/>'),
  ICT=SV('<path d="M6 16L12 3l6 13M8.200 11.500h7.600"/><path d="M5 20.500h14" stroke="var(--dot,currentColor)" stroke-width="3"/>'),ICN=SV('<path d="M8 4h8" stroke="var(--dot,currentColor)" stroke-width="2.600"/><path d="M4 11h16M4 14h10" /><path d="M8 20h8" stroke="var(--dot,currentColor)" stroke-width="2.600"/>'),
  ICB=SV('<path d="M9 3Q5.500 3 5.500 6V9.500Q5.500 12 3 12Q5.500 12 5.500 14.500V18Q5.500 21 9 21" stroke="var(--dot,currentColor)" stroke-width="2.300"/><path d="M12.500 6H21M12.500 12H21M12.500 18H18"/>'),
  ICX=SV('<path d="M8 20h12M5 14l8.500-8.500a2 2 0 0 1 2.800 0l3.200 3.200a2 2 0 0 1 0 2.800L12 19H8.500L5 15.500z"/>'),UNDI=SV('<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>'),
+ ICH=SV('<path d="M8 13l7.500-9 5 4.200L13 17z"/><path d="M8 13l-1.500 4.500L9.500 20 13 17"/><path d="M3 21.500h9" stroke="var(--dot,currentColor)" stroke-width="3.400" opacity=".7"/>'),ICLA=SV('<ellipse cx="12" cy="9.500" rx="8.500" ry="5.700" stroke-dasharray="3.200 2.800"/><path d="M7 14.200c-1.800 1-1.400 3.300.4 3.300 1.400 0 1.600-1.600.6-2.600M7.400 17.500c.2 1.600-.6 3-2 3.700"/>'),ICF=SV('<path d="M9 11.500V5a1.800 1.800 0 0 1 3.600 0v5.500l4.600 1a2.500 2.500 0 0 1 1.900 2.900l-.8 4.100a3 3 0 0 1-3 2.500h-3.100a3 3 0 0 1-2.400-1.200L5.500 14.600a1.600 1.600 0 0 1 2.300-2.200z"/>'),ICR=SV('<path d="M4 5h9M4 12h9M4 19h9M18 8V4m0 0l-2 2m2-2l2 2M18 16v4m0 0l-2-2m2 2l2-2"/>'),
  ICW=SV('<path d="M5 19L16 8M14 4v3M19 9h3M18.500 4.500L17 6M20 13l-1.500-1.500"/>'),ICL=SV('<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'),ICE=SV('<path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>');
 const dots=(cur,more)=>AN.fav.map((c,i)=>`<button class="pen" type="button" data-c="${c}" style="--k:${kv(c)};--q:${qv(c)}" aria-pressed="${cur===c}" title="${esc(penName(c))}" aria-label="${esc(penName(c))}"><i></i></button>`).join("")+(more?`<button class="pen more" type="button" data-more="1"${cur&&!AN.fav.includes(cur)?` aria-pressed="true" style="--c:${qv(cur)}"`:""} title="${tr("Alle farver","All colours")}" aria-label="${tr("Alle farver","All colours")}"><i>+</i></button>`:"");
 function anUI(){
-  $("anBtn").setAttribute("aria-pressed",AN.on);document.body.classList.toggle("anm",AN.on);document.body.classList.toggle("erase",AN.on&&AN.tool==="x");if(!AN.on)return;
-  const nn=CUR?(CUR.nt||[]).length+(CUR.hl||[]).length+(CUR.sb||[]).length:0,x=$("anbar").scrollLeft,T=(k,ic,da,en,key)=>`<button class="tl" type="button" data-tool="${k}" aria-pressed="${AN.tool===k}" title="${tr(da,en)} (${key})" aria-label="${tr(da,en)}"${k!=="x"?` style="--dot:${AN.col[k]?qv(AN.col[k]):"var(--note)"}"`:""}>${ic}</button>`,
-    B=(id,ic,da,en,dis,lab)=>`<button class="tl" type="button" id="${id}"${dis?" disabled":""} title="${tr(da,en)}" aria-label="${tr(da,en)}">${ic}${lab?`<span class="tx">${lab}</span>`:""}</button>`;
-  $("anbar").innerHTML=`<div class="isl">${T("m",ICM,"Overstregning","Highlighter","M")}${T("u",ICU,"Understregning","Underline","U")}${T("t",ICT,"Tekstfarve","Text colour","T")}${T("n",ICN,"Note over eller under ord","Note above or below words","N")}${T("b",ICB,"Klamme i margenen om flere linjer","Bracket in the margin over several lines","B")}${T("x",ICX,"Viskelæder","Eraser","X")}
-   ${AN.tool==="x"?"":`<i class="dv"></i><span class="pens">${dots(AN.col[AN.tool],true)}</span>`}
-   <i class="dv"></i>${B("anUn",UNDI,"Fortryd (Ctrl+Z)","Undo (Ctrl+Z)",!AN.un.length)}${B("anRe",`<span class="fl">${UNDI}</span>`,"Gentag","Redo",!AN.re.length)}
-   <i class="dv"></i><span class="tl sel" title="${tr("Markér for mig","Mark for me")}">${ICW}<select id="anAuto" aria-label="${tr("Markér for mig","Mark for me")}"><option value="">${tr("Markér for mig …","Mark for me …")}</option>${AUTO.map(([k,da,en])=>`<option value="${k}">${tr(da,en)}</option>`).join("")}</select></span>
-   ${B("anMy",ICL,"Alle noter i teksten","All notes in the text",false,nn||"")}${B("anEx",ICE,"Gem eller del (PDF, Word)","Save or share (PDF, Word)")}<button class="btn primary sm" type="button" id="anX">${tr("Færdig","Done")}</button></div>`;
+  $("anBtn").setAttribute("aria-pressed",AN.on);const C=document.body.classList;C.toggle("anm",AN.on);C.toggle("erase",AN.on&&AN.tool==="x");C.toggle("inkm",isInk());$("text").classList.toggle("fing",isInk()&&inkFinger());if(AN.tool!=="l"||!AN.on)inkUnsel();if($("auP")&&(!AN.on||!"mutnxb".includes(AN.tool)))$("auP").hidden=true;if(!AN.on)return;
+  const nn=CUR?(CUR.nt||[]).length+(CUR.hl||[]).length+(CUR.sb||[]).length:0,x=$("anbar").scrollLeft,k=AN.tool,ik=isInk(),small=$("anbar").clientWidth<=700,
+    T=(k,ic,da,en,key)=>`<button class="tl" type="button" data-tool="${k}" aria-pressed="${AN.tool===k}" title="${tr(da,en)} (${key})" aria-label="${tr(da,en)}"${"xl".includes(k)?"":` style="--dot:${k==="p"&&!AN.col.p?"var(--ink)":AN.col[k]?qv(AN.col[k]):"var(--note)"}"`}>${ic}</button>`,
+    B=(id,ic,da,en,dis,lab,pr)=>`<button class="tl" type="button" id="${id}"${dis?" disabled":""}${pr!=null?` aria-pressed="${!!pr}"`:""} title="${tr(da,en)}" aria-label="${tr(da,en)}">${ic}${lab?`<span class="tx">${lab}</span>`:""}</button>`,dv='<i class="dv"></i>';
+  const more=`${B("anMy",ICL,"Alle noter i teksten","All notes in the text",false,nn||"")}${B("anEx",ICE,"Gem eller del (PDF, Word)","Save or share (PDF, Word)")}<button class="btn primary sm" type="button" id="anX">${tr("Færdig","Done")}</button>`,
+    pens=k==="x"||k==="l"?`<span class="hnt">${k==="x"?tr("Stryg hen over det, der skal væk","Rub over what should go"):tr("Tegn en ring om håndskriften, og træk i den","Draw a ring around the writing, then drag it")}</span>`:`<span class="pens">${k==="p"?`<button class="pen" type="button" data-c="0" style="--k:var(--ink);--q:var(--ink)" aria-pressed="${!AN.col.p}" title="${tr("Blæk","Ink")}" aria-label="${tr("Blæk","Ink")}"><i></i></button>`:""}${dots(AN.col[k],true)}</span>`;
+  const opt=(k==="p"||k==="h"?`<span class="szs" role="group">${[0,1,2].map(i=>`<button type="button" data-w="${i}" aria-pressed="${INK.W[k]===i}" title="${[tr("Tynd","Fine"),tr("Mellem","Medium"),tr("Tyk","Bold")][i]}" aria-label="${[tr("Tynd","Fine"),tr("Mellem","Medium"),tr("Tyk","Bold")][i]}"><i style="${k==="h"?`width:16px;height:${[5,9,14][i]}px;border-radius:3px;opacity:.6`:`width:${[4,8,12][i]}px;height:${[4,8,12][i]}px`}"></i></button>`).join("")}</span>`:"")+pens
+    +(ik?dv+(navigator.maxTouchPoints||INK.pen?B("ikF",ICF,inkFinger()?"Fingeren skriver. Tryk, så den ruller, og kun pennen skriver":"Fingeren ruller, pennen skriver. Tryk, så fingeren også skriver",inkFinger()?"Your finger writes. Press to make it scroll, so that only the pencil writes":"Your finger scrolls, the pencil writes. Press to write with your finger too",false,"",inkFinger()):"")+B("ikR",ICR,"Plads til at skrive mellem linjerne og i margenen","Room to write between the lines and in the margin",false,small?"":tr("Skriveplads","Room to write"),CUR&&CUR.roomy):dv+B("anAuto",ICW,"Markér for mig","Mark for me",false,small?"":tr("Markér for mig","Mark for me")))+(small?dv+more:"");
+  $("anbar").innerHTML=`<div class="isl"><div class="g1">${T("p",ICP,"Pen","Pen","P")}${T("h",ICH,"Tusch","Marker","H")}${T("l",ICLA,"Lasso: flyt, farv eller slet håndskrift","Lasso: move, colour or delete handwriting","L")}${dv}${T("m",ICM,"Overstregning","Highlighter","M")}${T("u",ICU,"Understregning","Underline","U")}${T("t",ICT,"Tekstfarve","Text colour","T")}${T("n",ICN,"Note over eller under ord","Note above or below words","N")}${T("b",ICB,"Klamme i margenen om flere linjer","Bracket in the margin over several lines","B")}${T("x",ICX,"Viskelæder","Eraser","X")}</div>
+   <div class="g2">${opt}</div><div class="g3">${dv}${B("anUn",UNDI,"Fortryd (Ctrl+Z)","Undo (Ctrl+Z)",!AN.un.length)}${B("anRe",`<span class="fl">${UNDI}</span>`,"Gentag","Redo",!AN.re.length)}${small?"":dv+more}</div></div>`;
   $("anbar").scrollLeft=x;
 }
 /* the palette: ten colours, any other colour, and what the colour means */
@@ -5845,22 +5863,12 @@ $("pal").addEventListener("input",e=>{if(e.target.id==="palL"){penSet(PAL.cur,e.
 $("pal").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key==="Escape"){e.preventDefault();e.stopPropagation();palClose();}});
 document.addEventListener("pointerdown",e=>{if(!$("pal").hidden&&!e.target.closest("#pal"))palClose();},true);
 const AUTO=[["verb","verber","verbs"],["part","participier","participles"],["inf","infinitiver","infinitives"],["noun","substantiver","nouns"],["adj","adjektiver","adjectives"],["name","egennavne","proper names"],["gen","genitiv","genitives"],["dat","dativ","datives"],["unk","ord uden ✓ (dem jeg ikke kan)","words without ✓ (the ones I do not know)"]];
-function anAuto(k){
-  const s="mut".includes(AN.tool)?AN.tool:"m",c=AN.col[s];let n=0;anSnap();
-  S.tokens.forEach((t,i)=>{const F=S.forms.get(t.k),gk=F.gk;if(typeof gk!=="number")return;const G=S.gmap.get(gk),L=LEM[gk],pos=G.name?"name":L.pos;let hit=false;
-    if(["noun","adj","name"].includes(k))hit=pos===k;else if(k==="unk")hit=!isKn(G)&&!SMALL.has(L.pos)&&pos!=="name";
-    else{const e=F.c.find(x=>x.l===F.id),p=e?cleanParses(e.p.map(x=>PAR[x]),F.k).map(parseMorph):[];if(!p.length)return;
-      if(k==="verb")hit=L.pos==="verb"&&!["part","inf"].includes(p[0].m);else if(k==="part"||k==="inf")hit=p[0].m===k;else hit=p.every(o=>o.c&&o.c.length===1&&o.c[0]===k);}
-    if(hit){hlSet(i+AN.off,i+AN.off,c,s);n++;}});
-  if(!n)AN.un.pop();anDone();toast(n?`${n} ord markeret. Fortryd med knappen eller Ctrl+Z.`:"Fandt ingen i teksten.",n?`${n} words marked. Undo with the button or Ctrl+Z.`:"Found none in the text.",3500);
-}
 function anToggle(on){on=on??!AN.on;if(on&&CROP.on)return;anClose(true);AN.on=on;if(on){clearSel();rvToggle(false);tipHide();setTab("text");}else{palClose();spClose();AN.b1=null;}anUI();if(!on)renderNav();}
 $("anBtn").onclick=()=>anToggle();
-const anCol=c=>{const k=AN.tool;if(k==="x")return;AN.col[k]=c;store.set("cols",AN.col);anUI();},anTool=k=>{anClose();AN.b1=null;document.querySelectorAll("#doc .pv").forEach(e=>e.classList.remove("pv"));spClose();AN.tool=k;store.set("tool",k);anUI();};
+const anCol=c=>{const k=AN.tool;if(k==="x")return;AN.col[k]=c;store.set("cols",AN.col);anUI();},anTool=k=>{anClose();AN.b1=null;document.querySelectorAll("#doc .pv").forEach(e=>e.classList.remove("pv"));spClose();AN.tool=k;store.set("tool",k);if(k==="p"||k==="h")INK.lk=k;if("phl".includes(k)&&!INK.said&&COARSE()&&INK.fing==null&&!INK.pen){INK.said=1;toast("Skriv med Apple Pencil eller fingeren. Rul med to fingre.","Write with Apple Pencil or your finger. Scroll with two fingers.",4500);}anUI();};
 $("anbar").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.tool)anTool(b.dataset.tool);else if(b.dataset.c)anCol(colOf(b.dataset.c));else if(b.dataset.more)palOpen(b,AN.tool,anCol);
+  if(b.dataset.tool)anTool(b.dataset.tool);else if(b.id==="anAuto")auOpen(b);else if(b.id==="ikF"){INK.fing=inkFinger()?0:1;store.set("inkf",INK.fing);anUI();toast(INK.fing?"Fingeren skriver nu. Rul med to fingre.":"Fingeren ruller nu. Pennen skriver.",INK.fing?"Your finger writes now. Scroll with two fingers.":"Your finger scrolls now. The pencil writes.");}else if(b.id==="ikR")inkRoom();else if(b.dataset.w){INK.W[AN.tool]=+b.dataset.w;store.set("inkw",INK.W);anUI();}else if(b.dataset.c)anCol(colOf(b.dataset.c));else if(b.dataset.more)palOpen(b,AN.tool,anCol);
   else if(b.id==="anUn")anUndo();else if(b.id==="anRe")anUndo(true);else if(b.id==="anMy")myOpen("notes");else if(b.id==="anEx")exOpen();else if(b.id==="anX")anToggle(false);});
-$("anbar").addEventListener("change",e=>{if(e.target.id==="anAuto"){const v=e.target.value;e.target.value="";if(v)anAuto(v);}});
 function penSet(c,v){v=v.trim();if(v)PLAB[c]=v;else delete PLAB[c];store.set("pens",PLAB);}
 
 /* ----- my words and notes: everything she has ticked, written and coloured, in one editable place ----- */
@@ -5949,7 +5957,7 @@ $("my").addEventListener("click",e=>{
     else if(MY.undo){const o=JSON.parse(MY.undo);MY.undo=null;for(const k in MINE)delete MINE[k];Object.assign(MINE,o);mineSave();if(AN.live)anDraw();myDraw(true);}}
   else if(b.id==="myReset"){                      // press twice; and it can still be undone
     if(Date.now()-myArm>4000){myArm=Date.now();b.dataset.t=b.textContent;b.textContent=tr("Tryk igen for at slette","Press again to delete");setTimeout(()=>{if(b.isConnected)b.textContent=b.dataset.t;},4000);return;}
-    myArm=0;if(MY.tab==="known")myKnown(()=>knSet([...KNOWN],false));else if(MY.tab==="mine")myMine(()=>{for(const k in MINE)delete MINE[k];});else{anSnap();CUR.hl=[];CUR.nt=[];CUR.sb=[];anDone();myHead();}
+    myArm=0;if(MY.tab==="known")myKnown(()=>knSet([...KNOWN],false));else if(MY.tab==="mine")myMine(()=>{for(const k in MINE)delete MINE[k];});else{anSnap();CUR.hl=[];CUR.nt=[];CUR.sb=[];CUR.ink=[];anDone();myHead();}
     toast("Slettet. Fortryd er stadig muligt.","Deleted. You can still undo.",4000);}
   else if(b.id==="myCopy"){const t=myNotes().map(x=>{const s=x.a<0?x.n.x:anSnip(x.a,x.b),v=x.n?[x.n.o,x.n.u].filter(Boolean).join(" · "):x.s?x.s.t:"";return s+(v?": "+v:"")+(x.h&&PLAB[x.h.c]?` [${PLAB[x.h.c]}]`:"");}).join("\n");
     navigator.clipboard.writeText(t).then(()=>toast("Noterne er kopieret.","The notes are copied."),()=>toast("Kunne ikke kopiere. Gem dem som Word i stedet.","Could not copy. Save them as Word instead."));}
@@ -6002,8 +6010,186 @@ $("sp").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)re
   else if(b.dataset.mv){AN.sp.mv=AN.sp.mv===b.dataset.mv?null:b.dataset.mv;spDraw();if(AN.sp.mv){if(!AN.on){anToggle(true);}toast(AN.sp.mv==="a"?"Klik på det nye første ord.":"Klik på det nye sidste ord.",AN.sp.mv==="a"?"Click the new first word.":"Click the new last word.",2500);}}});
 $("text").addEventListener("click",e=>{const b=e.target.closest(".sb");if(!b||CROP.on)return;if(AN.on&&AN.tool==="x"){anSnap();CUR.sb=CUR.sb.filter(q=>q.id!==b.dataset.sb);anDone();}else if(!AN.sp||AN.sp.id!==b.dataset.sb)sbOpen(b.dataset.sb);});
 document.addEventListener("pointerdown",e=>{if(AN.sp&&!AN.sp.mv&&!e.target.closest("#sp,#pal,.sb,.toast"))spClose();},true);
+/* ----- handwriting: a pen, a marker and a lasso on the page (Apple Pencil, any stylus, mouse or finger) -----
+   CUR.ink = [{i,a,b?,bx?,c,w,k:"p"|"h",p:[x,y,force, dx,dy,force, …]}]; lengths in 1/100 em, measured from the start of the
+   baseline of word a, so the writing follows its word. Strokes are never changed in place, only replaced.
+   CUR.iw = the width of the text column in em when the writing began: the lines break in the same places on every screen. */
+const INK={id:null,raw:null,el:null,pen:store.get("pen",0),fing:store.get("inkf",null),W:Object.assign({p:1,h:1},store.get("inkw",{})),els:new Map(),geo:new WeakMap(),sel:null,last:null,lk:"p",er:null,pan:null,t0:0};
+const INKW={p:[5,8,13],h:[55,85,120]},isInk=()=>AN.on&&"phl".includes(AN.tool),inkFinger=()=>INK.fing==null?!INK.pen:!!INK.fing,ikc=(c,k)=>k==="h"?kv(c||1):c===0?"var(--ink)":qv(c);
+let inkNo=0;const INKID=new WeakMap(),INKV=new Map();
+function inkVer(){const a=CUR.ink||(CUR.ink=[]);let v=INKID.get(a);if(!v){v=++inkNo;INKID.set(a,v);INKV.set(v,a);if(INKV.size>400)INKV.delete(INKV.keys().next().value);}return v;}
+const inkFs=()=>parseFloat(getComputedStyle($("doc")).fontSize),inkXY=e=>{const T=$("text"),r=T.getBoundingClientRect();return[e.clientX-r.left+T.scrollLeft-T.clientLeft,e.clientY-r.top+T.scrollTop];};
+const inkR=document.createRange();
+function inkBox(i){                               // the letters of a word, without the notes around it (in the coordinates of the page)
+  const e=S.tokens[i].el,T=$("text"),o=T.getBoundingClientRect(),n=e.firstChild&&e.firstChild.nodeType===3?e.firstChild:e;inkR.selectNodeContents(n);const r=inkR.getClientRects()[0]||e.getBoundingClientRect();
+  return{x:r.left-o.left+T.scrollLeft,r:r.right-o.left+T.scrollLeft,t:r.top-o.top+T.scrollTop,z:r.bottom-o.top+T.scrollTop,y:r.top-o.top+T.scrollTop+r.height*.75};}
+function inkNear(x,y){                            // the word a stroke belongs to
+  const N=S.tokens.length;let lo=0,hi=N-1;while(lo<hi){const m=lo+hi>>1;if(inkBox(m).z<y-70)lo=m+1;else hi=m;}
+  let best=lo,bd=Infinity;for(let i=Math.max(0,lo-1);i<N;i++){const r=inkBox(i);if(r.t>y+90&&i>lo+1)break;const dx=x<r.x?r.x-x:x>r.r?x-r.r:0,dy=y<r.t?r.t-y:y>r.z?y-r.z:0,d=dx*dx+dy*dy*2;if(d<bd){bd=d;best=i;}}return best;}
+/* the shape of a stroke: a list of path commands, used on the screen and in the PDF */
+function inkShape(P,w,k){
+  const o=[],n=P.length,cir=(x,y,r)=>{o.push(["M",x+r,y]);for(let j=1;j<=8;j++){const a=j*Math.PI/4,b=a-Math.PI/8,q=r/Math.cos(Math.PI/8);o.push(["Q",x+q*Math.cos(b),y+q*Math.sin(b),x+r*Math.cos(a),y+r*Math.sin(a)]);}o.push(["Z"]);};
+  if(k==="h"){o.push(["M",P[0][0],P[0][1]]);if(n<2){o.push(["L",P[0][0]+.1,P[0][1]]);return o;}for(let i=1;i<n-1;i++)o.push(["Q",P[i][0],P[i][1],(P[i][0]+P[i+1][0])/2,(P[i][1]+P[i+1][1])/2]);o.push(["L",P[n-1][0],P[n-1][1]]);return o;}
+  const R=p=>w/2*(.5+1.2*p);if(n<2){cir(P[0][0],P[0][1],Math.max(R(P[0][2]),w*.55));return o;}
+  const L=[],Z=[],tg=[];for(let i=0;i<n;i++){const a=P[Math.max(0,i-1)],b=P[Math.min(n-1,i+1)];let x=b[0]-a[0],y=b[1]-a[1];const d=Math.hypot(x,y)||1;x/=d;y/=d;tg.push([x,y]);const r=R(P[i][2]);L.push([P[i][0]+y*r,P[i][1]-x*r]);Z.push([P[i][0]-y*r,P[i][1]+x*r]);}
+  const run=(A)=>{for(let i=1;i<n-1;i++)o.push(["Q",A[i][0],A[i][1],(A[i][0]+A[i+1][0])/2,(A[i][1]+A[i+1][1])/2]);o.push(["L",A[n-1][0],A[n-1][1]]);},cap=(A,B,p,t,r)=>{o.push(["Q",A[0]+t[0]*r,A[1]+t[1]*r,p[0]+t[0]*r,p[1]+t[1]*r],["Q",B[0]+t[0]*r,B[1]+t[1]*r,B[0],B[1]]);};
+  o.push(["M",L[0][0],L[0][1]]);run(L);cap(L[n-1],Z[n-1],P[n-1],tg[n-1],R(P[n-1][2]));run(Z.slice().reverse());cap(Z[0],L[0],P[0],[-tg[0][0],-tg[0][1]],R(P[0][2]));o.push(["Z"]);
+  for(let i=1;i<n-1;i++){const x1=P[i][0]-P[i-1][0],y1=P[i][1]-P[i-1][1],x2=P[i+1][0]-P[i][0],y2=P[i+1][1]-P[i][1];if(x1*x2+y1*y2<.35*Math.hypot(x1,y1)*Math.hypot(x2,y2))cir(P[i][0],P[i][1],R(P[i][2]));}
+  return o;}
+const inkD=o=>o.map(c=>c[0]+c.slice(1).map(v=>Math.round(v*10)/10).join(" ")).join("");
+function inkGeo(s){let g=INK.geo.get(s);if(!g){const P=[],q=s.p;let x=0,y=0,x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<q.length;i+=3){x+=q[i];y+=q[i+1];P.push([x,y,q[i+2]/100]);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}g={P,x0,y0,x1,y1};INK.geo.set(s,g);}return g;}
+function inkThin(P,e){                            // fewer points, same line
+  if(P.length<3)return P;const keep=new Uint8Array(P.length);keep[0]=keep[P.length-1]=1;const st=[[0,P.length-1]];
+  while(st.length){const [a,b]=st.pop();let m=-1,md=e;const x=P[b][0]-P[a][0],y=P[b][1]-P[a][1],l=Math.hypot(x,y);for(let i=a+1;i<b;i++){const d=l?Math.abs(x*(P[i][1]-P[a][1])-y*(P[i][0]-P[a][0]))/l:Math.hypot(P[i][0]-P[a][0],P[i][1]-P[a][1]);if(d>md){md=d;m=i;}}if(m>0){keep[m]=1;st.push([a,m],[m,b]);}}
+  let k=0;return P.filter((p,i)=>{if(keep[i]){k=i;return true;}if(i-k>=6){k=i;return true;}return false;});}
+function inkMake(P,k,c,w,at){                     // points on the page -> a stroke tied to its word
+  const fs=inkFs(),u=100/fs;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,l=P[0],r=P[0];for(const p of P){if(p[0]<l[0])l=p;if(p[0]>r[0])r=p;x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);}
+  const wide=at==null&&x1-x0>2.5*fs&&y1-y0<1.2*fs,a=at!=null?at:wide?inkNear(l[0],l[1]):inkNear((x0+x1)/2,(y0+y1)/2),A=inkBox(a),q=[];let X=0,Y=0;
+  for(const p of P){const x=Math.round((p[0]-A.x)*u),y=Math.round((p[1]-A.y)*u);q.push(x-X,y-Y,Math.round(p[2]*100));X=x;Y=y;}
+  const s={i:newId(),a:a+AN.off,c,w,k,p:q};if(wide){const b=inkNear(r[0],r[1]),B=inkBox(b);if(b!==a&&Math.abs(B.y-A.y)<fs*.4&&B.x-A.x>fs){s.b=b+AN.off;s.bx=Math.round((B.x-A.x)*u);}}
+  const d=$("doc"),cs=getComputedStyle(d),cl=d.getBoundingClientRect().left-$("text").getBoundingClientRect().left+parseFloat(cs.paddingLeft),cr=cl+inkWide(),R=Math.round((x1-cr)*u),Q=Math.round((cl-x0)*u);if(R>25)s.mr=R+w;if(Q>25)s.ml=Q+w;
+  return{s,box:[x0,y0,x1,y1],a,wide};}
+function inkAt(s,fs,mem){                         // where a stroke stands now: [x, y, stretch]
+  const N=S.tokens.length,i=s.a-AN.off;if(i<0||i>=N)return null;const g=j=>{let b=mem&&mem.get(j);if(!b){b=inkBox(j);if(mem)mem.set(j,b);}return b;},A=g(i);let sx=1;
+  if(s.b!=null){const j=s.b-AN.off;if(j<N){const B=g(j);if(Math.abs(B.y-A.y)<fs*.4){const v=(B.x-A.x)*100/fs/s.bx;if(v>.5&&v<2)sx=v;}
+      else if(B.y>A.y){                           // the words now stand on two lines: the line is drawn in two pieces
+        const G=inkGeo(s),X=v=>v*fs/100;let e=i,q=j;while(e<j&&Math.abs(g(e+1).y-A.y)<fs*.4)e++;while(q>i&&Math.abs(g(q-1).y-B.y)<fs*.4)q--;
+        const l=g(e).r-A.x-X(G.x0),z=B.x+X(G.x1-s.bx)-g(q).x,w=X(G.x1-G.x0);if(l>0&&z>0&&w>0)return[A.x+X(G.x0)*(1-l/w),A.y,l/w,[g(q).x-X(G.x0)*z/w,B.y,z/w]];}}}return[A.x,A.y,sx];}
+const SVN="http://www.w3.org/2000/svg";
+function inkEl(k,c,w,o){const p=document.createElementNS(SVN,"path");p.setAttribute("d",inkD(o));if(k==="h"){p.setAttribute("fill","none");p.style.stroke=ikc(c,k);p.setAttribute("stroke-width",w);p.setAttribute("stroke-linecap","round");p.setAttribute("stroke-linejoin","round");}else p.style.fill=ikc(c,k);return p;}
+function inkLay(){let a=$("inkm"),b=$("ink");if(!b){for(const id of ["inkm","ink"]){const v=document.createElementNS(SVN,"svg");v.id=id;v.setAttribute("class","inkl");v.setAttribute("width","1");v.setAttribute("height","1");v.setAttribute("aria-hidden","true");id==="ink"?$("text").append(v):$("text").prepend(v);}a=$("inkm");b=$("ink");}return[a,b];}
+function inkWide(){const d=$("doc"),c=getComputedStyle(d);return d.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);}
+function inkFit(){                                // keep the lines as they were when the writing began, and the margin on the screen
+  const doc=$("doc"),T=$("text"),st=doc.style,C=doc.classList,L=CUR&&AN.live&&CUR.ink||[],on=CUR&&AN.live&&CUR.iw&&(L.length||CUR.roomy),old=st.width+"|"+st.fontSize;C.toggle("roomy",!!(CUR&&CUR.roomy));
+  let w="",f="",ml="",hid=false;C.toggle("lk",!!on);
+  if(on){st.fontSize="";const px=(e,k)=>parseFloat(getComputedStyle(e)[k])||0,fs=inkFs(),pl=px(T,"paddingLeft"),dp=px(doc,"paddingLeft")+px(doc,"paddingRight"),W=T.clientWidth,iw=CUR.iw,mr=Math.max(0,...L.map(s=>s.mr||0))/100,lm=Math.max(0,...L.map(s=>s.ml||0))/100;
+    let z=Math.min(fs,(W-pl-px(T,"paddingRight")-dp)*(CUR.roomy&&W>560?.74:1)/iw);const fit=CUR.roomy?mr*z<=W-pl-dp-iw*z-2&&lm*z<=pl:Math.max(mr,lm)*z<=(W-iw*z-dp)/2-2;
+    if(!fit){z=Math.min(z,(W-16-dp)/(iw+mr+lm));ml=(lm*z+8-pl).toFixed(1)+"px";}
+    if(z>=(W<560?14.5:11.5)||INK.page){w=(iw*z+.3).toFixed(2)+"px";f=z<fs?z.toFixed(3)+"px":"";}else{ml="";hid=true;}}
+  if(!w)C.remove("lk");st.width=w;st.fontSize=f;st.maxWidth=w?"none":"";st.boxSizing=w?"content-box":"";st.marginLeft=ml;if(ml)st.marginRight="0";else st.marginRight="";
+  INK.hid=hid;const nb=hid&&L.some(s=>s.mr||s.ml)||INK.page&&w;let b=$("inkb");if(nb&&!INK.meas){if(!b){b=document.createElement("div");b.id="inkb";b.innerHTML='<span></span><button class="btn sm" type="button"></button>';doc.before(b);b.lastChild.onclick=()=>{INK.page=!INK.page;inkDraw();if((CUR.sb||[]).length)sbDraw();trSize();};}
+    b.firstChild.textContent=hid?tr("Teksten har håndskrift i margenen.","This text has handwriting in the margin."):tr("Hele siden. Zoom ind med to fingre.","The whole page. Zoom in with two fingers.");b.lastChild.textContent=hid?tr("Vis siden","Show the page"):tr("Læsestørrelse","Reading size");b.hidden=false;}else if(b&&!INK.meas)b.hidden=true;
+  return old!==st.width+"|"+st.fontSize;}
+function inkDraw(){
+  if(!$("doc"))return;const L=AN.live&&CUR&&CUR.ink||[];inkFit();if(!L.length&&!INK.els.size)return;const [M,B]=inkLay(),fs=inkFs(),mem=new Map(),live=new Set(L);
+  for(const [s,e] of INK.els)if(!live.has(s)){e.remove();if(e._b)e._b.remove();INK.els.delete(s);}
+  const at=L.map(s=>inkAt(s,fs,mem));
+  L.forEach((s,i)=>{let e=INK.els.get(s);if(!e){e=inkEl(s.k,s.c,s.w,inkShape(inkGeo(s).P,s.w,s.k));(s.k==="h"?M:B).append(e);INK.els.set(s,e);}const p=at[i];if(!p||INK.hid&&(s.mr||s.ml)){e.style.display="none";if(e._b){e._b.remove();e._b=null;}return;}e.style.display="";e.setAttribute("transform",`translate(${p[0].toFixed(2)} ${p[1].toFixed(2)}) scale(${(fs/100*p[2]).toFixed(5)} ${(fs/100).toFixed(5)})`);
+    const q=p[3];if(q){if(!e._b){e._b=e.cloneNode(true);e.after(e._b);}e._b.setAttribute("transform",`translate(${q[0].toFixed(2)} ${q[1].toFixed(2)}) scale(${(fs/100*q[2]).toFixed(5)} ${(fs/100).toFixed(5)})`);}else if(e._b){e._b.remove();e._b=null;}});
+  if(INK.sel)inkSelBox();}
+const inkPx=(s,fs)=>{const p=inkAt(s,fs);return p&&inkGeo(s).P.map(q=>[p[0]+q[0]*fs/100*p[2],p[1]+q[1]*fs/100,q[2]]);};
+function inkSet(L,snap){if(snap!==false)anSnap();CUR.ink=L;if(!L.length&&!CUR.roomy)delete CUR.iw;inkDraw();saveSoon();const u=$("anUn");if(u){u.disabled=!AN.un.length;$("anRe").disabled=!AN.re.length;}}
+function inkAdd(P,k,c,w){
+  const fs=inkFs(),now=Date.now(),g=INK.last;P=inkThin(P,fs*.012);if(!(CUR.ink||[]).length&&!CUR.roomy)CUR.iw=+(inkWide()/fs).toFixed(3);
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of P){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);}
+  const flat=x1-x0>2.5*fs&&y1-y0<1.2*fs,near=!flat&&g&&g.cur===CUR.id&&now-g.t<1600&&x0<g.box[2]+2*fs&&x1>g.box[0]-2*fs&&y0<g.box[3]+1.3*fs&&y1>g.box[1]-1.3*fs;   // the letters of one note keep together
+  const m=inkMake(P,k,c,w,near?g.a:null);INK.last=m.wide?null:{cur:CUR.id,a:m.a,t:now,box:near?[Math.min(g.box[0],x0),Math.min(g.box[1],y0),Math.max(g.box[2],x1),Math.max(g.box[3],y1)]:m.box};
+  inkSet([...(CUR.ink||[]),m.s]);}
+function inkHits(x,y,rad){const fs=inkFs(),mem=new Map(),r=[];for(const s of CUR.ink||[]){const p=inkAt(s,fs,mem);if(!p||INK.hid&&(s.mr||s.ml))continue;const g=inkGeo(s),X=(x-p[0])*100/fs/p[2],Y=(y-p[1])*100/fs,d=rad*100/fs+s.w/2;if(X<g.x0-d||X>g.x1+d||Y<g.y0-d||Y>g.y1+d)continue;const P=g.P;let hit=P.length<2;
+    for(let i=1;i<P.length&&!hit;i++){const ax=P[i-1][0],ay=P[i-1][1],bx=P[i][0]-ax,by=P[i][1]-ay,l=bx*bx+by*by,t=l?Math.max(0,Math.min(1,((X-ax)*bx+(Y-ay)*by)/l)):0;hit=Math.hypot(X-ax-t*bx,Y-ay-t*by)<=d;}if(hit)r.push(s);}return r;}
+function inkErase(x,y,ty){const h=inkHits(x,y,ty==="touch"?12:7);if(!h.length)return;const f=!INK.er.hit;INK.er.hit=true;inkSet(CUR.ink.filter(s=>!h.includes(s)),f);}
+/* the lasso */
+function inkSelBox(){let b=$("inksel");const L=(INK.sel||[]).filter(s=>CUR&&CUR.ink.includes(s));if(!L.length){INK.sel=null;if(b)b.hidden=true;return;}
+  const fs=inkFs();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const s of L)for(const p of inkPx(s,fs)||[]){x0=Math.min(x0,p[0]);y0=Math.min(y0,p[1]);x1=Math.max(x1,p[0]);y1=Math.max(y1,p[1]);}INK.sel=L;INK.sb=[x0,y0,x1,y1];
+  if(!b){b=document.createElement("div");b.id="inksel";b.innerHTML='<div class="ib2"></div>';$("text").append(b);}b.hidden=false;b.style.cssText=`left:${x0-8}px;top:${y0-8}px;width:${x1-x0+16}px;height:${y1-y0+16}px`;
+  const m=b.firstChild,h=`<span class="pens"><button class="pen" type="button" data-c="0" style="--k:var(--ink);--q:var(--ink)" title="${tr("Blæk","Ink")}" aria-label="${tr("Blæk","Ink")}"><i></i></button>${dots(null,false)}</span><button class="btn sm" type="button" data-cp>${tr("Kopiér","Copy")}</button><button class="btn sm wbtn" type="button" data-rm>${tr("Slet","Delete")}</button>`;if(m.dataset.h!==h.length+S.lang){m.innerHTML=h;m.dataset.h=h.length+S.lang;}
+  const T=$("text"),w=m.offsetWidth;m.style.left=Math.max(8,Math.min(T.clientWidth-w-8,x0-8))-(x0-8)+"px";m.classList.toggle("up",y0-T.scrollTop>70);}
+function inkUnsel(){INK.sel=null;const b=$("inksel");if(b)b.hidden=true;}
+function inkLasso(P){const fs=inkFs();if(P.length<5||Math.max(...P.map(p=>Math.hypot(p[0]-P[0][0],p[1]-P[0][1])))<10){const h=inkHits(P[0][0],P[0][1],10);INK.sel=h.length?[h[h.length-1]]:null;INK.sel?inkSelBox():inkUnsel();return;}
+  const inn=(x,y)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++)if(P[i][1]>y!==P[j][1]>y&&x<(P[j][0]-P[i][0])*(y-P[i][1])/(P[j][1]-P[i][1])+P[i][0])c=!c;return c;};
+  INK.sel=(CUR.ink||[]).filter(s=>{if(INK.hid&&(s.mr||s.ml))return false;const q=inkPx(s,fs);return q&&q.filter(p=>inn(p[0],p[1])).length>=q.length*.6;});if(!INK.sel.length)toast("Tegn en ring om det, du har skrevet.","Draw a ring around what you have written.");inkSelBox();}
+function inkRecol(c){const L=INK.sel;if(!L)return;const m=new Map(L.map(s=>[s,{...s,i:newId(),c:s.k==="h"&&!c?1:c}]));inkSet(CUR.ink.map(s=>m.get(s)||s));INK.sel=[...m.values()];inkSelBox();}
+function inkMove(dx,dy,copy){const fs=inkFs(),L=INK.sel,b=INK.sb,big=b[2]-b[0]>12*fs||b[3]-b[1]>4*fs,at=big?null:inkNear((b[0]+b[2])/2+dx,(b[1]+b[3])/2+dy),m=new Map(L.map(s=>{const q=inkPx(s,fs);return[s,inkMake(q.map(p=>[p[0]+dx,p[1]+dy,p[2]]),s.k,s.c,s.w,at).s];}));
+  inkSet(copy?[...CUR.ink,...m.values()]:CUR.ink.map(s=>m.get(s)||s));INK.sel=[...m.values()];inkSelBox();}
+/* drawing */
+function inkLive(){INK.fr=0;const P=INK.raw;if(!P||!INK.show)return;const [M,B]=inkLay(),fs=inkFs();if(INK.el)INK.el.remove();
+  if(INK.k==="l"){INK.el=inkEl("p",3,1,[]);INK.el.setAttribute("d","M"+P.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join("L"));INK.el.style.cssText="fill:none;stroke:var(--accent);stroke-width:1.6;stroke-dasharray:5 5";}
+  else{const w=INKW[INK.k][INK.W[INK.k]]*fs/100;INK.el=inkEl(INK.k,AN.col[INK.k],w,inkShape(P,w,INK.k));}
+  (INK.k==="h"?M:B).append(INK.el);}
+const inkSoon=()=>{if(!INK.fr)INK.fr=requestAnimationFrame(inkLive);};
+function inkStop(){clearTimeout(INK.ht);if(INK.fr)cancelAnimationFrame(INK.fr);INK.fr=0;if(INK.el)INK.el.remove();INK.el=null;INK.raw=null;INK.id=null;INK.line=false;INK.show=false;}
+function inkHold(){                               // hold the pen still at the end: the line becomes straight
+  clearTimeout(INK.ht);if(INK.k==="l"||INK.line)return;INK.ht=setTimeout(()=>{const P=INK.raw;if(!P||P.length<4)return;const a=P[0],b=P[P.length-1],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<inkFs()*1.5)return;const d=Math.max(...P.map(p=>Math.abs((b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]))/l));if(d>l*.18)return;INK.line=true;inkTo(b[0],b[1]);inkSoon();},480);}
+function inkTo(x,y){const a=INK.raw[0];if(Math.abs(y-a[1])<Math.abs(x-a[0])*.06)y=a[1];INK.raw=[[a[0],a[1],.42],[(a[0]+x)/2,(a[1]+y)/2,.42],[x,y,.42]];}
+function inkPt(e){const [x,y]=inkXY(e),P=INK.raw,l=P[P.length-1],pr=e.pointerType==="pen"&&e.pressure>0?Math.min(1,e.pressure*1.15):.42;if(INK.line){inkTo(x,y);return;}
+  const nx=l[0]+(x-l[0])*.62,ny=l[1]+(y-l[1])*.62;INK.end=[x,y,pr];if(Math.hypot(nx-l[0],ny-l[1])<.7)return;P.push([nx,ny,l[2]+(pr-l[2])*.4]);if(Math.hypot(x-P[0][0],y-P[0][1])>5)INK.show=true;}
+const inkSkip=t=>!t.closest||t.closest("textarea,input,select,#np,#sp,#inksel");
+$("text").addEventListener("pointerdown",e=>{
+  INK.pt=e.pointerType;if(!AN.live||!CUR||CROP.on||e.button>0&&e.button!==5||inkSkip(e.target))return;const pen=e.pointerType==="pen",tch=e.pointerType==="touch";
+  if(pen&&!INK.pen){INK.pen=1;store.set("pen",1);if(AN.on)anUI();}
+  if(tch&&INK.id!=null){e.preventDefault();e.stopPropagation();if(INK.pt0==="touch"){const y=e.clientY;inkStop();INK.pan={y:new Map([[INK.last0,null],[e.pointerId,y]])};}return;}   // a second finger scrolls instead
+  if(e.button===5){e.preventDefault();e.stopPropagation();INK.er={id:e.pointerId,hit:false};inkErase(...inkXY(e),"pen");return;}   // the eraser end of a pen that has one
+  if(AN.on&&AN.tool==="x"){if((CUR.ink||[]).length&&(!tch||inkFinger()||inkHits(...inkXY(e),12).length)){INK.er={id:e.pointerId,hit:false};inkErase(...inkXY(e),e.pointerType);}return;}
+  const draw=isInk()&&(!tch||inkFinger()),auto=!AN.on&&pen;if(!draw&&!auto){if(isInk())e.stopPropagation();return;}
+  e.preventDefault();e.stopPropagation();anClose();spClose();palClose();if(draw&&AN.tool!=="l"||auto)inkUnsel();try{$("text").setPointerCapture(e.pointerId);}catch(x){}
+  const [x,y]=inkXY(e);INK.id=INK.last0=e.pointerId;INK.pt0=e.pointerType;INK.auto=auto;INK.k=auto?INK.lk:AN.tool;INK.raw=[[x,y,pen?Math.min(1,(e.pressure||.3)*1.15):.42]];INK.end=null;INK.show=!auto;INK.line=false;inkSoon();},true);
+$("text").addEventListener("pointermove",e=>{
+  if(INK.er&&e.pointerId===INK.er.id){inkErase(...inkXY(e),e.pointerType);return;}
+  if(INK.pan&&e.pointerType==="touch"){const o=INK.pan.y.get(e.pointerId);if(o!==undefined){if(o!==null&&(INK.pan.a===undefined||INK.pan.a===e.pointerId)){INK.pan.a=e.pointerId;$("text").scrollTop-=e.clientY-o;}INK.pan.y.set(e.pointerId,e.clientY);}return;}
+  if(e.pointerId!==INK.id||!INK.raw)return;e.preventDefault();let L=[];try{L=e.getCoalescedEvents?e.getCoalescedEvents():[];}catch(x){}const n=INK.raw.length,p0=INK.end;for(const q of L.length?L:[e])inkPt(q);
+  if(INK.show)inkSoon();if(!p0||INK.raw.length!==n&&Math.hypot(INK.end[0]-p0[0],INK.end[1]-p0[1])>1.2)inkHold();});
+function inkUp(e){
+  if(INK.er&&e.pointerId===INK.er.id){if(INK.er.hit&&AN.drag){AN.drag=null;anPrev();}INK.er=null;return;}
+  if(INK.pan&&e.pointerType==="touch"){INK.pan.y.delete(e.pointerId);if(!INK.pan.y.size)INK.pan=null;return;}
+  if(e.pointerId!==INK.id)return;const P=INK.raw,k=INK.k,auto=INK.auto,show=INK.show,end=INK.end,line=INK.line;inkStop();INK.t0=Date.now();
+  if(e.type==="pointercancel")return;
+  if(auto&&!show){const t=document.elementFromPoint(e.clientX,e.clientY);INK.syn=true;if(t&&$("text").contains(t))t.click();INK.syn=false;return;}   // a tap with the pencil is a click
+  if(end&&!line&&Math.hypot(end[0]-P[P.length-1][0],end[1]-P[P.length-1][1])>.7)P.push([end[0],end[1],P[P.length-1][2]*.7]);
+  if(k==="l"){inkLasso(P);return;}inkAdd(P,k,AN.col[k],INKW[k][INK.W[k]]);
+  if(auto){const T=$("text"),y0=T.getBoundingClientRect().top;AN.tool=k;store.set("tool",k);anToggle(true);T.scrollTop+=T.getBoundingClientRect().top-y0;}}   // the first stroke opens the toolbar; the page stays under the pencil
+addEventListener("pointerup",inkUp,true);addEventListener("pointercancel",inkUp,true);
+// the pencil never scrolls the page, the finger does; a resting hand is ignored while the pencil writes
+const inkSty=e=>INK.pt==="pen"||[...e.changedTouches].some(t=>t.touchType==="stylus");
+for(const n of ["touchstart","touchmove"])$("text").addEventListener(n,e=>{if(!AN.live||CROP.on||inkSkip(e.target)||!e.cancelable)return;if(inkSty(e)||INK.id!=null&&INK.pt0==="pen"||isInk()&&INK.pen&&[...e.changedTouches].some(t=>(t.radiusX||0)>38))e.preventDefault();},{passive:false});
+$("text").addEventListener("click",e=>{if(INK.syn)return;if(inkSkip(e.target))return;if(isInk()||Date.now()-INK.t0<350){e.preventDefault();e.stopImmediatePropagation();}},true);
+$("text").addEventListener("contextmenu",e=>{if(isInk()&&INK.pt!=="mouse")e.preventDefault();});
+// the chosen writing: drag it, colour it, copy it, delete it
+$("text").addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("#inksel");if(!b||e.target.closest("button")||!INK.sel)return;e.preventDefault();e.stopPropagation();try{b.setPointerCapture(e.pointerId);}catch(x){}INK.mv={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0};});
+$("text").addEventListener("pointermove",e=>{const m=INK.mv;if(!m||m.id!==e.pointerId)return;m.dx=e.clientX-m.x;m.dy=e.clientY-m.y;$("inksel").style.transform=`translate(${m.dx}px,${m.dy}px)`;for(const s of INK.sel){const q=INK.els.get(s);if(q)q.style.translate=`${m.dx}px ${m.dy}px`;}});
+for(const n of ["pointerup","pointercancel"])addEventListener(n,e=>{const m=INK.mv;if(!m||m.id!==e.pointerId)return;INK.mv=null;$("inksel").style.transform="";for(const s of INK.sel){const q=INK.els.get(s);if(q)q.style.translate="";}if(n==="pointerup"&&Math.hypot(m.dx,m.dy)>2)inkMove(m.dx,m.dy);});
+$("text").addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#inksel button");if(!b)return;e.stopPropagation();if(b.dataset.c!==undefined)inkRecol(colOf(b.dataset.c));else if("rm" in b.dataset){const L=INK.sel;inkUnsel();inkSet(CUR.ink.filter(s=>!L.includes(s)));}else if("cp" in b.dataset)inkMove(18,18,true);});
+$("text").addEventListener("touchstart",e=>{if(e.target.closest("#inksel")&&!e.target.closest("button")&&e.cancelable)e.preventDefault();},{passive:false});
+function inkRoom(){const T=$("text"),fs=inkFs();CUR.roomy=CUR.roomy?0:1;if(!(CUR.ink||[]).length){if(CUR.roomy)CUR.iw=+Math.max(15,Math.min(inkWide()/fs,inkWide()/fs*(T.clientWidth>560?.735:1))).toFixed(3);else delete CUR.iw;}inkDraw();if((CUR.sb||[]).length)sbDraw();inkDraw();trSize();saveSoon();anUI();}
+if(window.ResizeObserver)new ResizeObserver(()=>{if(AN.live&&CUR&&(CUR.iw||INK.els.size))inkDraw();}).observe($("doc"));
+addEventListener("resize",()=>{if(AN.live&&CUR&&CUR.iw)inkDraw();if(AN.on)anUI();});
+// taps with the fingers: two = undo, three = redo, a quick double tap with one = pen or eraser
+INK.g=null;const inkFing=e=>[...e.changedTouches].filter(t=>t.touchType!=="stylus");
+function inkSwap(){const x=AN.tool==="x";anTool(x?INK.lk:"x");toast(x?"Pen":"Viskelæder",x?"Pen":"Eraser",900);}
+$("text").addEventListener("touchstart",e=>{if(!AN.on||!AN.live||CROP.on||INK.pt==="pen"&&INK.id!=null||Date.now()-INK.t0<300&&INK.pt0==="pen"||e.target.closest("textarea,input,select,button:not(.sb),#np,#sp,#inksel"))return;const F=inkFing(e);if(!F.length)return;
+  if(e.touches.length===F.length||!INK.g)INK.g={t:Date.now(),n:0,at:new Map(),far:false};const g=INK.g;for(const f of F){g.at.set(f.identifier,[f.clientX,f.clientY]);g.n++;}if(g.n>1&&AN.drag){AN.drag=null;anPrev();}},{passive:true});
+$("text").addEventListener("touchmove",e=>{const g=INK.g;if(g)for(const f of e.changedTouches){const o=g.at.get(f.identifier);if(o&&Math.hypot(f.clientX-o[0],f.clientY-o[1])>14)g.far=true;}},{passive:true});
+for(const n of ["touchend","touchcancel"])$("text").addEventListener(n,e=>{const g=INK.g;if(!g||e.touches.length)return;INK.g=null;if(n==="touchcancel"||g.far||Date.now()-g.t>(g.n>1?450:260)||!AN.on)return;
+  if(g.n===2||g.n===3){INK.tap=null;const re=g.n===3,L=re?AN.re:AN.un;if(e.cancelable)e.preventDefault();if(!L.length){toast(re?"Intet at gentage":"Intet at fortryde",re?"Nothing to redo":"Nothing to undo",900);return;}anUndo(re);toast(re?"Gentaget":"Fortrudt",re?"Redone":"Undone",900);return;}
+  if(g.n!==1||!(isInk()||AN.tool==="x")||inkFinger())return;const p=[...g.at.values()][0],o=INK.tap;if(o&&Date.now()-o.t<340&&Math.hypot(p[0]-o.p[0],p[1]-o.p[1])<44){INK.tap=null;if(e.cancelable)e.preventDefault();inkSwap();}else INK.tap={t:Date.now(),p};},{passive:false});
+/* for the PDF: the lines exactly as on the screen */
+function inkPage(){const L=(CUR.ink||[]).filter(s=>s.a>=AN.off&&s.a<AN.off+S.tokens.length);if(!L.length||!EX.ik)return null;const pg=INK.page;INK.page=INK.meas=true;inkFit();const res=inkPage1(L);INK.page=pg;INK.meas=false;inkFit();return res;}
+function inkPage1(L){const fs=inkFs(),d=$("doc"),T=$("text"),x0=d.getBoundingClientRect().left-T.getBoundingClientRect().left+parseFloat(getComputedStyle(d).paddingLeft),B=S.tokens.map((_,i)=>inkBox(i)),iw=inkWide()/fs,ln=[];let n=0;B.forEach((b,i)=>{if(i&&Math.abs(b.y-B[i-1].y)>fs*.5)n++;ln.push(n);});
+  let l=0,r=0;for(const s of L)for(const p of inkPx(s,fs)){l=Math.max(l,(x0-p[0])/fs);r=Math.max(r,(p[0]-x0)/fs-iw);}
+  return{L,iw,l:l+.2,r:r+.2,ln,x:i=>(B[i].x-x0)/fs,lh:Math.max(1.55,(parseFloat(getComputedStyle(d).lineHeight)||fs*1.75)/fs)};}
+
+/* ----- let Glossa mark: every choice can be switched on and off; your own colours are left alone ----- */
+function anHits(k){const r=[];S.tokens.forEach((t,i)=>{const F=S.forms.get(t.k),gk=F.gk;if(typeof gk!=="number")return;const G=S.gmap.get(gk),L=LEM[gk],pos=G.name?"name":L.pos;let hit=false;
+    if(["noun","adj","name"].includes(k))hit=pos===k;else if(k==="unk")hit=!isKn(G)&&!SMALL.has(L.pos)&&pos!=="name";
+    else{const e=F.c.find(x=>x.l===F.id),p=e?cleanParses(e.p.map(x=>PAR[x]),F.k).map(parseMorph):[];if(!p.length)return;
+      if(k==="verb")hit=L.pos==="verb"&&!["part","inf"].includes(p[0].m);else if(k==="part"||k==="inf")hit=p[0].m===k;else hit=p.every(o=>o.c&&o.c.length===1&&o.c[0]===k);}
+    if(hit)r.push(i+AN.off);});return r;}
+function anOld(k){                                // marked in an earlier version, before the marks had a name
+  const H=anHits(k);if(H.length<3)return null;const at=new Map(),q=new Map();for(const h of CUR.hl)if(!h.g&&h.a===h.b)at.set(h.a+h.s,h);for(const i of H)for(const s of "mut"){const h=at.get(i+s);if(h)q.set(s+h.c,(q.get(s+h.c)||0)+1);}
+  for(const [v,n] of q)if(n>=H.length*.9){const S0=new Set(H);return h=>!h.g&&h.a===h.b&&S0.has(h.a)&&h.s+h.c===v;}return null;}
+function anAuto(k){
+  const on=CUR.hl.some(h=>h.g===k),old=on?null:anOld(k),nm=AUTO.find(x=>x[0]===k);anClose();anSnap();
+  if(on||old){CUR.hl=CUR.hl.filter(on?h=>h.g!==k:h=>!old(h));anDone();auDraw();return;}
+  const H=anHits(k);if(!H.length){AN.un.pop();toast("Fandt ingen i teksten.","Found none in the text.");return;}
+  // a free way to show it: highlight, underline or text colour, and a colour not in use by another one
+  const G=[...new Map(CUR.hl.filter(h=>h.g).map(h=>[h.g,h])).values()],own="mut".includes(AN.tool)?AN.tool:"m",s=[own,"m","u","t"].find(x=>!G.some(h=>h.s===x))||own,c=[AN.col[s],...AN.fav,1,2,3,4,5,6,7,8].find(x=>x&&!G.some(h=>h.c===x))||1;
+  const busy=new Set();for(const h of CUR.hl)if(h.s===s)for(let i=h.a;i<=h.b;i++)busy.add(i);for(const i of H)if(!busy.has(i))CUR.hl.push({a:i,b:i,c,s,g:k});CUR.hl.sort((x,y)=>x.a-y.a);anDone();auDraw();}
+function auDraw(){const p=$("auP");if(!p||p.hidden)return;p.innerHTML=`<h3>${tr("Markér for mig","Mark for me")}</h3>`+AUTO.map(([k,da,en])=>{const L=CUR.hl.filter(h=>h.g===k),o=L.length?null:anOld(k),on=L.length>0||!!o,h=L[0]||(o&&CUR.hl.find(o));return `<button type="button" role="switch" aria-checked="${on}" data-au="${k}"><i class="sw"></i><span>${tr(da,en)}</span>${on&&h?`<b style="${h.s==="m"?`background:${kv(h.c)}`:h.s==="u"?`border-bottom:3px solid ${qv(h.c)};border-radius:0`:`color:${qv(h.c)}`}">αβγ</b>`:""}</button>`;}).join("")+`<p>${tr("Tænd og sluk, som du vil. Dine egne farver røres ikke. Tjek selv: flertydige former kan være gættet forkert.","Switch on and off as you like. Your own colours are not touched. Check it yourself: ambiguous forms may be guessed wrong.")}</p>`;}
+function auOpen(at){let p=$("auP");if(!p){p=document.createElement("div");p.id="auP";p.setAttribute("role","dialog");p.hidden=true;document.body.append(p);p.addEventListener("click",e=>{const b=e.target.closest("[data-au]");if(b){const y=p.scrollTop;anAuto(b.dataset.au);p.scrollTop=y;}});}
+  p.hidden=!p.hidden;if(p.hidden)return;auDraw();const r=at.getBoundingClientRect();p.style.left=Math.max(8,Math.min(innerWidth-p.offsetWidth-8,r.left))+"px";p.style.top=r.bottom+8+"px";p.style.maxHeight=innerHeight-r.bottom-20+"px";}
+document.addEventListener("pointerdown",e=>{const p=$("auP");if(p&&!p.hidden&&!e.target.closest("#auP,#anAuto"))p.hidden=true;},true);
+
 /* ----- save or share: a PDF that looks like the page (for Notability, GoodNotes, print) or a Word file ----- */
-const EX=Object.assign({f:"pdf",sp:"n",mg:"n",sz:"m",col:true,nt:true,gl:false,tr:true},store.get("ex",{}));
+const EX=Object.assign({ik:true,f:"pdf",sp:"n",mg:"n",sz:"m",col:true,nt:true,gl:false,tr:true},store.get("ex",{}));
 const HEXK=["","#ffee9e","#c6efc3","#c3e2ff","#ffcfe0","#e2d2ff","#ffd9b0","#ffc4bd","#b9ebe6","#e6d3bf","#dcdfe5"],HEXQ=["","#e0b400","#3fa64a","#2f86d6","#dc4c85","#8c5fd6","#e07b1a","#d33a2c","#159a90","#8a5a2b","#6b7280"];
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),hexK=c=>typeof c==="number"?HEXK[c]:"#"+rgb(c).map(v=>Math.round(255*(1-.42*(1-v))).toString(16).padStart(2,"0")).join(""),hexQ=c=>typeof c==="number"?HEXQ[c]:c,INKN="#a2411b";
 // the page as data: units (sentences, paragraphs) of words, each with its colours and notes
@@ -6034,12 +6220,12 @@ let PF=null;
 function pdfFonts(){if(!PF){PF=JSON.parse($("pfonts").textContent);for(const k in PF){const f=PF[k],b=atob(f.data);f.bin=new Uint8Array(b.length);for(let i=0;i<b.length;i++)f.bin[i]=b.charCodeAt(i);f.data=null;f.used=new Map();}}return PF;}
 const zz=async b=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new CompressionStream("deflate"))).arrayBuffer());
 async function exPDF(){
-  const F=pdfFonts();for(const k in F)F[k].used=new Map();const M=exModel();
+  const F=pdfFonts();for(const k in F)F[k].used=new Map();const M=exModel(),IK=inkPage();if(IK&&EX.gl)M.W.forEach((w,i)=>{const e=S.tokens[i].el;w.gl=e.classList.contains("wg")?e.dataset.gl:"";});
   // measuring and drawing text; a letter the font lacks is taken from the other one
   const runs=(t,k)=>{const r=[];for(const ch of nfc(t).replace(/[\u2019\u02bc\u1fbd]/g,"’").replace(/\s/g," ")){const c=ch.codePointAt(0),f=[k,"g","u"].find(q=>F[q].cmap[c]!==undefined);if(!f)continue;const g=F[f].cmap[c];F[f].used.set(g,ch);const l=r[r.length-1];if(l&&l.f===f){l.g.push(g);}else r.push({f,g:[g]});}return r;};
   const wd=(t,k,s)=>runs(t,k).reduce((a,r)=>a+r.g.reduce((x,g)=>x+F[r.f].w[g]/F[r.f].upm,0)*s,0);
-  const PW=595.28,PH=841.89,sbw=r=>Math.max(0,...M.sb.filter(s=>!!s.r===r).map(s=>M.at.get(s)+exSbS(s))),ML=Math.max(56,sbw(false)+26),MR=Math.max(EX.mg==="w"?200:56,sbw(true)+26),MT=58,WH=[],MB=56,W=PW-ML-MR,Z={s:12.5,m:14.5,l:18}[EX.sz],NZ=Math.max(7.6,Z*.6),SP={n:1.55,w:2.5}[EX.sp],pages=[];let ops,y;
-  const n2=v=>(Math.round(v*100)/100).toString(),fill=h=>rgb(h).map(n2).join(" ")+" rg",page=()=>{ops=[];pages.push(ops);y=PH-MT;if(EX.mg==="w")ops.push(`0.88 0.9 0.93 RG 0.7 w ${n2(PW-MR+18)} ${MB-10} m ${n2(PW-MR+18)} ${PH-MT+14} l S`);};
+  const PW=595.28,PH=841.89,sbw=r=>Math.max(0,...M.sb.filter(s=>!!s.r===r).map(s=>M.at.get(s)+exSbS(s))),L0=Math.max(IK?34:56,sbw(false)+26),R0=Math.max(IK?34:EX.mg==="w"?200:56,sbw(true)+26),IZ=IK?Math.min(18,(PW-L0-R0)/(IK.l+IK.iw+IK.r)):0,ML=IK?L0+IK.l*IZ:L0,MR=IK?PW-ML-IK.iw*IZ:R0,MT=58,WH=[],MB=56,W=PW-ML-MR,Z=IK?IZ:{s:12.5,m:14.5,l:18}[EX.sz],NZ=Math.max(7.6,Z*.6),SP=IK?IK.lh:{n:1.55,w:2.5}[EX.sp],pages=[];let ops,y;
+  const n2=v=>(Math.round(v*100)/100).toString(),fill=h=>rgb(h).map(n2).join(" ")+" rg",page=()=>{ops=[];pages.push(ops);y=PH-MT;if(EX.mg==="w"&&!IK)ops.push(`0.88 0.9 0.93 RG 0.7 w ${n2(PW-MR+18)} ${MB-10} m ${n2(PW-MR+18)} ${PH-MT+14} l S`);};
   const text=(t,k,s,x,yy,col)=>{let cx=x;for(const r of runs(t,k)){ops.push(`BT ${fill(col||"#1e2430")} /${r.f} ${n2(s)} Tf ${n2(cx)} ${n2(yy)} Td <${r.g.map(g=>g.toString(16).padStart(4,"0")).join("")}> Tj ET`);cx+=r.g.reduce((a,g)=>a+F[r.f].w[g]/F[r.f].upm,0)*s;}return cx;};
   const plain=(t,k,s,col,lh,ind)=>{ind=ind||0;for(const par of t.split("\n")){let line="";const out=[];for(const w of par.split(/\s+/)){const q=line?line+" "+w:w;if(line&&wd(q,k,s)>W-ind){out.push(line);line=w;}else line=q;}out.push(line);for(const l of out){if(y-s*lh<MB)page();y-=s*lh;text(l,k,s,ML+ind,y,col);}}};
   page();y-=6;text(CUR.name,greekLetters(CUR.name)?"g":"b",17,ML,y);y-=8;
@@ -6056,14 +6242,14 @@ async function exPDF(){
       const q=M.W[i],o=p?p.o:q.o,u=p?p.u:q.b||q.gl,tail=ws[ws.length-1].gw,core=w-tail,nw=Math.max(o?wd(o,"u",NZ):0,u?wd(u,"u",NZ):0),big=nw>W*.5,bw=big?core:Math.max(core,nw+3);
       B.push({ws,w:bw+tail,core,bw,tail,o,u,big,p,ink:hexQ((p?p.i:q.i)||0)||INKN,gu:!p&&!q.b&&!!q.gl,sp:ws[ws.length-1].sp});i=e;}
     const S0=wd(" ","g",Z)*1.05,L=[];let line=[],x=U.pre?wd(U.pre,"g",Z):0,pre=U.pre;
-    for(const b of B){if(line.length&&x+b.w>W){L.push({line,pre});pre="";line=[];x=0;}b.x=x;line.push(b);x+=b.w+(b.sp?S0:0);}L.push({line,pre});
+    let ll=-1;for(const b of B){const i0=b.ws[0].j;if(line.length&&(IK?IK.ln[i0]!==ll:x+b.w>W)){L.push({line,pre});pre="";line=[];x=0;}ll=IK?IK.ln[i0]:0;b.x=IK?IK.x(i0)*Z-(b.bw-b.core)/2-b.ws[0].x:x;line.push(b);x+=b.w+(b.sp?S0:0);}L.push({line,pre});
     for(const l of L){
       const cut=t=>{const r=[];let c="";for(const w of t.split(" ")){const q=c?c+" "+w:w;if(c&&wd(q,"u",NZ)>W*.5){r.push(c);c=w;}else c=q;}r.push(c);return r;};
       for(const b of l.line){b.ol=b.o?b.big?cut(b.o):[b.o]:[];b.ul=b.u?b.big?cut(b.u):[b.u]:[];}
       const inn=(k)=>l.line.some(b=>b.p&&b.ws.some(w=>k==="o"?w.q.o:w.q.b||w.q.gl)),io=inn("o")?1:0,iu=inn("b")?1:0,up=Math.max(...l.line.map(b=>b.ol.length))+io,dn=Math.max(...l.line.map(b=>b.ul.length))+iu,H=Z*SP+Math.max(0,up)*NZ*1.22+dn*NZ*1.22;
       if(y-H<MB)page();const base=y-Z*(SP*.5+.55)-Math.max(0,up)*NZ*1.22;
       if(l.pre)text(l.pre,"g",Z,ML,base,"#667085");
-      for(const b of l.line)for(const w of b.ws)WH[w.j]=[pages.length-1,base];
+      for(const b of l.line)for(const w of b.ws)WH[w.j]=[pages.length-1,base,ML+b.x+(b.bw-b.core)/2+w.x];
       // colour first, then line, then letters
       const cells=[];l.line.forEach(b=>b.ws.forEach(w=>cells.push({w,x:ML+b.x+(b.bw-b.core)/2+w.x,b})));
       cells.forEach((c,i)=>{const nx=cells[i+1],end=c.x+c.w.tw;for(const k of ["m","u"]){const h=c.w.q[k];if(!h)continue;const e=nx&&nx.w.q[k]&&nx.w.q[k].id===h.id?nx.x:end;ops.push(k==="m"?`${fill(hexK(h.c))} ${n2(c.x-1)} ${n2(base-Z*.26)} ${n2(e-c.x+2)} ${n2(Z*1.12)} re f`:`${fill(hexQ(h.c))} ${n2(c.x)} ${n2(base-Z*.24)} ${n2(e-c.x)} 1.8 re f`);}});
@@ -6083,6 +6269,10 @@ async function exPDF(){
       if(s.t&&!s.v&&i===s.a){const ls=[];let c0="";for(const w0 of s.t.split(" ")){const q0=c0?c0+" "+w0:w0;if(c0&&wd(q0,"u",8.5)>70){ls.push(c0);c0=w0;}else c0=q0;}ls.push(c0);const sv=ops;ops=o;ls.forEach((t,n0)=>text(t,"u",8.5,s.r?x+bw+4:x-4-wd(t,"u",8.5),(y1+y2)/2+(ls.length/2-n0)*10.5-8,col));ops=sv;}
       if(s.t&&s.v&&i===s.a){let t=s.t;while(t.length>2&&wd(t,"u",8.5)>Math.max(h,60))t=t.slice(0,-2).trimEnd()+"…";const tw=wd(t,"u",8.5),tx=s.r?x+bw+10:x-3;let d=(y1+y2)/2-tw/2;for(const r of runs(t,"u")){o.push(`BT ${fill(col)} /${r.f} 8.5 Tf 0 1 -1 0 ${n2(tx)} ${n2(d)} Tm <${r.g.map(g=>g.toString(16).padStart(4,"0")).join("")}> Tj ET`);d+=r.g.reduce((a,g)=>a+F[r.f].w[g]/F[r.f].upm,0)*8.5;}}
       i=j+1;}}
+  if(IK){const un=new Map();for(const s of IK.L){const A=WH[s.a-AN.off];if(!A)continue;const B=s.b!=null&&WH[s.b-AN.off],q=Z/100,sx=B&&B[0]===A[0]&&Math.abs(B[1]-A[1])<Z*.4?Math.max(.5,Math.min(2,(B[2]-A[2])/q/s.bx)):1,X=v=>n2(A[2]+v*q*sx),Y=v=>n2(A[1]-v*q),o=[];let px=0,py=0;
+      for(const c of inkShape(inkGeo(s).P,s.w,s.k)){if(c[0]==="Z"){o.push("h");continue;}if(c[0]==="Q"){const [,x1,y1,x2,y2]=c;o.push(`${X(px+(x1-px)*2/3)} ${Y(py+(y1-py)*2/3)} ${X(x2+(x1-x2)*2/3)} ${Y(y2+(y1-y2)*2/3)} ${X(x2)} ${Y(y2)} c`);px=x2;py=y2;}else{o.push(`${X(c[1])} ${Y(c[2])} ${c[0]==="M"?"m":"l"}`);px=c[1];py=c[2];}}
+      const col=s.k==="h"?hexK(s.c||1):s.c===0?"#1e2430":hexQ(s.c);if(s.k==="h"){const l=un.get(A[0])||[];l.push(`q ${rgb(col).map(n2).join(" ")} RG ${n2(s.w*q)} w 1 J 1 j ${o.join(" ")} S Q`);un.set(A[0],l);}else pages[A[0]].push(`${fill(col)} ${o.join(" ")} f`);}
+    for(const [p,l] of un)pages[p].unshift(...l);}
   if(M.list.length){y-=16;if(y<MB+60)page();y-=12;text(tr("Noter","Notes"),"b",12,ML,y);y-=4;M.list.forEach((x,i)=>plain(`${i+1}. ${clip(anText(x.a+AN.off,x.b+AN.off),60)}: ${[x.n.o,x.n.u].filter(Boolean).join(" · ")}`,"u",10,INKN,1.5));}
   // the file itself
   const E=new TextEncoder(),out=[],pos=[];let len=0;const add=b=>{if(typeof b==="string")b=E.encode(b);out.push(b);len+=b.length;},obj=(n,b)=>{pos[n]=len;add(`${n} 0 obj\n`);(Array.isArray(b)?b:[b]).forEach(add);add("\nendobj\n");},stream=(n,d,b)=>obj(n,[`<<${d}/Length ${b.length}>>stream\n`,b,"\nendstream"]);
@@ -6128,13 +6318,13 @@ function exDraw(){
   const sg=(k,o)=>`<div class="seg" role="group">${o.map(([v,da,en])=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${EX[k]===v}">${tr(da,en)}</button>`).join("")}</div>`,ck=(k,da,en)=>`<label><input type="checkbox" data-k="${k}"${EX[k]?" checked":""}> ${tr(da,en)}</label>`,pdf=EX.f==="pdf";
   let can=false;try{can=!!navigator.canShare&&navigator.canShare({files:[new File([new Blob(["x"])],"a.pdf",{type:"application/pdf"})]});}catch(e){}
   $("exO").innerHTML=`${sg("f",[["pdf","PDF","PDF"],["docx","Word","Word"]])}
-   <h3>${tr("Tag med","Include")}</h3>${ck("col","Farver","Colours")}${ck("nt","Mine noter","My notes")}${ck("gl","Betydninger under ordene","Meanings under the words")}${trOn()?ck("tr","Min oversættelse","My translation"):""}
-   <h3>${tr("Linjer","Lines")}</h3>${sg("sp",[["n","Normal","Normal"],["w","Plads til at skrive","Room to write"]])}
+   <h3>${tr("Tag med","Include")}</h3>${ck("col","Farver","Colours")}${ck("nt","Mine noter","My notes")}${ck("gl","Betydninger under ordene","Meanings under the words")}${(CUR.ink||[]).length&&pdf?ck("ik","Håndskrift","Handwriting"):""}${trOn()?ck("tr","Min oversættelse","My translation"):""}
+   ${pdf&&EX.ik&&(CUR.ink||[]).length?`<p class="hint">${tr("Med håndskrift får siden samme linjer og margen som på skærmen.","With handwriting, the page gets the same lines and margin as on the screen.")}</p><div hidden>`:"<div>"}<h3>${tr("Linjer","Lines")}</h3>${sg("sp",[["n","Normal","Normal"],["w","Plads til at skrive","Room to write"]])}
    ${pdf?`<h3>${tr("Margen","Margin")}</h3>${sg("mg",[["n","Normal","Normal"],["w","Bred til noter","Wide for notes"]])}`:""}
-   <h3>${tr("Tekststørrelse","Text size")}</h3>${sg("sz",[["s","Lille","Small"],["m","Mellem","Medium"],["l","Stor","Large"]])}
+   <h3>${tr("Tekststørrelse","Text size")}</h3>${sg("sz",[["s","Lille","Small"],["m","Mellem","Medium"],["l","Stor","Large"]])}</div>
    <button class="btn primary" type="button" id="exGo">${pdf?tr("Gem som PDF","Save as PDF"):tr("Gem som Word","Save as Word")}</button>${can?`<button class="btn" type="button" id="exSh">${tr("Del, fx med Notability …","Share, e.g. with Notability …")}</button>`:""}
-   <p class="hint">${pdf?tr("Til iPad: åbn PDF’en i Notability eller GoodNotes, og skriv videre på den med Apple Pencil.","For iPad: open the PDF in Notability or GoodNotes and write on it with Apple Pencil."):tr("I Word står noterne som numre i teksten og samlet til sidst.","In Word the notes are numbers in the text, collected at the end.")}</p>`;
-  store.set("ex",{f:EX.f,sp:EX.sp,mg:EX.mg,sz:EX.sz,col:EX.col,nt:EX.nt,gl:EX.gl,tr:EX.tr});clearTimeout(exT);exT=setTimeout(exPrev,120);
+   <p class="hint">${pdf?tr("Til iPad: åbn PDF’en i Notability eller GoodNotes, og skriv videre på den med Apple Pencil.","For iPad: open the PDF in Notability or GoodNotes and write on it with Apple Pencil."):tr("I Word står noterne som numre i teksten og samlet til sidst.","In Word the notes are numbers in the text, collected at the end.")+((CUR.ink||[]).length?" "+tr("Håndskrift kommer kun med i PDF.","Handwriting is only included in the PDF."):"")}</p>`;
+  store.set("ex",{ik:EX.ik,f:EX.f,sp:EX.sp,mg:EX.mg,sz:EX.sz,col:EX.col,nt:EX.nt,gl:EX.gl,tr:EX.tr});clearTimeout(exT);exT=setTimeout(exPrev,120);
 }
 async function exPrev(){                          // the real pages, drawn by the built-in PDF reader
   const me=++exN,box=$("exP");
@@ -6165,7 +6355,7 @@ addEventListener("keydown",e=>{
   if(inp||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();
   if(e.key==="Escape"&&AN.on){e.preventDefault();e.stopImmediatePropagation();anToggle(false);return;}
   if(k==="a"){e.preventDefault();anToggle();return;}
-  if(AN.on){if("mutnxb".includes(k)&&k.length===1){e.preventDefault();anTool(k);}else if(/^[1-5]$/.test(k)&&AN.fav[k-1]){e.preventDefault();anCol(AN.fav[k-1]);}return;}
+  if(AN.on){if((e.key==="Delete"||e.key==="Backspace")&&INK.sel){e.preventDefault();const L=INK.sel;inkUnsel();inkSet(CUR.ink.filter(s=>!L.includes(s)));}else if("mutnxbphl".includes(k)&&k.length===1){e.preventDefault();anTool(k);}else if(/^[1-5]$/.test(k)&&AN.fav[k-1]){e.preventDefault();anCol(AN.fav[k-1]);}return;}
   if(S.sel!==null&&S.cur>=0&&S.hits.length){const i=S.hits[S.cur]+AN.off;
     if(k==="n"){e.preventDefault();anOpen(i,i);}else if(/^[1-5]$/.test(k)){e.preventDefault();const h=hlAt(i,i,"m")[0],c=AN.fav[k-1];anSnap();hlSet(i,i,h&&h.c===c?0:c,"m");anDone();}}
 },true);
@@ -6443,14 +6633,28 @@ const TIPS=[
   en:"Highlight, underline or colour the words themselves. The same colour again removes it. The rainbow button has every colour, and there you can write what a colour means. [[1]]–[[5]] change colour, [[Ctrl]] [[Z]] undoes.",
   daT:"Tryk på et ord, eller træk vandret hen over flere. Samme farve igen fjerner den. Den regnbuefarvede knap har alle farver, og der kan du skrive, hvad en farve betyder.",
   enT:"Tap a word, or drag sideways across several. The same colour again removes it. The rainbow button has every colour, and there you can write what a colour means."},
+ {id:"a_ink",ctx:"reader",el:()=>q1('#anbar [data-tool="p"]'),if:()=>AN.on,
+  t:["Skriv i hånden","Write by hand"],
+  da:"Vælg pennen, og skriv på teksten eller i margenen. Hold stille til sidst i en streg, så bliver den lige. Skriveplads giver luft mellem linjerne.",
+  en:"Choose the pen and write on the text or in the margin. Hold still at the end of a line to make it straight. Room to write opens up the lines.",
+  daT:"Skriv med Apple Pencil direkte på teksten eller i margenen; fingeren ruller. Hold stille til sidst i en streg, så bliver den lige. Knappen Skriveplads giver luft mellem linjerne.",
+  enT:"Write with Apple Pencil right on the text or in the margin; your finger scrolls. Hold still at the end of a line to make it straight. The Room to write button opens up the lines."},
+ {id:"a_lasso",ctx:"reader",el:()=>q1('#anbar [data-tool="l"]'),if:()=>AN.on&&!!(CUR&&(CUR.ink||[]).length),
+  t:["Flyt det, du har skrevet","Move what you wrote"],
+  da:"Vælg lassoen, og tegn en ring om håndskriften. Så kan du trække den et andet sted hen, give den en ny farve, kopiere eller slette den.",
+  en:"Choose the lasso and draw a ring around your handwriting. Then drag it somewhere else, give it a new colour, copy it or delete it."},
+ {id:"a_tap",ctx:"reader",el:()=>$("anUn"),if:()=>AN.on&&COARSE(),
+  t:["Hurtige tryk med fingrene","Quick taps with your fingers"],
+  da:"Tryk på teksten med to fingre for at fortryde, og med tre for at gentage. Med Apple Pencil: dobbelttryk med en finger på teksten skifter mellem pen og viskelæder.",
+  en:"Tap the text with two fingers to undo, and with three to redo. With Apple Pencil: double-tap the text with a finger to switch between pen and eraser."},
  {id:"a_note",ctx:"reader",el:()=>q1('#anbar [data-tool="n"]'),if:()=>AN.on,
   t:["Skriv over og under","Write above and below"],
   da:"Vælg Note, og klik på et ord (eller træk over flere). Forslagene kommer fra ordbogen, bøjningen og dine egne tidligere noter.",
   en:"Choose Note and click a word (or drag across several). The suggestions come from the dictionary, the form and your own earlier notes."},
  {id:"a_auto",ctx:"reader",el:()=>$("anAuto"),if:()=>AN.on,
   t:["Lad Glossa markere","Let Glossa mark"],
-  da:"Farv alle verber, participier, genitiver eller de ord, du ikke kan, på én gang, med den valgte farve. Tjek selv efter: flertydige former kan være gættet forkert.",
-  en:"Colour all verbs, participles, genitives or the words you do not know in one go, with the chosen pen. Check it yourself: ambiguous forms may be guessed wrong."},
+  da:"Tænd for alle verber, participier, genitiver eller de ord, du ikke kan, og sluk igen, når du vil. Dine egne farver røres ikke. Tjek selv efter: flertydige former kan være gættet forkert.",
+  en:"Switch on all verbs, participles, genitives or the words you do not know, and off again when you like. Your own colours are not touched. Check it yourself: ambiguous forms may be guessed wrong."},
  {id:"a_sb",ctx:"reader",el:()=>q1('#anbar [data-tool="b"]'),if:()=>AN.on,
   t:["Klammer om hele afsnit","Brackets around whole sections"],
   da:"Vælg klammen, og træk fra det første til det sidste ord (eller klik på dem ét ad gangen). Giv afsnittet et navn, fx Indledning. Klik på klammen for at rette den.",
