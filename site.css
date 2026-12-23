@@ -206,6 +206,7 @@ header nav{align-items:center}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans",system-ui,sans-serif}
 .g{font-family:"Gentium Book Plus",Georgia,serif}
 header{background:var(--panel);border-bottom:1px solid var(--line);padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header a.home b{font:600 18px "IBM Plex Sans",system-ui,sans-serif;margin-left:3px}
 header a.home{font:700 22px "Gentium Book Plus",Georgia,serif;color:var(--ink);text-decoration:none}
 header nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
 a{color:var(--accent)}

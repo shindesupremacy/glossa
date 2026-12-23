@@ -250,6 +250,7 @@ button{cursor:pointer}
 header{display:flex;align-items:center;gap:12px;padding:10px 18px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
 header h1{font:700 20px/1 var(--greek);margin:0;letter-spacing:.01em;cursor:pointer;border-radius:6px}
 header h1:hover{color:var(--accent)}header h1:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+header h1 b{font:600 17px/1 var(--ui);margin-left:5px}
 header h1 span{font:400 13px var(--ui);color:var(--muted);margin-left:8px}
 .sp{flex:1}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
@@ -264,6 +265,7 @@ header h1 span{font:400 13px var(--ui);color:var(--muted);margin-left:8px}
 .drop{width:min(640px,100%);border:2px dashed var(--line);border-radius:18px;padding:40px 28px;text-align:center;background:var(--panel)}
 .drop.over{border-color:var(--accent);background:var(--hit)}
 .drop .big{font:400 clamp(44px,9vw,84px)/1.05 var(--greek);margin:0 0 6px}
+.drop .big b{display:block;font:600 19px/1.35 var(--ui);color:var(--accent);margin-top:10px}
 .drop .big small{display:block;font:italic 400 17px/1.4 var(--greek);color:var(--muted);margin-top:8px}
 .drop p{margin:14px 0 22px;color:var(--muted)}
 .drop .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
@@ -690,7 +692,7 @@ span.chip{color:var(--muted)}
 </head>
 <body>
 <header>
-  <h1 id="homeTitle" role="link" tabindex="0" title="Til startskærmen" data-en-title="To the start screen">Γλῶσσα <span data-en="Study Aid for Ancient Greek">Studiehjælp til oldgræsk</span></h1>
+  <h1 id="homeTitle" role="link" tabindex="0" title="Til startskærmen" data-en-title="To the start screen">Γλῶσσα <b>Glossa</b><span data-en="Study Aid for Ancient Greek">Studiehjælp til oldgræsk</span></h1>
   <span class="sessname" id="sessName" title="Den åbne tekst. Omdøb den under Mine tekster." data-en-title="The open text. Rename it under My texts."></span>
   <div class="sp"></div>
   <div class="seg" role="group" aria-label="Sprog" data-en-aria-label="Language">
@@ -722,7 +724,7 @@ span.chip{color:var(--muted)}
 
 <section id="start">
   <div class="drop" id="drop">
-    <div class="big">γλῶσσα<small data-en="Turn any Ancient Greek text into a word list, flashcards and a quiz">Gør enhver oldgræsk tekst til en ordliste, flashcards og en quiz</small></div>
+    <div class="big">γλῶσσα<b data-en="Glossa · Study Aid for Ancient Greek">Glossa · Studiehjælp til oldgræsk</b><small data-en="Turn any Ancient Greek text into a word list, flashcards and a quiz">Gør enhver oldgræsk tekst til en ordliste, flashcards og en quiz</small></div>
     <p data-en="Drop a PDF (scanned ones too), a Word file or a photo of a page here, or paste or type the text yourself.">Slip en PDF (også skannet), en Word-fil eller et foto af en side her, eller indsæt eller skriv teksten selv.</p>
     <div class="row">
       <button class="btn primary" id="pick" data-en="Choose file">Vælg fil</button>
@@ -744,7 +746,7 @@ span.chip{color:var(--muted)}
       <input type="search" id="libQ" placeholder="Søg i dine tekster" data-en-placeholder="Search your texts" aria-label="Søg i dine tekster" data-en-aria-label="Search your texts" hidden></div>
     <div class="libgrid" id="libList"></div>
   </section>
-  <footer class="credit"><span>Γλῶσσα</span><i>·</i><span>Made with <svg viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> for my <svg viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span><i>·</i><span>© 2026 Bharat Rajagopalan</span><span class="webonly" hidden><i>·</i> <a href="guide-da.html" data-href-en="guide.html" data-en="Guide">Vejledning</a> <i>·</i> <a href="about.html" data-en="About">Om Glossa</a> <i>·</i> <a href="updates.html" data-en="Updates">Opdateringer</a> <i>·</i> <a href="privacy.html" data-en="Privacy">Privatliv</a> <i>·</i> <a href="download/Glossa.html" download data-en="Download for offline use">Hent til offline brug</a></span></footer>
+  <footer class="credit"><span>Γλῶσσα · Glossa</span><i>·</i><span>Made with <svg viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> for my <svg viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span><i>·</i><span>© 2026 Bharat Rajagopalan</span><span class="webonly" hidden><i>·</i> <a href="guide-da.html" data-href-en="guide.html" data-en="Guide">Vejledning</a> <i>·</i> <a href="about.html" data-en="About">Om Glossa</a> <i>·</i> <a href="updates.html" data-en="Updates">Opdateringer</a> <i>·</i> <a href="privacy.html" data-en="Privacy">Privatliv</a> <i>·</i> <a href="download/Glossa.html" download data-en="Download for offline use">Hent til offline brug</a></span></footer>
 </section>
 <div id="ed" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="edT">
   <div class="mbox edbox">
@@ -797,7 +799,7 @@ span.chip{color:var(--muted)}
       <button class="btn" id="csvBtn" data-en="Save as CSV">Gem som CSV</button>
     </div>
     <div id="list"></div>
-    <footer class="credit"><span>Γλῶσσα</span><i>·</i><span>Made with <svg viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> for my <svg viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span><i>·</i><span>© 2026 Bharat Rajagopalan</span><span class="webonly" hidden><i>·</i> <a href="guide-da.html" data-href-en="guide.html" data-en="Guide">Vejledning</a> <i>·</i> <a href="about.html" data-en="About">Om Glossa</a> <i>·</i> <a href="updates.html" data-en="Updates">Opdateringer</a> <i>·</i> <a href="privacy.html" data-en="Privacy">Privatliv</a> <i>·</i> <a href="download/Glossa.html" download data-en="Download for offline use">Hent til offline brug</a></span></footer>
+    <footer class="credit"><span>Γλῶσσα · Glossa</span><i>·</i><span>Made with <svg viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> for my <svg viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span><i>·</i><span>© 2026 Bharat Rajagopalan</span><span class="webonly" hidden><i>·</i> <a href="guide-da.html" data-href-en="guide.html" data-en="Guide">Vejledning</a> <i>·</i> <a href="about.html" data-en="About">Om Glossa</a> <i>·</i> <a href="updates.html" data-en="Updates">Opdateringer</a> <i>·</i> <a href="privacy.html" data-en="Privacy">Privatliv</a> <i>·</i> <a href="download/Glossa.html" download data-en="Download for offline use">Hent til offline brug</a></span></footer>
   </aside>
 </main>
 <div id="fc" hidden role="dialog" aria-modal="true" aria-label="Flashcards">
