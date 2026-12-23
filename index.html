@@ -886,20 +886,42 @@ button.fclink{background:none;font-family:inherit;cursor:pointer}
   #fc,#qz{padding-top:8px;padding-bottom:8px}#fc .fctop{flex-wrap:nowrap;margin-bottom:6px}#fc .fctop>.ck,#fc .fctop>.lang,#fc .fctop>.thm,#fc .fctop>.srt span,#fc .fcprog{display:none}#fc .fctop>.srt{order:0;flex:0 1 230px;margin-left:8px}#fc .fctop>.srt select{padding:4px 8px}.fcctl{margin-top:8px}.fcctl .btn{padding:6px 14px}
   body:not(.cropping) #nav .info{max-height:20vh}}
 @media print{.card .face{visibility:visible}}
-.inkl{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}#inkm{z-index:0}#ink{z-index:2}#doc{position:relative;z-index:1}#sbs{z-index:1}
-.inkm #text,.inkm #doc,.inkm #doc *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.inkm #text,.inkm #doc .w,.inkm .sb{cursor:crosshair}.anm #text{touch-action:pan-x pan-y pinch-zoom}.inkm #doc{touch-action:pan-x pan-y pinch-zoom}#text.fing,#text.fing *{touch-action:none}.inkm #doc .w:hover:not(.h):not(.c):not(.hl){background:none}
+.inkl{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}#inkm{z-index:0}#ink{z-index:3}#obj{position:absolute;left:0;top:0;width:0;height:0;z-index:2;pointer-events:none}#doc{position:relative;z-index:1}#sbs{z-index:1}
+.inkm #text,.inkm #doc,.inkm #doc *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.inkm #text,.inkm #doc .w,.inkm .sb{cursor:crosshair}#text{touch-action:pan-x pan-y}.inkm #doc,.anm #doc{touch-action:pan-x pan-y}#text.fing,#text.fing *{touch-action:none}.inkm #doc .w:hover:not(.h):not(.c):not(.hl){background:none}
 #doc.lk .w.wg::after{font-size:.58em}#doc.lk .w.nu::after,#doc.lk .w.no::before,#doc.lk .ph.nu::after,#doc.lk .ph.no::before{font-size:.605em;padding:.05em .26em}#doc.lk .w.nu,#doc.lk .w.no,#doc.lk .w.wg,#doc.lk .ph{margin-left:.105em;margin-right:.105em}
 #doc.roomy{line-height:2.75;margin-left:0}
 #inkb{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:68ch;margin:0 auto 14px;padding:7px 7px 7px 12px;border:1px solid var(--line);border-radius:11px;background:var(--panel);font-size:13px;color:var(--muted)}#inkb[hidden]{display:none}
-#inksel{position:absolute;z-index:6;border:1.6px dashed var(--accent);border-radius:10px;background:color-mix(in srgb,var(--accent) 7%,transparent);cursor:move;touch-action:none}#inksel[hidden]{display:none}.ib2{position:absolute;top:calc(100% + 8px);display:flex;gap:7px;align-items:center;padding:5px 8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 26px rgba(0,0,0,.2);white-space:nowrap;cursor:default}.ib2.up{top:auto;bottom:calc(100% + 8px)}.ib2 .pen{width:30px;height:30px}
+#inksel{position:absolute;z-index:6;border:1.6px dashed var(--accent);border-radius:10px;background:color-mix(in srgb,var(--accent) 7%,transparent);cursor:move;touch-action:none}#inksel[hidden]{display:none}.ib2{position:absolute;top:calc(100% + 8px);display:flex;gap:7px;align-items:center;padding:5px 8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 26px rgba(0,0,0,.2);white-space:nowrap;cursor:default;width:max-content;max-width:calc(100vw - 20px);flex-wrap:wrap}#inksel.mv .ib2{visibility:hidden}#inksel .hr,#inksel .hz{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--panel);border:2px solid var(--accent);box-shadow:0 2px 6px rgba(0,0,0,.2);touch-action:none}#inksel .hr{left:50%;top:-38px;margin-left:-11px;cursor:grab}#inksel .hr::after{content:"";position:absolute;left:50%;top:100%;height:15px;border-left:1.6px solid var(--accent)}#inksel .hz{right:-12px;bottom:-12px;cursor:nwse-resize;border-radius:7px}
+.ib2.up{top:auto;bottom:calc(100% + 46px)}#objed .ib2{bottom:auto;top:calc(100% + 8px)}.ib2 .pen{width:30px;height:30px}
 .isl>div{display:flex;align-items:center;gap:3px}.isl .hnt{font-size:12.5px;color:var(--muted);padding:0 8px;white-space:nowrap}
 .szs{display:inline-flex;gap:1px;margin-right:6px}.szs button{width:32px;height:34px;border:0;background:none;border-radius:9px;display:grid;place-items:center;color:var(--ink);cursor:pointer}.szs button i{display:block;border-radius:50%;background:currentColor}.szs button[aria-pressed="true"]{background:var(--hit);color:var(--accent)}
 #auP{position:fixed;z-index:90;width:300px;max-width:calc(100vw - 16px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 44px rgba(0,0,0,.26);padding:10px}#auP[hidden]{display:none}#auP h3{font:600 14px var(--ui);margin:4px 8px 6px}#auP p{font-size:12px;color:var(--muted);margin:8px 8px 4px}
 #auP button{display:flex;align-items:center;gap:11px;width:100%;border:0;background:none;color:var(--ink);text-align:left;padding:8px;border-radius:9px;font-size:14px;cursor:pointer;min-height:40px}#auP button:hover{background:var(--bg)}#auP button span{flex:1}#auP button b{font:400 16px/1.2 var(--greek);padding:1px 6px;border-radius:5px}
 .sw{width:36px;height:22px;border-radius:11px;background:var(--line);position:relative;flex:none;transition:background .15s}.sw::after{content:"";position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .15s}[aria-checked="true"] .sw{background:var(--accent)}[aria-checked="true"] .sw::after{transform:translateX(14px)}
 @media (max-width:1500px){.isl{flex-wrap:wrap;justify-content:center;row-gap:2px;max-width:100%}.isl .g2{order:9;flex:0 0 100%;justify-content:center;border-top:1px solid var(--line);padding-top:4px}.isl .g1+.g2+.g3{margin:0}}
-@media (max-width:700px){#anbar{padding:6px}.isl{border-radius:14px;padding:4px;row-gap:3px;width:100%}.isl .g1,.isl .g3{gap:0}.isl .g1 .dv,.isl .g3>.dv:first-child{display:none}.isl .g1 .tl{min-width:0;width:calc((100vw - 92px)/9);padding:0}.isl .g3 .tl{min-width:0;width:32px;padding:0}.isl .tl svg{width:20px;height:20px}.isl .g2{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}.isl .g2::-webkit-scrollbar{display:none}.isl .g2>*{flex:none}.isl .g2 .pen{width:30px;height:30px}}
+#anbar.nar{padding:6px}#anbar.nar .isl{border-radius:14px;padding:4px;row-gap:3px;width:100%}#anbar.nar .isl .g1,#anbar.nar .isl .g3{gap:0}#anbar.nar .isl .g1 .dv,#anbar.nar .isl .g3>.dv:first-child{display:none}#anbar.nar .isl .g1 .tl{min-width:0;padding:0}#anbar.nar .isl .g3 .tl{min-width:0;width:32px;padding:0}#anbar.nar .isl .tl svg{width:20px;height:20px}#anbar.nar .isl .g2{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}#anbar.nar .isl .g2::-webkit-scrollbar{display:none}#anbar.nar .isl .g2>*{flex:none}#anbar.nar .isl .g2 .pen{width:30px;height:30px}
 @media print{.inkl,#inksel,#auP{display:none!important}}
+
+.ob{position:absolute;left:0;top:0;transform-origin:0 0;box-sizing:border-box;font-family:var(--ui);line-height:1.35;color:var(--ink)}.ob>div:first-child{white-space:pre-wrap;overflow-wrap:anywhere}.obT{padding:.1em}.obS{padding:.42em;border-radius:3px;box-shadow:0 3px 12px rgba(20,25,40,.2);color:var(--ink)}.obI img{display:block;width:100%;height:100%;object-fit:contain;border-radius:4px;-webkit-user-drag:none}.obI.gone{border:1.5px dashed var(--line)}
+#objed{z-index:8;transform:none;outline:1.6px dashed var(--accent);outline-offset:4px;pointer-events:auto}#objed.obS{outline-style:solid}#objed textarea{display:block;width:100%;border:0;background:none;color:inherit;font-family:inherit;line-height:1.35;padding:0;margin:0;resize:none;overflow:hidden;outline:none;min-height:1.4em}
+.tape{transition:opacity .15s}.tape.up{opacity:.16}
+#inkcur{position:absolute;z-index:7;border:1.6px solid var(--ink);border-radius:50%;background:color-mix(in srgb,var(--panel) 40%,transparent);pointer-events:none;box-sizing:border-box}#inkcur[hidden]{display:none}#inkfar{position:absolute;top:0;width:1px;height:1px}
+.laser{filter:drop-shadow(0 0 3px currentColor);transition:opacity .6s}.laser.out{opacity:0}
+.inkt #doc .w{cursor:text}
+#inkpad{position:relative;z-index:0;max-width:68ch;margin:26px auto 0;border-top:1.5px dashed var(--line)}#inkpad::before{content:attr(data-l);position:absolute;left:0;top:6px;font:500 12px var(--ui);color:var(--muted)}
+#text.pp-lines{background-image:linear-gradient(transparent calc(100% - 1px),color-mix(in srgb,var(--accent) 17%,transparent) 0);background-size:100% 34px;background-attachment:local}#text.pp-grid{background-image:linear-gradient(color-mix(in srgb,var(--accent) 12%,transparent) 1px,transparent 0),linear-gradient(90deg,color-mix(in srgb,var(--accent) 12%,transparent) 1px,transparent 0);background-size:24px 24px;background-attachment:local}#text.pp-dots{background-image:radial-gradient(color-mix(in srgb,var(--accent) 34%,transparent) 1.1px,transparent 1.5px);background-size:24px 24px;background-attachment:local}#text.pt-cream{background-color:color-mix(in srgb,#f3dfae 34%,var(--bg))}
+.sg2 button{padding:6px 10px;font-size:12.5px}.fvr,.shs{display:inline-flex;gap:2px;align-items:center}.fvr button{width:40px;height:32px;border:1px solid var(--line);border-radius:9px;background:none;display:grid;place-items:center;cursor:pointer;padding:0}.fvr button:hover{border-color:var(--accent)}.tl.on{background:var(--hit);color:var(--accent)}
+#inkP{position:fixed;z-index:90;width:286px;max-width:calc(100vw - 16px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 44px rgba(0,0,0,.26);padding:10px 12px 12px}#inkP[hidden]{display:none}#inkP h3{font:600 12.5px var(--ui);color:var(--muted);margin:12px 2px 6px}#inkP input[type=range]{width:100%}#inkP .seg{display:flex;margin-bottom:6px}#inkP .seg button{flex:1;padding:7px 4px;font-size:12.5px}
+#inkP .it{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:var(--ink);text-align:left;padding:8px;border-radius:9px;font-size:14px;min-height:42px;cursor:pointer}#inkP .it:hover{background:var(--bg)}#inkP .it svg{width:22px;height:22px;flex:none;color:var(--accent)}#inkP .it small{display:block;color:var(--muted);font-size:12px}
+.sty{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.sty button{border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);padding:6px 2px;font-size:12px;display:grid;justify-items:center;gap:2px;cursor:pointer}.sty button[aria-pressed="true"]{border-color:var(--accent);background:var(--hit);color:var(--accent)}#ikS{height:44px;display:grid;place-items:center}
+.fvs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.fvs span{position:relative}.fvs span>button:first-child{border:1px solid var(--line);border-radius:9px;background:none;padding:3px;display:block;cursor:pointer}.fvs .fx{position:absolute;right:-7px;top:-7px;width:20px;height:20px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-size:12px;line-height:1;padding:0;cursor:pointer}
+#zoomP{position:absolute;right:14px;bottom:74px;z-index:6;border:1px solid var(--line);background:var(--panel);color:var(--accent);border-radius:999px;padding:6px 12px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.14);cursor:pointer}#zoomP[hidden]{display:none}
+.zen header,.zen #tabs{display:none!important}.zen #app.on{grid-template-columns:minmax(0,1fr)}.zen #side{display:none!important}#zenX{position:absolute;right:12px;top:12px;z-index:9;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.18)}#zenX[hidden]{display:none}.zen.anm #zenX{top:auto;bottom:84px}
+#rvPen[hidden],#rvPenH[hidden]{display:none}
+@media (max-width:900px){.isl .tl{min-width:34px;padding:0 6px}}
+#anbar.nar .isl .g1{overflow-x:auto;scrollbar-width:none;flex:1 1 0;min-width:0}#anbar.nar .isl .g1::-webkit-scrollbar{display:none}#anbar.nar .isl .g1 .tl{width:38px;flex:none}#anbar.nar .isl .g1 .dv{display:block}#anbar.nar .isl .g3{flex:none}
+@media print{#inkpad,#inkcur,#obj,#zoomP{display:none!important}}
+.fold{grid-column:1/-1;display:flex;align-items:center;gap:9px;width:100%;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left;padding:10px 4px 7px;font-size:15px;cursor:pointer}.fold svg{width:18px;height:18px;color:var(--accent)}.fold b{font-weight:600}.fold span{color:var(--muted);font-size:13px}.fold[aria-expanded="false"]{opacity:.75}
 </style>
 <script>try{var t=JSON.parse(localStorage.getItem("gfl:theme"));if(t)document.documentElement.dataset.theme=t;var u=JSON.parse(localStorage.getItem("gfl:tint"));if(u)document.documentElement.dataset.tint=u;}catch(e){}</script>
 </head>
@@ -1016,6 +1038,7 @@ button.fclink{background:none;font-family:inherit;cursor:pointer}
         <h3 data-en="Text size">Tekststørrelse</h3><div class="szr"><i aria-hidden="true">α</i><input type="range" id="rvSize" min="15" max="34" step="1" aria-label="Tekststørrelse" data-en-aria-label="Text size"><i aria-hidden="true">α</i></div>
         <h3 data-en="Line spacing">Linjeafstand</h3><div class="seg" id="rvLh"><button type="button" data-v="1.45" data-en="Tight">Tæt</button><button type="button" data-v="1.75" data-en="Normal">Normal</button><button type="button" data-v="2.3" data-en="Wide">Luftig</button></div>
         <h3 data-en="Meanings under the words">Betydninger under ordene</h3><div class="seg" id="rvGl"><button type="button" data-v="off" data-en="Off">Fra</button><button type="button" data-v="rare" data-en="Rare words">Sjældne ord</button><button type="button" data-v="all" data-en="All words">Alle ord</button><button type="button" data-v="n" id="rvFile" hidden data-en="From the file">Fra filen</button></div><p id="rvGlN"></p>
+        <h3 id="rvPenH" hidden>Apple Pencil</h3><div class="seg" id="rvPen" hidden><button type="button" data-v="1" data-en="Writes at once">Skriver straks</button><button type="button" data-v="0" data-en="Only in Annotate">Kun i Annotér</button></div>
         <h3 data-en="Line breaks">Linjeskift</h3><div class="seg" id="rvBr" role="group"><button type="button" data-v="join" data-en="Joined">Samlet</button><button type="button" data-v="keep" data-en="As in the file">Som i filen</button></div><div class="tints" role="group"><span data-en="Colour theme">Farvetema</span><button type="button" data-tint="" title="Blå" data-en-title="Blue" aria-label="Blå" data-en-aria-label="Blue"><i style="background:#1F5F8B"></i></button><button type="button" data-tint="pink" title="Pink" data-en-title="Pink" aria-label="Pink" data-en-aria-label="Pink"><i style="background:#D9548F"></i></button><button type="button" data-tint="purple" title="Lilla" data-en-title="Purple" aria-label="Lilla" data-en-aria-label="Purple"><i style="background:#7E4FCB"></i></button></div><button class="btn pr" id="rvPrint" type="button" data-en="Print the text as shown">Udskriv teksten, som den vises</button>
       </div>
     </div>
@@ -2420,7 +2443,7 @@ function repURL(G,formK,ti,where){
   if(ti!=null&&S.tokens[ti]){const a=Math.max(0,ti-8),b=Math.min(S.tokens.length,ti+9);
     L.push(`${T("Sammenhæng","Context")}: ${a>0?"… ":""}${S.tokens.slice(a,b).map((x,k)=>a+k===ti?`[${x.el.textContent}]`:x.el.textContent).join(" ")}${b<S.tokens.length?" …":""}`);}
   if(CUR&&CUR.name)L.push(`${T("Tekst","Text")}: ${CUR.name}`);
-  L.push(`${T("Fundet i","Found in")}: ${where} · Glossa 9.0 ${WEB?"web":"offline"} · ${new Date().toISOString().slice(0,10)}`);
+  L.push(`${T("Fundet i","Found in")}: ${where} · Glossa 9.1 ${WEB?"web":"offline"} · ${new Date().toISOString().slice(0,10)}`);
   L.push("",T("Hvad ser forkert ud? ","What doesn't look right? "));
   return FORM_URL+"?usp=pp_url&entry.1970123018="+encodeURIComponent("A mistake in a word or form")+"&entry.1024970786="+encodeURIComponent(L.join("\n"));
 }
@@ -2999,7 +3022,8 @@ async function sessBoot(){
 }
 
 /* ----- the library on the start screen ----- */
-const ICO={ren:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
+const ICO={fold:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.500V19h18V7.500H12L9.500 5H3z"/></svg>',
+  ren:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
   del:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>'};
 const LOC=()=>EN()?"en-GB":"da-DK";
 function fmtWhen(ts){
@@ -3024,7 +3048,7 @@ function sessCard(s){
    <div class="sn"><span class="${greekLetters(s.name)?"g":""}">${esc(s.name)}</span></div>${tags?`<div class="tags">${tags}</div>`:""}
    <div class="sm">${meta.map(x=>`<span>${x}</span>`).join("")}</div>
    <div class="st"><span title="${esc(fmtFull(s.used))}">${tr("Sidst brugt","Last used")} ${fmtWhen(s.used)}</span><span title="${esc(fmtFull(s.created))}">${tr("Oprettet","Created")} ${fmtWhen(s.created)}</span>${cur?`<span class="cur-l">${tr("Sidst åbnet","Opened last")}</span>`:""}</div>
-   <div class="sa"><button data-act="ren" title="${tr("Omdøb","Rename")}" aria-label="${tr("Omdøb","Rename")}">${ICO.ren}</button><button data-act="del" title="${tr("Slet","Delete")}" aria-label="${tr("Slet","Delete")}">${ICO.del}</button></div></div>`;
+   <div class="sa"><button data-act="ren" title="${tr("Omdøb","Rename")}" aria-label="${tr("Omdøb","Rename")}">${ICO.ren}</button><button data-act="fold" title="${tr("Læg i mappe","Put in a folder")}" aria-label="${tr("Læg i mappe","Put in a folder")}">${ICO.fold}</button><button data-act="del" title="${tr("Slet","Delete")}" aria-label="${tr("Slet","Delete")}">${ICO.del}</button></div></div>`;
 }
 function renderLib(){
   const lib=$("lib");if(!lib||!READY)return;
@@ -3032,7 +3056,7 @@ function renderLib(){
   lib.hidden=!all.length;$("libQ").hidden=all.length<6&&!qv;
   $("libN").textContent=all.length===1?tr("1 tekst","1 text"):tr(`${all.length} tekster`,`${all.length} texts`);
   const list=qv?all.filter(s=>(s.name||"").toLowerCase().includes(qv)||(qk&&bare(canon(s.name||"")).includes(qk))):all;
-  $("libList").innerHTML=list.length?list.map(sessCard).join(""):`<div class="libempty">${tr("Ingen tekster matcher søgningen.","No texts match the search.")}</div>`;
+  $("libList").innerHTML=list.length?libGroups(list,!!qv):`<div class="libempty">${tr("Ingen tekster matcher søgningen.","No texts match the search.")}</div>`;
 }
 function sessRename(card,s){
   const sn=card.querySelector(".sn");sn.innerHTML=`<input type="text" value="${esc(s.name)}" aria-label="${tr("Nyt navn","New name")}">`;
@@ -3041,11 +3065,17 @@ function sessRename(card,s){
   inp.onkeydown=e=>{e.stopPropagation();if(e.key==="Enter")fin(true);else if(e.key==="Escape")fin(false);};
   inp.onblur=()=>fin(true);inp.onclick=e=>e.stopPropagation();
 }
+const FSHUT=new Set(store.get("fshut",[]));
+function libGroups(list,flat){const F=[...new Set(list.map(s=>s.fold||""))].filter(Boolean).sort((a,b)=>a.localeCompare(b,LOC()));if(!F.length||flat)return list.map(sessCard).join("");
+  return [...F,""].map(f=>{const L=list.filter(s=>(s.fold||"")===f);if(!L.length)return"";const sh=FSHUT.has(f);return `<button type="button" class="fold" data-f="${esc(f)}" aria-expanded="${!sh}">${ICO.fold}<b>${esc(f||tr("Uden mappe","No folder"))}</b><span>${L.length}</span></button>`+(sh?"":L.map(sessCard).join(""));}).join("");}
+function sessFold(card,s){const sn=card.querySelector(".sn"),F=[...new Set(SESS.map(x=>x.fold||""))].filter(Boolean);sn.innerHTML=`<input type="text" maxlength="60" list="fdl" value="${esc(s.fold||"")}" placeholder="${tr("Mappens navn, fx Herodot","Name of the folder, e.g. Herodotus")}" aria-label="${tr("Mappe","Folder")}"><datalist id="fdl">${F.map(f=>`<option value="${esc(f)}">`).join("")}</datalist>`;
+  const inp=sn.querySelector("input");inp.focus();inp.select();let done=false;const fin=ok=>{if(done)return;done=true;const v=inp.value.trim();if(ok&&v!==(s.fold||"")){if(v)s.fold=v;else delete s.fold;dbPut(s);}renderLib();};inp.onkeydown=e=>{e.stopPropagation();if(e.key==="Enter")fin(true);else if(e.key==="Escape")fin(false);};inp.onblur=()=>fin(true);inp.onclick=e=>e.stopPropagation();}
 async function sessDelete(id){
   SESS=SESS.filter(x=>x.id!==id);if(CUR&&CUR.id===id)CUR=null;
-  await dbDel(id);renderLib();contBtn();toast("Teksten er slettet","The text has been deleted");
+  await dbDel(id);mediaOf(id).then(L=>{if(L&&L.length)mediaDel(L.map(o=>o.id));});renderLib();contBtn();toast("Teksten er slettet","The text has been deleted");
 }
 $("libList").onclick=e=>{
+  const fh=e.target.closest(".fold");if(fh){const k=fh.dataset.f;FSHUT.has(k)?FSHUT.delete(k):FSHUT.add(k);store.set("fshut",[...FSHUT]);renderLib();return;}
   const card=e.target.closest(".sess");if(!card||e.target.closest("input"))return;
   const s=SESS.find(x=>x.id===card.dataset.id);if(!s)return;
   const act=e.target.closest("[data-act]");
@@ -3055,6 +3085,7 @@ $("libList").onclick=e=>{
     return;
   }
   if(act&&act.dataset.act==="ren"){sessRename(card,s);return;}
+  if(act&&act.dataset.act==="fold"){sessFold(card,s);return;}
   openSession(s.id);
 };
 $("libList").onkeydown=e=>{const c=e.target.closest(".sess");if(c&&e.target===c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openSession(c.dataset.id);}};
@@ -5535,7 +5566,7 @@ function wgApply(){
   }
 }
 function rvApply(){const d=document.documentElement.style;if(RV.size)d.setProperty("--rvs",RV.size+"px");else d.removeProperty("--rvs");d.setProperty("--rvl",RV.lh);}
-function rvUI(){$("rvBr").hidden=$("rvBr").previousElementSibling.hidden=!!S.geo;$("rvFile").hidden=!(CUR&&CUR.gl);const kp=S.br==="keep"||S.br!=="join"&&S.verse;document.querySelectorAll("#rvBr button").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.v==="keep")===!!kp));$("rvSize").value=RV.size||(innerWidth<=900?19:20);
+function rvUI(){$("rvPen").hidden=$("rvPenH").hidden=!INK.pen;document.querySelectorAll("#rvPen button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===(penNow()?1:0)));$("rvBr").hidden=$("rvBr").previousElementSibling.hidden=!!S.geo;$("rvFile").hidden=!(CUR&&CUR.gl);const kp=S.br==="keep"||S.br!=="join"&&S.verse;document.querySelectorAll("#rvBr button").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.v==="keep")===!!kp));$("rvSize").value=RV.size||(innerWidth<=900?19:20);
   document.querySelectorAll("#rvLh button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===RV.lh));document.querySelectorAll("#rvGl button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===RV.gl));
   $("rvGlN").textContent=({off:tr("Betydningen vises kun, når du klikker på et ord.","The meaning shows only when you click a word."),rare:tr("Under de sjældnere ord: dem uden for de 500 hyppigste på græsk, undtagen dem du har sat ✓ ved.","Under the rarer words: those outside the 500 most common in Greek, except the ones you ticked ✓."),n:tr("Noterne i den fil, teksten kommer fra (✎).","The notes in the file the text comes from (✎)."),all:tr("Under alle ord, undtagen småord, navne og dem du har sat ✓ ved.","Under every word, except small words, names and the ones you ticked ✓.")})[RV.gl];}
 function rvSave(){store.set("rv",RV);rvApply();rvUI();trSize();}
@@ -5543,6 +5574,7 @@ function rvToggle(o){const p=$("rvPop");o=o??p.hidden;p.hidden=!o;$("rvBtn").set
 $("rvBtn").onclick=e=>{e.stopPropagation();rvToggle();};
 $("rvSize").oninput=e=>{RV.size=+e.target.value;rvSave();};
 $("rvLh").onclick=e=>{const b=e.target.closest("button");if(b){RV.lh=+b.dataset.v;rvSave();}};
+$("rvPen").onclick=e=>{const b=e.target.closest("button");if(b){RV.pen=+b.dataset.v;store.set("rv",RV);rvUI();}};
 $("rvGl").onclick=e=>{const b=e.target.closest("button");if(b){RV.gl=b.dataset.v;rvSave();wgApply();}};
 $("rvBr").onclick=e=>{const b=e.target.closest("button");if(!b||!CUR)return;S.br=CUR.br=b.dataset.v;reshow();rvUI();};
 $("rvPrint").onclick=()=>{rvToggle(false);tipHide();if(CUR&&(CUR.ink||[]).length){EX.f="pdf";exOpen();toast("Tekst med håndskrift udskrives som PDF. Gem den, og udskriv.","Text with handwriting prints as a PDF. Save it, then print.",4500);return;}setTimeout(()=>print(),60);};
@@ -5642,7 +5674,7 @@ $("trWord").onclick=()=>{const a=document.createElement("a");a.href=URL.createOb
 const MINE=store.get("mine",{}),PENS=[["Gul","Yellow"],["Grøn","Green"],["Blå","Blue"],["Pink","Pink"],["Lilla","Purple"],["Orange","Orange"],["Rød","Red"],["Turkis","Teal"],["Brun","Brown"],["Grå","Grey"]];
 const okCol=c=>Number.isInteger(c)&&c>=1&&c<=10||/^#[0-9a-f]{6}$/.test(c),kv=c=>typeof c==="number"?`var(--k${c})`:`color-mix(in srgb,${c} 42%,var(--panel))`,qv=c=>typeof c==="number"?`var(--q${c})`:c,colOf=x=>/^#/.test(x)?x:+x;
 let PLAB=store.get("pens",{});
-const AN={live:false,on:false,tool:store.get("tool","m"),col:Object.assign({m:1,u:3,t:7,n:0,b:3,p:0,h:1},store.get("cols",{})),fav:store.get("fav",[1,2,3,4,5]),off:0,un:[],re:[],np:null,drag:null};
+const AN={live:false,on:false,tool:store.get("tool","m"),col:Object.assign({m:1,u:3,t:7,n:0,b:3,p:0,h:1,g:0,k:1,w:0,s:1,z:7},store.get("cols",{})),fav:store.get("fav",[1,2,3,4,5]),off:0,un:[],re:[],np:null,drag:null};
 const anKeys=t=>{const r=[];for(const m of nfc(t).matchAll(WRX)){const k=canon(m[0]);if(k)r.push(k);}return r;};
 const penName=c=>PLAB[c]||(typeof c==="number"?PENS[c-1][EN()?1:0]:c);
 const gkOf=i=>S.forms.get(S.tokens[i].k).gk,mineKey=gk=>typeof gk==="number"?LEM[gk].d:gk;
@@ -5668,7 +5700,7 @@ function anMap(A,B){                              // old word number -> new one 
 function anSync(){                                // after a text is shown: find its words again
   AN.live=false;anClose(true);AN.sp=null;AN.b1=null;$("sp").hidden=true;if(!CUR)return;
   if(AN.cur!==CUR.id){AN.cur=CUR.id;AN.un=[];AN.re=[];}
-  CUR.hl=CUR.hl||[];CUR.nt=CUR.nt||[];CUR.sb=CUR.sb||[];CUR.ink=CUR.ink||[];INK.last=null;INK.page=false;inkUnsel();
+  CUR.hl=CUR.hl||[];CUR.nt=CUR.nt||[];CUR.sb=CUR.sb||[];CUR.ink=CUR.ink||[];INK.last=null;INK.page=false;INK.zoom=1;objDone();inkUnsel();if($("zoomP"))$("zoomP").hidden=true;
   const K=S.full?anKeys(S.full):S.tokens.map(t=>t.k);AN.off=0;
   if(S.full){const p=S.full.indexOf(S.raw);AN.off=p>0?anKeys(S.full.slice(0,p)).length:0;}
   const old=CUR.anK?CUR.anK.split(" "):null;
@@ -5840,20 +5872,30 @@ const ICP=0||(()=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
  ICB=SV('<path d="M9 3Q5.500 3 5.500 6V9.500Q5.500 12 3 12Q5.500 12 5.500 14.500V18Q5.500 21 9 21" stroke="var(--dot,currentColor)" stroke-width="2.300"/><path d="M12.500 6H21M12.500 12H21M12.500 18H18"/>'),
  ICX=SV('<path d="M8 20h12M5 14l8.500-8.500a2 2 0 0 1 2.800 0l3.200 3.200a2 2 0 0 1 0 2.800L12 19H8.500L5 15.500z"/>'),UNDI=SV('<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>'),
  ICH=SV('<path d="M8 13l7.500-9 5 4.200L13 17z"/><path d="M8 13l-1.500 4.500L9.500 20 13 17"/><path d="M3 21.500h9" stroke="var(--dot,currentColor)" stroke-width="3.400" opacity=".7"/>'),ICLA=SV('<ellipse cx="12" cy="9.500" rx="8.500" ry="5.700" stroke-dasharray="3.200 2.800"/><path d="M7 14.200c-1.800 1-1.400 3.300.4 3.300 1.400 0 1.600-1.600.6-2.600M7.400 17.500c.2 1.600-.6 3-2 3.700"/>'),ICF=SV('<path d="M9 11.500V5a1.800 1.800 0 0 1 3.600 0v5.500l4.600 1a2.500 2.500 0 0 1 1.900 2.900l-.8 4.100a3 3 0 0 1-3 2.500h-3.100a3 3 0 0 1-2.400-1.200L5.500 14.600a1.600 1.600 0 0 1 2.300-2.200z"/>'),ICR=SV('<path d="M4 5h9M4 12h9M4 19h9M18 8V4m0 0l-2 2m2-2l2 2M18 16v4m0 0l-2-2m2 2l2-2"/>'),
+ ICG=SV('<path d="M3.500 9.500h10v10h-10z"/><circle cx="15.500" cy="8.500" r="5.500"/>'),ICK=SV('<path d="M3 8.500h18v7H3z"/><path d="M7 8.500l-2.500 7M12.500 8.500l-2.500 7M18 8.500l-2.500 7" stroke-width="1.300"/><path d="M3 19.500h18" stroke="var(--dot,currentColor)" stroke-width="2.600"/>'),ICPLUS=SV('<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'),ICTB=SV('<path d="M4 7V4.500h16V7M12 4.500v15M9 19.500h6"/>'),ICST=SV('<path d="M4 4h16v10l-6 6H4z"/><path d="M20 14h-6v6"/>'),ICIM=SV('<rect x="3" y="4.500" width="18" height="15" rx="2"/><circle cx="8.500" cy="9.500" r="1.600"/><path d="M3.500 17l5-5 4 4 3-3 5 5"/>'),ICLZ=SV('<path d="M4 20L14 10"/><path d="M17 7l.01 0M17 2.500v2M21.500 7h-2M20.300 3.700l-1.500 1.500M13.500 3.700L15 5.200M20.300 10.300L18.800 8.800"/>'),ICPA=SV('<path d="M5 3h14v12H5zM8 7h8M8 10.500h8"/><path d="M12 17.500v4M10 19.500h4"/>'),ICFU=SV('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),ICSY=SV('<path d="M3 17c3-9 5-9 6-3s3 5 5-1 4-6 7-4"/>'),ICSL=SV('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'),ICBK=SV('<path d="M4 9h11a4.500 4.500 0 0 1 0 9H9"/><path d="M8 5L4 9l4 4"/>'),ICPT=SV('<path d="M8 5H5v16h14V5h-3"/><path d="M8 3h8v4H8z"/>'),ICEY=SV('<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/>'),ICFI=SV('<rect x="4" y="4" width="16" height="16" rx="2" fill="currentColor" fill-opacity=".28"/>'),ICS1=SV('<path d="M4 20L20 4"/>'),ICS2=SV('<path d="M4 20L19 5M11 5h8v8"/>'),ICS3=SV('<path d="M4 6h16v12H4z"/>'),ICS4=SV('<circle cx="12" cy="12" r="8.500"/>'),ICS5=SV('<path d="M12 4l9 16H3z"/>'),
  ICW=SV('<path d="M5 19L16 8M14 4v3M19 9h3M18.500 4.500L17 6M20 13l-1.500-1.500"/>'),ICL=SV('<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'),ICE=SV('<path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>');
 const dots=(cur,more)=>AN.fav.map((c,i)=>`<button class="pen" type="button" data-c="${c}" style="--k:${kv(c)};--q:${qv(c)}" aria-pressed="${cur===c}" title="${esc(penName(c))}" aria-label="${esc(penName(c))}"><i></i></button>`).join("")+(more?`<button class="pen more" type="button" data-more="1"${cur&&!AN.fav.includes(cur)?` aria-pressed="true" style="--c:${qv(cur)}"`:""} title="${tr("Alle farver","All colours")}" aria-label="${tr("Alle farver","All colours")}"><i>+</i></button>`:"");
 function anUI(){
-  $("anBtn").setAttribute("aria-pressed",AN.on);const C=document.body.classList;C.toggle("anm",AN.on);C.toggle("erase",AN.on&&AN.tool==="x");C.toggle("inkm",isInk());$("text").classList.toggle("fing",isInk()&&inkFinger());if(AN.tool!=="l"||!AN.on)inkUnsel();if($("auP")&&(!AN.on||!"mutnxb".includes(AN.tool)))$("auP").hidden=true;if(!AN.on)return;
-  const nn=CUR?(CUR.nt||[]).length+(CUR.hl||[]).length+(CUR.sb||[]).length:0,x=$("anbar").scrollLeft,k=AN.tool,ik=isInk(),small=$("anbar").clientWidth<=700,
-    T=(k,ic,da,en,key)=>`<button class="tl" type="button" data-tool="${k}" aria-pressed="${AN.tool===k}" title="${tr(da,en)} (${key})" aria-label="${tr(da,en)}"${"xl".includes(k)?"":` style="--dot:${k==="p"&&!AN.col.p?"var(--ink)":AN.col[k]?qv(AN.col[k]):"var(--note)"}"`}>${ic}</button>`,
-    B=(id,ic,da,en,dis,lab,pr)=>`<button class="tl" type="button" id="${id}"${dis?" disabled":""}${pr!=null?` aria-pressed="${!!pr}"`:""} title="${tr(da,en)}" aria-label="${tr(da,en)}">${ic}${lab?`<span class="tx">${lab}</span>`:""}</button>`,dv='<i class="dv"></i>';
+  $("anBtn").setAttribute("aria-pressed",AN.on);const C=document.body.classList;C.toggle("anm",AN.on);C.toggle("erase",AN.on&&AN.tool==="x");C.toggle("inkm",isInk());C.toggle("inkt",AN.on&&"ws".includes(AN.tool));$("text").classList.toggle("fing",isInk()&&inkFinger()&&!"ws".includes(AN.tool)||AN.on&&AN.tool==="x"&&inkFinger()&&(CUR&&CUR.ink||[]).length>0);if(AN.tool!=="l"||!AN.on)inkUnsel();if($("auP")&&(!AN.on||!"mutnb".includes(AN.tool)))$("auP").hidden=true;if(!AN.on){popClose();return;}
+  const nn=CUR?(CUR.nt||[]).length+(CUR.hl||[]).length+(CUR.sb||[]).length:0,x=$("anbar").scrollLeft,g1=q1("#anbar .g1"),gx=g1?g1.scrollLeft:0,g2=q1("#anbar .g2"),gy=g2&&g2.dataset.k===AN.tool?g2.scrollLeft:0,k=AN.tool,ik=isInk(),small=$("anbar").clientWidth<=700,
+    T=(k,ic,da,en,key)=>`<button class="tl" type="button" data-tool="${k}" aria-pressed="${AN.tool===k}" title="${tr(da,en)} (${key})" aria-label="${tr(da,en)}"${"xl".includes(k)?"":` style="--dot:${"pg".includes(k)&&!AN.col[k]?"var(--ink)":AN.col[k]?qv(AN.col[k]):"var(--note)"}"`}>${ic}</button>`,
+    B=(id,ic,da,en,dis,lab,pr)=>`<button class="tl" type="button" id="${id}"${dis?" disabled":""}${pr!=null?` aria-pressed="${!!pr}"`:""} title="${tr(da,en)}" aria-label="${tr(da,en)}">${ic}${lab?`<span class="tx">${lab}</span>`:""}</button>`,dv='<i class="dv"></i>',
+    sg=(k,o,v)=>`<span class="seg sg2" role="group">${o.map(([x,da,en])=>`<button type="button" data-${k}="${x}" aria-pressed="${v===x}">${tr(da,en)}</button>`).join("")}</span>`,ht=(da,en)=>small?"":`<span class="hnt">${tr(da,en)}</span>`;
   const more=`${B("anMy",ICL,"Alle noter i teksten","All notes in the text",false,nn||"")}${B("anEx",ICE,"Gem eller del (PDF, Word)","Save or share (PDF, Word)")}<button class="btn primary sm" type="button" id="anX">${tr("Færdig","Done")}</button>`,
-    pens=k==="x"||k==="l"?`<span class="hnt">${k==="x"?tr("Stryg hen over det, der skal væk","Rub over what should go"):tr("Tegn en ring om håndskriften, og træk i den","Draw a ring around the writing, then drag it")}</span>`:`<span class="pens">${k==="p"?`<button class="pen" type="button" data-c="0" style="--k:var(--ink);--q:var(--ink)" aria-pressed="${!AN.col.p}" title="${tr("Blæk","Ink")}" aria-label="${tr("Blæk","Ink")}"><i></i></button>`:""}${dots(AN.col[k],true)}</span>`;
-  const opt=(k==="p"||k==="h"?`<span class="szs" role="group">${[0,1,2].map(i=>`<button type="button" data-w="${i}" aria-pressed="${INK.W[k]===i}" title="${[tr("Tynd","Fine"),tr("Mellem","Medium"),tr("Tyk","Bold")][i]}" aria-label="${[tr("Tynd","Fine"),tr("Mellem","Medium"),tr("Tyk","Bold")][i]}"><i style="${k==="h"?`width:16px;height:${[5,9,14][i]}px;border-radius:3px;opacity:.6`:`width:${[4,8,12][i]}px;height:${[4,8,12][i]}px`}"></i></button>`).join("")}</span>`:"")+pens
-    +(ik?dv+(navigator.maxTouchPoints||INK.pen?B("ikF",ICF,inkFinger()?"Fingeren skriver. Tryk, så den ruller, og kun pennen skriver":"Fingeren ruller, pennen skriver. Tryk, så fingeren også skriver",inkFinger()?"Your finger writes. Press to make it scroll, so that only the pencil writes":"Your finger scrolls, the pencil writes. Press to write with your finger too",false,"",inkFinger()):"")+B("ikR",ICR,"Plads til at skrive mellem linjerne og i margenen","Room to write between the lines and in the margin",false,small?"":tr("Skriveplads","Room to write"),CUR&&CUR.roomy):dv+B("anAuto",ICW,"Markér for mig","Mark for me",false,small?"":tr("Markér for mig","Mark for me")))+(small?dv+more:"");
-  $("anbar").innerHTML=`<div class="isl"><div class="g1">${T("p",ICP,"Pen","Pen","P")}${T("h",ICH,"Tusch","Marker","H")}${T("l",ICLA,"Lasso: flyt, farv eller slet håndskrift","Lasso: move, colour or delete handwriting","L")}${dv}${T("m",ICM,"Overstregning","Highlighter","M")}${T("u",ICU,"Understregning","Underline","U")}${T("t",ICT,"Tekstfarve","Text colour","T")}${T("n",ICN,"Note over eller under ord","Note above or below words","N")}${T("b",ICB,"Klamme i margenen om flere linjer","Bracket in the margin over several lines","B")}${T("x",ICX,"Viskelæder","Eraser","X")}</div>
-   <div class="g2">${opt}</div><div class="g3">${dv}${B("anUn",UNDI,"Fortryd (Ctrl+Z)","Undo (Ctrl+Z)",!AN.un.length)}${B("anRe",`<span class="fl">${UNDI}</span>`,"Gentag","Redo",!AN.re.length)}${small?"":dv+more}</div></div>`;
-  $("anbar").scrollLeft=x;
+    pens=(ink)=>`<span class="pens">${ink?`<button class="pen" type="button" data-c="0" style="--k:var(--ink);--q:var(--ink)" aria-pressed="${!AN.col[k]}" title="${tr("Blæk","Ink")}" aria-label="${tr("Blæk","Ink")}"><i></i></button>`:""}${dots(AN.col[k],true)}</span>`,
+    sz=(cs)=>`<span class="szs" role="group">${[0,1,2].map(i=>`<button type="button" data-w="${i}" aria-pressed="${INK.W[k]===i}" title="${[tr("Tynd","Fine"),tr("Mellem","Medium"),tr("Tyk","Bold")][i]}${k==="x"?"":tr(". Tryk igen for at ændre den",". Press again to change it")}" aria-label="${[tr("Tynd","Fine"),tr("Mellem","Medium"),tr("Tyk","Bold")][i]}"><i style="${cs(i)}"></i></button>`).join("")}</span>`,
+    fing=navigator.maxTouchPoints||INK.pen?B("ikF",ICF,inkFinger()?"Fingeren skriver. Tryk, så den ruller, og kun pennen skriver":"Fingeren ruller, pennen skriver. Tryk, så fingeren også skriver",inkFinger()?"Your finger writes. Press to make it scroll, so that only the pencil writes":"Your finger scrolls, the pencil writes. Press to write with your finger too",false,"",inkFinger()):"",
+    room=B("ikR",ICR,"Plads til at skrive mellem linjerne og i margenen","Room to write between the lines and in the margin",false,small?"":tr("Skriveplads","Room to write"),CUR&&CUR.roomy);
+  const F=CUR&&CUR.ink||[],o1="ph".includes(k)?sz(i=>szCss(k,i))+B("ikP",k==="p"?ICSY:ICSL,k==="p"?"Pentype, tykkelse og favoritter":"Tykkelse og favoritter",k==="p"?"Pen style, thickness and favourites":"Thickness and favourites")+pens(k==="p")+(INK.fav.length?dv+`<span class="fvr">${INK.fav.map((f,i)=>`<button type="button" data-fv="${i}" title="${tr("Favorit","Favourite")}" aria-label="${tr("Favorit","Favourite")} ${i+1}">${samp(f,34,22)}</button>`).join("")}</span>`:"")+dv+fing+room
+    :k==="x"?sg("em",[["f","Frit","Freely"],["w","Hele streger","Whole strokes"]],INK.em)+sz(i=>`width:${[7,12,18][i]}px;height:${[7,12,18][i]}px;background:none;border:1.6px solid currentColor`)+B("ikH",ICH,"Visk kun tusch ud","Rub out the marker only",false,tr("Kun tusch","Marker only"),INK.eh)+B("ikB",ICBK,"Tilbage til pennen, når du har visket ud","Back to the pen after rubbing out",false,tr("Så pen igen","Then pen again"),INK.eb)+fing
+    :k==="l"?sg("lr",[["0","Fri form","Freehand"],["1","Firkant","Rectangle"]],String(INK.lr?1:0))+(INK.clip?B("ikV",ICPT,"Sæt ind","Paste",false,tr("Sæt ind","Paste")):"")+ht("Tegn en ring om det, du vil flytte, dreje eller ændre","Draw a ring around what you want to move, turn or change")+fing
+    :k==="g"?`<span class="shs">${[["line",ICS1,"Linje","Line"],["arrow",ICS2,"Pil","Arrow"],["rect",ICS3,"Firkant","Rectangle"],["oval",ICS4,"Cirkel","Circle"],["tri",ICS5,"Trekant","Triangle"]].map(([v,ic,da,en])=>`<button class="tl" type="button" data-sh="${v}" aria-pressed="${INK.shp===v}" title="${tr(da,en)}" aria-label="${tr(da,en)}">${ic}</button>`).join("")}</span>`+B("ikL",ICFI,"Udfyld figuren","Fill the shape",false,"",INK.fill)+dv+sz(i=>szCss(k,i))+pens(true)+fing
+    :k==="k"?pens(false)+(F.some(s=>s.k==="k")?dv+B("tpS",ICEY,"Løft al tape","Lift all the tape",false,tr("Vis alle","Show all"))+B("tpH",ICK,"Sæt al tape på igen","Put all the tape back",false,tr("Dæk alle","Cover all")):"")+ht("Træk hen over ord. Tryk på tapen for at se","Drag across words. Tap the tape to look")+fing
+    :"wsz".includes(k)?pens(k!=="s")+ht(...(k==="w"?["Tryk, hvor teksten skal stå","Tap where the text should go"]:k==="s"?["Tryk, hvor sedlen skal sidde","Tap where the note should go"]:["Det, du tegner, forsvinder igen","What you draw fades away"]))+(k==="z"?fing:"")
+    :pens(false)+dv+B("anAuto",ICW,"Markér for mig","Mark for me",false,small?"":tr("Markér for mig","Mark for me"));
+  $("anbar").classList.toggle("nar",small);$("anbar").innerHTML=`<div class="isl"><div class="g1">${T("p",ICP,"Pen","Pen","P")}${T("h",ICH,"Tusch","Marker","H")}${T("x",ICX,"Viskelæder","Eraser","X")}${T("l",ICLA,"Lasso: flyt, drej, farv eller kopiér","Lasso: move, turn, colour or copy","L")}${T("g",ICG,"Figurer","Shapes","G")}${T("k",ICK,"Tape: dæk ord, og tryk for at se dem","Tape: cover words and tap to see them","K")}<button class="tl${"wsz".includes(k)?" on":""}" type="button" id="ikA" title="${tr("Mere: tekstboks, seddel, billede, papir","More: text box, sticky note, picture, paper")}" aria-label="${tr("Mere","More")}">${ICPLUS}</button>${dv}${T("m",ICM,"Overstregning af ord","Highlight words","M")}${T("u",ICU,"Understregning","Underline","U")}${T("t",ICT,"Tekstfarve","Text colour","T")}${T("n",ICN,"Note over eller under ord","Note above or below words","N")}${T("b",ICB,"Klamme i margenen om flere linjer","Bracket in the margin over several lines","B")}</div>
+   <div class="g2" data-k="${k}">${o1}${small?dv+more:""}</div><div class="g3">${dv}${B("anUn",UNDI,"Fortryd (Ctrl+Z)","Undo (Ctrl+Z)",!AN.un.length)}${B("anRe",`<span class="fl">${UNDI}</span>`,"Gentag","Redo",!AN.re.length)}${small?"":dv+more}</div></div>`;
+  $("anbar").scrollLeft=x;q1("#anbar .g1").scrollLeft=gx;q1("#anbar .g2").scrollLeft=gy;
 }
 /* the palette: ten colours, any other colour, and what the colour means */
 const PAL={f:null,k:"m"};
@@ -5872,9 +5914,9 @@ document.addEventListener("pointerdown",e=>{if(!$("pal").hidden&&!e.target.close
 const AUTO=[["verb","verber","verbs"],["part","participier","participles"],["inf","infinitiver","infinitives"],["noun","substantiver","nouns"],["adj","adjektiver","adjectives"],["name","egennavne","proper names"],["gen","genitiv","genitives"],["dat","dativ","datives"],["unk","ord uden ✓ (dem jeg ikke kan)","words without ✓ (the ones I do not know)"]];
 function anToggle(on){on=on??!AN.on;if(on&&CROP.on)return;anClose(true);AN.on=on;if(on){clearSel();rvToggle(false);tipHide();setTab("text");}else{palClose();spClose();AN.b1=null;}anUI();if(!on)renderNav();}
 $("anBtn").onclick=()=>anToggle();
-const anCol=c=>{const k=AN.tool;if(k==="x")return;AN.col[k]=c;store.set("cols",AN.col);anUI();},anTool=k=>{anClose();AN.b1=null;document.querySelectorAll("#doc .pv").forEach(e=>e.classList.remove("pv"));spClose();AN.tool=k;store.set("tool",k);if(k==="p"||k==="h")INK.lk=k;if("phl".includes(k)&&!INK.said&&COARSE()&&INK.fing==null&&!INK.pen){INK.said=1;toast("Skriv med Apple Pencil eller fingeren. Rul med to fingre.","Write with Apple Pencil or your finger. Scroll with two fingers.",4500);}anUI();};
+const anCol=c=>{const k=AN.tool;if(k==="x")return;AN.col[k]=c;store.set("cols",AN.col);anUI();},anTool=k=>{anClose();AN.b1=null;document.querySelectorAll("#doc .pv").forEach(e=>e.classList.remove("pv"));spClose();AN.tool=k;store.set("tool",k);if("wsz".includes(k)===false)popClose();if(k==="p"||k==="h")INK.lk=k;if("phlgk".includes(k)&&!INK.said&&COARSE()&&INK.fing==null&&!INK.pen){INK.said=1;toast("Skriv med Apple Pencil eller fingeren. Rul med to fingre.","Write with Apple Pencil or your finger. Scroll with two fingers.",4500);}anUI();};
 $("anbar").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.tool)anTool(b.dataset.tool);else if(b.id==="anAuto")auOpen(b);else if(b.id==="ikF"){INK.fing=inkFinger()?0:1;store.set("inkf",INK.fing);anUI();toast(INK.fing?"Fingeren skriver nu. Rul med to fingre.":"Fingeren ruller nu. Pennen skriver.",INK.fing?"Your finger writes now. Scroll with two fingers.":"Your finger scrolls now. The pencil writes.");}else if(b.id==="ikR")inkRoom();else if(b.dataset.w){INK.W[AN.tool]=+b.dataset.w;store.set("inkw",INK.W);anUI();}else if(b.dataset.c)anCol(colOf(b.dataset.c));else if(b.dataset.more)palOpen(b,AN.tool,anCol);
+  if(b.dataset.tool)anTool(b.dataset.tool);else if(b.id==="anAuto")auOpen(b);else if(b.id==="ikF"){INK.fing=inkFinger()?0:1;store.set("inkf",INK.fing);anUI();toast(INK.fing?"Fingeren skriver nu. Rul med to fingre.":"Fingeren ruller nu. Pennen skriver.",INK.fing?"Your finger writes now. Scroll with two fingers.":"Your finger scrolls now. The pencil writes.");}else if(b.id==="ikR")inkRoom();else if(b.dataset.w){const k=AN.tool,same=INK.W[k]===+b.dataset.w;INK.W[k]=+b.dataset.w;store.set("inkw",INK.W);if(same&&k!=="x")popOpen(b,"pen");else{popClose();anUI();}}else if(b.id==="ikP")popOpen(b,"pen");else if(b.id==="ikA")popOpen(b,"more");else if(b.dataset.fv!==undefined)favUse(+b.dataset.fv);else if(b.dataset.em){INK.em=b.dataset.em;store.set("inke",INK.em);anUI();}else if(b.id==="ikH"){INK.eh=INK.eh?0:1;store.set("inkh",INK.eh);anUI();}else if(b.id==="ikB"){INK.eb=INK.eb?0:1;store.set("inkb",INK.eb);anUI();}else if(b.dataset.lr){INK.lr=+b.dataset.lr;store.set("inkr",INK.lr);anUI();}else if(b.id==="ikV")inkPaste();else if(b.dataset.sh){INK.shp=b.dataset.sh;store.set("inkg",INK.shp);anUI();}else if(b.id==="ikL"){INK.fill=INK.fill?0:1;store.set("inkl",INK.fill);anUI();}else if(b.id==="tpS")tapeAll(true);else if(b.id==="tpH")tapeAll(false);else if(b.dataset.c)anCol(colOf(b.dataset.c));else if(b.dataset.more)palOpen(b,AN.tool,anCol);
   else if(b.id==="anUn")anUndo();else if(b.id==="anRe")anUndo(true);else if(b.id==="anMy")myOpen("notes");else if(b.id==="anEx")exOpen();else if(b.id==="anX")anToggle(false);});
 function penSet(c,v){v=v.trim();if(v)PLAB[c]=v;else delete PLAB[c];store.set("pens",PLAB);}
 
@@ -6017,160 +6059,301 @@ $("sp").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)re
   else if(b.dataset.mv){AN.sp.mv=AN.sp.mv===b.dataset.mv?null:b.dataset.mv;spDraw();if(AN.sp.mv){if(!AN.on){anToggle(true);}toast(AN.sp.mv==="a"?"Klik på det nye første ord.":"Klik på det nye sidste ord.",AN.sp.mv==="a"?"Click the new first word.":"Click the new last word.",2500);}}});
 $("text").addEventListener("click",e=>{const b=e.target.closest(".sb");if(!b||CROP.on)return;if(AN.on&&AN.tool==="x"){anSnap();CUR.sb=CUR.sb.filter(q=>q.id!==b.dataset.sb);anDone();}else if(!AN.sp||AN.sp.id!==b.dataset.sb)sbOpen(b.dataset.sb);});
 document.addEventListener("pointerdown",e=>{if(AN.sp&&!AN.sp.mv&&!e.target.closest("#sp,#pal,.sb,.toast"))spClose();},true);
-/* ----- handwriting: a pen, a marker and a lasso on the page (Apple Pencil, any stylus, mouse or finger) -----
-   CUR.ink = [{i,a,b?,bx?,c,w,k:"p"|"h",p:[x,y,force, dx,dy,force, …]}]; lengths in 1/100 em, measured from the start of the
-   baseline of word a, so the writing follows its word. Strokes are never changed in place, only replaced.
+/* ----- handwriting and everything one puts on the page -----
+   CUR.ink = a list of items; lengths are in 1/100 em, measured from the start of the baseline of word a, so all of it follows its word.
+   strokes  {k:"p"|"h",a,b?,bx?,c,w,y?,z?,f?,p:[x,y,force, dx,dy,force, …]}   y = style (b f m n d o), z = straight pieces, f = filled
+   tape     {k:"k",…,o?}   o = lifted
+   objects  {k:"T"|"S"|"I",a,p:[x,y],W,H,q?,c?,s?,fs?,m?}   text box, sticky note, picture (m = id in the media store)
+   Items are never changed in place, only replaced (undo relies on it).
    CUR.iw = the width of the text column in em when the writing began: the lines break in the same places on every screen. */
-const INK={id:null,raw:null,el:null,pen:store.get("pen",0),fing:store.get("inkf",null),W:Object.assign({p:1,h:1},store.get("inkw",{})),els:new Map(),geo:new WeakMap(),sel:null,last:null,lk:"p",er:null,pan:null,t0:0};
-const INKW={p:[5,8,13],h:[55,85,120]},isInk=()=>AN.on&&"phl".includes(AN.tool),inkFinger=()=>INK.fing==null?!INK.pen:!!INK.fing,ikc=(c,k)=>k==="h"?kv(c||1):c===0?"var(--ink)":qv(c);
+const HANDT="phlgkwsz",INK={id:null,raw:null,els:new Map(),geo:new WeakMap(),lv:[],pen:store.get("pen",0),fing:store.get("inkf",null),W:Object.assign({p:1,h:1,g:1,x:1},store.get("inkw",{})),Z:Object.assign({p:[5,8,13],h:[55,85,120],g:[5,8,13]},store.get("inkz",{})),
+  sty:store.get("inks","b"),fav:store.get("inkq",[]),shp:store.get("inkg","rect"),fill:store.get("inkl",0),er:null,em:store.get("inke","f"),eh:store.get("inkh",0),eb:store.get("inkb",0),lr:store.get("inkr",0),sel:null,clip:null,last:null,lk:"p",pan:null,t0:0,zoom:1,las:[]};
+const ERAD=[5,11,22],isInk=()=>AN.on&&HANDT.includes(AN.tool),inkFinger=()=>INK.fing==null?!INK.pen:!!INK.fing,isObj=s=>"TSI".includes(s.k),ikc=(c,k)=>k==="h"||k==="k"||k==="S"?kv(c||1):c?qv(c):"var(--ink)",inkW=k=>(INK.Z[k]||INK.Z.p)[INK.W[k]??1];
 let inkNo=0;const INKID=new WeakMap(),INKV=new Map();
 function inkVer(){const a=CUR.ink||(CUR.ink=[]);let v=INKID.get(a);if(!v){v=++inkNo;INKID.set(a,v);INKV.set(v,a);if(INKV.size>400)INKV.delete(INKV.keys().next().value);}return v;}
 const inkFs=()=>parseFloat(getComputedStyle($("doc")).fontSize),inkXY=e=>{const T=$("text"),r=T.getBoundingClientRect();return[e.clientX-r.left+T.scrollLeft-T.clientLeft,e.clientY-r.top+T.scrollTop];};
-const inkR=document.createRange();
+const inkRg=document.createRange();
 function inkBox(i){                               // the letters of a word, without the notes around it (in the coordinates of the page)
-  const e=S.tokens[i].el,T=$("text"),o=T.getBoundingClientRect(),n=e.firstChild&&e.firstChild.nodeType===3?e.firstChild:e;inkR.selectNodeContents(n);const r=inkR.getClientRects()[0]||e.getBoundingClientRect();
+  const e=S.tokens[i].el,T=$("text"),o=T.getBoundingClientRect(),n=e.firstChild&&e.firstChild.nodeType===3?e.firstChild:e;inkRg.selectNodeContents(n);const r=inkRg.getClientRects()[0]||e.getBoundingClientRect();
   return{x:r.left-o.left+T.scrollLeft,r:r.right-o.left+T.scrollLeft,t:r.top-o.top+T.scrollTop,z:r.bottom-o.top+T.scrollTop,y:r.top-o.top+T.scrollTop+r.height*.75};}
-function inkNear(x,y){                            // the word a stroke belongs to
+function inkNear(x,y,get){                        // the word something belongs to
   const N=S.tokens.length;let lo=0,hi=N-1;while(lo<hi){const m=lo+hi>>1;if(inkBox(m).z<y-70)lo=m+1;else hi=m;}
-  let best=lo,bd=Infinity;for(let i=Math.max(0,lo-1);i<N;i++){const r=inkBox(i);if(r.t>y+90&&i>lo+1)break;const dx=x<r.x?r.x-x:x>r.r?x-r.r:0,dy=y<r.t?r.t-y:y>r.z?y-r.z:0,d=dx*dx+dy*dy*2;if(d<bd){bd=d;best=i;}}return best;}
+  let best=lo,bd=Infinity;for(let i=Math.max(0,lo-1);i<N;i++){const r=inkBox(i);if(r.t>y+90&&i>lo+1)break;const dx=x<r.x?r.x-x:x>r.r?x-r.r:0,dy=y<r.t?r.t-y:y>r.z?y-r.z:0,d=dx*dx+dy*dy*2;if(d<bd){bd=d;best=i;}}return get?[best,Math.sqrt(bd)]:best;}
 /* the shape of a stroke: a list of path commands, used on the screen and in the PDF */
-function inkShape(P,w,k){
+const inkLine=s=>s.k==="h"||s.k==="k"||!!s.z||"mndo".includes(s.y||"b");   // drawn along its middle with an even width
+function inkShape(P,w,s){
   const o=[],n=P.length,cir=(x,y,r)=>{o.push(["M",x+r,y]);for(let j=1;j<=8;j++){const a=j*Math.PI/4,b=a-Math.PI/8,q=r/Math.cos(Math.PI/8);o.push(["Q",x+q*Math.cos(b),y+q*Math.sin(b),x+r*Math.cos(a),y+r*Math.sin(a)]);}o.push(["Z"]);};
-  if(k==="h"){o.push(["M",P[0][0],P[0][1]]);if(n<2){o.push(["L",P[0][0]+.1,P[0][1]]);return o;}for(let i=1;i<n-1;i++)o.push(["Q",P[i][0],P[i][1],(P[i][0]+P[i+1][0])/2,(P[i][1]+P[i+1][1])/2]);o.push(["L",P[n-1][0],P[n-1][1]]);return o;}
-  const R=p=>w/2*(.5+1.2*p);if(n<2){cir(P[0][0],P[0][1],Math.max(R(P[0][2]),w*.55));return o;}
-  const L=[],Z=[],tg=[];for(let i=0;i<n;i++){const a=P[Math.max(0,i-1)],b=P[Math.min(n-1,i+1)];let x=b[0]-a[0],y=b[1]-a[1];const d=Math.hypot(x,y)||1;x/=d;y/=d;tg.push([x,y]);const r=R(P[i][2]);L.push([P[i][0]+y*r,P[i][1]-x*r]);Z.push([P[i][0]-y*r,P[i][1]+x*r]);}
-  const run=(A)=>{for(let i=1;i<n-1;i++)o.push(["Q",A[i][0],A[i][1],(A[i][0]+A[i+1][0])/2,(A[i][1]+A[i+1][1])/2]);o.push(["L",A[n-1][0],A[n-1][1]]);},cap=(A,B,p,t,r)=>{o.push(["Q",A[0]+t[0]*r,A[1]+t[1]*r,p[0]+t[0]*r,p[1]+t[1]*r],["Q",B[0]+t[0]*r,B[1]+t[1]*r,B[0],B[1]]);};
-  o.push(["M",L[0][0],L[0][1]]);run(L);cap(L[n-1],Z[n-1],P[n-1],tg[n-1],R(P[n-1][2]));run(Z.slice().reverse());cap(Z[0],L[0],P[0],[-tg[0][0],-tg[0][1]],R(P[0][2]));o.push(["Z"]);
-  for(let i=1;i<n-1;i++){const x1=P[i][0]-P[i-1][0],y1=P[i][1]-P[i-1][1],x2=P[i+1][0]-P[i][0],y2=P[i+1][1]-P[i][1];if(x1*x2+y1*y2<.35*Math.hypot(x1,y1)*Math.hypot(x2,y2))cir(P[i][0],P[i][1],R(P[i][2]));}
+  if(inkLine(s)){o.push(["M",P[0][0],P[0][1]]);if(n<2){o.push(["L",P[0][0]+.1,P[0][1]]);return o;}
+    if(s.z)for(let i=1;i<n;i++)o.push(["L",P[i][0],P[i][1]]);else{for(let i=1;i<n-1;i++)o.push(["Q",P[i][0],P[i][1],(P[i][0]+P[i+1][0])/2,(P[i][1]+P[i+1][1])/2]);o.push(["L",P[n-1][0],P[n-1][1]]);}return o;}
+  const ft=s.y==="f",R=(p,t)=>ft?w/2*(.3+.95*Math.abs(t[0]*.707+t[1]*.707)+.55*p):w/2*(.5+1.2*p);if(n<2){cir(P[0][0],P[0][1],Math.max(w/2*(.5+1.2*P[0][2]),w*.55));return o;}
+  const L=[],Z=[],tg=[],rs=[];for(let i=0;i<n;i++){const a=P[Math.max(0,i-1)],b=P[Math.min(n-1,i+1)];let x=b[0]-a[0],y=b[1]-a[1];const d=Math.hypot(x,y)||1;x/=d;y/=d;tg.push([x,y]);rs.push(R(P[i][2],[x,y]));}
+  if(ft)for(let i=1;i<n-1;i++)rs[i]=(rs[i-1]+rs[i]*2+rs[i+1])/4;
+  for(let i=0;i<n;i++){const [x,y]=tg[i],r=rs[i];L.push([P[i][0]+y*r,P[i][1]-x*r]);Z.push([P[i][0]-y*r,P[i][1]+x*r]);}
+  const run=A=>{for(let i=1;i<n-1;i++)o.push(["Q",A[i][0],A[i][1],(A[i][0]+A[i+1][0])/2,(A[i][1]+A[i+1][1])/2]);o.push(["L",A[n-1][0],A[n-1][1]]);},cap=(A,B,p,t,r)=>{o.push(["Q",A[0]+t[0]*r,A[1]+t[1]*r,p[0]+t[0]*r,p[1]+t[1]*r],["Q",B[0]+t[0]*r,B[1]+t[1]*r,B[0],B[1]]);};
+  o.push(["M",L[0][0],L[0][1]]);run(L);cap(L[n-1],Z[n-1],P[n-1],tg[n-1],rs[n-1]);run(Z.slice().reverse());cap(Z[0],L[0],P[0],[-tg[0][0],-tg[0][1]],rs[0]);o.push(["Z"]);
+  for(let i=1;i<n-1;i++){const x1=P[i][0]-P[i-1][0],y1=P[i][1]-P[i-1][1],x2=P[i+1][0]-P[i][0],y2=P[i+1][1]-P[i][1];if(x1*x2+y1*y2<.35*Math.hypot(x1,y1)*Math.hypot(x2,y2))cir(P[i][0],P[i][1],rs[i]);}
   return o;}
-const inkD=o=>o.map(c=>c[0]+c.slice(1).map(v=>Math.round(v*10)/10).join(" ")).join("");
-function inkGeo(s){let g=INK.geo.get(s);if(!g){const P=[],q=s.p;let x=0,y=0,x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<q.length;i+=3){x+=q[i];y+=q[i+1];P.push([x,y,q[i+2]/100]);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}g={P,x0,y0,x1,y1};INK.geo.set(s,g);}return g;}
+const inkD=o=>o.map(c=>c[0]+c.slice(1).map(v=>Math.round(v*10)/10).join(" ")).join(""),inkDash=(y,w)=>y==="d"?[w*3.4,w*2.6]:y==="o"?[.01,w*2.3]:null;
+function inkGeo(s){let g=INK.geo.get(s);if(!g){const P=[];if(isObj(s)){const a=(s.q||0)*Math.PI/180,X=s.p[0]+s.W/2,Y=s.p[1]+s.H/2;for(const [i,j] of [[-1,-1],[1,-1],[1,1],[-1,1]]){const x=i*s.W/2,y=j*s.H/2;P.push([X+x*Math.cos(a)-y*Math.sin(a),Y+x*Math.sin(a)+y*Math.cos(a),.4]);}}
+    else{const q=s.p;let x=0,y=0;for(let i=0;i<q.length;i+=3){x+=q[i];y+=q[i+1];P.push([x,y,q[i+2]/100]);}}
+    g={P,x0:1e9,y0:1e9,x1:-1e9,y1:-1e9};for(const p of P){g.x0=Math.min(g.x0,p[0]);g.x1=Math.max(g.x1,p[0]);g.y0=Math.min(g.y0,p[1]);g.y1=Math.max(g.y1,p[1]);}INK.geo.set(s,g);}return g;}
+const inkEnc=P=>{const q=[];let X=0,Y=0;for(const p of P){const x=Math.round(p[0]),y=Math.round(p[1]);q.push(x-X,y-Y,Math.round(p[2]*100));X=x;Y=y;}return q;};
 function inkThin(P,e){                            // fewer points, same line
   if(P.length<3)return P;const keep=new Uint8Array(P.length);keep[0]=keep[P.length-1]=1;const st=[[0,P.length-1]];
   while(st.length){const [a,b]=st.pop();let m=-1,md=e;const x=P[b][0]-P[a][0],y=P[b][1]-P[a][1],l=Math.hypot(x,y);for(let i=a+1;i<b;i++){const d=l?Math.abs(x*(P[i][1]-P[a][1])-y*(P[i][0]-P[a][0]))/l:Math.hypot(P[i][0]-P[a][0],P[i][1]-P[a][1]);if(d>md){md=d;m=i;}}if(m>0){keep[m]=1;st.push([a,m],[m,b]);}}
   let k=0;return P.filter((p,i)=>{if(keep[i]){k=i;return true;}if(i-k>=6){k=i;return true;}return false;});}
-function inkMake(P,k,c,w,at){                     // points on the page -> a stroke tied to its word
+const inkRim=(x0,x1,w)=>{const d=$("doc"),l=d.getBoundingClientRect().left-$("text").getBoundingClientRect().left+$("text").scrollLeft+parseFloat(getComputedStyle(d).paddingLeft),u=100/inkFs(),R=Math.round((x1-l-inkWide())*u),Q=Math.round((l-x0)*u);return{...(R>25?{mr:Math.round(R+w)}:{}),...(Q>25?{ml:Math.round(Q+w)}:{})};};
+function inkMake(P,m,at){                         // points on the page and what it looks like -> an item tied to its word
   const fs=inkFs(),u=100/fs;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,l=P[0],r=P[0];for(const p of P){if(p[0]<l[0])l=p;if(p[0]>r[0])r=p;x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);}
-  const wide=at==null&&x1-x0>2.5*fs&&y1-y0<1.2*fs,a=at!=null?at:wide?inkNear(l[0],l[1]):inkNear((x0+x1)/2,(y0+y1)/2),A=inkBox(a),q=[];let X=0,Y=0;
-  for(const p of P){const x=Math.round((p[0]-A.x)*u),y=Math.round((p[1]-A.y)*u);q.push(x-X,y-Y,Math.round(p[2]*100));X=x;Y=y;}
-  const s={i:newId(),a:a+AN.off,c,w,k,p:q};if(wide){const b=inkNear(r[0],r[1]),B=inkBox(b);if(b!==a&&Math.abs(B.y-A.y)<fs*.4&&B.x-A.x>fs){s.b=b+AN.off;s.bx=Math.round((B.x-A.x)*u);}}
-  const d=$("doc"),cs=getComputedStyle(d),cl=d.getBoundingClientRect().left-$("text").getBoundingClientRect().left+parseFloat(cs.paddingLeft),cr=cl+inkWide(),R=Math.round((x1-cr)*u),Q=Math.round((cl-x0)*u);if(R>25)s.mr=R+w;if(Q>25)s.ml=Q+w;
+  const wide=at==null&&x1-x0>2.5*fs&&y1-y0<1.2*fs,a=at!=null?at:wide?inkNear(l[0],l[1]):inkNear((x0+x1)/2,(y0+y1)/2),A=inkBox(a),s={i:newId(),a:a+AN.off,...m,p:inkEnc(P.map(p=>[(p[0]-A.x)*u,(p[1]-A.y)*u,p[2]])),...inkRim(x0,x1,m.w)};
+  if(wide){const b=inkNear(r[0],r[1]),B=inkBox(b);if(b!==a&&Math.abs(B.y-A.y)<fs*.4&&B.x-A.x>fs){s.b=b+AN.off;s.bx=Math.round((B.x-A.x)*u);}}
   return{s,box:[x0,y0,x1,y1],a,wide};}
-function inkAt(s,fs,mem){                         // where a stroke stands now: [x, y, stretch]
+function inkPlace(m,x,y){                         // an object with its top left corner at x, y
+  const fs=inkFs(),u=100/fs,a=inkNear(x+m.W/u/2,y+m.H/u/2),A=inkBox(a);return{i:newId(),...m,a:a+AN.off,p:[Math.round((x-A.x)*u),Math.round((y-A.y)*u)],mr:undefined,ml:undefined,...inkRim(x,x+m.W/u,4)};}
+const inkLook=s=>{const m={k:s.k,c:s.c,w:s.w};for(const k of ["y","z","f","o"])if(s[k]!=null)m[k]=s[k];return m;};
+function inkAt(s,fs,mem){                         // where an item stands now: [x, y, stretch, second piece]
   const N=S.tokens.length,i=s.a-AN.off;if(i<0||i>=N)return null;const g=j=>{let b=mem&&mem.get(j);if(!b){b=inkBox(j);if(mem)mem.set(j,b);}return b;},A=g(i);let sx=1;
   if(s.b!=null){const j=s.b-AN.off;if(j<N){const B=g(j);if(Math.abs(B.y-A.y)<fs*.4){const v=(B.x-A.x)*100/fs/s.bx;if(v>.5&&v<2)sx=v;}
       else if(B.y>A.y){                           // the words now stand on two lines: the line is drawn in two pieces
         const G=inkGeo(s),X=v=>v*fs/100;let e=i,q=j;while(e<j&&Math.abs(g(e+1).y-A.y)<fs*.4)e++;while(q>i&&Math.abs(g(q-1).y-B.y)<fs*.4)q--;
         const l=g(e).r-A.x-X(G.x0),z=B.x+X(G.x1-s.bx)-g(q).x,w=X(G.x1-G.x0);if(l>0&&z>0&&w>0)return[A.x+X(G.x0)*(1-l/w),A.y,l/w,[g(q).x-X(G.x0)*z/w,B.y,z/w]];}}}return[A.x,A.y,sx];}
 const SVN="http://www.w3.org/2000/svg";
-function inkEl(k,c,w,o){const p=document.createElementNS(SVN,"path");p.setAttribute("d",inkD(o));if(k==="h"){p.setAttribute("fill","none");p.style.stroke=ikc(c,k);p.setAttribute("stroke-width",w);p.setAttribute("stroke-linecap","round");p.setAttribute("stroke-linejoin","round");}else p.style.fill=ikc(c,k);return p;}
-function inkLay(){let a=$("inkm"),b=$("ink");if(!b){for(const id of ["inkm","ink"]){const v=document.createElementNS(SVN,"svg");v.id=id;v.setAttribute("class","inkl");v.setAttribute("width","1");v.setAttribute("height","1");v.setAttribute("aria-hidden","true");id==="ink"?$("text").append(v):$("text").prepend(v);}a=$("inkm");b=$("ink");}return[a,b];}
+function inkEl(m,o,w){const p=document.createElementNS(SVN,"path"),A=(k,v)=>p.setAttribute(k,v);A("d",inkD(o));if(inkLine(m)){p.style.fill=m.f?`color-mix(in srgb,${ikc(m.c)} 22%,transparent)`:"none";p.style.stroke=ikc(m.c,m.k);A("stroke-width",w);A("stroke-linecap",m.k==="k"?"butt":"round");A("stroke-linejoin","round");const d=inkDash(m.y,w);if(d)A("stroke-dasharray",d.join(" "));if(m.y==="n")p.style.opacity=".68";if(m.k==="k")p.setAttribute("class","tape"+(m.o?" up":""));}else p.style.fill=ikc(m.c,m.k);return p;}
+function inkLay(){let a=$("inkm"),b=$("ink"),o=$("obj");if(!b){for(const id of ["inkm","ink"]){const v=document.createElementNS(SVN,"svg");v.id=id;v.setAttribute("class","inkl");v.setAttribute("width","1");v.setAttribute("height","1");v.setAttribute("aria-hidden","true");id==="ink"?$("text").append(v):$("text").prepend(v);}a=$("inkm");b=$("ink");o=document.createElement("div");o.id="obj";b.before(o);}return[a,b,o];}
 function inkWide(){const d=$("doc"),c=getComputedStyle(d);return d.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);}
 function inkFit(){                                // keep the lines as they were when the writing began, and the margin on the screen
-  const doc=$("doc"),T=$("text"),st=doc.style,C=doc.classList,L=CUR&&AN.live&&CUR.ink||[],on=CUR&&AN.live&&CUR.iw&&(L.length||CUR.roomy),old=st.width+"|"+st.fontSize;C.toggle("roomy",!!(CUR&&CUR.roomy));
-  let w="",f="",ml="",hid=false;C.toggle("lk",!!on);
-  if(on){st.fontSize="";const px=(e,k)=>parseFloat(getComputedStyle(e)[k])||0,fs=inkFs(),pl=px(T,"paddingLeft"),dp=px(doc,"paddingLeft")+px(doc,"paddingRight"),W=T.clientWidth,iw=CUR.iw,mr=Math.max(0,...L.map(s=>s.mr||0))/100,lm=Math.max(0,...L.map(s=>s.ml||0))/100;
+  const doc=$("doc"),T=$("text"),st=doc.style,C=doc.classList,L=CUR&&AN.live&&CUR.ink||[],on=CUR&&AN.live&&CUR.iw&&(L.length||CUR.roomy),old=st.width+"|"+st.fontSize,zm=INK.meas?1:INK.zoom;C.toggle("roomy",!!(CUR&&CUR.roomy));
+  let w="",f="",ml="",hid=false,far=0;C.toggle("lk",!!on);st.fontSize="";const fs=inkFs();
+  if(on){const px=(e,k)=>parseFloat(getComputedStyle(e)[k])||0,pl=px(T,"paddingLeft"),dp=px(doc,"paddingLeft")+px(doc,"paddingRight"),W=T.clientWidth,iw=CUR.iw,mr=Math.max(0,...L.map(s=>s.mr||0))/100,lm=Math.max(0,...L.map(s=>s.ml||0))/100;
     let z=Math.min(fs,(W-pl-px(T,"paddingRight")-dp)*(CUR.roomy&&W>560?.74:1)/iw);const fit=CUR.roomy?mr*z<=W-pl-dp-iw*z-2&&lm*z<=pl:Math.max(mr,lm)*z<=(W-iw*z-dp)/2-2;
     if(!fit){z=Math.min(z,(W-16-dp)/(iw+mr+lm));ml=(lm*z+8-pl).toFixed(1)+"px";}
-    if(z>=(W<560?14.5:11.5)||INK.page){w=(iw*z+.3).toFixed(2)+"px";f=z<fs?z.toFixed(3)+"px":"";}else{ml="";hid=true;}}
-  if(!w)C.remove("lk");st.width=w;st.fontSize=f;st.maxWidth=w?"none":"";st.boxSizing=w?"content-box":"";st.marginLeft=ml;if(ml)st.marginRight="0";else st.marginRight="";
-  INK.hid=hid;const nb=hid&&L.some(s=>s.mr||s.ml)||INK.page&&w;let b=$("inkb");if(nb&&!INK.meas){if(!b){b=document.createElement("div");b.id="inkb";b.innerHTML='<span></span><button class="btn sm" type="button"></button>';doc.before(b);b.lastChild.onclick=()=>{INK.page=!INK.page;inkDraw();if((CUR.sb||[]).length)sbDraw();trSize();};}
+    if(z>=(W<560?14.5:11.5)||INK.page||INK.meas){if(zm!==1){z*=zm;if((iw+mr+lm)*z+dp>W-2*pl){ml=Math.max(0,lm*z+8-pl).toFixed(1)+"px";far=pl+Math.max(0,parseFloat(ml))+(iw+mr)*z+dp+12;}else if(!fit)ml=Math.max(0,lm*z+8-pl).toFixed(1)+"px";}w=(iw*z+.3).toFixed(2)+"px";f=z!==fs?z.toFixed(3)+"px":"";}else{ml="";hid=true;}}
+  if(!w&&zm!==1)f=(fs*zm).toFixed(3)+"px";
+  if(!w)C.remove("lk");st.width=w;st.fontSize=f;st.maxWidth=w?"none":"";st.boxSizing=w?"content-box":"";st.marginLeft=ml;st.marginRight=ml?"0":"";
+  let sp=$("inkfar");if(far&&!sp){sp=document.createElement("i");sp.id="inkfar";T.append(sp);}if(sp){sp.style.left=far+"px";sp.hidden=!far;}
+  INK.hid=hid;const nb=hid&&L.some(s=>s.mr||s.ml)||INK.page&&w;let b=$("inkb");if(nb&&!INK.meas){if(!b){b=document.createElement("div");b.id="inkb";b.innerHTML='<span></span><button class="btn sm" type="button"></button>';doc.before(b);b.lastChild.onclick=()=>{INK.page=!INK.page;INK.zoom=1;inkDraw();if((CUR.sb||[]).length)sbDraw();trSize();};}
     b.firstChild.textContent=hid?tr("Teksten har håndskrift i margenen.","This text has handwriting in the margin."):tr("Hele siden. Zoom ind med to fingre.","The whole page. Zoom in with two fingers.");b.lastChild.textContent=hid?tr("Vis siden","Show the page"):tr("Læsestørrelse","Reading size");b.hidden=false;}else if(b&&!INK.meas)b.hidden=true;
   return old!==st.width+"|"+st.fontSize;}
+const inkOff=s=>INK.hid&&(s.mr||s.ml);
 function inkDraw(){
-  if(!$("doc"))return;const L=AN.live&&CUR&&CUR.ink||[];inkFit();if(!L.length&&!INK.els.size)return;const [M,B]=inkLay(),fs=inkFs(),mem=new Map(),live=new Set(L);
+  if(!$("doc"))return;const L=AN.live&&CUR&&CUR.ink||[];inkFit();inkPad();if(!L.length&&!INK.els.size)return;const [M,B,O]=inkLay(),fs=inkFs(),q=fs/100,mem=new Map(),live=new Set(L);
   for(const [s,e] of INK.els)if(!live.has(s)){e.remove();if(e._b)e._b.remove();INK.els.delete(s);}
-  const at=L.map(s=>inkAt(s,fs,mem));
-  L.forEach((s,i)=>{let e=INK.els.get(s);if(!e){e=inkEl(s.k,s.c,s.w,inkShape(inkGeo(s).P,s.w,s.k));(s.k==="h"?M:B).append(e);INK.els.set(s,e);}const p=at[i];if(!p||INK.hid&&(s.mr||s.ml)){e.style.display="none";if(e._b){e._b.remove();e._b=null;}return;}e.style.display="";e.setAttribute("transform",`translate(${p[0].toFixed(2)} ${p[1].toFixed(2)}) scale(${(fs/100*p[2]).toFixed(5)} ${(fs/100).toFixed(5)})`);
-    const q=p[3];if(q){if(!e._b){e._b=e.cloneNode(true);e.after(e._b);}e._b.setAttribute("transform",`translate(${q[0].toFixed(2)} ${q[1].toFixed(2)}) scale(${(fs/100*q[2]).toFixed(5)} ${(fs/100).toFixed(5)})`);}else if(e._b){e._b.remove();e._b=null;}});
+  const at=L.map(s=>inkAt(s,fs,mem));O.style.fontSize=fs+"px";
+  L.forEach((s,i)=>{let e=INK.els.get(s);const p=at[i];if(!e){e=isObj(s)?objEl(s):inkEl(s,inkShape(inkGeo(s).P,s.w,s),s.w);(isObj(s)?O:s.k==="h"?M:B).append(e);INK.els.set(s,e);}
+    if(!p||inkOff(s)){e.style.display="none";if(e._b){e._b.remove();e._b=null;}return;}e.style.display="";
+    if(isObj(s)){e._t=`translate(${(p[0]+s.p[0]*q).toFixed(2)}px,${(p[1]+s.p[1]*q).toFixed(2)}px)`+(s.q?` translate(${(s.W*q/2).toFixed(2)}px,${(s.H*q/2).toFixed(2)}px) rotate(${s.q}deg) translate(${(-s.W*q/2).toFixed(2)}px,${(-s.H*q/2).toFixed(2)}px)`:"");e.style.transform=e._t;return;}
+    e._t=`translate(${p[0].toFixed(2)} ${p[1].toFixed(2)}) scale(${(q*p[2]).toFixed(5)} ${q.toFixed(5)})`;e.setAttribute("transform",e._t);
+    const w=p[3];if(w){if(!e._b){e._b=e.cloneNode(true);e.after(e._b);}e._b.setAttribute("transform",`translate(${w[0].toFixed(2)} ${w[1].toFixed(2)}) scale(${(q*w[2]).toFixed(5)} ${q.toFixed(5)})`);}else if(e._b){e._b.remove();e._b=null;}});
   if(INK.sel)inkSelBox();}
 const inkPx=(s,fs)=>{const p=inkAt(s,fs);return p&&inkGeo(s).P.map(q=>[p[0]+q[0]*fs/100*p[2],p[1]+q[1]*fs/100,q[2]]);};
 function inkSet(L,snap){if(snap!==false)anSnap();CUR.ink=L;if(!L.length&&!CUR.roomy)delete CUR.iw;inkDraw();saveSoon();const u=$("anUn");if(u){u.disabled=!AN.un.length;$("anRe").disabled=!AN.re.length;}}
-function inkAdd(P,k,c,w){
-  const fs=inkFs(),now=Date.now(),g=INK.last;P=inkThin(P,fs*.012);if(!(CUR.ink||[]).length&&!CUR.roomy)CUR.iw=+(inkWide()/fs).toFixed(3);
+const inkFirst=()=>{if(!(CUR.ink||[]).length&&!CUR.roomy)CUR.iw=+(inkWide()/inkFs()).toFixed(3);};
+function inkAdd(P,m){
+  const fs=inkFs(),now=Date.now(),g=INK.last;if(!m.z)P=inkThin(P,fs*.012);inkFirst();
   let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of P){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);}
   const flat=x1-x0>2.5*fs&&y1-y0<1.2*fs,near=!flat&&g&&g.cur===CUR.id&&now-g.t<1600&&x0<g.box[2]+2*fs&&x1>g.box[0]-2*fs&&y0<g.box[3]+1.3*fs&&y1>g.box[1]-1.3*fs;   // the letters of one note keep together
-  const m=inkMake(P,k,c,w,near?g.a:null);INK.last=m.wide?null:{cur:CUR.id,a:m.a,t:now,box:near?[Math.min(g.box[0],x0),Math.min(g.box[1],y0),Math.max(g.box[2],x1),Math.max(g.box[3],y1)]:m.box};
-  inkSet([...(CUR.ink||[]),m.s]);}
-function inkHits(x,y,rad){const fs=inkFs(),mem=new Map(),r=[];for(const s of CUR.ink||[]){const p=inkAt(s,fs,mem);if(!p||INK.hid&&(s.mr||s.ml))continue;const g=inkGeo(s),X=(x-p[0])*100/fs/p[2],Y=(y-p[1])*100/fs,d=rad*100/fs+s.w/2;if(X<g.x0-d||X>g.x1+d||Y<g.y0-d||Y>g.y1+d)continue;const P=g.P;let hit=P.length<2;
-    for(let i=1;i<P.length&&!hit;i++){const ax=P[i-1][0],ay=P[i-1][1],bx=P[i][0]-ax,by=P[i][1]-ay,l=bx*bx+by*by,t=l?Math.max(0,Math.min(1,((X-ax)*bx+(Y-ay)*by)/l)):0;hit=Math.hypot(X-ax-t*bx,Y-ay-t*by)<=d;}if(hit)r.push(s);}return r;}
-function inkErase(x,y,ty){const h=inkHits(x,y,ty==="touch"?12:7);if(!h.length)return;const f=!INK.er.hit;INK.er.hit=true;inkSet(CUR.ink.filter(s=>!h.includes(s)),f);}
-/* the lasso */
+  const r=inkMake(P,{...m},near?g.a:null);INK.last=r.wide?null:{cur:CUR.id,a:r.a,t:now,box:near?[Math.min(g.box[0],x0),Math.min(g.box[1],y0),Math.max(g.box[2],x1),Math.max(g.box[3],y1)]:r.box};
+  inkSet([...(CUR.ink||[]),r.s]);}
+const inkIn=(P,x,y)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++)if(P[i][1]>y!==P[j][1]>y&&x<(P[j][0]-P[i][0])*(y-P[i][1])/(P[j][1]-P[i][1])+P[i][0])c=!c;return c;};
+function inkHits(x,y,rad,f){const fs=inkFs(),mem=new Map(),r=[];for(const s of CUR.ink||[]){if(f&&!f(s))continue;const p=inkAt(s,fs,mem);if(!p||inkOff(s))continue;const g=inkGeo(s),X=(x-p[0])*100/fs/p[2],Y=(y-p[1])*100/fs,ob=isObj(s),d=rad*100/fs+(ob?0:s.w/2);if(X<g.x0-d||X>g.x1+d||Y<g.y0-d||Y>g.y1+d)continue;const P=g.P;let hit=ob?inkIn(P,X,Y):P.length<2;
+    if(!ob)for(let i=1;i<P.length&&!hit;i++)hit=segDist(P[i-1],P[i],X,Y)<=d;if(hit)r.push(s);}return r;}
+const segDist=(a,b,X,Y)=>{const bx=b[0]-a[0],by=b[1]-a[1],l=bx*bx+by*by,t=l?Math.max(0,Math.min(1,((X-a[0])*bx+(Y-a[1])*by)/l)):0;return Math.hypot(X-a[0]-t*bx,Y-a[1]-t*by);};
+/* the eraser: freely, like a real one, or a whole stroke at a time */
+function inkCut(s,X,Y,d){                         // what is left of a stroke when a circle is rubbed out of it
+  const P=inkGeo(s).P,out=[];let cur=[];const end=()=>{let l=0;for(let i=1;i<cur.length;i++)l+=Math.hypot(cur[i][0]-cur[i-1][0],cur[i][1]-cur[i-1][1]);if(cur.length>1&&l>2)out.push(cur);cur=[];},inn=p=>Math.hypot(p[0]-X,p[1]-Y)<d;
+  if(P.length<2)return[];if(!inn(P[0]))cur.push(P[0]);
+  for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],ux=b[0]-a[0],uy=b[1]-a[1],vx=a[0]-X,vy=a[1]-Y,A=ux*ux+uy*uy,B=2*(ux*vx+uy*vy),C=vx*vx+vy*vy-d*d,D=B*B-4*A*C,at=t=>[a[0]+ux*t,a[1]+uy*t,a[2]+(b[2]-a[2])*t];
+    if(A>0&&D>0){const q=Math.sqrt(D),t0=(-B-q)/2/A,t1=(-B+q)/2/A;if(t0>0&&t0<1){cur.push(at(t0));end();}if(t1>0&&t1<1){cur=[at(t1)];}}if(!inn(b))cur.push(b);else if(cur.length)end();}
+  end();return out;}
+function inkRub(x,y){const free=INK.em==="f",rad=ERAD[INK.W.x??1],f=s=>(!INK.eh||s.k==="h")&&!(free&&isObj(s)),h=inkHits(x,y,rad,f);if(!h.length)return;const first=!INK.er.hit;INK.er.hit=true;const fs=inkFs(),m=new Map();
+  for(const s of h){if(!free||s.k==="k"){m.set(s,[]);continue;}const p=inkAt(s,fs);m.set(s,inkCut(s,(x-p[0])*100/fs/p[2],(y-p[1])*100/fs,rad*100/fs+s.w/2).map(P=>{const n={...s,i:newId(),p:inkEnc(P)};delete n.f;return n;}));}
+  inkSet(CUR.ink.flatMap(s=>m.has(s)?m.get(s):[s]),first);}
+function inkErase(e){const [x,y]=inkXY(e),o=INK.er.at||[x,y],st=ERAD[INK.W.x??1]*.8,n=Math.min(40,Math.ceil(Math.hypot(x-o[0],y-o[1])/st)||1);for(let i=1;i<=n;i++)inkRub(o[0]+(x-o[0])*i/n,o[1]+(y-o[1])*i/n);INK.er.at=[x,y];
+  let c=$("inkcur");if(!c){c=document.createElement("i");c.id="inkcur";$("text").append(c);}const r=ERAD[INK.W.x??1];c.hidden=false;c.style.cssText=`left:${x-r}px;top:${y-r}px;width:${2*r}px;height:${2*r}px`;}
+/* the lasso: move, turn, resize, colour, copy between texts */
 function inkSelBox(){let b=$("inksel");const L=(INK.sel||[]).filter(s=>CUR&&CUR.ink.includes(s));if(!L.length){INK.sel=null;if(b)b.hidden=true;return;}
   const fs=inkFs();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const s of L)for(const p of inkPx(s,fs)||[]){x0=Math.min(x0,p[0]);y0=Math.min(y0,p[1]);x1=Math.max(x1,p[0]);y1=Math.max(y1,p[1]);}INK.sel=L;INK.sb=[x0,y0,x1,y1];
-  if(!b){b=document.createElement("div");b.id="inksel";b.innerHTML='<div class="ib2"></div>';$("text").append(b);}b.hidden=false;b.style.cssText=`left:${x0-8}px;top:${y0-8}px;width:${x1-x0+16}px;height:${y1-y0+16}px`;
-  const m=b.firstChild,h=`<span class="pens"><button class="pen" type="button" data-c="0" style="--k:var(--ink);--q:var(--ink)" title="${tr("Blæk","Ink")}" aria-label="${tr("Blæk","Ink")}"><i></i></button>${dots(null,false)}</span><button class="btn sm" type="button" data-cp>${tr("Kopiér","Copy")}</button><button class="btn sm wbtn" type="button" data-rm>${tr("Slet","Delete")}</button>`;if(m.dataset.h!==h.length+S.lang){m.innerHTML=h;m.dataset.h=h.length+S.lang;}
-  const T=$("text"),w=m.offsetWidth;m.style.left=Math.max(8,Math.min(T.clientWidth-w-8,x0-8))-(x0-8)+"px";m.classList.toggle("up",y0-T.scrollTop>70);}
+  if(!b){b=document.createElement("div");b.id="inksel";b.innerHTML='<i class="hr" data-h="r"></i><i class="hz" data-h="z"></i><div class="ib2"></div>';$("text").append(b);}b.hidden=false;b.style.cssText=`left:${x0-8}px;top:${y0-8}px;width:${x1-x0+16}px;height:${y1-y0+16}px`;
+  const m=b.lastChild,one=L.length===1&&"TS".includes(L[0].k),B=(k,da,en,c)=>`<button class="btn sm${c||""}" type="button" data-do="${k}">${tr(da,en)}</button>`,h=`${L.some(s=>s.k!=="I")?`<span class="pens"><button class="pen" type="button" data-c="0" style="--k:var(--ink);--q:var(--ink)" title="${tr("Blæk","Ink")}" aria-label="${tr("Blæk","Ink")}"><i></i></button>${dots(null,false)}</span>`:""}${one?B("edit","Ret","Edit"):""}${B("copy","Kopiér","Copy")}${B("cut","Klip","Cut")}${B("dup","Dublér","Duplicate")}${B("del","Slet","Delete"," wbtn")}`;if(m._h!==h){m.innerHTML=h;m._h=h;}
+  const T=$("text"),w=m.offsetWidth;m.style.left=Math.max(8+T.scrollLeft,Math.min(T.scrollLeft+T.clientWidth-w-8,x0-8))-(x0-8)+"px";m.classList.toggle("up",y0-T.scrollTop>94);}
 function inkUnsel(){INK.sel=null;const b=$("inksel");if(b)b.hidden=true;}
-function inkLasso(P){const fs=inkFs();if(P.length<5||Math.max(...P.map(p=>Math.hypot(p[0]-P[0][0],p[1]-P[0][1])))<10){const h=inkHits(P[0][0],P[0][1],10);INK.sel=h.length?[h[h.length-1]]:null;INK.sel?inkSelBox():inkUnsel();return;}
-  const inn=(x,y)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++)if(P[i][1]>y!==P[j][1]>y&&x<(P[j][0]-P[i][0])*(y-P[i][1])/(P[j][1]-P[i][1])+P[i][0])c=!c;return c;};
-  INK.sel=(CUR.ink||[]).filter(s=>{if(INK.hid&&(s.mr||s.ml))return false;const q=inkPx(s,fs);return q&&q.filter(p=>inn(p[0],p[1])).length>=q.length*.6;});if(!INK.sel.length)toast("Tegn en ring om det, du har skrevet.","Draw a ring around what you have written.");inkSelBox();}
-function inkRecol(c){const L=INK.sel;if(!L)return;const m=new Map(L.map(s=>[s,{...s,i:newId(),c:s.k==="h"&&!c?1:c}]));inkSet(CUR.ink.map(s=>m.get(s)||s));INK.sel=[...m.values()];inkSelBox();}
-function inkMove(dx,dy,copy){const fs=inkFs(),L=INK.sel,b=INK.sb,big=b[2]-b[0]>12*fs||b[3]-b[1]>4*fs,at=big?null:inkNear((b[0]+b[2])/2+dx,(b[1]+b[3])/2+dy),m=new Map(L.map(s=>{const q=inkPx(s,fs);return[s,inkMake(q.map(p=>[p[0]+dx,p[1]+dy,p[2]]),s.k,s.c,s.w,at).s];}));
-  inkSet(copy?[...CUR.ink,...m.values()]:CUR.ink.map(s=>m.get(s)||s));INK.sel=[...m.values()];inkSelBox();}
+function inkLasso(P){const fs=inkFs();if(P.length<4||Math.max(...P.map(p=>Math.hypot(p[0]-P[0][0],p[1]-P[0][1])))<10){const h=inkHits(P[0][0],P[0][1],10);INK.sel=h.length?[h[h.length-1]]:null;INK.sel?inkSelBox():inkUnsel();return;}
+  INK.sel=(CUR.ink||[]).filter(s=>{if(inkOff(s))return false;const q=inkPx(s,fs);return q&&q.filter(p=>inkIn(P,p[0],p[1])).length>=q.length*.6;});if(!INK.sel.length)toast("Tegn en ring om det, du vil flytte.","Draw a ring around what you want to move.");inkSelBox();}
+const inkSwp=(m,L)=>{inkSet(CUR.ink.map(s=>m.get(s)||s));INK.sel=L.map(s=>m.get(s)||s);inkSelBox();};
+function inkRecol(c){const L=INK.sel;if(L)inkSwp(new Map(L.filter(s=>s.k!=="I").map(s=>[s,{...s,i:newId(),c:"hkS".includes(s.k)&&!c?1:c}])),L);}
+function inkTurn(dx,dy,sc,an,ox,oy,copy){        // the chosen items moved, resized around ox, oy and turned
+  const fs=inkFs(),u=100/fs,L=INK.sel,b=INK.sb,F=(x,y)=>{const X=(x-ox)*sc,Y=(y-oy)*sc;return[ox+X*Math.cos(an)-Y*Math.sin(an)+dx,oy+X*Math.sin(an)+Y*Math.cos(an)+dy];},c=F((b[0]+b[2])/2,(b[1]+b[3])/2),big=(b[2]-b[0])*sc>12*fs||(b[3]-b[1])*sc>4*fs,at=big?null:inkNear(c[0],c[1]);
+  const m=new Map(L.map(s=>{const q=inkPx(s,fs);if(!q)return[s,s];if(isObj(s)){const C=F((q[0][0]+q[2][0])/2,(q[0][1]+q[2][1])/2),W=s.W*sc,H=s.H*sc,n={...s,W,H,q:Math.round(((s.q||0)+an*180/Math.PI)*10)/10};if(!n.q)delete n.q;if(s.k!=="I")n.fs=Math.round((s.fs||85)*sc);return[s,inkPlace(n,C[0]-W/u/2,C[1]-H/u/2)];}
+    const l=inkLook(s);l.w=Math.max(2,s.w*sc);return[s,inkMake(q.map(p=>[...F(p[0],p[1]),p[2]]),l,at).s];}));
+  if(copy){inkSet([...CUR.ink,...m.values()]);INK.sel=[...m.values()];inkSelBox();}else inkSwp(m,L);}
+function inkCopy(){const fs=inkFs(),b=INK.sb;INK.clip={w:(b[2]-b[0])/fs,h:(b[3]-b[1])/fs,L:INK.sel.map(s=>{const q=inkPx(s,fs);return isObj(s)?{s,x:((q[0][0]+q[2][0])/2-b[0])/fs,y:((q[0][1]+q[2][1])/2-b[1])/fs}:{s,P:q.map(p=>[(p[0]-b[0])/fs,(p[1]-b[1])/fs,p[2]])};})};anUI();}
+function inkPaste(){const c=INK.clip;if(!c)return;inkFirst();const T=$("text"),fs=inkFs(),x=T.scrollLeft+Math.max(10,(T.clientWidth-c.w*fs)/2),y=T.scrollTop+Math.max(20,(T.clientHeight-c.h*fs)/2.6),at=c.w>12||c.h>4?null:inkNear(x+c.w*fs/2,y+c.h*fs/2);
+  const N=c.L.map(o=>{if(isObj(o.s))return inkPlace(o.s,x+o.x*fs-o.s.W*fs/200,y+o.y*fs-o.s.H*fs/200);const l=inkLook(o.s);return inkMake(o.P.map(p=>[x+p[0]*fs,y+p[1]*fs,p[2]]),l,at).s;});inkSet([...(CUR.ink||[]),...N]);AN.tool="l";anUI();INK.sel=N;inkSelBox();}
+/* text boxes, sticky notes and pictures */
+function objEl(s){const e=document.createElement("div");e.className="ob ob"+s.k;e.style.width=s.W/100+"em";
+  if(s.k==="I"){e.style.height=s.H/100+"em";const i=document.createElement("img");i.alt="";i.draggable=false;e.append(i);mediaURL(s.m).then(u=>{if(u)i.src=u;else e.classList.add("gone");});return e;}
+  if(s.k==="S"){e.style.background=ikc(s.c,"S");e.style.minHeight=s.H/100+"em";}else e.style.color=ikc(s.c);const d=document.createElement("div");d.style.fontSize=(s.fs||85)/100+"em";d.textContent=s.s||"";e.append(d);return e;}
+const objSize=(s,e)=>{const u=100/inkFs(),d=e.firstChild;return Math.max(s.k==="S"?Math.min(s.H0||380,s.H||380):90,Math.round((d.offsetHeight+(s.k==="S"?14:4))*u));};
+function objEdit(s,isNew){objDone();inkUnsel();const fs=inkFs(),q=fs/100,p=inkAt(s,fs),el=INK.els.get(s);if(!p)return;const t=document.createElement("div");t.id="objed";t.className="ob ob"+s.k;t.innerHTML=`<textarea spellcheck="false" placeholder="${tr("Skriv her","Write here")}"></textarea><div class="ib2"><button class="btn sm" type="button" data-z="-">A−</button><button class="btn sm" type="button" data-z="+">A+</button><span class="pens">${s.k==="T"?`<button class="pen" type="button" data-c="0" style="--k:var(--ink);--q:var(--ink)" aria-label="${tr("Blæk","Ink")}"><i></i></button>`:""}${dots(null,false)}</span><button class="btn sm wbtn" type="button" data-del>${tr("Slet","Delete")}</button><button class="btn sm primary" type="button" data-ok>OK</button></div>`;
+  $("text").append(t);const ta=t.firstChild;INK.ed={s,t,ta,n:{...s},isNew};ta.value=s.s||"";const up=()=>{const n=INK.ed.n;t.style.cssText=`left:${p[0]+s.p[0]*q}px;top:${p[1]+s.p[1]*q}px;width:${s.W*q}px;font-size:${fs}px;`+(s.k==="S"?`background:${ikc(n.c,"S")};min-height:${s.H*q}px`:`color:${ikc(n.c)}`);ta.style.fontSize=(n.fs||85)/100+"em";ta.style.height="auto";ta.style.height=ta.scrollHeight+"px";const b=t.lastChild,T=$("text"),r=t.getBoundingClientRect(),o=T.getBoundingClientRect();b.style.left=Math.max(8,Math.min(T.clientWidth-b.offsetWidth-8,r.left-o.left))-(r.left-o.left)+"px";};INK.ed.up=up;up();if(el)el.style.visibility="hidden";
+  ta.addEventListener("input",up);t.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;e.stopPropagation();const n=INK.ed.n;if(b.dataset.z){n.fs=Math.max(50,Math.min(260,Math.round((n.fs||85)*(b.dataset.z==="+"?1.15:.87))));up();ta.focus();}else if(b.dataset.c!==undefined){n.c=colOf(b.dataset.c);AN.col[s.k==="S"?"s":"w"]=n.c;store.set("cols",AN.col);up();ta.focus();}else if("del" in b.dataset){INK.ed.del=true;objDone();}else objDone();});ta.focus();}
+function objDone(){const E=INK.ed;if(!E)return;INK.ed=null;const v=E.ta.value.replace(/\s+$/,""),{s,n}=E;E.t.remove();const el=INK.els.get(s);if(el)el.style.visibility="";
+  if(E.del||!v){if(CUR.ink.includes(s)){if(E.isNew){CUR.ink=CUR.ink.filter(x=>x!==s);AN.un.pop();inkSet(CUR.ink,false);}else inkSet(CUR.ink.filter(x=>x!==s));}return;}
+  if(v===s.s&&n.fs===s.fs&&n.c===s.c)return;const m={...n,i:newId(),s:v};let e=objEl(m);const [,,O]=inkLay();O.style.fontSize=inkFs()+"px";O.append(e);m.H=objSize(m,e);e.remove();inkSet(CUR.ink.map(x=>x===s?m:x),!E.isNew);}
+function objNew(k,x,y){inkFirst();const fs=inkFs(),W=k==="S"?850:Math.round(Math.min(1300,Math.max(500,($("text").clientWidth-x-16)*100/fs))),s=inkPlace({k,W,H:k==="S"?380:130,H0:k==="S"?380:0,c:AN.col[k==="S"?"s":"w"]||(k==="S"?1:0),fs:85,s:""},x,y);inkSet([...(CUR.ink||[]),s]);objEdit(s,true);}
+async function imgAdd(f){if(!f)return;try{const u=URL.createObjectURL(f),im=new Image();await new Promise((r,j)=>{im.onload=r;im.onerror=j;im.src=u;});const k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+    const b=await new Promise(r=>c.toBlob(r,"image/jpeg",.86)),id=newId();if(!await mediaPut({id,sess:CUR.id,type:"image/jpeg",w:c.width,h:c.height,at:Date.now(),buf:await b.arrayBuffer()}))throw 0;
+    inkFirst();const T=$("text"),fs=inkFs(),W=Math.round(Math.min(1400,(T.clientWidth*.6)*100/fs,c.width/c.height*1500)),H=Math.round(W*c.height/c.width),s=inkPlace({k:"I",W,H,m:id},T.scrollLeft+(T.clientWidth-W*fs/100)/2,T.scrollTop+Math.max(20,(T.clientHeight-H*fs/100)/2.4));inkSet([...(CUR.ink||[]),s]);if(!AN.on)anToggle(true);AN.tool="l";anUI();INK.sel=[s];inkSelBox();
+  }catch(e){toast("Billedet kunne ikke åbnes.","The picture could not be opened.");}}
+/* pictures live in a database of their own, so the texts stay small and quick to save */
+let MDB=null;const MURL=new Map();
+const mediaOpen=()=>MDB||(MDB=new Promise(res=>{try{const r=indexedDB.open("glossa-media",1);r.onupgradeneeded=()=>r.result.createObjectStore("m",{keyPath:"id"}).createIndex("sess","sess");r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);}catch(e){res(null);}}));
+async function mediaTx(mode,f){const d=await mediaOpen();if(!d)return null;return new Promise(res=>{try{const t=d.transaction("m",mode),r=f(t.objectStore("m"));t.oncomplete=()=>res(r?r.result:true);t.onerror=t.onabort=()=>res(null);}catch(e){res(null);}});}
+const mediaPut=async o=>{const r=await mediaTx("readwrite",s=>{s.put(o);});if(!r)toast("Der er ikke plads til at gemme filen på denne enhed.","There is no room to save the file on this device.",4500);return r;},mediaGet=id=>mediaTx("readonly",s=>s.get(id)),mediaOf=sess=>mediaTx("readonly",s=>s.index("sess").getAll(sess)),mediaDel=ids=>mediaTx("readwrite",s=>{ids.forEach(i=>s.delete(i));});
+async function mediaURL(id){if(!MURL.has(id)){const o=await mediaGet(id);if(!o)return null;MURL.set(id,URL.createObjectURL(new Blob([o.buf],{type:o.type})));}return MURL.get(id);}
+const b64=b=>{const a=new Uint8Array(b);let s="";for(let i=0;i<a.length;i+=32768)s+=String.fromCharCode.apply(null,a.subarray(i,i+32768));return btoa(s);},un64=s=>{const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a.buffer;};
+async function mediaOut(ids){const r=[];for(const id of ids)for(const o of await mediaOf(id)||[])r.push({...o,buf:b64(o.buf)});return r;}
+async function mediaIn(L){let n=0;for(const o of Array.isArray(L)?L:[])if(o&&typeof o.id==="string"&&typeof o.buf==="string"&&/^image\/jpeg$/.test(o.type||"")){try{if(await mediaPut({...o,buf:un64(o.buf)}))n++;}catch(e){}}return n;}
+/* shapes */
+function shpPts(t,a,b,w){const [x0,y0]=a,[x1,y1]=b,p=.42;if(t==="line")return[[x0,y0,p],[x1,y1,p]];
+  if(t==="arrow"){const an=Math.atan2(y1-y0,x1-x0),l=Math.min(Math.hypot(x1-x0,y1-y0)*.45,Math.max(11,w*4.5)),q=d=>[x1-l*Math.cos(an+d),y1-l*Math.sin(an+d),p];return[[x0,y0,p],[x1,y1,p],q(.5),[x1,y1,p],q(-.5)];}
+  if(t==="rect")return[[x0,y0,p],[x1,y0,p],[x1,y1,p],[x0,y1,p],[x0,y0,p]];if(t==="tri")return[[(x0+x1)/2,y0,p],[x1,y1,p],[x0,y1,p],[(x0+x1)/2,y0,p]];
+  const r=[];for(let i=0;i<=48;i++){const v=i/24*Math.PI-Math.PI/2;r.push([(x0+x1)/2+Math.cos(v)*(x1-x0)/2,(y0+y1)/2+Math.sin(v)*(y1-y0)/2,p]);}return r;}
+function shpGuess(P){                             // a shape drawn by hand -> the shape that was meant
+  const x0=Math.min(...P.map(p=>p[0])),x1=Math.max(...P.map(p=>p[0])),y0=Math.min(...P.map(p=>p[1])),y1=Math.max(...P.map(p=>p[1])),D=Math.hypot(x1-x0,y1-y0),a=P[0],b=P[P.length-1];if(D<18)return null;
+  const l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l>D*.55){const d=Math.max(...P.map(p=>Math.abs((b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]))/l));return d<l*.18?{line:1}:null;}
+  if(l>D*.3)return null;const C=[...P,a],far=C.reduce((m,p,i)=>Math.hypot(p[0]-a[0],p[1]-a[1])>Math.hypot(C[m][0]-a[0],C[m][1]-a[1])?i:m,0),rd=(L,e)=>{if(L.length<3)return L;const s=L[0],t=L[L.length-1],q=Math.hypot(t[0]-s[0],t[1]-s[1])||1;let m=0,k=0;L.forEach((p,i)=>{const d=Math.abs((t[0]-s[0])*(p[1]-s[1])-(t[1]-s[1])*(p[0]-s[0]))/q;if(d>m){m=d;k=i;}});return m>e?[...rd(L.slice(0,k+1),e).slice(0,-1),...rd(L.slice(k),e)]:[s,t];};
+  let K=[...rd(C.slice(0,far+1),D*.085).slice(0,-1),...rd(C.slice(far),D*.085)];K.pop();
+  K=K.filter((p,i)=>{const u=K[(i+K.length-1)%K.length],v=K[(i+1)%K.length],s=(p[0]-u[0])*(v[0]-p[0])+(p[1]-u[1])*(v[1]-p[1]);return s<.9*Math.hypot(p[0]-u[0],p[1]-u[1])*Math.hypot(v[0]-p[0],v[1]-p[1]);});
+  let A=0;for(let i=0;i<C.length-1;i++)A+=C[i][0]*C[i+1][1]-C[i+1][0]*C[i][1];const fill=Math.abs(A)/2/((x1-x0)*(y1-y0)||1);
+  if(K.length===3&&fill<.66)return{z:1,P:[...K,K[0]].map(p=>[p[0],p[1],.42])};
+  if(K.length===4&&fill>.86)return{z:1,P:shpPts("rect",[x0,y0],[x1,y1])};if(K.length===4&&fill<.66)return{z:1,P:[...K,K[0]].map(p=>[p[0],p[1],.42])};
+  const rd2=Math.abs((x1-x0)/(y1-y0)-1)<.16?(x1-x0+y1-y0)/4:0,cx=(x0+x1)/2,cy=(y0+y1)/2;return{P:rd2?shpPts("oval",[cx-rd2,cy-rd2],[cx+rd2,cy+rd2]):shpPts("oval",[x0,y0],[x1,y1])};}
+/* tape: covers words (or writing) until you tap it */
+function tapeAt(a,b){const fs=inkFs(),[i,di]=inkNear(a[0],a[1],true),[j,dj]=inkNear(b[0],b[1],true);
+  if(di<fs*.35&&dj<fs*1.2){const s=Math.min(i,j),e=Math.max(i,j),R=[];for(let k=s;k<=e;k++){const r=inkBox(k),l=R[R.length-1];if(l&&Math.abs(l.y-r.y)<fs*.4)l.x1=r.r;else R.push({x0:r.x,x1:r.r,y:r.y});}return R.map(r=>({P:[[r.x0-3,r.y-fs*.26,.4],[r.x1+3,r.y-fs*.26,.4]],w:122}));}
+  if(Math.hypot(b[0]-a[0],b[1]-a[1])<8)return[];return[{P:[[a[0],a[1],.4],Math.abs(b[1]-a[1])<Math.abs(b[0]-a[0])*.12?[b[0],a[1],.4]:[b[0],b[1],.4]],w:122}];}
+const tapeHit=(x,y)=>inkHits(x,y,0,s=>s.k==="k").pop();
+function tapeAll(o){inkSet(CUR.ink.map(s=>s.k==="k"&&!!s.o!==o?{...s,o:o?1:0}:s),false);anUI();}
 /* drawing */
-function inkLive(){INK.fr=0;const P=INK.raw;if(!P||!INK.show)return;const [M,B]=inkLay(),fs=inkFs();if(INK.el)INK.el.remove();
-  if(INK.k==="l"){INK.el=inkEl("p",3,1,[]);INK.el.setAttribute("d","M"+P.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join("L"));INK.el.style.cssText="fill:none;stroke:var(--accent);stroke-width:1.6;stroke-dasharray:5 5";}
-  else{const w=INKW[INK.k][INK.W[INK.k]]*fs/100;INK.el=inkEl(INK.k,AN.col[INK.k],w,inkShape(P,w,INK.k));}
-  (INK.k==="h"?M:B).append(INK.el);}
+const inkM=()=>{const k=INK.k,c=AN.col[k];return k==="p"?{k:"p",c,w:inkW("p"),...(INK.sty!=="b"?{y:INK.sty}:{})}:k==="h"?{k:"h",c:c||1,w:inkW("h")}:k==="g"?{k:"p",c,w:inkW("g"),y:"m",...(INK.shp!=="oval"?{z:1}:{}),...(INK.fill&&!/line|arrow/.test(INK.shp)?{f:1}:{})}:k==="z"?{k:"p",c:c||7,w:9,y:"m"}:{k,c:c||1,w:122};};
+function inkLive(){INK.fr=0;const P=INK.raw;if(!P||!INK.show)return;const [M,B]=inkLay(),fs=inkFs(),q=fs/100;INK.lv.forEach(e=>e.remove());INK.lv=[];const add=(m,pts,to)=>{const w=m.w*q,e=inkEl(m,inkShape(pts,w,m),w);to.append(e);INK.lv.push(e);};
+  if(INK.k==="l"){const e=document.createElementNS(SVN,"path"),R=INK.lr?shpPts("rect",P[0],P[P.length-1]):P;e.setAttribute("d","M"+R.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join("L"));e.style.cssText="fill:color-mix(in srgb,var(--accent) 6%,transparent);stroke:var(--accent);stroke-width:1.6;stroke-dasharray:5 5";B.append(e);INK.lv.push(e);return;}
+  if(INK.k==="k"){for(const t of tapeAt(P[0],INK.end||P[0]))add({...inkM(),w:t.w},t.P,B);return;}
+  const m=inkM();if(INK.k==="g"){add(m,shpPts(INK.shp,P[0],INK.end||P[0],m.w*q),B);return;}
+  if(INK.snap&&!INK.snap.line){m.y=m.y&&m.y!=="f"?m.y:"m";if(INK.snap.z)m.z=1;add(m,INK.snap.P,m.k==="h"?M:B);return;}add(m,P,m.k==="h"?M:B);}
 const inkSoon=()=>{if(!INK.fr)INK.fr=requestAnimationFrame(inkLive);};
-function inkStop(){clearTimeout(INK.ht);if(INK.fr)cancelAnimationFrame(INK.fr);INK.fr=0;if(INK.el)INK.el.remove();INK.el=null;INK.raw=null;INK.id=null;INK.line=false;INK.show=false;}
-function inkHold(){                               // hold the pen still at the end: the line becomes straight
-  clearTimeout(INK.ht);if(INK.k==="l"||INK.line)return;INK.ht=setTimeout(()=>{const P=INK.raw;if(!P||P.length<4)return;const a=P[0],b=P[P.length-1],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<inkFs()*1.5)return;const d=Math.max(...P.map(p=>Math.abs((b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]))/l));if(d>l*.18)return;INK.line=true;inkTo(b[0],b[1]);inkSoon();},480);}
+function inkStop(){clearTimeout(INK.ht);if(INK.fr)cancelAnimationFrame(INK.fr);INK.fr=0;INK.lv.forEach(e=>e.remove());INK.lv=[];INK.raw=null;INK.id=null;INK.snap=null;INK.show=false;INK.grab=null;}
+function inkHold(){                               // hold the pen still at the end: a line becomes straight, a drawn shape clean
+  clearTimeout(INK.ht);if(!"ph".includes(INK.k)||INK.snap)return;INK.ht=setTimeout(()=>{const P=INK.raw;if(!P||P.length<4)return;const e=INK.end,g=shpGuess(e?[...P,[e[0],e[1],.4]]:P);if(!g||INK.k==="h"&&!g.line)return;INK.snap=g;if(g.line){const b=P[P.length-1];inkTo(b[0],b[1]);}inkSoon();},480);}
 function inkTo(x,y){const a=INK.raw[0];if(Math.abs(y-a[1])<Math.abs(x-a[0])*.06)y=a[1];INK.raw=[[a[0],a[1],.42],[(a[0]+x)/2,(a[1]+y)/2,.42],[x,y,.42]];}
-function inkPt(e){const [x,y]=inkXY(e),P=INK.raw,l=P[P.length-1],pr=e.pointerType==="pen"&&e.pressure>0?Math.min(1,e.pressure*1.15):.42;if(INK.line){inkTo(x,y);return;}
-  const nx=l[0]+(x-l[0])*.62,ny=l[1]+(y-l[1])*.62;INK.end=[x,y,pr];if(Math.hypot(nx-l[0],ny-l[1])<.7)return;P.push([nx,ny,l[2]+(pr-l[2])*.4]);if(Math.hypot(x-P[0][0],y-P[0][1])>5)INK.show=true;}
-const inkSkip=t=>!t.closest||t.closest("textarea,input,select,#np,#sp,#inksel");
+function inkPt(e){const [x,y]=inkXY(e),P=INK.raw,l=P[P.length-1],pr=e.pointerType==="pen"&&e.pressure>0?Math.min(1,e.pressure*1.15):.42;INK.end=[x,y,pr];if(Math.hypot(x-P[0][0],y-P[0][1])>5)INK.show=true;if(INK.snap){if(INK.snap.line)inkTo(x,y);return;}
+  const nx=l[0]+(x-l[0])*.62,ny=l[1]+(y-l[1])*.62;if(Math.hypot(nx-l[0],ny-l[1])<.7)return;P.push([nx,ny,l[2]+(pr-l[2])*.4]);}
+const inkSkip=t=>!t.closest||t.closest("textarea,input,select,#np,#sp,#inksel,#objed,#inkb");
+const penNow=()=>RV.pen!==0;
 $("text").addEventListener("pointerdown",e=>{
-  INK.pt=e.pointerType;if(!AN.live||!CUR||CROP.on||e.button>0&&e.button!==5||inkSkip(e.target))return;const pen=e.pointerType==="pen",tch=e.pointerType==="touch";
+  INK.pt=e.pointerType;if(INK.ed&&!e.target.closest("#objed")){objDone();e.preventDefault();e.stopPropagation();INK.t0=Date.now();return;}if(!AN.live||!CUR||CROP.on||e.button>0&&e.button!==5||inkSkip(e.target))return;const pen=e.pointerType==="pen",tch=e.pointerType==="touch";
   if(pen&&!INK.pen){INK.pen=1;store.set("pen",1);if(AN.on)anUI();}
   if(tch&&INK.id!=null){e.preventDefault();e.stopPropagation();if(INK.pt0==="touch"){const y=e.clientY;inkStop();INK.pan={y:new Map([[INK.last0,null],[e.pointerId,y]])};}return;}   // a second finger scrolls instead
-  if(e.button===5){e.preventDefault();e.stopPropagation();INK.er={id:e.pointerId,hit:false};inkErase(...inkXY(e),"pen");return;}   // the eraser end of a pen that has one
-  if(AN.on&&AN.tool==="x"){if((CUR.ink||[]).length&&(!tch||inkFinger()||inkHits(...inkXY(e),12).length)){INK.er={id:e.pointerId,hit:false};inkErase(...inkXY(e),e.pointerType);}return;}
-  const draw=isInk()&&(!tch||inkFinger()),auto=!AN.on&&pen;if(!draw&&!auto){if(isInk())e.stopPropagation();return;}
-  e.preventDefault();e.stopPropagation();anClose();spClose();palClose();if(draw&&AN.tool!=="l"||auto)inkUnsel();try{$("text").setPointerCapture(e.pointerId);}catch(x){}
-  const [x,y]=inkXY(e);INK.id=INK.last0=e.pointerId;INK.pt0=e.pointerType;INK.auto=auto;INK.k=auto?INK.lk:AN.tool;INK.raw=[[x,y,pen?Math.min(1,(e.pressure||.3)*1.15):.42]];INK.end=null;INK.show=!auto;INK.line=false;inkSoon();},true);
+  if(e.button===5||AN.on&&AN.tool==="x"){if((CUR.ink||[]).length&&(!tch||inkFinger()||inkHits(...inkXY(e),12).length)){INK.er={id:e.pointerId,hit:false,x:e.clientX,y:e.clientY,t:Date.now()};if(e.button===5){e.preventDefault();e.stopPropagation();}try{$("text").setPointerCapture(e.pointerId);}catch(x){}inkErase(e);}else if(pen)INK.er={id:e.pointerId,hit:false,x:e.clientX,y:e.clientY,t:Date.now(),no:1};return;}
+  const draw=isInk()&&(!tch||inkFinger()||"ws".includes(AN.tool)),auto=!AN.on&&pen&&penNow();if(!draw&&!auto){if(isInk())e.stopPropagation();return;}
+  e.preventDefault();e.stopPropagation();anClose();spClose();palClose();popClose();inkUnsel();try{$("text").setPointerCapture(e.pointerId);}catch(x){}
+  const [x,y]=inkXY(e);INK.id=INK.last0=e.pointerId;INK.pt0=e.pointerType;INK.auto=auto;INK.k=auto?INK.lk:AN.tool;INK.raw=[[x,y,pen?Math.min(1,(e.pressure||.3)*1.15):.42]];INK.end=null;INK.snap=null;INK.show=!auto&&!"ws".includes(INK.k);INK.dn=[e.clientX,e.clientY];
+  if("ws".includes(INK.k)){INK.grab=inkHits(x,y,0,isObj).pop()||null;}else inkSoon();},true);
 $("text").addEventListener("pointermove",e=>{
-  if(INK.er&&e.pointerId===INK.er.id){inkErase(...inkXY(e),e.pointerType);return;}
-  if(INK.pan&&e.pointerType==="touch"){const o=INK.pan.y.get(e.pointerId);if(o!==undefined){if(o!==null&&(INK.pan.a===undefined||INK.pan.a===e.pointerId)){INK.pan.a=e.pointerId;$("text").scrollTop-=e.clientY-o;}INK.pan.y.set(e.pointerId,e.clientY);}return;}
-  if(e.pointerId!==INK.id||!INK.raw)return;e.preventDefault();let L=[];try{L=e.getCoalescedEvents?e.getCoalescedEvents():[];}catch(x){}const n=INK.raw.length,p0=INK.end;for(const q of L.length?L:[e])inkPt(q);
-  if(INK.show)inkSoon();if(!p0||INK.raw.length!==n&&Math.hypot(INK.end[0]-p0[0],INK.end[1]-p0[1])>1.2)inkHold();});
+  if(INK.er&&e.pointerId===INK.er.id){if(!INK.er.no)inkErase(e);return;}
+  if(INK.pan&&e.pointerType==="touch"){const o=INK.pan.y.get(e.pointerId);if(o!==undefined){if(o!==null&&!INK.pz&&(INK.pan.a===undefined||INK.pan.a===e.pointerId)){INK.pan.a=e.pointerId;$("text").scrollTop-=e.clientY-o;}INK.pan.y.set(e.pointerId,e.clientY);}return;}
+  if(e.pointerId!==INK.id||!INK.raw)return;e.preventDefault();
+  if("ws".includes(INK.k)){const dx=e.clientX-INK.dn[0],dy=e.clientY-INK.dn[1];if(INK.grab&&Math.hypot(dx,dy)>6)INK.gm=[dx,dy];if(INK.grab&&INK.gm){const q=INK.els.get(INK.grab);if(q)q.style.transform=`translate(${dx}px,${dy}px) ${q._t}`;}return;}
+  let L=[];try{L=e.getCoalescedEvents?e.getCoalescedEvents():[];}catch(x){}const p0=INK.end;for(const q of L.length?L:[e])inkPt(q);
+  if(INK.show)inkSoon();if(!p0||Math.hypot(INK.end[0]-p0[0],INK.end[1]-p0[1])>1.2)inkHold();});
 function inkUp(e){
-  if(INK.er&&e.pointerId===INK.er.id){if(INK.er.hit&&AN.drag){AN.drag=null;anPrev();}INK.er=null;return;}
+  if(INK.er&&e.pointerId===INK.er.id){const r=INK.er;INK.er=null;if(r.hit&&AN.drag){AN.drag=null;anPrev();}const c=$("inkcur");if(c)c.hidden=true;INK.pt0=e.pointerType;INK.t0=Date.now();
+    if(e.pointerType==="pen"&&AN.on&&AN.tool==="x"&&penTwice(e,r)){if(r.hit)anUndo();inkSwap();return;}if(r.hit&&INK.eb&&AN.on&&AN.tool==="x"){clearTimeout(INK.bt);INK.bt=setTimeout(()=>{if(AN.on&&AN.tool==="x"&&!INK.er)anTool(INK.lk);},350);}return;}
   if(INK.pan&&e.pointerType==="touch"){INK.pan.y.delete(e.pointerId);if(!INK.pan.y.size)INK.pan=null;return;}
-  if(e.pointerId!==INK.id)return;const P=INK.raw,k=INK.k,auto=INK.auto,show=INK.show,end=INK.end,line=INK.line;inkStop();INK.t0=Date.now();
-  if(e.type==="pointercancel")return;
+  if(e.pointerId!==INK.id)return;const P=INK.raw,k=INK.k,auto=INK.auto,show=INK.show,end=INK.end,snap=INK.snap,grab=INK.grab,gm=INK.gm,m="l"===k?null:inkM(),dn=INK.dn;INK.gm=null;inkStop();INK.t0=Date.now();
+  if(e.type==="pointercancel"){if(grab)inkDraw();return;}
+  if(k==="w"||k==="s"){if(grab){if(gm){INK.sel=[grab];inkSelBox();inkTurn(gm[0],gm[1],1,0,0,0);inkUnsel();}else if("TS".includes(grab.k))objEdit(grab);else{INK.sel=[grab];inkSelBox();}}else objNew(k==="s"?"S":"T",P[0][0]-6,P[0][1]-14);return;}
   if(auto&&!show){const t=document.elementFromPoint(e.clientX,e.clientY);INK.syn=true;if(t&&$("text").contains(t))t.click();INK.syn=false;return;}   // a tap with the pencil is a click
-  if(end&&!line&&Math.hypot(end[0]-P[P.length-1][0],end[1]-P[P.length-1][1])>.7)P.push([end[0],end[1],P[P.length-1][2]*.7]);
-  if(k==="l"){inkLasso(P);return;}inkAdd(P,k,AN.col[k],INKW[k][INK.W[k]]);
+  if(e.pointerType==="pen"&&"ph".includes(k)&&!auto){const dot=Math.hypot(e.clientX-dn[0],e.clientY-dn[1])<5&&P.length<4;if(dot&&penTwice(e,{x:dn[0],y:dn[1],t:0})){if(INK.dot===CUR.ink.length&&AN.un.length){anUndo();AN.re=[];}inkSwap();return;}INK.dot=dot?CUR.ink.length+1:-1;}else INK.dt=null;
+  if(end&&!snap&&"phz".includes(k)&&Math.hypot(end[0]-P[P.length-1][0],end[1]-P[P.length-1][1])>.7)P.push([end[0],end[1],P[P.length-1][2]*.7]);
+  if(k==="l"){inkLasso(INK.lr&&end?shpPts("rect",P[0],end):P);return;}
+  if(k==="k"){const t=tapeHit(P[0][0],P[0][1]);if(t&&(!end||Math.hypot(end[0]-P[0][0],end[1]-P[0][1])<8)){tapeFlip(t);return;}const L=tapeAt(P[0],end||P[0]);if(L.length){inkFirst();inkSet([...(CUR.ink||[]),...L.map(t=>inkMake(t.P,{...m,w:t.w}).s)]);anUI();}return;}
+  if(k==="z"){const w=m.w*inkFs()/100,el=inkEl(m,inkShape(P,w,m),w);el.classList.add("laser");inkLay()[1].append(el);INK.las.push(el);clearTimeout(INK.lt);INK.lt=setTimeout(()=>{const L=INK.las;INK.las=[];L.forEach(x=>x.classList.add("out"));setTimeout(()=>L.forEach(x=>x.remove()),700);},900);return;}
+  if(k==="g"){if(!end||Math.hypot(end[0]-P[0][0],end[1]-P[0][1])<6)return;inkAdd(shpPts(INK.shp,P[0],end,m.w*inkFs()/100),m);return;}
+  if(snap&&!snap.line){m.y=m.y&&m.y!=="f"?m.y:"m";if(snap.z)m.z=1;inkAdd(snap.P,m);}else inkAdd(P,m);
   if(auto){const T=$("text"),y0=T.getBoundingClientRect().top;AN.tool=k;store.set("tool",k);anToggle(true);T.scrollTop+=T.getBoundingClientRect().top-y0;}}   // the first stroke opens the toolbar; the page stays under the pencil
 addEventListener("pointerup",inkUp,true);addEventListener("pointercancel",inkUp,true);
+// a quick double tap with the tip of the pencil on one spot: pen <-> eraser
+function penTwice(e,r){const n=Date.now(),o=INK.dt,x=e.clientX,y=e.clientY;if(Math.hypot(x-r.x,y-r.y)>7||r.t&&n-r.t>260){INK.dt=null;return false;}if(o&&n-o.t<380&&Math.hypot(x-o.x,y-o.y)<7){INK.dt=null;return true;}INK.dt={t:n,x,y};return false;}
+function tapeFlip(t){inkSet(CUR.ink.map(s=>s===t?{...s,o:s.o?0:1}:s),false);}
 // the pencil never scrolls the page, the finger does; a resting hand is ignored while the pencil writes
 const inkSty=e=>INK.pt==="pen"||[...e.changedTouches].some(t=>t.touchType==="stylus");
-for(const n of ["touchstart","touchmove"])$("text").addEventListener(n,e=>{if(!AN.live||CROP.on||inkSkip(e.target)||!e.cancelable)return;if(inkSty(e)||INK.id!=null&&INK.pt0==="pen"||isInk()&&INK.pen&&[...e.changedTouches].some(t=>(t.radiusX||0)>38))e.preventDefault();},{passive:false});
-$("text").addEventListener("click",e=>{if(INK.syn)return;if(inkSkip(e.target))return;if(isInk()||Date.now()-INK.t0<350){e.preventDefault();e.stopImmediatePropagation();}},true);
+for(const n of ["touchstart","touchmove"])$("text").addEventListener(n,e=>{if(!AN.live||CROP.on||inkSkip(e.target)||!e.cancelable)return;if(inkSty(e)&&(AN.on||penNow())||INK.id!=null&&INK.pt0==="pen"||isInk()&&INK.pen&&[...e.changedTouches].some(t=>(t.radiusX||0)>38))e.preventDefault();},{passive:false});
+$("text").addEventListener("click",e=>{if(inkSkip(e.target))return;
+  if((CUR&&CUR.ink||[]).length&&!CROP.on&&(!isInk()||INK.syn)&&(!AN.on||!"x".includes(AN.tool))){const [x,y]=inkXY(e),o=inkHits(x,y,2,s=>s.k==="k"||"TS".includes(s.k)).pop();   // tape lifts, a note opens
+    if(o&&(o.k==="k"||!AN.on)){e.preventDefault();e.stopImmediatePropagation();o.k==="k"?tapeFlip(o):objEdit(o);return;}}
+  if(INK.syn)return;if(isInk()||Date.now()-INK.t0<350){e.preventDefault();e.stopImmediatePropagation();}},true);
 $("text").addEventListener("contextmenu",e=>{if(isInk()&&INK.pt!=="mouse")e.preventDefault();});
-// the chosen writing: drag it, colour it, copy it, delete it
-$("text").addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("#inksel");if(!b||e.target.closest("button")||!INK.sel)return;e.preventDefault();e.stopPropagation();try{b.setPointerCapture(e.pointerId);}catch(x){}INK.mv={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0};});
-$("text").addEventListener("pointermove",e=>{const m=INK.mv;if(!m||m.id!==e.pointerId)return;m.dx=e.clientX-m.x;m.dy=e.clientY-m.y;$("inksel").style.transform=`translate(${m.dx}px,${m.dy}px)`;for(const s of INK.sel){const q=INK.els.get(s);if(q)q.style.translate=`${m.dx}px ${m.dy}px`;}});
-for(const n of ["pointerup","pointercancel"])addEventListener(n,e=>{const m=INK.mv;if(!m||m.id!==e.pointerId)return;INK.mv=null;$("inksel").style.transform="";for(const s of INK.sel){const q=INK.els.get(s);if(q)q.style.translate="";}if(n==="pointerup"&&Math.hypot(m.dx,m.dy)>2)inkMove(m.dx,m.dy);});
-$("text").addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#inksel button");if(!b)return;e.stopPropagation();if(b.dataset.c!==undefined)inkRecol(colOf(b.dataset.c));else if("rm" in b.dataset){const L=INK.sel;inkUnsel();inkSet(CUR.ink.filter(s=>!L.includes(s)));}else if("cp" in b.dataset)inkMove(18,18,true);});
+// the chosen things: drag, turn, resize, colour, copy, delete
+$("text").addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("#inksel");if(!b||e.target.closest("button")||!INK.sel)return;e.preventDefault();e.stopPropagation();try{b.setPointerCapture(e.pointerId);}catch(x){}const [x,y]=inkXY(e);INK.mv={id:e.pointerId,h:e.target.dataset.h||"m",x,y,b:INK.sb.slice(),v:[0,0,1,0,0,0]};});
+$("text").addEventListener("pointermove",e=>{const m=INK.mv;if(!m||m.id!==e.pointerId)return;const [x,y]=inkXY(e),b=m.b,one=INK.sel.length===1&&"TS".includes(INK.sel[0].k)&&!INK.sel[0].q;let dx=0,dy=0,sc=1,an=0,ox=0,oy=0;
+  if(m.h==="m"){dx=x-m.x;dy=y-m.y;}else if(m.h==="z"){ox=b[0];oy=b[1];if(one){m.w=Math.max(60,b[2]-b[0]+x-m.x);const q=INK.els.get(INK.sel[0]);q.style.width=m.w+"px";$("inksel").style.width=m.w+16+"px";return;}sc=Math.max(.2,Math.min(8,Math.hypot(b[2]-b[0]+x-m.x,b[3]-b[1]+y-m.y)/Math.hypot(b[2]-b[0],b[3]-b[1])));if(x-m.x+b[2]<b[0]&&y-m.y+b[3]<b[1])sc=.2;}
+  else{ox=(b[0]+b[2])/2;oy=(b[1]+b[3])/2;an=Math.atan2(y-oy,x-ox)-Math.atan2(m.y-oy,m.x-ox);const s=Math.PI/2,r=Math.round(an/s)*s;if(Math.abs(an-r)<.06)an=r;}
+  m.v=[dx,dy,sc,an,ox,oy];const T=(p,d)=>`translate(${dx}${p}${p?",":" "}${dy}${p}) translate(${ox}${p}${p?",":" "}${oy}${p}) rotate(${an*180/Math.PI}${d}) scale(${sc}) translate(${-ox}${p}${p?",":" "}${-oy}${p}) `,box=$("inksel");box.style.transformOrigin=`${ox-b[0]+8}px ${oy-b[1]+8}px`;box.style.transform=`translate(${dx}px,${dy}px) rotate(${an}rad) scale(${sc})`;box.classList.add("mv");
+  for(const s of INK.sel){const q=INK.els.get(s);if(!q)continue;if(isObj(s))q.style.transform=T("px","deg")+q._t;else{q.setAttribute("transform",T("","")+q._t);if(q._b)q._b.style.display="none";}}});
+for(const n of ["pointerup","pointercancel"])addEventListener(n,e=>{const m=INK.mv;if(!m||m.id!==e.pointerId)return;INK.mv=null;const box=$("inksel");box.style.transform="";box.classList.remove("mv");const [dx,dy,sc,an,ox,oy]=m.v;for(const s of INK.sel){const q=INK.els.get(s);if(q&&q._b)q._b.style.display="";}
+  if(n==="pointercancel"){inkDraw();return;}if(m.w){const s=INK.sel[0],w={...s,i:newId(),W:Math.round(m.w*100/inkFs())},e2=objEl(w),O=inkLay()[2];O.append(e2);w.H=objSize({...w,H:w.H0||0},e2);e2.remove();inkSwp(new Map([[s,w]]),[s]);return;}
+  if(Math.hypot(dx,dy)>2||Math.abs(sc-1)>.01||Math.abs(an)>.01)inkTurn(dx,dy,sc,an,ox,oy);else inkDraw();});
+$("text").addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#inksel button");if(!b)return;e.stopPropagation();if(b.dataset.c!==undefined){inkRecol(colOf(b.dataset.c));return;}const d=b.dataset.do,L=INK.sel;
+  if(d==="del"||d==="cut"){if(d==="cut")inkCopy();inkUnsel();inkSet(CUR.ink.filter(s=>!L.includes(s)));}else if(d==="copy"){inkCopy();toast("Kopieret. Sæt ind med lassoen, også i en anden tekst.","Copied. Paste with the lasso, in another text too.");}else if(d==="dup")inkTurn(18,18,1,0,0,0,true);else if(d==="edit")objEdit(L[0]);});
 $("text").addEventListener("touchstart",e=>{if(e.target.closest("#inksel")&&!e.target.closest("button")&&e.cancelable)e.preventDefault();},{passive:false});
+/* room to write, scratch space, paper, zoom, full screen */
 function inkRoom(){const T=$("text"),fs=inkFs();CUR.roomy=CUR.roomy?0:1;if(!(CUR.ink||[]).length){if(CUR.roomy)CUR.iw=+Math.max(15,Math.min(inkWide()/fs,inkWide()/fs*(T.clientWidth>560?.735:1))).toFixed(3);else delete CUR.iw;}inkDraw();if((CUR.sb||[]).length)sbDraw();inkDraw();trSize();saveSoon();anUI();}
+function inkPad(){let d=$("inkpad");const n=CUR&&AN.live&&CUR.pad||0;if(!n){if(d)d.remove();return;}if(!d){d=document.createElement("div");d.id="inkpad";$("doc").after(d);}const f=inkFs();d.style.height=n*f*22+"px";d.dataset.l=tr("Kladdeplads","Scratch space");}
+function padAdd(n){CUR.pad=Math.max(0,(CUR.pad||0)+n);inkDraw();saveSoon();if(n>0){const T=$("text");T.scrollTo({top:$("inkpad").offsetTop-60,behavior:"smooth"});}}
+function paperApply(){const c=$("text").classList;for(const k of ["lines","dots","grid"])c.toggle("pp-"+k,RV.paper===k);c.toggle("pt-cream",RV.tone==="cream");}
+function inkZoom(z,cx,cy){const T=$("text");z=Math.max(.6,Math.min(4,z));if(Math.abs(z-1)<.05)z=1;if(z===INK.zoom)return;const a=inkFs(),ky=(T.scrollTop+cy)/a,kx=(T.scrollLeft+cx)/a;INK.zoom=z;inkDraw();const b=inkFs();T.scrollTop=ky*b-cy;T.scrollLeft=kx*b-cx;
+  let p=$("zoomP");if(!p){p=document.createElement("button");p.id="zoomP";p.type="button";p.title=tr("Tilbage til 100 %","Back to 100 %");p.onclick=()=>inkZoom(1,T.clientWidth/2,T.clientHeight/3);$("reader").append(p);}p.hidden=z===1;p.textContent=Math.round(z*100)+" % ×";clearTimeout(INK.zt);INK.zt=setTimeout(()=>{if((CUR.sb||[]).length)sbDraw();trSize();},120);}
+$("text").addEventListener("touchstart",e=>{const F=[...e.touches].filter(t=>t.touchType!=="stylus");if(F.length!==2||!AN.live||INK.id!=null&&INK.pt0==="pen"||inkSkip(e.target)){INK.pz=null;return;}const T=$("text"),r=T.getBoundingClientRect(),[a,b]=F;INK.pz={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1,x:(a.clientX+b.clientX)/2-r.left,y:(a.clientY+b.clientY)/2-r.top,z:INK.zoom,on:false};},{passive:true});
+$("text").addEventListener("touchmove",e=>{const p=INK.pz,F=[...e.touches].filter(t=>t.touchType!=="stylus");if(!p||F.length!==2)return;if(e.cancelable)e.preventDefault();else return;const T=$("text"),r=T.getBoundingClientRect(),[a,b]=F,d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),x=(a.clientX+b.clientX)/2-r.left,y=(a.clientY+b.clientY)/2-r.top;if(!p.on&&Math.abs(d/p.d-1)>.1){p.on=true;p.d=d;}
+  T.scrollTop-=y-p.y;T.scrollLeft-=x-p.x;p.x=x;p.y=y;if(p.on){p.to=p.z*d/p.d;if(S.tokens.length<2500){if(!p.f)p.f=requestAnimationFrame(()=>{p.f=0;inkZoom(p.to,p.x,p.y);});}}},{passive:false});
+$("text").addEventListener("touchend",e=>{const p=INK.pz;if(p&&e.touches.length<2){INK.pz=null;if(p.on&&p.to)inkZoom(p.to,p.x,p.y);}},{passive:true});
+$("text").addEventListener("wheel",e=>{if(!e.ctrlKey||!AN.live)return;e.preventDefault();const r=$("text").getBoundingClientRect();inkZoom(INK.zoom*Math.exp(-e.deltaY*.006),e.clientX-r.left,e.clientY-r.top);},{passive:false});
+function zen(on){on=on??!document.body.classList.contains("zen");document.body.classList.toggle("zen",on);let b=$("zenX");if(!b){b=document.createElement("button");b.id="zenX";b.type="button";b.className="ib";b.textContent="×";b.onclick=()=>zen(false);$("reader").append(b);}b.title=tr("Luk fuld skærm","Leave full screen");b.setAttribute("aria-label",b.title);b.hidden=!on;if(on)setTab("text");}
 if(window.ResizeObserver)new ResizeObserver(()=>{if(AN.live&&CUR&&(CUR.iw||INK.els.size))inkDraw();}).observe($("doc"));
-addEventListener("resize",()=>{if(AN.live&&CUR&&CUR.iw)inkDraw();if(AN.on)anUI();});
+addEventListener("resize",()=>{if(AN.live&&CUR&&(CUR.iw||INK.zoom!==1))inkDraw();if(AN.on)anUI();});
 // taps with the fingers: two = undo, three = redo, a quick double tap with one = pen or eraser
 INK.g=null;const inkFing=e=>[...e.changedTouches].filter(t=>t.touchType!=="stylus");
-function inkSwap(){const x=AN.tool==="x";anTool(x?INK.lk:"x");toast(x?"Pen":"Viskelæder",x?"Pen":"Eraser",900);}
-$("text").addEventListener("touchstart",e=>{if(!AN.on||!AN.live||CROP.on||INK.pt==="pen"&&INK.id!=null||Date.now()-INK.t0<300&&INK.pt0==="pen"||e.target.closest("textarea,input,select,button:not(.sb),#np,#sp,#inksel"))return;const F=inkFing(e);if(!F.length)return;
+function inkSwap(){const x=AN.tool==="x";clearTimeout(INK.bt);if(AN.drag){AN.drag=null;anPrev();}anTool(x?INK.lk:"x");toast(x?"Pen":"Viskelæder",x?"Pen":"Eraser",900);}
+$("text").addEventListener("touchstart",e=>{if(!AN.on||!AN.live||CROP.on||INK.pt==="pen"&&INK.id!=null||Date.now()-INK.t0<300&&INK.pt0==="pen"||e.target.closest("textarea,input,select,button:not(.sb),#np,#sp,#inksel,#objed"))return;const F=inkFing(e);if(!F.length)return;
   if(e.touches.length===F.length||!INK.g)INK.g={t:Date.now(),n:0,at:new Map(),far:false};const g=INK.g;for(const f of F){g.at.set(f.identifier,[f.clientX,f.clientY]);g.n++;}if(g.n>1&&AN.drag){AN.drag=null;anPrev();}},{passive:true});
 $("text").addEventListener("touchmove",e=>{const g=INK.g;if(g)for(const f of e.changedTouches){const o=g.at.get(f.identifier);if(o&&Math.hypot(f.clientX-o[0],f.clientY-o[1])>14)g.far=true;}},{passive:true});
 for(const n of ["touchend","touchcancel"])$("text").addEventListener(n,e=>{const g=INK.g;if(!g||e.touches.length)return;INK.g=null;if(n==="touchcancel"||g.far||Date.now()-g.t>(g.n>1?450:260)||!AN.on)return;
   if(g.n===2||g.n===3){INK.tap=null;const re=g.n===3,L=re?AN.re:AN.un;if(e.cancelable)e.preventDefault();if(!L.length){toast(re?"Intet at gentage":"Intet at fortryde",re?"Nothing to redo":"Nothing to undo",900);return;}anUndo(re);toast(re?"Gentaget":"Fortrudt",re?"Redone":"Undone",900);return;}
-  if(g.n!==1||!(isInk()||AN.tool==="x")||inkFinger())return;const p=[...g.at.values()][0],o=INK.tap;if(o&&Date.now()-o.t<340&&Math.hypot(p[0]-o.p[0],p[1]-o.p[1])<44){INK.tap=null;if(e.cancelable)e.preventDefault();inkSwap();}else INK.tap={t:Date.now(),p};},{passive:false});
+  if(g.n!==1||!(isInk()||AN.tool==="x")||"ws".includes(AN.tool)||inkFinger())return;const p=[...g.at.values()][0],o=INK.tap;if(o&&Date.now()-o.t<340&&Math.hypot(p[0]-o.p[0],p[1]-o.p[1])<44){INK.tap=null;if(e.cancelable)e.preventDefault();inkSwap();}else INK.tap={t:Date.now(),p};},{passive:false});
+/* small windows under the toolbar */
+function popClose(){const p=$("inkP");if(p)p.hidden=true;}
+function popOpen(at,kind){let p=$("inkP");if(!p){p=document.createElement("div");p.id="inkP";p.setAttribute("role","dialog");p.hidden=true;document.body.append(p);p.addEventListener("click",popClick);p.addEventListener("input",e=>{if(e.target.id==="ikT"){INK.Z[p._k][INK.W[p._k]]=+e.target.value;store.set("inkz",INK.Z);popPrev();const b=document.querySelector(`#anbar .szs [data-w="${INK.W[p._k]}"] i`);if(b)b.style.cssText=szCss(p._k,INK.W[p._k]);}});const f=document.createElement("input");f.type="file";f.accept="image/*";f.id="inkimg";f.hidden=true;f.onchange=()=>{const x=f.files[0];f.value="";imgAdd(x);};document.body.append(f);}
+  if(!p.hidden&&p._o===kind){p.hidden=true;return;}p._o=kind;p.hidden=false;popDraw();const r=at.getBoundingClientRect();p.style.left=Math.max(8,Math.min(innerWidth-p.offsetWidth-8,r.left))+"px";p.style.top=r.bottom+8+"px";p.style.maxHeight=innerHeight-r.bottom-20+"px";}
+const STY=[["b","Kuglepen","Ballpoint"],["f","Fyldepen","Fountain pen"],["n","Blyant","Pencil"],["d","Stiplet","Dashed"],["o","Prikket","Dotted"]],szCss=(k,i)=>{const w=INK.Z[k][i];return k==="h"?`width:16px;height:${Math.max(4,Math.min(16,w/8)).toFixed(1)}px;border-radius:3px;opacity:.6`:`width:${Math.max(3,Math.min(16,w*.95)).toFixed(1)}px;height:${Math.max(3,Math.min(16,w*.95)).toFixed(1)}px`;};
+const samp=(m,W,H)=>{const P=[];for(let i=0;i<=26;i++)P.push([8+i/26*(W-16),H/2+Math.sin(i/26*Math.PI*2.6)*H*.24,.25+.35*Math.sin(i/26*Math.PI)]);const v=document.createElementNS(SVN,"svg");v.setAttribute("viewBox",`0 0 ${W} ${H}`);v.setAttribute("width",W);v.setAttribute("height",H);const w=m.w*.2;v.append(inkEl(m,inkShape(P,w,m),w));return v.outerHTML;};
+function popPrev(){const e=$("ikS");if(e){const k=$("inkP")._k;INK.k=k;e.innerHTML=samp(k==="p"?{k:"p",c:AN.col.p,w:inkW("p"),y:INK.sty}:k==="h"?{k:"h",c:AN.col.h||1,w:inkW("h")}:{k:"p",c:AN.col.g,w:inkW("g"),y:"m"},250,44);}}
+function popDraw(){const p=$("inkP"),k=AN.tool,I=(id,ic,da,en,sub)=>`<button type="button" class="it" data-i="${id}">${ic}<span>${tr(da,en)}${sub?`<small>${sub}</small>`:""}</span></button>`;
+  if(p._o==="pen"){p._k=k==="h"?"h":k==="g"?"g":"p";const h=p._k==="h";p.innerHTML=(p._k==="p"?`<div class="sty">${STY.map(([y,da,en])=>`<button type="button" data-y="${y}" aria-pressed="${INK.sty===y}">${samp({k:"p",c:0,w:14,y},64,24)}<span>${tr(da,en)}</span></button>`).join("")}</div>`:"")+`<h3>${tr("Tykkelse","Thickness")}</h3><div id="ikS"></div><input type="range" id="ikT" min="${h?20:2}" max="${h?220:40}" step="${h?5:1}" value="${INK.Z[p._k][INK.W[p._k]]}" aria-label="${tr("Tykkelse","Thickness")}">${p._k!=="g"?`<h3>${tr("Favoritter","Favourites")}</h3><div class="fvs">${INK.fav.map((f,i)=>`<span><button type="button" data-fv="${i}">${samp(f,58,24)}</button><button type="button" class="fx" data-fx="${i}" aria-label="${tr("Fjern favorit","Remove favourite")}">×</button></span>`).join("")}<button type="button" class="btn sm" data-fs>${tr("+ Gem denne","+ Save this one")}</button></div>`:""}`;popPrev();return;}
+  const sg=(k,o,v)=>`<div class="seg">${o.map(([x,da,en])=>`<button type="button" data-${k}="${x}" aria-pressed="${v===x}">${tr(da,en)}</button>`).join("")}</div>`;
+  p.innerHTML=I("w",ICTB,"Tekstboks","Text box")+I("s",ICST,"Seddel","Sticky note")+I("img",ICIM,"Billede eller foto","Picture or photo")+I("z",ICLZ,"Laserpen","Laser pointer")+I("pad",ICPA,"Mere kladdeplads nederst","More scratch space at the end")+(CUR.pad?I("pad0",ICPA,"Fjern tom kladdeplads","Remove scratch space"):"")+I("zen",ICFU,"Fuld skærm","Full screen")+`<h3>${tr("Papir","Paper")}</h3>${sg("pp",[["","Blank","Plain"],["lines","Linjer","Lines"],["dots","Prikker","Dots"],["grid","Tern","Grid"]],RV.paper||"")}${sg("pt",[["","Normal","Normal"],["cream","Cremefarvet","Cream"]],RV.tone||"")}`;}
+function popClick(e){const b=e.target.closest("button"),p=$("inkP");if(!b)return;const d=b.dataset;
+  if(d.y){INK.sty=d.y;store.set("inks",d.y);popDraw();anUI();}else if(d.fv!==undefined)favUse(+d.fv);else if(d.fx!==undefined){INK.fav=INK.fav.filter((_,i)=>i!==+d.fx);store.set("inkq",INK.fav);popDraw();anUI();}
+  else if("fs" in d){const k=p._k,f=k==="h"?{k:"h",c:AN.col.h||1,w:inkW("h")}:{k:"p",c:AN.col.p,w:inkW("p"),y:INK.sty};if(!INK.fav.some(x=>JSON.stringify(x)===JSON.stringify(f)))INK.fav=[...INK.fav,f].slice(-6);store.set("inkq",INK.fav);popDraw();anUI();}
+  else if(d.pp!==undefined||d.pt!==undefined){if(d.pp!==undefined)RV.paper=d.pp;else RV.tone=d.pt;store.set("rv",RV);paperApply();popDraw();}
+  else if(d.i){p.hidden=true;const i=d.i;if("wsz".includes(i))anTool(i);else if(i==="img")$("inkimg").click();else if(i==="pad")padAdd(1);else if(i==="pad0")padAdd(-1);else if(i==="zen")zen(true);}}
+function favUse(i){const f=INK.fav[i];if(!f)return;popClose();AN.col[f.k]=f.c;store.set("cols",AN.col);INK.Z[f.k][INK.W[f.k]]=f.w;store.set("inkz",INK.Z);if(f.k==="p"){INK.sty=f.y||"b";store.set("inks",INK.sty);}anTool(f.k);}
+document.addEventListener("pointerdown",e=>{const p=$("inkP");if(p&&!p.hidden&&!e.target.closest("#inkP,#anbar"))p.hidden=true;},true);
+paperApply();
 /* for the PDF: the lines exactly as on the screen */
 function inkPage(){const L=(CUR.ink||[]).filter(s=>s.a>=AN.off&&s.a<AN.off+S.tokens.length);if(!L.length||!EX.ik)return null;const pg=INK.page;INK.page=INK.meas=true;inkFit();const res=inkPage1(L);INK.page=pg;INK.meas=false;inkFit();return res;}
-function inkPage1(L){const fs=inkFs(),d=$("doc"),T=$("text"),x0=d.getBoundingClientRect().left-T.getBoundingClientRect().left+parseFloat(getComputedStyle(d).paddingLeft),B=S.tokens.map((_,i)=>inkBox(i)),iw=inkWide()/fs,ln=[];let n=0;B.forEach((b,i)=>{if(i&&Math.abs(b.y-B[i-1].y)>fs*.5)n++;ln.push(n);});
+function inkPage1(L){const fs=inkFs(),d=$("doc"),T=$("text"),x0=d.getBoundingClientRect().left-T.getBoundingClientRect().left+T.scrollLeft+parseFloat(getComputedStyle(d).paddingLeft),B=S.tokens.map((_,i)=>inkBox(i)),iw=inkWide()/fs,ln=[];let n=0;B.forEach((b,i)=>{if(i&&Math.abs(b.y-B[i-1].y)>fs*.5)n++;ln.push(n);});
   let l=0,r=0;for(const s of L)for(const p of inkPx(s,fs)){l=Math.max(l,(x0-p[0])/fs);r=Math.max(r,(p[0]-x0)/fs-iw);}
   return{L,iw,l:l+.2,r:r+.2,ln,x:i=>(B[i].x-x0)/fs,lh:Math.max(1.55,(parseFloat(getComputedStyle(d).lineHeight)||fs*1.75)/fs)};}
 
@@ -6227,7 +6410,7 @@ let PF=null;
 function pdfFonts(){if(!PF){PF=JSON.parse($("pfonts").textContent);for(const k in PF){const f=PF[k],b=atob(f.data);f.bin=new Uint8Array(b.length);for(let i=0;i<b.length;i++)f.bin[i]=b.charCodeAt(i);f.data=null;f.used=new Map();}}return PF;}
 const zz=async b=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new CompressionStream("deflate"))).arrayBuffer());
 async function exPDF(){
-  const F=pdfFonts();for(const k in F)F[k].used=new Map();const M=exModel(),IK=inkPage();if(IK&&EX.gl)M.W.forEach((w,i)=>{const e=S.tokens[i].el;w.gl=e.classList.contains("wg")?e.dataset.gl:"";});
+  const F=pdfFonts();for(const k in F)F[k].used=new Map();const M=exModel(),IK=inkPage(),IM=new Map();if(IK)for(const s of IK.L)if(s.k==="I"&&!IM.has(s.m)){const o=await mediaGet(s.m);if(o)IM.set(s.m,{n:"Im"+IM.size,w:o.w,h:o.h,b:new Uint8Array(o.buf)});}if(IK&&EX.gl)M.W.forEach((w,i)=>{const e=S.tokens[i].el;w.gl=e.classList.contains("wg")?e.dataset.gl:"";});
   // measuring and drawing text; a letter the font lacks is taken from the other one
   const runs=(t,k)=>{const r=[];for(const ch of nfc(t).replace(/[\u2019\u02bc\u1fbd]/g,"’").replace(/\s/g," ")){const c=ch.codePointAt(0),f=[k,"g","u"].find(q=>F[q].cmap[c]!==undefined);if(!f)continue;const g=F[f].cmap[c];F[f].used.set(g,ch);const l=r[r.length-1];if(l&&l.f===f){l.g.push(g);}else r.push({f,g:[g]});}return r;};
   const wd=(t,k,s)=>runs(t,k).reduce((a,r)=>a+r.g.reduce((x,g)=>x+F[r.f].w[g]/F[r.f].upm,0)*s,0);
@@ -6276,10 +6459,17 @@ async function exPDF(){
       if(s.t&&!s.v&&i===s.a){const ls=[];let c0="";for(const w0 of s.t.split(" ")){const q0=c0?c0+" "+w0:w0;if(c0&&wd(q0,"u",8.5)>70){ls.push(c0);c0=w0;}else c0=q0;}ls.push(c0);const sv=ops;ops=o;ls.forEach((t,n0)=>text(t,"u",8.5,s.r?x+bw+4:x-4-wd(t,"u",8.5),(y1+y2)/2+(ls.length/2-n0)*10.5-8,col));ops=sv;}
       if(s.t&&s.v&&i===s.a){let t=s.t;while(t.length>2&&wd(t,"u",8.5)>Math.max(h,60))t=t.slice(0,-2).trimEnd()+"…";const tw=wd(t,"u",8.5),tx=s.r?x+bw+10:x-3;let d=(y1+y2)/2-tw/2;for(const r of runs(t,"u")){o.push(`BT ${fill(col)} /${r.f} 8.5 Tf 0 1 -1 0 ${n2(tx)} ${n2(d)} Tm <${r.g.map(g=>g.toString(16).padStart(4,"0")).join("")}> Tj ET`);d+=r.g.reduce((a,g)=>a+F[r.f].w[g]/F[r.f].upm,0)*8.5;}}
       i=j+1;}}
-  if(IK){const un=new Map();for(const s of IK.L){const A=WH[s.a-AN.off];if(!A)continue;const B=s.b!=null&&WH[s.b-AN.off],q=Z/100,sx=B&&B[0]===A[0]&&Math.abs(B[1]-A[1])<Z*.4?Math.max(.5,Math.min(2,(B[2]-A[2])/q/s.bx)):1,X=v=>n2(A[2]+v*q*sx),Y=v=>n2(A[1]-v*q),o=[];let px=0,py=0;
-      for(const c of inkShape(inkGeo(s).P,s.w,s.k)){if(c[0]==="Z"){o.push("h");continue;}if(c[0]==="Q"){const [,x1,y1,x2,y2]=c;o.push(`${X(px+(x1-px)*2/3)} ${Y(py+(y1-py)*2/3)} ${X(x2+(x1-x2)*2/3)} ${Y(y2+(y1-y2)*2/3)} ${X(x2)} ${Y(y2)} c`);px=x2;py=y2;}else{o.push(`${X(c[1])} ${Y(c[2])} ${c[0]==="M"?"m":"l"}`);px=c[1];py=c[2];}}
-      const col=s.k==="h"?hexK(s.c||1):s.c===0?"#1e2430":hexQ(s.c);if(s.k==="h"){const l=un.get(A[0])||[];l.push(`q ${rgb(col).map(n2).join(" ")} RG ${n2(s.w*q)} w 1 J 1 j ${o.join(" ")} S Q`);un.set(A[0],l);}else pages[A[0]].push(`${fill(col)} ${o.join(" ")} f`);}
-    for(const [p,l] of un)pages[p].unshift(...l);}
+  if(IK){const un=new Map(),q=Z/100,last=pages.length-1,o0=ops;let low=1e9;
+    for(const s of [...IK.L].sort((a,b)=>(isObj(b)?1:0)-(isObj(a)?1:0))){const A=WH[s.a-AN.off];if(!A||s.k==="k"&&s.o)continue;const G=inkGeo(s);let pg=A[0],dy=0;const bot=A[1]-G.y1*q;if(pg===last){if(bot<34){const n=Math.ceil((34-bot)/(PH-90));while(pages.length<=last+n)pages.push([]);pg+=n;dy=n*(PH-90);}low=Math.min(low,bot);}
+      const B=s.b!=null&&WH[s.b-AN.off],sx=B&&B[0]===A[0]&&Math.abs(B[1]-A[1])<Z*.4?Math.max(.5,Math.min(2,(B[2]-A[2])/q/s.bx)):1,X=v=>n2(A[2]+v*q*sx),Y=v=>n2(A[1]+dy-v*q);
+      if(isObj(s)){const w=s.W*q,h=s.H*q,a=-(s.q||0)*Math.PI/180,c=Math.cos(a).toFixed(4),d=Math.sin(a).toFixed(4),L=-w/2,T=h/2;ops=pages[pg];ops.push(`q ${c} ${d} ${-d} ${c} ${X(s.p[0]+s.W/2)} ${Y(s.p[1]+s.H/2)} cm`);
+        if(s.k==="I"){const m=IM.get(s.m);if(m)ops.push(`q ${n2(w)} 0 0 ${n2(h)} ${n2(L)} ${n2(-T)} cm /${m.n} Do Q`);}
+        else{const z=(s.fs||85)*q,pd=s.k==="S"?Z*.42:Z*.1,col=s.k==="S"?"#1e2430":s.c?hexQ(s.c):"#1e2430";if(s.k==="S")ops.push(`${fill(hexK(s.c||1))} ${n2(L)} ${n2(-T)} ${n2(w)} ${n2(h)} re f`);let yy=T-pd-z*1.02;for(const par of (s.s||"").split("\n")){let l="";const put=()=>{text(l,"u",z,L+pd,yy,col);yy-=z*1.35;};for(const t of par.split(/ +/)){const v=l?l+" "+t:t;if(l&&wd(v,"u",z)>w-2*pd+.5){put();l=t;}else l=v;}put();}}
+        ops.push("Q");continue;}
+      const o=[];let px=0,py=0;for(const c of inkShape(G.P,s.w,s)){if(c[0]==="Z"){o.push("h");continue;}if(c[0]==="Q"){const [,x1,y1,x2,y2]=c;o.push(`${X(px+(x1-px)*2/3)} ${Y(py+(y1-py)*2/3)} ${X(x2+(x1-x2)*2/3)} ${Y(y2+(y1-y2)*2/3)} ${X(x2)} ${Y(y2)} c`);px=x2;py=y2;}else{o.push(`${X(c[1])} ${Y(c[2])} ${c[0]==="M"?"m":"l"}`);px=c[1];py=c[2];}}
+      const mix=(h,k)=>"#"+rgb(h).map(v=>Math.round(255*(1-k*(1-v))).toString(16).padStart(2,"0")).join("");let col="hk".includes(s.k)?hexK(s.c||1):s.c?hexQ(s.c):"#1e2430";
+      if(inkLine(s)){const ds=inkDash(s.y,s.w*q);if(s.y==="n")col=mix(col,.68);const x=`q ${rgb(col).map(n2).join(" ")} RG ${s.f?rgb(mix(col,.22)).map(n2).join(" ")+" rg ":""}${n2(s.w*q)} w ${s.k==="k"?0:1} J 1 j ${ds?`[${ds.map(n2).join(" ")}] 0 d `:""}${o.join(" ")} ${s.f?"B":"S"} Q`;if(s.k==="h"){const l=un.get(pg)||[];l.push(x);un.set(pg,l);}else pages[pg].push(x);}else pages[pg].push(`${fill(col)} ${o.join(" ")} f`);}
+    for(const [p,l] of un)pages[p].unshift(...l);ops=o0;if(M.list.length&&low<y)page();}
   if(M.list.length){y-=16;if(y<MB+60)page();y-=12;text(tr("Noter","Notes"),"b",12,ML,y);y-=4;M.list.forEach((x,i)=>plain(`${i+1}. ${clip(anText(x.a+AN.off,x.b+AN.off),60)}: ${[x.n.o,x.n.u].filter(Boolean).join(" · ")}`,"u",10,INKN,1.5));}
   // the file itself
   const E=new TextEncoder(),out=[],pos=[];let len=0;const add=b=>{if(typeof b==="string")b=E.encode(b);out.push(b);len+=b.length;},obj=(n,b)=>{pos[n]=len;add(`${n} 0 obj\n`);(Array.isArray(b)?b:[b]).forEach(add);add("\nendobj\n");},stream=(n,d,b)=>obj(n,[`<<${d}/Length ${b.length}>>stream\n`,b,"\nendstream"]);
@@ -6293,10 +6483,10 @@ async function exPDF(){
     stream(b+3,`/Filter/FlateDecode/Length1 ${f.bin.length}`,await zz(f.bin));
     let cm="/CIDInit /ProcSet findresource begin 12 dict begin begincmap /CMapName /G def /CMapType 2 def 1 begincodespacerange <0000> <FFFF> endcodespacerange\n";for(let j=0;j<us.length;j+=100){const c=us.slice(j,j+100);cm+=`${c.length} beginbfchar\n${c.map(g=>`<${g.toString(16).padStart(4,"0")}> <${u16(f.used.get(g)).slice(4)}>`).join("\n")}\nendbfchar\n`;}
     stream(b+4,"/Filter/FlateDecode",await zz(E.encode(cm+"endcmap end end")));}
-  const res=`/Resources<</Font<<${ks.map((k,i)=>`/${k} ${3+i*5} 0 R`).join("")}>>>>`;
+  const res=`/Resources<</Font<<${ks.map((k,i)=>`/${k} ${3+i*5} 0 R`).join("")}>>${IM.size?`/XObject<<${[...IM.values()].map((m,i)=>`/${m.n} ${P0+np*2+i} 0 R`).join("")}>>`:""}>>`;
   for(let i=0;i<np;i++){ops=pages[i];text(`${i+1} / ${np}`,"u",8,PW/2-8,28,"#98a1b0");
     obj(P0+i*2,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${PW} ${PH}]${res}/Contents ${P0+i*2+1} 0 R>>`);stream(P0+i*2+1,"/Filter/FlateDecode",await zz(E.encode(ops.join("\n"))));}
-  const inf=P0+np*2;obj(inf,`<</Title<${u16(CUR.name)}>/Producer(Glossa)>>`);const xr=len;
+  let ii=P0+np*2;for(const m of IM.values())stream(ii++,`/Type/XObject/Subtype/Image/Width ${m.w}/Height ${m.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode`,m.b);const inf=ii;obj(inf,`<</Title<${u16(CUR.name)}>/Producer(Glossa)>>`);const xr=len;
   add(`xref\n0 ${inf+1}\n0000000000 65535 f \n${Array.from({length:inf},(_,i)=>String(pos[i+1]).padStart(10,"0")+" 00000 n \n").join("")}trailer<</Size ${inf+1}/Root 1 0 R/Info ${inf} 0 R>>\nstartxref\n${xr}\n%%EOF`);
   return new Blob(out,{type:"application/pdf"});
 }
@@ -6362,7 +6552,7 @@ addEventListener("keydown",e=>{
   if(inp||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();
   if(e.key==="Escape"&&AN.on){e.preventDefault();e.stopImmediatePropagation();anToggle(false);return;}
   if(k==="a"){e.preventDefault();anToggle();return;}
-  if(AN.on){if((e.key==="Delete"||e.key==="Backspace")&&INK.sel){e.preventDefault();const L=INK.sel;inkUnsel();inkSet(CUR.ink.filter(s=>!L.includes(s)));}else if("mutnxbphl".includes(k)&&k.length===1){e.preventDefault();anTool(k);}else if(/^[1-5]$/.test(k)&&AN.fav[k-1]){e.preventDefault();anCol(AN.fav[k-1]);}return;}
+  if(AN.on){if((e.key==="Delete"||e.key==="Backspace")&&INK.sel){e.preventDefault();const L=INK.sel;inkUnsel();inkSet(CUR.ink.filter(s=>!L.includes(s)));}else if("mutnxbphlgkwsz".includes(k)&&k.length===1){e.preventDefault();anTool(k);}else if(/^[1-5]$/.test(k)&&AN.fav[k-1]){e.preventDefault();anCol(AN.fav[k-1]);}return;}
   if(S.sel!==null&&S.cur>=0&&S.hits.length){const i=S.hits[S.cur]+AN.off;
     if(k==="n"){e.preventDefault();anOpen(i,i);}else if(/^[1-5]$/.test(k)){e.preventDefault();const h=hlAt(i,i,"m")[0],c=AN.fav[k-1];anSnap();hlSet(i,i,h&&h.c===c?0:c,"m");anDone();}}
 },true);
@@ -6386,7 +6576,8 @@ $("expBtn").onclick=async()=>{
   try{sessCollect();if(CUR&&CUR.full)await dbPut(CUR);}catch(e){}
   const all=(await dbAll()).filter(s=>s&&s.id&&s.full);
   if(!all.length&&!KNOWN.size&&!Object.keys(MINE).length){toast("Du har ingen gemte tekster endnu.","You have no saved texts yet.");return;}
-  const blob=new Blob([JSON.stringify({glossa:"texts",v:1,saved:new Date().toISOString(),sessions:all,known:[...KNOWN],mine:MINE,pens:PLAB})],{type:"application/json"});
+  const ids=all.filter(s=>(s.ink||[]).some(x=>x.k==="I")).map(s=>s.id),media=ids.length?await mediaOut(ids):[];
+  const blob=new Blob([JSON.stringify({glossa:"texts",v:1,...(media.length?{media}:{}),saved:new Date().toISOString(),sessions:all,known:[...KNOWN],mine:MINE,pens:PLAB})],{type:"application/json"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`Glossa ${tr("mine tekster","my texts")} ${new Date().toISOString().slice(0,10)}.json`;
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
   toast(`${all.length} ${all.length===1?"tekst":"tekster"} gemt i filen. Åbn den med Hent tekster fra fil.`,`${all.length} ${all.length===1?"text":"texts"} saved in the file. Open it with Load texts from a file.`,5000);
@@ -6397,7 +6588,7 @@ $("impFile").onchange=async e=>{
   let d=null;try{d=JSON.parse(await f.text());}catch(err){}
   const list=d&&d.glossa==="texts"&&Array.isArray(d.sessions)?d.sessions.filter(s=>s&&s.id&&typeof s.full==="string"):null;
   if(!list){toast("Filen er ikke en Glossa-tekstfil.","The file is not a Glossa texts file.",4000);return;}
-  if(!IDB)await dbOpen();
+  if(!IDB)await dbOpen();await mediaIn(d.media);
   let n=0;
   for(const s of list){                         // keep whichever copy was used last
     const i=SESS.findIndex(x=>x.id===s.id);
@@ -6648,12 +6839,20 @@ const TIPS=[
   enT:"Write with Apple Pencil right on the text or in the margin; your finger scrolls. Hold still at the end of a line to make it straight. The Room to write button opens up the lines."},
  {id:"a_lasso",ctx:"reader",el:()=>q1('#anbar [data-tool="l"]'),if:()=>AN.on&&!!(CUR&&(CUR.ink||[]).length),
   t:["Flyt det, du har skrevet","Move what you wrote"],
-  da:"Vælg lassoen, og tegn en ring om håndskriften. Så kan du trække den et andet sted hen, give den en ny farve, kopiere eller slette den.",
-  en:"Choose the lasso and draw a ring around your handwriting. Then drag it somewhere else, give it a new colour, copy it or delete it."},
+  da:"Vælg lassoen, og tegn en ring om det, du har skrevet eller sat ind. Træk i det for at flytte, i hjørnet for at ændre størrelse og i den runde knap for at dreje. Du kan også kopiere det til en anden tekst.",
+  en:"Choose the lasso and draw a ring around what you wrote or put in. Drag it to move it, the corner to resize it and the round knob to turn it. You can copy it to another text too."},
  {id:"a_tap",ctx:"reader",el:()=>$("anUn"),if:()=>AN.on&&COARSE(),
   t:["Hurtige tryk med fingrene","Quick taps with your fingers"],
-  da:"Tryk på teksten med to fingre for at fortryde, og med tre for at gentage. Med Apple Pencil: dobbelttryk med en finger på teksten skifter mellem pen og viskelæder.",
-  en:"Tap the text with two fingers to undo, and with three to redo. With Apple Pencil: double-tap the text with a finger to switch between pen and eraser."},
+  da:"To fingre fortryder, tre gentager, og du zoomer ved at knibe. Et hurtigt dobbelttryk ét sted på siden, med blyantens spids eller en finger, skifter mellem pen og viskelæder.",
+  en:"Two fingers undo, three redo, and you pinch to zoom. A quick double tap on one spot of the page, with the tip of the pencil or a finger, switches between pen and eraser."},
+ {id:"a_tape",ctx:"reader",el:()=>q1('#anbar [data-tool="k"]'),if:()=>AN.on,
+  t:["Tape: øv dig selv","Tape: test yourself"],
+  da:"Træk tapen hen over ord, noter eller din egen håndskrift. Tryk på et stykke tape for at kigge under det, også når du bare læser. Alle kan dækkes igen på én gang.",
+  en:"Drag tape over words, notes or your own handwriting. Tap a piece to look underneath, also when you are just reading. You can cover them all again at once."},
+ {id:"a_more",ctx:"reader",el:()=>$("ikA"),if:()=>AN.on,
+  t:["Mere på siden","More on the page"],
+  da:"Under plusset ligger tekstboks, seddel, billede, laserpen, kladdeplads, papir og fuld skærm.",
+  en:"Under the plus: text box, sticky note, picture, laser pointer, scratch space, paper and full screen."},
  {id:"a_note",ctx:"reader",el:()=>q1('#anbar [data-tool="n"]'),if:()=>AN.on,
   t:["Skriv over og under","Write above and below"],
   da:"Vælg Note, og klik på et ord (eller træk over flere). Forslagene kommer fra ordbogen, bøjningen og dine egne tidligere noter.",
