@@ -1804,6 +1804,8 @@ async function pdfScanned(page){const s=await pdfLayer(page);return greekLetters
 
 /* ----- reading a PDF by where the words stand on the page: paragraphs, headings, page numbers, and the texts in a compendium ----- */
 const latin=s=>(s.match(/[A-Za-zÆØÅæøåÄÖÜäöüé]/g)||[]).length,isHeadS=s=>latin(s)>=3&&!greekLetters(s),isGreekL=s=>{const g=greekLetters(s),l=latin(s);return g>=6&&g>1.4*l;};
+const LATG=new Map([..."AΑBΒEΕZΖHΗIΙKΚMΜNΝOΟPΡTΤXΧYΥaαbβdδeεiιkκlλmμnνoοrρsσtτuυwω"].reduce((r,c,i,a)=>i%2?r:[...r,[c,a[i+1]]],[]));   // a Latin letter typed inside a Greek word
+const fixLat=t=>t.replace(/[\p{L}\p{M}]+/gu,w=>{if(!/[A-Za-z]/.test(w))return w;const l=(w.match(/[A-Za-z]/g)||[]).length,g=(w.match(/\p{Script=Greek}/gu)||[]).length;return g>=2&&g>l&&[...w].every(c=>!/[A-Za-z]/.test(c)||LATG.has(c))?[...w].map(c=>LATG.get(c)||c).join(""):w;});
 async function pdfLines(page,p){
   const c=await page.getTextContent(),H=page.view[3]-page.view[1],Y0=page.view[1],L=[];let cur=null;
   for(const it of c.items){const s=it.str;if(!s)continue;const [a,b0,,d,x,y]=it.transform,h=Math.abs(d)||it.height||10;if(Math.abs(b0)>Math.abs(a)*.2)continue;   // turned text
@@ -1811,7 +1813,7 @@ async function pdfLines(page,p){
     if(!cur||Math.abs(y-cur.y)>Math.max(h,cur.h)*.55||x<cur.x1-Math.max(40,h*4)){cur={p,y,h,x0:x,x1:x,s:""};L.push(cur);}
     if(cur.s&&!cur.s.endsWith(" ")&&x-cur.x1>h*.18)cur.s+=" ";
     cur.s+=s;cur.x1=Math.max(cur.x1,x+it.width);if(h>cur.h){cur.h=h;cur.y=y;}}
-  return L.map(l=>{l.s=l.s.replace(/\s+/g," ").trim();return l;}).filter(l=>l.s&&!(/^[-–—\s]*(?:\d{1,4}|[ivxl]{1,6})[-–—\s]*$/i.test(l.s)&&(l.y-Y0<H*.09||l.y-Y0>H*.93)));
+  return L.map(l=>{l.s=fixLat(l.s.replace(/\s+/g," ").trim());return l;}).filter(l=>l.s&&!(/^[-–—\s]*(?:\d{1,4}|[ivxl]{1,6})[-–—\s]*$/i.test(l.s)&&(l.y-Y0<H*.09||l.y-Y0>H*.93)));
 }
 function linesText(L){                            // lines of a page -> running text; a line that ends where the next word had no room goes on
   if(!L.length)return"";const q=(a,f)=>a.length?a.slice().sort((x,y)=>x-y)[Math.floor((a.length-1)*f)]:0,long=L.filter(l=>l.s.length>25),R=q((long.length?long:L).map(l=>l.x1),.95),X=q((long.length?long:L).map(l=>l.x0),.3),
@@ -2883,7 +2885,7 @@ function sessAfterStart(keepFull,meta){
   meta=meta||{};
   if(meta.session){CUR=meta.session;sessReset();sessApply(CUR);}
   else if(!keepFull&&!meta.same){
-    const h=hashText(S.raw),wk=t=>hashText(anKeys(t).join(" "));let old=SESS.find(x=>x.hash===h);
+    const h=hashText(S.raw),wk=t=>hashText(anKeys(fixLat(t)).join(" "));let old=SESS.find(x=>x.hash===h);
     if(!old&&S.tokens.length>30){const me=hashText(S.tokens.map(t=>t.k).join(" "));old=SESS.find(x=>!x.raw&&Math.abs((x.words||0)-S.tokens.length)<=3&&wk(x.full)===me);if(old){old.full=S.raw;old.hash=h;old.geo=meta.geo?1:0;delete old.br;}}
     if(old&&meta.gl&&!old.gl)old.gl=meta.gl;
     if(old){CUR=old;sessReset();sessApply(old);
