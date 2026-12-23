@@ -299,7 +299,7 @@ header h1 span{font:400 13px var(--ui);color:var(--muted);margin-left:8px}
 #helpBtn{font-weight:700}
 .ib{border:1px solid var(--line);background:var(--panel);border-radius:8px;width:32px;height:32px;display:grid;place-items:center;font-size:16px;line-height:1}
 .ib:hover{border-color:var(--accent)}
-#text{flex:1;overflow:auto;padding:28px clamp(18px,4vw,56px) 80px}
+#text{flex:1;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}#zw{position:relative;min-width:100%;overflow-x:clip}#page{box-sizing:border-box;position:relative;transform-origin:0 0;padding:28px clamp(18px,4vw,56px) 80px}
 #text .doc{max-width:68ch;margin:0 auto;font:20px/1.75 var(--greek);white-space:pre-wrap;word-wrap:break-word}
 .w{border-radius:3px;cursor:pointer;padding:0 1px;margin:0 -1px}
 .w:hover{background:var(--hit)}
@@ -742,13 +742,13 @@ button.fclink{background:none;font-family:inherit;cursor:pointer}
 .pscroll{overflow-x:auto;margin-bottom:6px}#pdOut h3{font:600 14px var(--ui);margin:14px 0 4px}
 #pdOut details{border-top:1px solid var(--line)}#pdOut summary{padding:10px 2px;cursor:pointer;font-weight:600;font-size:14px}#pdOut summary small{font-weight:400;color:var(--accent);margin-left:8px}
 .pnf{margin:4px 0 12px;font:18px/1.5 var(--greek)}.pnf span{font:600 12px var(--ui);color:var(--muted);margin-right:8px}#pdNote{font-size:12.5px;color:var(--muted);margin:14px 0 0}
-@media (max-width:900px){#text .doc{font-size:var(--rvs,19px)}#rbar{right:10px;bottom:10px}#trbar{padding:8px 12px}#text{padding-bottom:96px}}
+@media (max-width:900px){#text .doc{font-size:var(--rvs,19px)}#rbar{right:10px;bottom:10px}#trbar{padding:8px 12px}#page{padding-bottom:96px}}
 @media (max-width:520px){#rbar .tx{display:none}#rbar .btn{padding:7px 12px;min-height:40px}#lk,#pd{padding:8px}#lk .mbox,#pd .mbox{padding:16px}#lkOut{margin:8px -16px 0;padding:0 16px}#lk .mbox{margin-top:0;max-height:100%}
   .fcctl{gap:6px}.fcctl .btn{padding:10px 12px}.fcctl .wd{display:none}#fcPrev,#fcNext{min-width:46px}
   #tools #q{flex-basis:100%}}
 @media print{
   header,#tabs,#nav,#side,#rbar,#trbar,.toast,.tip,.tipring,.modal,#fc,#qz,#start{display:none!important}
-  html,body{height:auto!important;background:#fff!important;color:#000!important}#app.on,#reader,#text{display:block!important;height:auto!important;overflow:visible!important;border:0!important;padding:0!important}
+  html,body{height:auto!important;background:#fff!important;color:#000!important}#zw,#page{display:block!important;position:static!important;transform:none!important;width:auto!important;height:auto!important;padding:0!important}#doc{width:auto!important;margin:0!important}#app.on,#reader,#text{display:block!important;height:auto!important;overflow:visible!important;border:0!important;padding:0!important}
   #text .doc{max-width:none;color:#000}.r{content-visibility:visible}.w,.w.h,.w.c{background:none!important;box-shadow:none!important;text-decoration:none!important}.w.wg::after{color:#444}
   .trx{border:0;padding:0;margin-bottom:18px;background:none;color:#000}.trx::placeholder{color:transparent}.s{break-inside:avoid}
 }
@@ -849,7 +849,7 @@ button.fclink{background:none;font-family:inherit;cursor:pointer}
   body:not(.cropping) #nav .info{order:5;max-height:28vh;overflow:auto;font-size:14px}#nav .gdo{order:6;padding:7px 11px}
   #nav .ib{width:36px;height:34px}
   body:has(#nav:not(.none)):not(.cropping):not(.anm) #rbar{bottom:calc(var(--navh,0px) + 16px)}
-  body:has(#nav:not(.none)):not(.cropping):not(.anm) #text{padding-bottom:calc(var(--navh,0px) + 90px)}
+  body:has(#nav:not(.none)):not(.cropping):not(.anm) #page{padding-bottom:calc(var(--navh,0px) + 90px)}
   .typing #rbar,.typing:not(.cropping) #nav:not(.none){display:none!important}
   #trbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px;padding:7px 10px;white-space:nowrap}#trbar::-webkit-scrollbar{display:none}#trbar>*{flex:none}
   #side{overflow:auto;display:block;-webkit-overflow-scrolling:touch}#app[data-tab="text"] #side{display:none}
@@ -868,7 +868,7 @@ button.fclink{background:none;font-family:inherit;cursor:pointer}
   .hasapp header h1{font-size:0}.hasapp header h1 b{font-size:17px}
   .hasapp header .btn{padding:6px 8px}.hasapp header .seg button{padding-left:7px;padding-right:7px}
   .hasapp #tabs button{padding:8px}
-  .hasapp #text{padding:20px 16px 96px}
+  .hasapp #page{padding:20px 16px 96px}
   #np .chs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-14px;padding-right:14px}#np .chs::-webkit-scrollbar{display:none}#np .ch{flex:none}
   #np .rw{flex-wrap:nowrap}#np .pens{gap:4px}#np .pen{width:26px;height:26px}
   #pg .pl{max-height:46vh}.pl button{flex-direction:column;gap:1px;padding:9px 8px}
@@ -889,7 +889,7 @@ button.fclink{background:none;font-family:inherit;cursor:pointer}
 .inkl{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}#inkm{z-index:0}#ink{z-index:3}#obj{position:absolute;left:0;top:0;width:0;height:0;z-index:2;pointer-events:none}#doc{position:relative;z-index:1}#sbs{z-index:1}
 .inkm #text,.inkm #doc,.inkm #doc *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.inkm #text,.inkm #doc .w,.inkm .sb{cursor:crosshair}#text{touch-action:pan-x pan-y}.inkm #doc,.anm #doc{touch-action:pan-x pan-y}#text.fing,#text.fing *{touch-action:none}.inkm #doc .w:hover:not(.h):not(.c):not(.hl){background:none}
 #doc.lk .w.wg::after{font-size:.58em}#doc.lk .w.nu::after,#doc.lk .w.no::before,#doc.lk .ph.nu::after,#doc.lk .ph.no::before{font-size:.605em;padding:.05em .26em}#doc.lk .w.nu,#doc.lk .w.no,#doc.lk .w.wg,#doc.lk .ph{margin-left:.105em;margin-right:.105em}
-#doc.roomy{line-height:2.75;margin-left:0}
+#doc.roomy{line-height:2.75}
 #inkb{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:68ch;margin:0 auto 14px;padding:7px 7px 7px 12px;border:1px solid var(--line);border-radius:11px;background:var(--panel);font-size:13px;color:var(--muted)}#inkb[hidden]{display:none}
 #inksel{position:absolute;z-index:6;border:1.6px dashed var(--accent);border-radius:10px;background:color-mix(in srgb,var(--accent) 7%,transparent);cursor:move;touch-action:none}#inksel[hidden]{display:none}.ib2{position:absolute;top:calc(100% + 8px);display:flex;gap:7px;align-items:center;padding:5px 8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 26px rgba(0,0,0,.2);white-space:nowrap;cursor:default;width:max-content;max-width:calc(100vw - 20px);flex-wrap:wrap}#inksel.mv .ib2{visibility:hidden}#inksel .hr,#inksel .hz{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--panel);border:2px solid var(--accent);box-shadow:0 2px 6px rgba(0,0,0,.2);touch-action:none}#inksel .hr{left:50%;top:-38px;margin-left:-11px;cursor:grab}#inksel .hr::after{content:"";position:absolute;left:50%;top:100%;height:15px;border-left:1.6px solid var(--accent)}#inksel .hz{right:-12px;bottom:-12px;cursor:nwse-resize;border-radius:7px}
 .ib2.up{top:auto;bottom:calc(100% + 46px)}#objed .ib2{bottom:auto;top:calc(100% + 8px)}.ib2 .pen{width:30px;height:30px}
@@ -909,7 +909,7 @@ button.fclink{background:none;font-family:inherit;cursor:pointer}
 .laser{filter:drop-shadow(0 0 3px currentColor);transition:opacity .6s}.laser.out{opacity:0}
 .inkt #doc .w{cursor:text}
 #inkpad{position:relative;z-index:0;max-width:68ch;margin:26px auto 0;border-top:1.5px dashed var(--line)}#inkpad::before{content:attr(data-l);position:absolute;left:0;top:6px;font:500 12px var(--ui);color:var(--muted)}
-#text.pp-lines{background-image:linear-gradient(transparent calc(100% - 1px),color-mix(in srgb,var(--accent) 17%,transparent) 0);background-size:100% 34px;background-attachment:local}#text.pp-grid{background-image:linear-gradient(color-mix(in srgb,var(--accent) 12%,transparent) 1px,transparent 0),linear-gradient(90deg,color-mix(in srgb,var(--accent) 12%,transparent) 1px,transparent 0);background-size:24px 24px;background-attachment:local}#text.pp-dots{background-image:radial-gradient(color-mix(in srgb,var(--accent) 34%,transparent) 1.1px,transparent 1.5px);background-size:24px 24px;background-attachment:local}#text.pt-cream{background-color:color-mix(in srgb,#f3dfae 34%,var(--bg))}
+#page.pp-lines{background-image:linear-gradient(transparent calc(100% - 1px),color-mix(in srgb,var(--accent) 17%,transparent) 0);background-size:100% 34px}#page.pp-grid{background-image:linear-gradient(color-mix(in srgb,var(--accent) 12%,transparent) 1px,transparent 0),linear-gradient(90deg,color-mix(in srgb,var(--accent) 12%,transparent) 1px,transparent 0);background-size:24px 24px}#page.pp-dots{background-image:radial-gradient(color-mix(in srgb,var(--accent) 34%,transparent) 1.1px,transparent 1.5px);background-size:24px 24px}#page.pt-cream{background-color:color-mix(in srgb,#f3dfae 34%,var(--bg))}
 .sg2 button{padding:6px 10px;font-size:12.5px}.fvr,.shs{display:inline-flex;gap:2px;align-items:center}.fvr button{width:40px;height:32px;border:1px solid var(--line);border-radius:9px;background:none;display:grid;place-items:center;cursor:pointer;padding:0}.fvr button:hover{border-color:var(--accent)}.tl.on{background:var(--hit);color:var(--accent)}
 #inkP{position:fixed;z-index:90;width:286px;max-width:calc(100vw - 16px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 44px rgba(0,0,0,.26);padding:10px 12px 12px}#inkP[hidden]{display:none}#inkP h3{font:600 12.5px var(--ui);color:var(--muted);margin:12px 2px 6px}#inkP input[type=range]{width:100%}#inkP .seg{display:flex;margin-bottom:6px}#inkP .seg button{flex:1;padding:7px 4px;font-size:12.5px}
 #inkP .it{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:var(--ink);text-align:left;padding:8px;border-radius:9px;font-size:14px;min-height:42px;cursor:pointer}#inkP .it:hover{background:var(--bg)}#inkP .it svg{width:22px;height:22px;flex:none;color:var(--accent)}#inkP .it small{display:block;color:var(--muted);font-size:12px}
@@ -922,6 +922,15 @@ button.fclink{background:none;font-family:inherit;cursor:pointer}
 #anbar.nar .isl .g1{overflow-x:auto;scrollbar-width:none;flex:1 1 0;min-width:0}#anbar.nar .isl .g1::-webkit-scrollbar{display:none}#anbar.nar .isl .g1 .tl{width:38px;flex:none}#anbar.nar .isl .g1 .dv{display:block}#anbar.nar .isl .g3{flex:none}
 @media print{#inkpad,#inkcur,#obj,#zoomP{display:none!important}}
 .fold{grid-column:1/-1;display:flex;align-items:center;gap:9px;width:100%;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left;padding:10px 4px 7px;font-size:15px;cursor:pointer}.fold svg{width:18px;height:18px;color:var(--accent)}.fold b{font-weight:600}.fold span{color:var(--muted);font-size:13px}.fold[aria-expanded="false"]{opacity:.75}
+html,body{overscroll-behavior:none}
+.anm #page{min-height:calc(100dvh + 60px);padding-bottom:46vh}
+#page.sheet{outline:1px solid var(--line);box-shadow:0 2px 18px rgba(20,30,60,.07)}
+.ownpan #text,.ownpan #text *{touch-action:none}
+#inksel .ib2,#objed .ib2{transform:scale(var(--iz,1));transform-origin:0 0}#inksel .ib2.up{transform-origin:0 100%}#inksel .hr,#inksel .hz{transform:scale(var(--iz,1))}
+#inkb{margin:14px auto 0;width:calc(100% - 24px)}
+#inkP p{font-size:13px;color:var(--muted);margin:6px 2px}#inkP ol{margin:6px 0;padding-left:20px;font-size:13.5px;line-height:1.5}#inkP li{margin:5px 0}
+/* the toolbar has the same height whatever is chosen */
+.isl>.g1,.isl>.g3{height:40px}.isl>.g2{height:42px;box-sizing:border-box;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;justify-content:safe center}.isl>.g2::-webkit-scrollbar{display:none}.isl>.g2>*{flex:none}
 </style>
 <script>try{var t=JSON.parse(localStorage.getItem("gfl:theme"));if(t)document.documentElement.dataset.theme=t;var u=JSON.parse(localStorage.getItem("gfl:tint"));if(u)document.documentElement.dataset.tint=u;}catch(e){}</script>
 </head>
@@ -1029,7 +1038,7 @@ button.fclink{background:none;font-family:inherit;cursor:pointer}
     <div id="nav"><div class="info">Klik på et ord i listen eller i teksten.</div></div>
     <div id="trbar"><span class="seg" id="trUn" role="group" title="Ét felt for hver …" data-en-title="One field for each …"><button type="button" data-v="s" data-en="Sentence">Sætning</button><button type="button" data-v="p" data-en="Paragraph">Afsnit</button><button type="button" data-v="l" data-en="Line">Linje</button></span><span id="trN"></span><div class="sp"></div><button class="btn sm" id="trCopy" type="button" data-en="Copy">Kopiér</button><button class="btn sm" id="trWord" type="button" title="Græsk og oversættelse, sætning for sætning" data-en-title="Greek and translation, sentence by sentence" data-en="Save as Word">Gem som Word</button><button class="btn sm" id="trX" type="button" data-en="Done">Færdig</button></div>
     <div id="anbar" role="toolbar"></div>
-    <div id="text"><div class="doc g" id="doc"></div><div class="doc" id="prn"></div><div id="np" hidden role="dialog"></div><div id="sp" hidden role="dialog"></div></div>
+    <div id="text"><div id="zw"><div id="page"><div class="doc g" id="doc"></div><div class="doc" id="prn"></div></div></div><div id="np" hidden role="dialog"></div><div id="sp" hidden role="dialog"></div></div>
     <div id="rbar">
       <button class="btn" id="anBtn" type="button" aria-pressed="false" title="Farver og noter i teksten (A)" data-en-title="Colours and notes in the text (A)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.500 4.500l5 5L11 18l-5.500.500L6 13z"/><path d="M4 21h16"/></svg><span class="tx" data-en="Annotate">Annotér</span></button>
       <button class="btn" id="trBtn" type="button" aria-pressed="false" aria-label="Oversæt sætning for sætning" data-en-aria-label="Translate sentence by sentence" title="Skriv din egen oversættelse under hver sætning" data-en-title="Write your own translation under each sentence"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19z"/></svg><span class="tx" data-en="Translate">Oversæt</span></button>
@@ -2443,7 +2452,7 @@ function repURL(G,formK,ti,where){
   if(ti!=null&&S.tokens[ti]){const a=Math.max(0,ti-8),b=Math.min(S.tokens.length,ti+9);
     L.push(`${T("Sammenhæng","Context")}: ${a>0?"… ":""}${S.tokens.slice(a,b).map((x,k)=>a+k===ti?`[${x.el.textContent}]`:x.el.textContent).join(" ")}${b<S.tokens.length?" …":""}`);}
   if(CUR&&CUR.name)L.push(`${T("Tekst","Text")}: ${CUR.name}`);
-  L.push(`${T("Fundet i","Found in")}: ${where} · Glossa 9.1 ${WEB?"web":"offline"} · ${new Date().toISOString().slice(0,10)}`);
+  L.push(`${T("Fundet i","Found in")}: ${where} · Glossa 9.2 ${WEB?"web":"offline"} · ${new Date().toISOString().slice(0,10)}`);
   L.push("",T("Hvad ser forkert ud? ","What doesn't look right? "));
   return FORM_URL+"?usp=pp_url&entry.1970123018="+encodeURIComponent("A mistake in a word or form")+"&entry.1024970786="+encodeURIComponent(L.join("\n"));
 }
@@ -5566,13 +5575,13 @@ function wgApply(){
   }
 }
 function rvApply(){const d=document.documentElement.style;if(RV.size)d.setProperty("--rvs",RV.size+"px");else d.removeProperty("--rvs");d.setProperty("--rvl",RV.lh);}
-function rvUI(){$("rvPen").hidden=$("rvPenH").hidden=!INK.pen;document.querySelectorAll("#rvPen button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===(penNow()?1:0)));$("rvBr").hidden=$("rvBr").previousElementSibling.hidden=!!S.geo;$("rvFile").hidden=!(CUR&&CUR.gl);const kp=S.br==="keep"||S.br!=="join"&&S.verse;document.querySelectorAll("#rvBr button").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.v==="keep")===!!kp));$("rvSize").value=RV.size||(innerWidth<=900?19:20);
+function rvUI(){$("rvPen").hidden=$("rvPenH").hidden=!INK.pen;document.querySelectorAll("#rvPen button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===(penNow()?1:0)));$("rvBr").hidden=$("rvBr").previousElementSibling.hidden=!!S.geo;$("rvFile").hidden=!(CUR&&CUR.gl);const kp=S.br==="keep"||S.br!=="join"&&S.verse;document.querySelectorAll("#rvBr button").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.v==="keep")===!!kp));$("rvSize").value=pgOn()?pgOn().fs*INK.z:RV.size||(innerWidth<=900?19:20);
   document.querySelectorAll("#rvLh button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===RV.lh));document.querySelectorAll("#rvGl button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===RV.gl));
   $("rvGlN").textContent=({off:tr("Betydningen vises kun, når du klikker på et ord.","The meaning shows only when you click a word."),rare:tr("Under de sjældnere ord: dem uden for de 500 hyppigste på græsk, undtagen dem du har sat ✓ ved.","Under the rarer words: those outside the 500 most common in Greek, except the ones you ticked ✓."),n:tr("Noterne i den fil, teksten kommer fra (✎).","The notes in the file the text comes from (✎)."),all:tr("Under alle ord, undtagen småord, navne og dem du har sat ✓ ved.","Under every word, except small words, names and the ones you ticked ✓.")})[RV.gl];}
 function rvSave(){store.set("rv",RV);rvApply();rvUI();trSize();}
 function rvToggle(o){const p=$("rvPop");o=o??p.hidden;p.hidden=!o;$("rvBtn").setAttribute("aria-expanded",o);if(o){tipHide();rvUI();}}
 $("rvBtn").onclick=e=>{e.stopPropagation();rvToggle();};
-$("rvSize").oninput=e=>{RV.size=+e.target.value;rvSave();};
+$("rvSize").oninput=e=>{const v=+e.target.value,g=pgOn();if(g){inkZoom(v/(g.fs*INK.fit));return;}RV.size=v;rvSave();};
 $("rvLh").onclick=e=>{const b=e.target.closest("button");if(b){RV.lh=+b.dataset.v;rvSave();}};
 $("rvPen").onclick=e=>{const b=e.target.closest("button");if(b){RV.pen=+b.dataset.v;store.set("rv",RV);rvUI();}};
 $("rvGl").onclick=e=>{const b=e.target.closest("button");if(b){RV.gl=b.dataset.v;rvSave();wgApply();}};
@@ -5700,7 +5709,7 @@ function anMap(A,B){                              // old word number -> new one 
 function anSync(){                                // after a text is shown: find its words again
   AN.live=false;anClose(true);AN.sp=null;AN.b1=null;$("sp").hidden=true;if(!CUR)return;
   if(AN.cur!==CUR.id){AN.cur=CUR.id;AN.un=[];AN.re=[];}
-  CUR.hl=CUR.hl||[];CUR.nt=CUR.nt||[];CUR.sb=CUR.sb||[];CUR.ink=CUR.ink||[];INK.last=null;INK.page=false;INK.zoom=1;objDone();inkUnsel();if($("zoomP"))$("zoomP").hidden=true;
+  CUR.hl=CUR.hl||[];CUR.nt=CUR.nt||[];CUR.sb=CUR.sb||[];CUR.ink=CUR.ink||[];INK.last=null;INK.page=false;INK.zoom=1;INK.tp=null;INK.key=null;INK.bx.clear();objDone();inkUnsel();if($("zoomP"))$("zoomP").hidden=true;
   const K=S.full?anKeys(S.full):S.tokens.map(t=>t.k);AN.off=0;
   if(S.full){const p=S.full.indexOf(S.raw);AN.off=p>0?anKeys(S.full.slice(0,p)).length:0;}
   const old=CUR.anK?CUR.anK.split(" "):null;
@@ -5829,7 +5838,7 @@ function npChips(p){                              // suggestions: your earlier n
 function npPlace(){
   const p=AN.np,np=$("np"),e=tokEl(p.a);if(!e)return;np.hidden=false;const T=$("text"),tr0=T.getBoundingClientRect(),r=e.getBoundingClientRect(),z=(tokEl(p.b)||e).getBoundingClientRect();
   const same=Math.abs(z.top-r.top)<8,mid=same?(r.left+z.right)/2:z.left+z.width/2,w=np.offsetWidth;
-  np.style.left=Math.max(10,Math.min(T.clientWidth-w-10,mid-tr0.left-w/2))+"px";np.style.top=Math.round(z.bottom-tr0.top+T.scrollTop+12)+"px";
+  np.style.left=T.scrollLeft+Math.max(10,Math.min(T.clientWidth-w-10,mid-tr0.left-w/2))+"px";np.style.top=Math.round(z.bottom-tr0.top+T.scrollTop+12)+"px";
   if(!COARSE()||!AN.np.sc){AN.np.sc=1;const b=np.getBoundingClientRect(),over=b.bottom-tr0.bottom+12;if(over>0)T.scrollBy({top:Math.min(over,r.top-tr0.top-20),behavior:"auto"});}
 }
 function npPut(ch){                               // write to the note (or to the word everywhere); saved as you type
@@ -5876,7 +5885,7 @@ const ICP=0||(()=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
  ICW=SV('<path d="M5 19L16 8M14 4v3M19 9h3M18.500 4.500L17 6M20 13l-1.500-1.500"/>'),ICL=SV('<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'),ICE=SV('<path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>');
 const dots=(cur,more)=>AN.fav.map((c,i)=>`<button class="pen" type="button" data-c="${c}" style="--k:${kv(c)};--q:${qv(c)}" aria-pressed="${cur===c}" title="${esc(penName(c))}" aria-label="${esc(penName(c))}"><i></i></button>`).join("")+(more?`<button class="pen more" type="button" data-more="1"${cur&&!AN.fav.includes(cur)?` aria-pressed="true" style="--c:${qv(cur)}"`:""} title="${tr("Alle farver","All colours")}" aria-label="${tr("Alle farver","All colours")}"><i>+</i></button>`:"");
 function anUI(){
-  $("anBtn").setAttribute("aria-pressed",AN.on);const C=document.body.classList;C.toggle("anm",AN.on);C.toggle("erase",AN.on&&AN.tool==="x");C.toggle("inkm",isInk());C.toggle("inkt",AN.on&&"ws".includes(AN.tool));$("text").classList.toggle("fing",isInk()&&inkFinger()&&!"ws".includes(AN.tool)||AN.on&&AN.tool==="x"&&inkFinger()&&(CUR&&CUR.ink||[]).length>0);if(AN.tool!=="l"||!AN.on)inkUnsel();if($("auP")&&(!AN.on||!"mutnb".includes(AN.tool)))$("auP").hidden=true;if(!AN.on){popClose();return;}
+  $("anBtn").setAttribute("aria-pressed",AN.on);const C=document.body.classList;C.toggle("anm",AN.on);C.toggle("erase",AN.on&&AN.tool==="x");C.toggle("inkm",isInk());C.toggle("inkt",AN.on&&"ws".includes(AN.tool));C.toggle("ownpan",ownPan());$("text").classList.toggle("fing",isInk()&&inkFinger()&&!"ws".includes(AN.tool)||AN.on&&AN.tool==="x"&&inkFinger()&&(CUR&&CUR.ink||[]).length>0);if(AN.tool!=="l"||!AN.on)inkUnsel();if($("auP")&&(!AN.on||!"mutnb".includes(AN.tool)))$("auP").hidden=true;if(!AN.on){popClose();return;}
   const nn=CUR?(CUR.nt||[]).length+(CUR.hl||[]).length+(CUR.sb||[]).length:0,x=$("anbar").scrollLeft,g1=q1("#anbar .g1"),gx=g1?g1.scrollLeft:0,g2=q1("#anbar .g2"),gy=g2&&g2.dataset.k===AN.tool?g2.scrollLeft:0,k=AN.tool,ik=isInk(),small=$("anbar").clientWidth<=700,
     T=(k,ic,da,en,key)=>`<button class="tl" type="button" data-tool="${k}" aria-pressed="${AN.tool===k}" title="${tr(da,en)} (${key})" aria-label="${tr(da,en)}"${"xl".includes(k)?"":` style="--dot:${"pg".includes(k)&&!AN.col[k]?"var(--ink)":AN.col[k]?qv(AN.col[k]):"var(--note)"}"`}>${ic}</button>`,
     B=(id,ic,da,en,dis,lab,pr)=>`<button class="tl" type="button" id="${id}"${dis?" disabled":""}${pr!=null?` aria-pressed="${!!pr}"`:""} title="${tr(da,en)}" aria-label="${tr(da,en)}">${ic}${lab?`<span class="tx">${lab}</span>`:""}</button>`,dv='<i class="dv"></i>',
@@ -5912,7 +5921,8 @@ $("pal").addEventListener("input",e=>{if(e.target.id==="palL"){penSet(PAL.cur,e.
 $("pal").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key==="Escape"){e.preventDefault();e.stopPropagation();palClose();}});
 document.addEventListener("pointerdown",e=>{if(!$("pal").hidden&&!e.target.closest("#pal"))palClose();},true);
 const AUTO=[["verb","verber","verbs"],["part","participier","participles"],["inf","infinitiver","infinitives"],["noun","substantiver","nouns"],["adj","adjektiver","adjectives"],["name","egennavne","proper names"],["gen","genitiv","genitives"],["dat","dativ","datives"],["unk","ord uden ✓ (dem jeg ikke kan)","words without ✓ (the ones I do not know)"]];
-function anToggle(on){on=on??!AN.on;if(on&&CROP.on)return;anClose(true);AN.on=on;if(on){clearSel();rvToggle(false);tipHide();setTab("text");}else{palClose();spClose();AN.b1=null;}anUI();if(!on)renderNav();}
+function anToggle(on){on=on??!AN.on;if(on&&CROP.on||!on&&!AN.on)return;$("text").scrollTop>4&&INK.hold!==false||INK.hold?keepView(()=>anSwitch(on)):anSwitch(on);}
+function anSwitch(on){anClose(true);AN.on=on;if(on){clearSel();rvToggle(false);tipHide();setTab("text");}else{palClose();spClose();AN.b1=null;}anUI();if(!on)renderNav();}
 $("anBtn").onclick=()=>anToggle();
 const anCol=c=>{const k=AN.tool;if(k==="x")return;AN.col[k]=c;store.set("cols",AN.col);anUI();},anTool=k=>{anClose();AN.b1=null;document.querySelectorAll("#doc .pv").forEach(e=>e.classList.remove("pv"));spClose();AN.tool=k;store.set("tool",k);if("wsz".includes(k)===false)popClose();if(k==="p"||k==="h")INK.lk=k;if("phlgk".includes(k)&&!INK.said&&COARSE()&&INK.fing==null&&!INK.pen){INK.said=1;toast("Skriv med Apple Pencil eller fingeren. Rul med to fingre.","Write with Apple Pencil or your finger. Scroll with two fingers.",4500);}anUI();};
 $("anbar").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
@@ -6027,12 +6037,13 @@ function sbOff(L,size){                          // how far out each one stands:
 const SBW=92,sbSize=s=>20+(s.t?s.v?16:SBW:0);
 function sbDraw(){
   const doc=$("doc");let box=$("sbs");if(!AN.live||!CUR)return;const N=S.tokens.length,vis=(CUR.sb||[]).filter(s=>s.a>=0&&s.b>=AN.off&&s.a<AN.off+N),at=sbOff(vis,sbSize);
-  const pad=r=>{const q=vis.filter(s=>!!s.r===r).map(s=>at.get(s)+sbSize(s));return q.length?Math.max(...q)+6:0;},T=$("text").clientWidth-doc.offsetWidth;           // room in the margin, or made in the text
-  const need=[false,true].map(r=>Math.max(0,pad(r)-Math.max(0,T/2-12))),st=need.join();if(doc.dataset.sb!==st){doc.dataset.sb=st;doc.style.paddingLeft=need[0]?need[0]+"px":"";doc.style.paddingRight=need[1]?need[1]+"px":"";}
+  const pad=r=>{const q=vis.filter(s=>!!s.r===r).map(s=>at.get(s)+sbSize(s));return q.length?Math.max(...q)+6:0;},G=pgOn(),T=$("page").offsetWidth-doc.offsetWidth;           // room in the margin, or made in the text
+  if(G){const l=Math.ceil(pad(false)+8-G.l),r=Math.ceil(pad(true)+8-(G.w-G.l-G.iw));if(l>0||r>0){const n={...G,l:G.l+Math.max(0,l),w:G.w+Math.max(0,l)+Math.max(0,r)};if(INK.tp===G)INK.tp=n;else CUR.pg=n;inkFit();inkDraw();}}
+  const need=[false,true].map(r=>G?0:Math.max(0,pad(r)-Math.max(0,T/2-12))),st=need.join();if(doc.dataset.sb!==st){doc.dataset.sb=st;doc.style.paddingLeft=need[0]?need[0]+"px":"";doc.style.paddingRight=need[1]?need[1]+"px":"";}
   if(!box){box=document.createElement("div");box.id="sbs";doc.after(box);}
   if(!vis.length){box.innerHTML="";return;}
-  const D=$("text").getBoundingClientRect(),y0=$("text").scrollTop-D.top,x0=-D.left,cs=getComputedStyle(doc),dr=doc.getBoundingClientRect(),L=dr.left+parseFloat(cs.paddingLeft)+x0,Rr=dr.right-parseFloat(cs.paddingRight)+x0;
-  box.innerHTML=vis.map(s=>{const a=tokEl(Math.max(s.a,AN.off)).getBoundingClientRect(),b=tokEl(Math.min(s.b,AN.off+N-1)).getBoundingClientRect(),y1=a.top+y0-1,h=Math.max(20,b.bottom+y0-y1+1),k=at.get(s),w=12,x=s.r?Rr+6+k:L-6-w-k,lw=s.t?s.v?17:SBW:3;
+  const y0=0,x0=0,cs=getComputedStyle(doc),dr=pgR(doc),L=dr.left+parseFloat(cs.paddingLeft)+x0,Rr=dr.right-parseFloat(cs.paddingRight)+x0;
+  box.innerHTML=vis.map(s=>{const a=pgR(tokEl(Math.max(s.a,AN.off))),b=pgR(tokEl(Math.min(s.b,AN.off+N-1))),y1=a.top+y0-1,h=Math.max(20,b.bottom+y0-y1+1),k=at.get(s),w=12,x=s.r?Rr+6+k:L-6-w-k,lw=s.t?s.v?17:SBW:3;
     return `<button type="button" class="sb${AN.sp&&AN.sp.id===s.id?" on":""}" data-sb="${s.id}" style="left:${x-(s.r?3:lw)}px;top:${y1}px;height:${h}px;width:${w+lw+3}px;color:${qv(s.c)}" title="${esc(s.t||tr("Ret klammen","Edit the bracket"))}" aria-label="${esc(tr("Klamme","Bracket")+(s.t?": "+s.t:""))}"><svg width="${w}" height="${h}" style="left:${s.r?3:lw}px"><path d="${sbPath(s.y,h,w,s.r)}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>${s.t?`<span class="${s.v?"v":"z"}" style="${s.r?"right:0":"left:0"};${s.v?`max-height:${Math.max(h,60)}px`:`width:${SBW-5}px;text-align:${s.r?"left":"right"}`}">${esc(s.t)}</span>`:""}</button>`;}).join("");
 }
 new ResizeObserver(()=>{if(AN.live&&CUR&&(CUR.sb||[]).length)sbDraw();if(AN.sp)spPlace();}).observe($("doc"));
@@ -6046,7 +6057,7 @@ function spDraw(){const s=CUR.sb.find(q=>q.id===AN.sp.id);if(!s)return spClose()
   $("sp").innerHTML=`<input class="ni" id="spT" maxlength="80" autocomplete="off" value="${esc(s.t||"")}" placeholder="${tr("Hvad er dette afsnit? fx Indledning","What is this section? e.g. Introduction")}" aria-label="${tr("Klammens navn","Name of the bracket")}">
   <div class="rw">${seg("y",[["{",ic("{"),"Tuborgklamme","Curly bracket"],["[",ic("["),"Kantet klamme","Square bracket"],["|",ic("|"),"Streg","Line"]])}${seg("r",[["0",tr("V","L"),"I venstre margen","In the left margin"],["1",tr("H","R"),"I højre margen","In the right margin"]])}${seg("v",[["0","Aa","Vandret tekst","Horizontal text"],["1",`<span style="writing-mode:vertical-rl;transform:rotate(180deg)">Aa</span>`,"Lodret tekst","Vertical text"]])}<span class="pens">${dots(s.c,true)}</span></div>
   <div class="rw"><button class="btn sm" type="button" data-mv="a" aria-pressed="${AN.sp.mv==="a"}">${tr("Flyt start","Move start")}</button><button class="btn sm" type="button" data-mv="b" aria-pressed="${AN.sp.mv==="b"}">${tr("Flyt slut","Move end")}</button><span class="sp"></span><button class="btn sm wbtn" type="button" id="spDel">${tr("Fjern","Remove")}</button><button class="btn sm primary" type="button" id="spOk">OK</button></div>`;}
-function spPlace(){const p=$("sp"),e=q1(`#sbs [data-sb="${AN.sp.id}"]`),T=$("text");if(!e)return;p.hidden=false;const s=CUR.sb.find(q=>q.id===AN.sp.id),w=p.offsetWidth;p.style.left=(s.r?Math.max(10,e.offsetLeft-w-10):Math.min(T.clientWidth-w-10,e.offsetLeft+e.offsetWidth+10))+"px";p.style.top=Math.max(T.scrollTop+10,Math.min(e.offsetTop+10,T.scrollTop+T.clientHeight-p.offsetHeight-16))+"px";}
+function spPlace(){const p=$("sp"),e=q1(`#sbs [data-sb="${AN.sp.id}"]`),T=$("text");if(!e)return;p.hidden=false;const s=CUR.sb.find(q=>q.id===AN.sp.id),w=p.offsetWidth;const o=T.getBoundingClientRect(),q=e.getBoundingClientRect();p.style.left=T.scrollLeft+(s.r?Math.max(10,q.left-o.left-w-10):Math.min(T.clientWidth-w-10,q.right-o.left+10))+"px";p.style.top=Math.max(T.scrollTop+10,Math.min(q.top-o.top+T.scrollTop+10,T.scrollTop+T.clientHeight-p.offsetHeight-16))+"px";}
 function spClose(){if(!AN.sp)return;const p=AN.sp;AN.sp=null;if($("sp").contains(document.activeElement))document.activeElement.blur();$("sp").hidden=true;if(p.base!==anState()){AN.un.push(p.base);AN.re=[];}sbDraw();anUI();}
 function spSet(ch){const s=CUR.sb.find(q=>q.id===AN.sp.id);if(!s)return;Object.assign(s,ch);if("c" in ch){AN.col.b=ch.c;store.set("cols",AN.col);}if("y" in ch||"r" in ch||"v" in ch)AN.sbl={y:s.y,r:s.r,v:s.v};sbDraw();saveSoon();if(!("t" in ch))spDraw();spPlace();}
 // the tap that opened a box must not press a button that appears under the finger
@@ -6067,15 +6078,18 @@ document.addEventListener("pointerdown",e=>{if(AN.sp&&!AN.sp.mv&&!e.target.close
    Items are never changed in place, only replaced (undo relies on it).
    CUR.iw = the width of the text column in em when the writing began: the lines break in the same places on every screen. */
 const HANDT="phlgkwsz",INK={id:null,raw:null,els:new Map(),geo:new WeakMap(),lv:[],pen:store.get("pen",0),fing:store.get("inkf",null),W:Object.assign({p:1,h:1,g:1,x:1},store.get("inkw",{})),Z:Object.assign({p:[5,8,13],h:[55,85,120],g:[5,8,13]},store.get("inkz",{})),
-  sty:store.get("inks","b"),fav:store.get("inkq",[]),shp:store.get("inkg","rect"),fill:store.get("inkl",0),er:null,em:store.get("inke","f"),eh:store.get("inkh",0),eb:store.get("inkb",0),lr:store.get("inkr",0),sel:null,clip:null,last:null,lk:"p",pan:null,t0:0,zoom:1,las:[]};
+  sty:store.get("inks","b"),fav:store.get("inkq",[]),shp:store.get("inkg","rect"),fill:store.get("inkl",0),er:null,em:store.get("inke","f"),eh:store.get("inkh",0),eb:store.get("inkb",0),lr:store.get("inkr",0),sel:null,clip:null,last:null,lk:"p",pan:null,t0:0,zoom:1,z:1,bx:new Map(),las:[]};
 const ERAD=[5,11,22],isInk=()=>AN.on&&HANDT.includes(AN.tool),inkFinger=()=>INK.fing==null?!INK.pen:!!INK.fing,isObj=s=>"TSI".includes(s.k),ikc=(c,k)=>k==="h"||k==="k"||k==="S"?kv(c||1):c?qv(c):"var(--ink)",inkW=k=>(INK.Z[k]||INK.Z.p)[INK.W[k]??1];
 let inkNo=0;const INKID=new WeakMap(),INKV=new Map();
 function inkVer(){const a=CUR.ink||(CUR.ink=[]);let v=INKID.get(a);if(!v){v=++inkNo;INKID.set(a,v);INKV.set(v,a);if(INKV.size>400)INKV.delete(INKV.keys().next().value);}return v;}
-const inkFs=()=>parseFloat(getComputedStyle($("doc")).fontSize),inkXY=e=>{const T=$("text"),r=T.getBoundingClientRect();return[e.clientX-r.left+T.scrollLeft-T.clientLeft,e.clientY-r.top+T.scrollTop];};
+/* The sheet: #page holds the text and everything on it. When something has been written (or while one zooms) its size is fixed, in px,
+   and it is only ever magnified as a whole, like a PDF. Nothing one writes can move the text. All positions are in px on the sheet. */
+const inkFs=()=>parseFloat(getComputedStyle($("doc")).fontSize),inkXY=e=>{const r=$("page").getBoundingClientRect();return[(e.clientX-r.left)/INK.z,(e.clientY-r.top)/INK.z];},pgR=e=>{const o=$("page").getBoundingClientRect(),r=e.getBoundingClientRect(),z=INK.z;return{left:(r.left-o.left)/z,right:(r.right-o.left)/z,top:(r.top-o.top)/z,bottom:(r.bottom-o.top)/z,width:r.width/z,height:r.height/z};},
+  docL=()=>pgR($("doc")).left+parseFloat(getComputedStyle($("doc")).paddingLeft),pgView=()=>{const o=$("page").getBoundingClientRect(),r=$("text").getBoundingClientRect(),z=INK.z;return{x:(r.left-o.left)/z,y:(r.top-o.top)/z,w:$("text").clientWidth/z,h:$("text").clientHeight/z};};
 const inkRg=document.createRange();
-function inkBox(i){                               // the letters of a word, without the notes around it (in the coordinates of the page)
-  const e=S.tokens[i].el,T=$("text"),o=T.getBoundingClientRect(),n=e.firstChild&&e.firstChild.nodeType===3?e.firstChild:e;inkRg.selectNodeContents(n);const r=inkRg.getClientRects()[0]||e.getBoundingClientRect();
-  return{x:r.left-o.left+T.scrollLeft,r:r.right-o.left+T.scrollLeft,t:r.top-o.top+T.scrollTop,z:r.bottom-o.top+T.scrollTop,y:r.top-o.top+T.scrollTop+r.height*.75};}
+function inkBox(i){                               // the letters of a word, without the notes around it; remembered until the text itself changes
+  let b=INK.bx.get(i);if(b)return b;const e=S.tokens[i].el,z=INK.z,o=$("page").getBoundingClientRect(),n=e.firstChild&&e.firstChild.nodeType===3?e.firstChild:e;inkRg.selectNodeContents(n);const r=inkRg.getClientRects()[0]||e.getBoundingClientRect();
+  b={x:(r.left-o.left)/z,r:(r.right-o.left)/z,t:(r.top-o.top)/z,z:(r.bottom-o.top)/z,y:(r.top-o.top+r.height*.75)/z};INK.bx.set(i,b);return b;}
 function inkNear(x,y,get){                        // the word something belongs to
   const N=S.tokens.length;let lo=0,hi=N-1;while(lo<hi){const m=lo+hi>>1;if(inkBox(m).z<y-70)lo=m+1;else hi=m;}
   let best=lo,bd=Infinity;for(let i=Math.max(0,lo-1);i<N;i++){const r=inkBox(i);if(r.t>y+90&&i>lo+1)break;const dx=x<r.x?r.x-x:x>r.r?x-r.r:0,dy=y<r.t?r.t-y:y>r.z?y-r.z:0,d=dx*dx+dy*dy*2;if(d<bd){bd=d;best=i;}}return get?[best,Math.sqrt(bd)]:best;}
@@ -6102,7 +6116,7 @@ function inkThin(P,e){                            // fewer points, same line
   if(P.length<3)return P;const keep=new Uint8Array(P.length);keep[0]=keep[P.length-1]=1;const st=[[0,P.length-1]];
   while(st.length){const [a,b]=st.pop();let m=-1,md=e;const x=P[b][0]-P[a][0],y=P[b][1]-P[a][1],l=Math.hypot(x,y);for(let i=a+1;i<b;i++){const d=l?Math.abs(x*(P[i][1]-P[a][1])-y*(P[i][0]-P[a][0]))/l:Math.hypot(P[i][0]-P[a][0],P[i][1]-P[a][1]);if(d>md){md=d;m=i;}}if(m>0){keep[m]=1;st.push([a,m],[m,b]);}}
   let k=0;return P.filter((p,i)=>{if(keep[i]){k=i;return true;}if(i-k>=6){k=i;return true;}return false;});}
-const inkRim=(x0,x1,w)=>{const d=$("doc"),l=d.getBoundingClientRect().left-$("text").getBoundingClientRect().left+$("text").scrollLeft+parseFloat(getComputedStyle(d).paddingLeft),u=100/inkFs(),R=Math.round((x1-l-inkWide())*u),Q=Math.round((l-x0)*u);return{...(R>25?{mr:Math.round(R+w)}:{}),...(Q>25?{ml:Math.round(Q+w)}:{})};};
+const inkRim=(x0,x1,w)=>{const l=docL(),u=100/inkFs(),R=Math.round((x1-l-inkWide())*u),Q=Math.round((l-x0)*u);return{...(R>25?{mr:Math.round(R+w)}:{}),...(Q>25?{ml:Math.round(Q+w)}:{})};};
 function inkMake(P,m,at){                         // points on the page and what it looks like -> an item tied to its word
   const fs=inkFs(),u=100/fs;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,l=P[0],r=P[0];for(const p of P){if(p[0]<l[0])l=p;if(p[0]>r[0])r=p;x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);}
   const wide=at==null&&x1-x0>2.5*fs&&y1-y0<1.2*fs,a=at!=null?at:wide?inkNear(l[0],l[1]):inkNear((x0+x1)/2,(y0+y1)/2),A=inkBox(a),s={i:newId(),a:a+AN.off,...m,p:inkEnc(P.map(p=>[(p[0]-A.x)*u,(p[1]-A.y)*u,p[2]])),...inkRim(x0,x1,m.w)};
@@ -6111,51 +6125,55 @@ function inkMake(P,m,at){                         // points on the page and what
 function inkPlace(m,x,y){                         // an object with its top left corner at x, y
   const fs=inkFs(),u=100/fs,a=inkNear(x+m.W/u/2,y+m.H/u/2),A=inkBox(a);return{i:newId(),...m,a:a+AN.off,p:[Math.round((x-A.x)*u),Math.round((y-A.y)*u)],mr:undefined,ml:undefined,...inkRim(x,x+m.W/u,4)};}
 const inkLook=s=>{const m={k:s.k,c:s.c,w:s.w};for(const k of ["y","z","f","o"])if(s[k]!=null)m[k]=s[k];return m;};
-function inkAt(s,fs,mem){                         // where an item stands now: [x, y, stretch, second piece]
-  const N=S.tokens.length,i=s.a-AN.off;if(i<0||i>=N)return null;const g=j=>{let b=mem&&mem.get(j);if(!b){b=inkBox(j);if(mem)mem.set(j,b);}return b;},A=g(i);let sx=1;
+function inkAt(s,fs){                         // where an item stands now: [x, y, stretch, second piece]
+  const N=S.tokens.length,i=s.a-AN.off;if(i<0||i>=N)return null;const g=inkBox,A=g(i);let sx=1;
   if(s.b!=null){const j=s.b-AN.off;if(j<N){const B=g(j);if(Math.abs(B.y-A.y)<fs*.4){const v=(B.x-A.x)*100/fs/s.bx;if(v>.5&&v<2)sx=v;}
       else if(B.y>A.y){                           // the words now stand on two lines: the line is drawn in two pieces
         const G=inkGeo(s),X=v=>v*fs/100;let e=i,q=j;while(e<j&&Math.abs(g(e+1).y-A.y)<fs*.4)e++;while(q>i&&Math.abs(g(q-1).y-B.y)<fs*.4)q--;
         const l=g(e).r-A.x-X(G.x0),z=B.x+X(G.x1-s.bx)-g(q).x,w=X(G.x1-G.x0);if(l>0&&z>0&&w>0)return[A.x+X(G.x0)*(1-l/w),A.y,l/w,[g(q).x-X(G.x0)*z/w,B.y,z/w]];}}}return[A.x,A.y,sx];}
 const SVN="http://www.w3.org/2000/svg";
 function inkEl(m,o,w){const p=document.createElementNS(SVN,"path"),A=(k,v)=>p.setAttribute(k,v);A("d",inkD(o));if(inkLine(m)){p.style.fill=m.f?`color-mix(in srgb,${ikc(m.c)} 22%,transparent)`:"none";p.style.stroke=ikc(m.c,m.k);A("stroke-width",w);A("stroke-linecap",m.k==="k"?"butt":"round");A("stroke-linejoin","round");const d=inkDash(m.y,w);if(d)A("stroke-dasharray",d.join(" "));if(m.y==="n")p.style.opacity=".68";if(m.k==="k")p.setAttribute("class","tape"+(m.o?" up":""));}else p.style.fill=ikc(m.c,m.k);return p;}
-function inkLay(){let a=$("inkm"),b=$("ink"),o=$("obj");if(!b){for(const id of ["inkm","ink"]){const v=document.createElementNS(SVN,"svg");v.id=id;v.setAttribute("class","inkl");v.setAttribute("width","1");v.setAttribute("height","1");v.setAttribute("aria-hidden","true");id==="ink"?$("text").append(v):$("text").prepend(v);}a=$("inkm");b=$("ink");o=document.createElement("div");o.id="obj";b.before(o);}return[a,b,o];}
+function inkLay(){let a=$("inkm"),b=$("ink"),o=$("obj");if(!b){for(const id of ["inkm","ink"]){const v=document.createElementNS(SVN,"svg");v.id=id;v.setAttribute("class","inkl");v.setAttribute("width","1");v.setAttribute("height","1");v.setAttribute("aria-hidden","true");id==="ink"?$("page").append(v):$("page").prepend(v);}a=$("inkm");b=$("ink");o=document.createElement("div");o.id="obj";b.before(o);}return[a,b,o];}
 function inkWide(){const d=$("doc"),c=getComputedStyle(d);return d.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);}
-function inkFit(){                                // keep the lines as they were when the writing began, and the margin on the screen
-  const doc=$("doc"),T=$("text"),st=doc.style,C=doc.classList,L=CUR&&AN.live&&CUR.ink||[],on=CUR&&AN.live&&CUR.iw&&(L.length||CUR.roomy),old=st.width+"|"+st.fontSize,zm=INK.meas?1:INK.zoom;C.toggle("roomy",!!(CUR&&CUR.roomy));
-  let w="",f="",ml="",hid=false,far=0;C.toggle("lk",!!on);st.fontSize="";const fs=inkFs();
-  if(on){const px=(e,k)=>parseFloat(getComputedStyle(e)[k])||0,pl=px(T,"paddingLeft"),dp=px(doc,"paddingLeft")+px(doc,"paddingRight"),W=T.clientWidth,iw=CUR.iw,mr=Math.max(0,...L.map(s=>s.mr||0))/100,lm=Math.max(0,...L.map(s=>s.ml||0))/100;
-    let z=Math.min(fs,(W-pl-px(T,"paddingRight")-dp)*(CUR.roomy&&W>560?.74:1)/iw);const fit=CUR.roomy?mr*z<=W-pl-dp-iw*z-2&&lm*z<=pl:Math.max(mr,lm)*z<=(W-iw*z-dp)/2-2;
-    if(!fit){z=Math.min(z,(W-16-dp)/(iw+mr+lm));ml=(lm*z+8-pl).toFixed(1)+"px";}
-    if(z>=(W<560?14.5:11.5)||INK.page||INK.meas){if(zm!==1){z*=zm;if((iw+mr+lm)*z+dp>W-2*pl){ml=Math.max(0,lm*z+8-pl).toFixed(1)+"px";far=pl+Math.max(0,parseFloat(ml))+(iw+mr)*z+dp+12;}else if(!fit)ml=Math.max(0,lm*z+8-pl).toFixed(1)+"px";}w=(iw*z+.3).toFixed(2)+"px";f=z!==fs?z.toFixed(3)+"px":"";}else{ml="";hid=true;}}
-  if(!w&&zm!==1)f=(fs*zm).toFixed(3)+"px";
-  if(!w)C.remove("lk");st.width=w;st.fontSize=f;st.maxWidth=w?"none":"";st.boxSizing=w?"content-box":"";st.marginLeft=ml;st.marginRight=ml?"0":"";
-  let sp=$("inkfar");if(far&&!sp){sp=document.createElement("i");sp.id="inkfar";T.append(sp);}if(sp){sp.style.left=far+"px";sp.hidden=!far;}
-  INK.hid=hid;const nb=hid&&L.some(s=>s.mr||s.ml)||INK.page&&w;let b=$("inkb");if(nb&&!INK.meas){if(!b){b=document.createElement("div");b.id="inkb";b.innerHTML='<span></span><button class="btn sm" type="button"></button>';doc.before(b);b.lastChild.onclick=()=>{INK.page=!INK.page;INK.zoom=1;inkDraw();if((CUR.sb||[]).length)sbDraw();trSize();};}
-    b.firstChild.textContent=hid?tr("Teksten har håndskrift i margenen.","This text has handwriting in the margin."):tr("Hele siden. Zoom ind med to fingre.","The whole page. Zoom in with two fingers.");b.lastChild.textContent=hid?tr("Vis siden","Show the page"):tr("Læsestørrelse","Reading size");b.hidden=false;}else if(b&&!INK.meas)b.hidden=true;
-  return old!==st.width+"|"+st.fontSize;}
+const pgNow=()=>{const d=$("doc"),r=pgR(d),c=getComputedStyle(d),pl=parseFloat(c.paddingLeft);return{fs:inkFs(),w:$("page").offsetWidth,l:r.left+pl,iw:r.width-pl-parseFloat(c.paddingRight)};};
+function pgOld(){                                 // written in an earlier version: the same lines, and a sheet with room for what is in the margin
+  const L=CUR.ink||[],fs=RV.size||(innerWidth<=900?19:20),mr=Math.max(0,...L.map(s=>s.mr||0))*fs/100,ml=Math.max(0,...L.map(s=>s.ml||0))*fs/100,iw=CUR.iw*fs+.3,l=Math.max(32,ml+10);CUR.pg={fs,iw,l,w:l+iw+Math.max(32,mr+12,CUR.roomy?iw*.36+24:0),lk:1};}
+const pgOn=()=>INK.hid?INK.tp:CUR&&AN.live&&CUR.pg||INK.tp;
+function inkFit(){
+  const doc=$("doc"),T=$("text"),P=$("page"),Z=$("zw"),live=CUR&&AN.live,L=live&&CUR.ink||[],W=T.clientWidth;doc.classList.toggle("roomy",!!(live&&CUR.roomy));if(!W)return;
+  if(live&&!L.length&&!CUR.roomy&&CUR.pg){delete CUR.pg;delete CUR.iw;}if(live&&CUR.iw&&!CUR.pg&&(L.length||CUR.roomy))pgOld();
+  const g0=live&&CUR.pg;INK.hid=!!(g0&&W<560&&Math.min(1,W/g0.w)*g0.fs<13&&!INK.page&&!INK.meas);const g=INK.hid?INK.tp:g0||INK.tp,fit=g?Math.min(1,W/g.w):1,z=g&&!INK.meas?fit*INK.zoom:1;
+  const key=g?[g.fs,g.w,g.l,g.iw,g.lk,W,z.toFixed(5),doc.dataset.sb].join():"";if(key!==INK.key){INK.key=key;INK.bx.clear();doc.classList.toggle("lk",!!(g&&g.lk));const ds=doc.style,ps=P.style;
+    if(g){ps.position="absolute";ps.width=g.w+"px";ds.boxSizing="content-box";ds.maxWidth="none";ds.width=g.iw+"px";ds.fontSize=g.fs+"px";ds.marginRight="0";ds.marginLeft="0";ds.marginLeft=g.l-parseFloat(getComputedStyle(P).paddingLeft)-parseFloat(getComputedStyle(doc).paddingLeft)+"px";
+      INK.x0=Math.max(0,(W-g.w*z)/2);if(INK.x0<1.5)INK.x0=0;ps.left=INK.x0+"px";ps.transform=z===1?"":`scale(${z})`;P.classList.toggle("sheet",g.w*z<W-2);T.style.overflowX=g.w*z<=W+1.5?"hidden":"";}
+    else{for(const k of ["position","width","left","transform"])ps[k]="";for(const k of ["boxSizing","maxWidth","width","fontSize","marginLeft","marginRight"])ds[k]="";P.classList.remove("sheet");INK.x0=0;T.style.overflowX="";}
+    P.style.setProperty("--iz",1/z);}
+  INK.z=z;INK.fit=fit;pgSize();
+  const nb=INK.hid&&L.some(s=>s.mr||s.ml)||INK.page&&W<560;let b=$("inkb");if(nb&&!INK.meas){if(!b){b=document.createElement("div");b.id="inkb";b.innerHTML='<span></span><button class="btn sm" type="button"></button>';Z.before(b);b.lastChild.onclick=()=>{INK.page=!INK.page;INK.zoom=1;INK.tp=null;zoomPill();inkDraw();if((CUR.sb||[]).length)sbDraw();trSize();};}
+    b.firstChild.textContent=INK.hid?tr("Teksten har håndskrift i margenen.","This text has handwriting in the margin."):tr("Hele siden. Zoom ind med to fingre.","The whole page. Zoom in with two fingers.");b.lastChild.textContent=INK.hid?tr("Vis siden","Show the page"):tr("Læsestørrelse","Reading size");b.hidden=false;}else if(b&&!INK.meas)b.hidden=true;}
+function pgSize(){const Z=$("zw").style,g=pgOn();if(g){const w=Math.max($("text").clientWidth,g.w*INK.z),h=$("page").offsetHeight*INK.z;Z.width=(g.w*INK.z<=$("text").clientWidth+1.5?$("text").clientWidth:w)+"px";Z.height=h+"px";}else{Z.width="";Z.height="";}}
 const inkOff=s=>INK.hid&&(s.mr||s.ml);
-function inkDraw(){
-  if(!$("doc"))return;const L=AN.live&&CUR&&CUR.ink||[];inkFit();inkPad();if(!L.length&&!INK.els.size)return;const [M,B,O]=inkLay(),fs=inkFs(),q=fs/100,mem=new Map(),live=new Set(L);
+function inkDraw(quick){                         // quick: something was added or taken away, the text is as it was
+  if(!$("doc"))return;const L=AN.live&&CUR&&CUR.ink||[];if(!quick){INK.bx.clear();inkFit();inkPad();pgSize();}if(!L.length&&!INK.els.size)return;const [M,B,O]=inkLay(),fs=inkFs(),q=fs/100,live=new Set(L);
   for(const [s,e] of INK.els)if(!live.has(s)){e.remove();if(e._b)e._b.remove();INK.els.delete(s);}
-  const at=L.map(s=>inkAt(s,fs,mem));O.style.fontSize=fs+"px";
-  L.forEach((s,i)=>{let e=INK.els.get(s);const p=at[i];if(!e){e=isObj(s)?objEl(s):inkEl(s,inkShape(inkGeo(s).P,s.w,s),s.w);(isObj(s)?O:s.k==="h"?M:B).append(e);INK.els.set(s,e);}
+  const N=quick?L.filter(s=>!INK.els.has(s)):L,at=N.map(s=>inkAt(s,fs));O.style.fontSize=fs+"px";
+  N.forEach((s,i)=>{let e=INK.els.get(s);const p=at[i];if(!e){e=isObj(s)?objEl(s):inkEl(s,inkShape(inkGeo(s).P,s.w,s),s.w);(isObj(s)?O:s.k==="h"?M:B).append(e);INK.els.set(s,e);}
     if(!p||inkOff(s)){e.style.display="none";if(e._b){e._b.remove();e._b=null;}return;}e.style.display="";
     if(isObj(s)){e._t=`translate(${(p[0]+s.p[0]*q).toFixed(2)}px,${(p[1]+s.p[1]*q).toFixed(2)}px)`+(s.q?` translate(${(s.W*q/2).toFixed(2)}px,${(s.H*q/2).toFixed(2)}px) rotate(${s.q}deg) translate(${(-s.W*q/2).toFixed(2)}px,${(-s.H*q/2).toFixed(2)}px)`:"");e.style.transform=e._t;return;}
     e._t=`translate(${p[0].toFixed(2)} ${p[1].toFixed(2)}) scale(${(q*p[2]).toFixed(5)} ${q.toFixed(5)})`;e.setAttribute("transform",e._t);
     const w=p[3];if(w){if(!e._b){e._b=e.cloneNode(true);e.after(e._b);}e._b.setAttribute("transform",`translate(${w[0].toFixed(2)} ${w[1].toFixed(2)}) scale(${(q*w[2]).toFixed(5)} ${q.toFixed(5)})`);}else if(e._b){e._b.remove();e._b=null;}});
   if(INK.sel)inkSelBox();}
 const inkPx=(s,fs)=>{const p=inkAt(s,fs);return p&&inkGeo(s).P.map(q=>[p[0]+q[0]*fs/100*p[2],p[1]+q[1]*fs/100,q[2]]);};
-function inkSet(L,snap){if(snap!==false)anSnap();CUR.ink=L;if(!L.length&&!CUR.roomy)delete CUR.iw;inkDraw();saveSoon();const u=$("anUn");if(u){u.disabled=!AN.un.length;$("anRe").disabled=!AN.re.length;}}
-const inkFirst=()=>{if(!(CUR.ink||[]).length&&!CUR.roomy)CUR.iw=+(inkWide()/inkFs()).toFixed(3);};
+function inkSet(L,snap){if(snap!==false)anSnap();CUR.ink=L;inkDraw(true);saveSoon();const u=$("anUn");if(u){u.disabled=!AN.un.length;$("anRe").disabled=!AN.re.length;}}
+const inkFirst=()=>{if(CUR.pg||INK.hid)return;CUR.pg=INK.tp||pgNow();INK.tp=null;CUR.iw=+(CUR.pg.iw/CUR.pg.fs).toFixed(3);inkFit();};   // the sheet is fixed exactly as it looks now
 function inkAdd(P,m){
-  const fs=inkFs(),now=Date.now(),g=INK.last;if(!m.z)P=inkThin(P,fs*.012);inkFirst();
+  const fs=inkFs(),now=Date.now(),g=INK.last;if(!m.z)P=inkThin(P,fs*.012/Math.max(1,INK.z));inkFirst();
   let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of P){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);}
   const flat=x1-x0>2.5*fs&&y1-y0<1.2*fs,near=!flat&&g&&g.cur===CUR.id&&now-g.t<1600&&x0<g.box[2]+2*fs&&x1>g.box[0]-2*fs&&y0<g.box[3]+1.3*fs&&y1>g.box[1]-1.3*fs;   // the letters of one note keep together
   const r=inkMake(P,{...m},near?g.a:null);INK.last=r.wide?null:{cur:CUR.id,a:r.a,t:now,box:near?[Math.min(g.box[0],x0),Math.min(g.box[1],y0),Math.max(g.box[2],x1),Math.max(g.box[3],y1)]:r.box};
   inkSet([...(CUR.ink||[]),r.s]);}
 const inkIn=(P,x,y)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++)if(P[i][1]>y!==P[j][1]>y&&x<(P[j][0]-P[i][0])*(y-P[i][1])/(P[j][1]-P[i][1])+P[i][0])c=!c;return c;};
-function inkHits(x,y,rad,f){const fs=inkFs(),mem=new Map(),r=[];for(const s of CUR.ink||[]){if(f&&!f(s))continue;const p=inkAt(s,fs,mem);if(!p||inkOff(s))continue;const g=inkGeo(s),X=(x-p[0])*100/fs/p[2],Y=(y-p[1])*100/fs,ob=isObj(s),d=rad*100/fs+(ob?0:s.w/2);if(X<g.x0-d||X>g.x1+d||Y<g.y0-d||Y>g.y1+d)continue;const P=g.P;let hit=ob?inkIn(P,X,Y):P.length<2;
+function inkHits(x,y,rad,f){const fs=inkFs(),r=[];for(const s of CUR.ink||[]){if(f&&!f(s))continue;const p=inkAt(s,fs);if(!p||inkOff(s))continue;const g=inkGeo(s),X=(x-p[0])*100/fs/p[2],Y=(y-p[1])*100/fs,ob=isObj(s),d=rad*100/fs+(ob?0:s.w/2);if(X<g.x0-d||X>g.x1+d||Y<g.y0-d||Y>g.y1+d)continue;const P=g.P;let hit=ob?inkIn(P,X,Y):P.length<2;
     if(!ob)for(let i=1;i<P.length&&!hit;i++)hit=segDist(P[i-1],P[i],X,Y)<=d;if(hit)r.push(s);}return r;}
 const segDist=(a,b,X,Y)=>{const bx=b[0]-a[0],by=b[1]-a[1],l=bx*bx+by*by,t=l?Math.max(0,Math.min(1,((X-a[0])*bx+(Y-a[1])*by)/l)):0;return Math.hypot(X-a[0]-t*bx,Y-a[1]-t*by);};
 /* the eraser: freely, like a real one, or a whole stroke at a time */
@@ -6165,19 +6183,19 @@ function inkCut(s,X,Y,d){                         // what is left of a stroke wh
   for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],ux=b[0]-a[0],uy=b[1]-a[1],vx=a[0]-X,vy=a[1]-Y,A=ux*ux+uy*uy,B=2*(ux*vx+uy*vy),C=vx*vx+vy*vy-d*d,D=B*B-4*A*C,at=t=>[a[0]+ux*t,a[1]+uy*t,a[2]+(b[2]-a[2])*t];
     if(A>0&&D>0){const q=Math.sqrt(D),t0=(-B-q)/2/A,t1=(-B+q)/2/A;if(t0>0&&t0<1){cur.push(at(t0));end();}if(t1>0&&t1<1){cur=[at(t1)];}}if(!inn(b))cur.push(b);else if(cur.length)end();}
   end();return out;}
-function inkRub(x,y){const free=INK.em==="f",rad=ERAD[INK.W.x??1],f=s=>(!INK.eh||s.k==="h")&&!(free&&isObj(s)),h=inkHits(x,y,rad,f);if(!h.length)return;const first=!INK.er.hit;INK.er.hit=true;const fs=inkFs(),m=new Map();
+function inkRub(x,y){const free=INK.em==="f",rad=ERAD[INK.W.x??1]/INK.z,f=s=>(!INK.eh||s.k==="h")&&!(free&&isObj(s)),h=inkHits(x,y,rad,f);if(!h.length)return;const first=!INK.er.hit;INK.er.hit=true;const fs=inkFs(),m=new Map();
   for(const s of h){if(!free||s.k==="k"){m.set(s,[]);continue;}const p=inkAt(s,fs);m.set(s,inkCut(s,(x-p[0])*100/fs/p[2],(y-p[1])*100/fs,rad*100/fs+s.w/2).map(P=>{const n={...s,i:newId(),p:inkEnc(P)};delete n.f;return n;}));}
   inkSet(CUR.ink.flatMap(s=>m.has(s)?m.get(s):[s]),first);}
-function inkErase(e){const [x,y]=inkXY(e),o=INK.er.at||[x,y],st=ERAD[INK.W.x??1]*.8,n=Math.min(40,Math.ceil(Math.hypot(x-o[0],y-o[1])/st)||1);for(let i=1;i<=n;i++)inkRub(o[0]+(x-o[0])*i/n,o[1]+(y-o[1])*i/n);INK.er.at=[x,y];
-  let c=$("inkcur");if(!c){c=document.createElement("i");c.id="inkcur";$("text").append(c);}const r=ERAD[INK.W.x??1];c.hidden=false;c.style.cssText=`left:${x-r}px;top:${y-r}px;width:${2*r}px;height:${2*r}px`;}
+function inkErase(e){const [x,y]=inkXY(e),o=INK.er.at||[x,y],st=ERAD[INK.W.x??1]*.8/INK.z,n=Math.min(40,Math.ceil(Math.hypot(x-o[0],y-o[1])/st)||1);for(let i=1;i<=n;i++)inkRub(o[0]+(x-o[0])*i/n,o[1]+(y-o[1])*i/n);INK.er.at=[x,y];
+  let c=$("inkcur");if(!c){c=document.createElement("i");c.id="inkcur";$("page").append(c);}const r=ERAD[INK.W.x??1]/INK.z;c.hidden=false;c.style.cssText=`left:${x-r}px;top:${y-r}px;width:${2*r}px;height:${2*r}px`;}
 /* the lasso: move, turn, resize, colour, copy between texts */
 function inkSelBox(){let b=$("inksel");const L=(INK.sel||[]).filter(s=>CUR&&CUR.ink.includes(s));if(!L.length){INK.sel=null;if(b)b.hidden=true;return;}
   const fs=inkFs();let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const s of L)for(const p of inkPx(s,fs)||[]){x0=Math.min(x0,p[0]);y0=Math.min(y0,p[1]);x1=Math.max(x1,p[0]);y1=Math.max(y1,p[1]);}INK.sel=L;INK.sb=[x0,y0,x1,y1];
-  if(!b){b=document.createElement("div");b.id="inksel";b.innerHTML='<i class="hr" data-h="r"></i><i class="hz" data-h="z"></i><div class="ib2"></div>';$("text").append(b);}b.hidden=false;b.style.cssText=`left:${x0-8}px;top:${y0-8}px;width:${x1-x0+16}px;height:${y1-y0+16}px`;
+  if(!b){b=document.createElement("div");b.id="inksel";b.innerHTML='<i class="hr" data-h="r"></i><i class="hz" data-h="z"></i><div class="ib2"></div>';$("page").append(b);}b.hidden=false;b.style.cssText=`left:${x0-8}px;top:${y0-8}px;width:${x1-x0+16}px;height:${y1-y0+16}px`;
   const m=b.lastChild,one=L.length===1&&"TS".includes(L[0].k),B=(k,da,en,c)=>`<button class="btn sm${c||""}" type="button" data-do="${k}">${tr(da,en)}</button>`,h=`${L.some(s=>s.k!=="I")?`<span class="pens"><button class="pen" type="button" data-c="0" style="--k:var(--ink);--q:var(--ink)" title="${tr("Blæk","Ink")}" aria-label="${tr("Blæk","Ink")}"><i></i></button>${dots(null,false)}</span>`:""}${one?B("edit","Ret","Edit"):""}${B("copy","Kopiér","Copy")}${B("cut","Klip","Cut")}${B("dup","Dublér","Duplicate")}${B("del","Slet","Delete"," wbtn")}`;if(m._h!==h){m.innerHTML=h;m._h=h;}
-  const T=$("text"),w=m.offsetWidth;m.style.left=Math.max(8+T.scrollLeft,Math.min(T.scrollLeft+T.clientWidth-w-8,x0-8))-(x0-8)+"px";m.classList.toggle("up",y0-T.scrollTop>94);}
+  const v=pgView(),k=1/INK.z,w=m.offsetWidth*k;m.style.left=Math.max(v.x+8*k,Math.min(v.x+v.w-w-8*k,x0-8))-(x0-8)+"px";m.classList.toggle("up",y0-v.y>94*k);}
 function inkUnsel(){INK.sel=null;const b=$("inksel");if(b)b.hidden=true;}
-function inkLasso(P){const fs=inkFs();if(P.length<4||Math.max(...P.map(p=>Math.hypot(p[0]-P[0][0],p[1]-P[0][1])))<10){const h=inkHits(P[0][0],P[0][1],10);INK.sel=h.length?[h[h.length-1]]:null;INK.sel?inkSelBox():inkUnsel();return;}
+function inkLasso(P){const fs=inkFs();if(P.length<4||Math.max(...P.map(p=>Math.hypot(p[0]-P[0][0],p[1]-P[0][1])))<10/INK.z){const h=inkHits(P[0][0],P[0][1],10);INK.sel=h.length?[h[h.length-1]]:null;INK.sel?inkSelBox():inkUnsel();return;}
   INK.sel=(CUR.ink||[]).filter(s=>{if(inkOff(s))return false;const q=inkPx(s,fs);return q&&q.filter(p=>inkIn(P,p[0],p[1])).length>=q.length*.6;});if(!INK.sel.length)toast("Tegn en ring om det, du vil flytte.","Draw a ring around what you want to move.");inkSelBox();}
 const inkSwp=(m,L)=>{inkSet(CUR.ink.map(s=>m.get(s)||s));INK.sel=L.map(s=>m.get(s)||s);inkSelBox();};
 function inkRecol(c){const L=INK.sel;if(L)inkSwp(new Map(L.filter(s=>s.k!=="I").map(s=>[s,{...s,i:newId(),c:"hkS".includes(s.k)&&!c?1:c}])),L);}
@@ -6187,7 +6205,7 @@ function inkTurn(dx,dy,sc,an,ox,oy,copy){        // the chosen items moved, resi
     const l=inkLook(s);l.w=Math.max(2,s.w*sc);return[s,inkMake(q.map(p=>[...F(p[0],p[1]),p[2]]),l,at).s];}));
   if(copy){inkSet([...CUR.ink,...m.values()]);INK.sel=[...m.values()];inkSelBox();}else inkSwp(m,L);}
 function inkCopy(){const fs=inkFs(),b=INK.sb;INK.clip={w:(b[2]-b[0])/fs,h:(b[3]-b[1])/fs,L:INK.sel.map(s=>{const q=inkPx(s,fs);return isObj(s)?{s,x:((q[0][0]+q[2][0])/2-b[0])/fs,y:((q[0][1]+q[2][1])/2-b[1])/fs}:{s,P:q.map(p=>[(p[0]-b[0])/fs,(p[1]-b[1])/fs,p[2]])};})};anUI();}
-function inkPaste(){const c=INK.clip;if(!c)return;inkFirst();const T=$("text"),fs=inkFs(),x=T.scrollLeft+Math.max(10,(T.clientWidth-c.w*fs)/2),y=T.scrollTop+Math.max(20,(T.clientHeight-c.h*fs)/2.6),at=c.w>12||c.h>4?null:inkNear(x+c.w*fs/2,y+c.h*fs/2);
+function inkPaste(){const c=INK.clip;if(!c)return;inkFirst();const v=pgView(),fs=inkFs(),x=v.x+Math.max(10,(v.w-c.w*fs)/2),y=v.y+Math.max(20,(v.h-c.h*fs)/2.6),at=c.w>12||c.h>4?null:inkNear(x+c.w*fs/2,y+c.h*fs/2);
   const N=c.L.map(o=>{if(isObj(o.s))return inkPlace(o.s,x+o.x*fs-o.s.W*fs/200,y+o.y*fs-o.s.H*fs/200);const l=inkLook(o.s);return inkMake(o.P.map(p=>[x+p[0]*fs,y+p[1]*fs,p[2]]),l,at).s;});inkSet([...(CUR.ink||[]),...N]);AN.tool="l";anUI();INK.sel=N;inkSelBox();}
 /* text boxes, sticky notes and pictures */
 function objEl(s){const e=document.createElement("div");e.className="ob ob"+s.k;e.style.width=s.W/100+"em";
@@ -6195,15 +6213,15 @@ function objEl(s){const e=document.createElement("div");e.className="ob ob"+s.k;
   if(s.k==="S"){e.style.background=ikc(s.c,"S");e.style.minHeight=s.H/100+"em";}else e.style.color=ikc(s.c);const d=document.createElement("div");d.style.fontSize=(s.fs||85)/100+"em";d.textContent=s.s||"";e.append(d);return e;}
 const objSize=(s,e)=>{const u=100/inkFs(),d=e.firstChild;return Math.max(s.k==="S"?Math.min(s.H0||380,s.H||380):90,Math.round((d.offsetHeight+(s.k==="S"?14:4))*u));};
 function objEdit(s,isNew){objDone();inkUnsel();const fs=inkFs(),q=fs/100,p=inkAt(s,fs),el=INK.els.get(s);if(!p)return;const t=document.createElement("div");t.id="objed";t.className="ob ob"+s.k;t.innerHTML=`<textarea spellcheck="false" placeholder="${tr("Skriv her","Write here")}"></textarea><div class="ib2"><button class="btn sm" type="button" data-z="-">A−</button><button class="btn sm" type="button" data-z="+">A+</button><span class="pens">${s.k==="T"?`<button class="pen" type="button" data-c="0" style="--k:var(--ink);--q:var(--ink)" aria-label="${tr("Blæk","Ink")}"><i></i></button>`:""}${dots(null,false)}</span><button class="btn sm wbtn" type="button" data-del>${tr("Slet","Delete")}</button><button class="btn sm primary" type="button" data-ok>OK</button></div>`;
-  $("text").append(t);const ta=t.firstChild;INK.ed={s,t,ta,n:{...s},isNew};ta.value=s.s||"";const up=()=>{const n=INK.ed.n;t.style.cssText=`left:${p[0]+s.p[0]*q}px;top:${p[1]+s.p[1]*q}px;width:${s.W*q}px;font-size:${fs}px;`+(s.k==="S"?`background:${ikc(n.c,"S")};min-height:${s.H*q}px`:`color:${ikc(n.c)}`);ta.style.fontSize=(n.fs||85)/100+"em";ta.style.height="auto";ta.style.height=ta.scrollHeight+"px";const b=t.lastChild,T=$("text"),r=t.getBoundingClientRect(),o=T.getBoundingClientRect();b.style.left=Math.max(8,Math.min(T.clientWidth-b.offsetWidth-8,r.left-o.left))-(r.left-o.left)+"px";};INK.ed.up=up;up();if(el)el.style.visibility="hidden";
+  $("page").append(t);const ta=t.firstChild;INK.ed={s,t,ta,n:{...s},isNew};ta.value=s.s||"";const up=()=>{const n=INK.ed.n;t.style.cssText=`left:${p[0]+s.p[0]*q}px;top:${p[1]+s.p[1]*q}px;width:${s.W*q}px;font-size:${fs}px;`+(s.k==="S"?`background:${ikc(n.c,"S")};min-height:${s.H*q}px`:`color:${ikc(n.c)}`);ta.style.fontSize=(n.fs||85)/100+"em";ta.style.height="auto";ta.style.height=ta.scrollHeight+"px";const b=t.lastChild,v=pgView(),k=1/INK.z,x=p[0]+s.p[0]*q;b.style.left=Math.max(v.x+8*k,Math.min(v.x+v.w-(b.offsetWidth+8)*k,x))-x+"px";};INK.ed.up=up;up();if(el)el.style.visibility="hidden";
   ta.addEventListener("input",up);t.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;e.stopPropagation();const n=INK.ed.n;if(b.dataset.z){n.fs=Math.max(50,Math.min(260,Math.round((n.fs||85)*(b.dataset.z==="+"?1.15:.87))));up();ta.focus();}else if(b.dataset.c!==undefined){n.c=colOf(b.dataset.c);AN.col[s.k==="S"?"s":"w"]=n.c;store.set("cols",AN.col);up();ta.focus();}else if("del" in b.dataset){INK.ed.del=true;objDone();}else objDone();});ta.focus();}
 function objDone(){const E=INK.ed;if(!E)return;INK.ed=null;const v=E.ta.value.replace(/\s+$/,""),{s,n}=E;E.t.remove();const el=INK.els.get(s);if(el)el.style.visibility="";
   if(E.del||!v){if(CUR.ink.includes(s)){if(E.isNew){CUR.ink=CUR.ink.filter(x=>x!==s);AN.un.pop();inkSet(CUR.ink,false);}else inkSet(CUR.ink.filter(x=>x!==s));}return;}
   if(v===s.s&&n.fs===s.fs&&n.c===s.c)return;const m={...n,i:newId(),s:v};let e=objEl(m);const [,,O]=inkLay();O.style.fontSize=inkFs()+"px";O.append(e);m.H=objSize(m,e);e.remove();inkSet(CUR.ink.map(x=>x===s?m:x),!E.isNew);}
-function objNew(k,x,y){inkFirst();const fs=inkFs(),W=k==="S"?850:Math.round(Math.min(1300,Math.max(500,($("text").clientWidth-x-16)*100/fs))),s=inkPlace({k,W,H:k==="S"?380:130,H0:k==="S"?380:0,c:AN.col[k==="S"?"s":"w"]||(k==="S"?1:0),fs:85,s:""},x,y);inkSet([...(CUR.ink||[]),s]);objEdit(s,true);}
+function objNew(k,x,y){inkFirst();const fs=inkFs(),W=k==="S"?850:Math.round(Math.min(1300,Math.max(500,((pgOn()||{w:$("page").offsetWidth}).w-x-16)*100/fs))),s=inkPlace({k,W,H:k==="S"?380:130,H0:k==="S"?380:0,c:AN.col[k==="S"?"s":"w"]||(k==="S"?1:0),fs:85,s:""},x,y);inkSet([...(CUR.ink||[]),s]);objEdit(s,true);}
 async function imgAdd(f){if(!f)return;try{const u=URL.createObjectURL(f),im=new Image();await new Promise((r,j)=>{im.onload=r;im.onerror=j;im.src=u;});const k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
     const b=await new Promise(r=>c.toBlob(r,"image/jpeg",.86)),id=newId();if(!await mediaPut({id,sess:CUR.id,type:"image/jpeg",w:c.width,h:c.height,at:Date.now(),buf:await b.arrayBuffer()}))throw 0;
-    inkFirst();const T=$("text"),fs=inkFs(),W=Math.round(Math.min(1400,(T.clientWidth*.6)*100/fs,c.width/c.height*1500)),H=Math.round(W*c.height/c.width),s=inkPlace({k:"I",W,H,m:id},T.scrollLeft+(T.clientWidth-W*fs/100)/2,T.scrollTop+Math.max(20,(T.clientHeight-H*fs/100)/2.4));inkSet([...(CUR.ink||[]),s]);if(!AN.on)anToggle(true);AN.tool="l";anUI();INK.sel=[s];inkSelBox();
+    inkFirst();const v=pgView(),fs=inkFs(),W=Math.round(Math.min(1400,(v.w*.6)*100/fs,c.width/c.height*1500)),H=Math.round(W*c.height/c.width),s=inkPlace({k:"I",W,H,m:id},v.x+(v.w-W*fs/100)/2,v.y+Math.max(20,(v.h-H*fs/100)/2.4));inkSet([...(CUR.ink||[]),s]);if(!AN.on)anToggle(true);AN.tool="l";anUI();INK.sel=[s];inkSelBox();
   }catch(e){toast("Billedet kunne ikke åbnes.","The picture could not be opened.");}}
 /* pictures live in a database of their own, so the texts stay small and quick to save */
 let MDB=null;const MURL=new Map();
@@ -6247,26 +6265,27 @@ function inkStop(){clearTimeout(INK.ht);if(INK.fr)cancelAnimationFrame(INK.fr);I
 function inkHold(){                               // hold the pen still at the end: a line becomes straight, a drawn shape clean
   clearTimeout(INK.ht);if(!"ph".includes(INK.k)||INK.snap)return;INK.ht=setTimeout(()=>{const P=INK.raw;if(!P||P.length<4)return;const e=INK.end,g=shpGuess(e?[...P,[e[0],e[1],.4]]:P);if(!g||INK.k==="h"&&!g.line)return;INK.snap=g;if(g.line){const b=P[P.length-1];inkTo(b[0],b[1]);}inkSoon();},480);}
 function inkTo(x,y){const a=INK.raw[0];if(Math.abs(y-a[1])<Math.abs(x-a[0])*.06)y=a[1];INK.raw=[[a[0],a[1],.42],[(a[0]+x)/2,(a[1]+y)/2,.42],[x,y,.42]];}
-function inkPt(e){const [x,y]=inkXY(e),P=INK.raw,l=P[P.length-1],pr=e.pointerType==="pen"&&e.pressure>0?Math.min(1,e.pressure*1.15):.42;INK.end=[x,y,pr];if(Math.hypot(x-P[0][0],y-P[0][1])>5)INK.show=true;if(INK.snap){if(INK.snap.line)inkTo(x,y);return;}
-  const nx=l[0]+(x-l[0])*.62,ny=l[1]+(y-l[1])*.62;if(Math.hypot(nx-l[0],ny-l[1])<.7)return;P.push([nx,ny,l[2]+(pr-l[2])*.4]);}
+function inkPt(e){const [x,y]=inkXY(e),P=INK.raw,l=P[P.length-1],pr=e.pointerType==="pen"&&e.pressure>0?Math.min(1,e.pressure*1.15):.42;INK.end=[x,y,pr];if(Math.hypot(x-P[0][0],y-P[0][1])>5/INK.z)INK.show=true;if(INK.snap){if(INK.snap.line)inkTo(x,y);return;}
+  const nx=l[0]+(x-l[0])*.62,ny=l[1]+(y-l[1])*.62;if(Math.hypot(nx-l[0],ny-l[1])<.7/INK.z)return;P.push([nx,ny,l[2]+(pr-l[2])*.4]);}
 const inkSkip=t=>!t.closest||t.closest("textarea,input,select,#np,#sp,#inksel,#objed,#inkb");
 const penNow=()=>RV.pen!==0;
 $("text").addEventListener("pointerdown",e=>{
   INK.pt=e.pointerType;if(INK.ed&&!e.target.closest("#objed")){objDone();e.preventDefault();e.stopPropagation();INK.t0=Date.now();return;}if(!AN.live||!CUR||CROP.on||e.button>0&&e.button!==5||inkSkip(e.target))return;const pen=e.pointerType==="pen",tch=e.pointerType==="touch";
   if(pen&&!INK.pen){INK.pen=1;store.set("pen",1);if(AN.on)anUI();}
   if(tch&&INK.id!=null){e.preventDefault();e.stopPropagation();if(INK.pt0==="touch"){const y=e.clientY;inkStop();INK.pan={y:new Map([[INK.last0,null],[e.pointerId,y]])};}return;}   // a second finger scrolls instead
-  if(e.button===5||AN.on&&AN.tool==="x"){if((CUR.ink||[]).length&&(!tch||inkFinger()||inkHits(...inkXY(e),12).length)){INK.er={id:e.pointerId,hit:false};if(e.button===5){e.preventDefault();e.stopPropagation();}try{$("text").setPointerCapture(e.pointerId);}catch(x){}inkErase(e);}return;}
+  if(e.button===5||AN.on&&AN.tool==="x"){if((CUR.ink||[]).length&&(!tch||inkFinger()||inkHits(...inkXY(e),12/INK.z).length)){INK.er={id:e.pointerId,hit:false};if(e.button===5){e.preventDefault();e.stopPropagation();}try{$("text").setPointerCapture(e.pointerId);}catch(x){}inkErase(e);}return;}
   const draw=isInk()&&(!tch||inkFinger()||"ws".includes(AN.tool)),auto=!AN.on&&pen&&penNow();if(!draw&&!auto){if(isInk())e.stopPropagation();return;}
+  if(pen)panStop();const pq=pgOn(),px=inkXY(e)[0];if(pq&&!INK.hid&&(px<0||px>pq.w)){e.stopPropagation();return;}
   e.preventDefault();e.stopPropagation();anClose();spClose();palClose();popClose();inkUnsel();try{$("text").setPointerCapture(e.pointerId);}catch(x){}
   const [x,y]=inkXY(e);INK.id=INK.last0=e.pointerId;INK.pt0=e.pointerType;INK.auto=auto;INK.k=auto?INK.lk:AN.tool;INK.raw=[[x,y,pen?Math.min(1,(e.pressure||.3)*1.15):.42]];INK.end=null;INK.snap=null;INK.show=!auto&&!"ws".includes(INK.k);INK.dn=[e.clientX,e.clientY];
   if("ws".includes(INK.k)){INK.grab=inkHits(x,y,0,isObj).pop()||null;}else inkSoon();},true);
 $("text").addEventListener("pointermove",e=>{
   if(INK.er&&e.pointerId===INK.er.id){inkErase(e);return;}
-  if(INK.pan&&e.pointerType==="touch"){const o=INK.pan.y.get(e.pointerId);if(o!==undefined){if(o!==null&&!INK.pz&&(INK.pan.a===undefined||INK.pan.a===e.pointerId)){INK.pan.a=e.pointerId;$("text").scrollTop-=e.clientY-o;}INK.pan.y.set(e.pointerId,e.clientY);}return;}
+  if(INK.pan&&e.pointerType==="touch")return;
   if(e.pointerId!==INK.id||!INK.raw)return;e.preventDefault();
-  if("ws".includes(INK.k)){const dx=e.clientX-INK.dn[0],dy=e.clientY-INK.dn[1];if(INK.grab&&Math.hypot(dx,dy)>6)INK.gm=[dx,dy];if(INK.grab&&INK.gm){const q=INK.els.get(INK.grab);if(q)q.style.transform=`translate(${dx}px,${dy}px) ${q._t}`;}return;}
+  if("ws".includes(INK.k)){const dx=(e.clientX-INK.dn[0])/INK.z,dy=(e.clientY-INK.dn[1])/INK.z;if(INK.grab&&Math.hypot(dx,dy)*INK.z>6)INK.gm=[dx,dy];if(INK.grab&&INK.gm){const q=INK.els.get(INK.grab);if(q)q.style.transform=`translate(${dx}px,${dy}px) ${q._t}`;}return;}
   let L=[];try{L=e.getCoalescedEvents?e.getCoalescedEvents():[];}catch(x){}const p0=INK.end;for(const q of L.length?L:[e])inkPt(q);
-  if(INK.show)inkSoon();if(!p0||Math.hypot(INK.end[0]-p0[0],INK.end[1]-p0[1])>1.2)inkHold();});
+  if(INK.show)inkSoon();if(!p0||Math.hypot(INK.end[0]-p0[0],INK.end[1]-p0[1])>1.2/INK.z)inkHold();});
 function inkUp(e){
   if(INK.er&&e.pointerId===INK.er.id){const r=INK.er;INK.er=null;if(r.hit&&AN.drag){AN.drag=null;anPrev();}const c=$("inkcur");if(c)c.hidden=true;INK.pt0=e.pointerType;INK.t0=Date.now();
     if(r.hit&&INK.eb&&AN.on&&AN.tool==="x"){clearTimeout(INK.bt);INK.bt=setTimeout(()=>{if(AN.on&&AN.tool==="x"&&!INK.er)anTool(INK.lk);},350);}return;}
@@ -6281,12 +6300,45 @@ function inkUp(e){
   if(k==="z"){const w=m.w*inkFs()/100,el=inkEl(m,inkShape(P,w,m),w);el.classList.add("laser");inkLay()[1].append(el);INK.las.push(el);clearTimeout(INK.lt);INK.lt=setTimeout(()=>{const L=INK.las;INK.las=[];L.forEach(x=>x.classList.add("out"));setTimeout(()=>L.forEach(x=>x.remove()),700);},900);return;}
   if(k==="g"){if(!end||Math.hypot(end[0]-P[0][0],end[1]-P[0][1])<6)return;inkAdd(shpPts(INK.shp,P[0],end,m.w*inkFs()/100),m);return;}
   if(snap&&!snap.line){m.y=m.y&&m.y!=="f"?m.y:"m";if(snap.z)m.z=1;inkAdd(snap.P,m);}else inkAdd(P,m);
-  if(auto){const T=$("text"),y0=T.getBoundingClientRect().top;AN.tool=k;store.set("tool",k);anToggle(true);T.scrollTop+=T.getBoundingClientRect().top-y0;}}   // the first stroke opens the toolbar; the page stays under the pencil
+  if(auto){AN.tool=k;store.set("tool",k);INK.hold=Math.min(...P.map(p=>p[1]))*INK.z+$("page").getBoundingClientRect().top>$("text").getBoundingClientRect().top+128;anToggle(true);INK.hold=null;}}   // the first stroke opens the toolbar; the page stays under the pencil
 addEventListener("pointerup",inkUp,true);addEventListener("pointercancel",inkUp,true);
 function tapeFlip(t){inkSet(CUR.ink.map(s=>s===t?{...s,o:s.o?0:1}:s),false);}
-// the pencil never scrolls the page, the finger does; a resting hand is ignored while the pencil writes
-const inkSty=e=>INK.pt==="pen"||[...e.changedTouches].some(t=>t.touchType==="stylus");
-for(const n of ["touchstart","touchmove"])$("text").addEventListener(n,e=>{if(!AN.live||CROP.on||inkSkip(e.target)||!e.cancelable)return;if(inkSty(e)&&(AN.on||penNow())||INK.id!=null&&INK.pt0==="pen"||isInk()&&INK.pen&&[...e.changedTouches].some(t=>(t.radiusX||0)>38))e.preventDefault();},{passive:false});
+/* fingers and hands. One finger scrolls, two magnify and move the sheet. In the pencil tools the scrolling is done here and not by
+   the browser, so a resting hand can be told from a finger: nothing moves while the pencil writes, nor just after. */
+const TG={m:"",v:0,raf:0},isSty=t=>t.touchType==="stylus",fings=e=>[...e.touches].filter(t=>!isSty(t)),palm=t=>(t.radiusX||0)>40||(t.radiusY||0)>40,penBusy=ms=>INK.id!=null&&INK.pt0==="pen"||INK.er&&INK.pt==="pen"||INK.pt0==="pen"&&Date.now()-INK.t0<ms,
+  ownPan=()=>AN.on&&INK.pen&&!inkFinger()&&(isInk()||AN.tool==="x");
+function panStop(){cancelAnimationFrame(TG.raf);TG.raf=0;if(TG.m==="pan"||TG.m==="wait")TG.m="dead";}
+function pinchAt(F){const r=$("text").getBoundingClientRect(),[a,b]=F;return{d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1,x:(a.clientX+b.clientX)/2-r.left,y:(a.clientY+b.clientY)/2-r.top};}
+$("text").addEventListener("touchstart",e=>{
+  const T=$("text"),F=fings(e),pen=[...e.changedTouches].some(isSty);cancelAnimationFrame(TG.raf);TG.raf=0;if(!AN.live||CROP.on||inkSkip(e.target))return;
+  if(pen){if(TG.m==="pinch")pinchEnd();TG.m=F.length?"dead":"";if((AN.on||penNow())&&e.cancelable)e.preventDefault();return;}
+  if(TG.m==="dead"&&F.length>e.changedTouches.length||INK.pen&&AN.on&&(penBusy(500)||F.some(palm))){TG.m="dead";if(e.cancelable)e.preventDefault();return;}
+  if(F.length===1){TG.m=ownPan()?"wait":"";TG.t=Date.now();TG.x=F[0].clientX;TG.y=F[0].clientY;TG.v=0;return;}
+  if(F.length===2){if(ownPan()&&Date.now()-TG.t>350&&TG.m==="wait"){TG.m="dead";return;}Object.assign(TG,{m:"two",p:pinchAt(F),q:null});if(e.cancelable)e.preventDefault();return;}
+  if(TG.m==="pinch")pinchEnd();TG.m="dead";},{passive:false});
+$("text").addEventListener("touchmove",e=>{
+  if(!AN.live||CROP.on||inkSkip(e.target)&&!TG.m)return;const T=$("text"),F=fings(e),stop=()=>{if(e.cancelable)e.preventDefault();};
+  if([...e.changedTouches].some(isSty)||INK.pt==="pen"&&INK.id!=null){if(AN.on||penNow())stop();return;}
+  if(TG.m==="dead"){stop();return;}
+  if(TG.m==="wait"||TG.m==="pan"){stop();if(!F.length)return;const x=F[0].clientX,y=F[0].clientY,n=Date.now();if(palm(F[0])){TG.m="dead";return;}if(TG.m==="wait"){if(Math.hypot(x-TG.x,y-TG.y)<9)return;TG.m="pan";TG.x=x;TG.y=y;TG.n=n;return;}
+    const dy=y-TG.y,dt=Math.max(1,n-TG.n);T.scrollTop-=dy;if(T.style.overflowX!=="hidden")T.scrollLeft-=x-TG.x;TG.v=TG.v*.6+dy/dt*.4;TG.x=x;TG.y=y;TG.n=n;return;}
+  if((TG.m==="two"||TG.m==="pinch")&&F.length===2){stop();if(!e.cancelable)return;const c=pinchAt(F),p=TG.p;if(TG.m==="two"){if(Math.abs(c.d/p.d-1)<.06&&Math.hypot(c.x-p.x,c.y-p.y)<10)return;TG.p=c;TG.m="pinch";pinchStart(c.x,c.y);return;}
+    pinchMove(c.d/p.d,c.x,c.y);}},{passive:false});
+for(const n of ["touchend","touchcancel"])$("text").addEventListener(n,e=>{const F=fings(e);if(TG.m==="pinch"&&F.length<2){pinchEnd();TG.m=F.length?"dead":"";return;}if(F.length)return;
+  if(TG.m==="pan"&&n==="touchend"&&Date.now()-TG.n<60&&Math.abs(TG.v)>.25){let v=Math.max(-3.2,Math.min(3.2,TG.v)),t=performance.now();const T=$("text"),f=now=>{const d=Math.min(40,now-t);t=now;T.scrollTop-=v*d;v*=Math.pow(.9965,d);TG.raf=Math.abs(v)>.03?requestAnimationFrame(f):0;};TG.raf=requestAnimationFrame(f);}TG.m="";},{passive:true});
+for(const n of ["gesturestart","gesturechange"])$("reader").addEventListener(n,e=>e.preventDefault(),{passive:false});   // Safari must not magnify the toolbar as well
+/* magnify: while the fingers move, the finished picture of the sheet is stretched; the scrolling is settled when they let go */
+function pinchStart(x,y){anClose();spClose();if(!pgOn()){INK.tp=pgNow();inkFit();}const P=$("page"),o=P.getBoundingClientRect(),r=$("text").getBoundingClientRect();TG.q={fx:(r.left+x-o.left)/INK.z,fy:(r.top+y-o.top)/INK.z,z0:INK.z,ox:o.left-r.left,oy:o.top-r.top,z:INK.z,x,y};if(P.offsetHeight*INK.z<16000)P.style.willChange="transform";}
+function pinchMove(k,x,y){const q=TG.q;if(!q)return;q.z=Math.max(INK.fit*.7,Math.min(INK.fit*6,q.z0*k));q.x=x;q.y=y;$("page").style.transform=`translate(${(x-q.fx*q.z-q.ox).toFixed(2)}px,${(y-q.fy*q.z-q.oy).toFixed(2)}px) scale(${q.z.toFixed(5)})`;zoomPill(q.z/INK.fit);}
+function pinchEnd(){const q=TG.q;TG.q=null;if(!q)return;$("page").style.willChange="";let z=q.z/INK.fit;if(z<1.04)z=1;zoomTo(z,q);}
+function zoomTo(z,q){                             // q: this point of the sheet stays at x, y of the window
+  const T=$("text"),B=$("zw");INK.zoom=z;INK.key=null;if(z===1&&INK.tp)INK.tp=null;inkFit();const top=B.getBoundingClientRect().top-T.getBoundingClientRect().top+T.scrollTop;T.scrollLeft=q.fx*INK.z+INK.x0-q.x;T.scrollTop=q.fy*INK.z+top-q.y;INK.bx.clear();zoomPill();if(INK.sel)inkSelBox();}
+function zoomPill(z){z=z||INK.zoom;let p=$("zoomP");if(!p){p=document.createElement("button");p.id="zoomP";p.type="button";p.onclick=()=>inkZoom(1);$("reader").append(p);}p.title=tr("Tilbage til hele bredden","Back to full width");p.hidden=Math.abs(z-1)<.005;p.textContent=Math.round(z*100)+" % ×";}
+function inkZoom(z,x,y){const T=$("text");if(x==null){x=T.clientWidth/2;y=T.clientHeight/3;}z=Math.max(1,Math.min(6,z));if(z<1.02)z=1;if(z===INK.zoom)return;if(!pgOn()){INK.tp=pgNow();inkFit();}const o=$("page").getBoundingClientRect(),r=T.getBoundingClientRect();zoomTo(z,{fx:(r.left+x-o.left)/INK.z,fy:(r.top+y-o.top)/INK.z,x,y});}
+$("text").addEventListener("wheel",e=>{if(!e.ctrlKey||!AN.live)return;e.preventDefault();const r=$("text").getBoundingClientRect();inkZoom(INK.zoom*Math.exp(-e.deltaY*.006),e.clientX-r.left,e.clientY-r.top);},{passive:false});
+function keepView(f){                             // whatever opens or closes around it, the sheet stays where it is
+  const T=$("text"),P=$("page"),a=P.getBoundingClientRect().top;f();const d=P.getBoundingClientRect().top-a;if(Math.abs(d)>.5)T.scrollTop+=d;}
+if(/iPad|iPhone|Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1){const m=document.querySelector("meta[name=viewport]");if(m&&!/maximum/.test(m.content))m.content+=", maximum-scale=1";}   // and not when a field is tapped
 $("text").addEventListener("click",e=>{if(inkSkip(e.target))return;
   if((CUR&&CUR.ink||[]).length&&!CROP.on&&(!isInk()||INK.syn)&&(!AN.on||!"x".includes(AN.tool))){const [x,y]=inkXY(e),o=inkHits(x,y,2,s=>s.k==="k"||"TS".includes(s.k)).pop();   // tape lifts, a note opens
     if(o&&(o.k==="k"||!AN.on)){e.preventDefault();e.stopImmediatePropagation();o.k==="k"?tapeFlip(o):objEdit(o);return;}}
@@ -6306,27 +6358,25 @@ $("text").addEventListener("click",e=>{const b=e.target.closest&&e.target.closes
   if(d==="del"||d==="cut"){if(d==="cut")inkCopy();inkUnsel();inkSet(CUR.ink.filter(s=>!L.includes(s)));}else if(d==="copy"){inkCopy();toast("Kopieret. Sæt ind med lassoen, også i en anden tekst.","Copied. Paste with the lasso, in another text too.");}else if(d==="dup")inkTurn(18,18,1,0,0,0,true);else if(d==="edit")objEdit(L[0]);});
 $("text").addEventListener("touchstart",e=>{if(e.target.closest("#inksel")&&!e.target.closest("button")&&e.cancelable)e.preventDefault();},{passive:false});
 /* room to write, scratch space, paper, zoom, full screen */
-function inkRoom(){const T=$("text"),fs=inkFs();CUR.roomy=CUR.roomy?0:1;if(!(CUR.ink||[]).length){if(CUR.roomy)CUR.iw=+Math.max(15,Math.min(inkWide()/fs,inkWide()/fs*(T.clientWidth>560?.735:1))).toFixed(3);else delete CUR.iw;}inkDraw();if((CUR.sb||[]).length)sbDraw();inkDraw();trSize();saveSoon();anUI();}
+function inkRoom(){                             // air between the lines and a wide margin: the sheet grows, the lines break where they did
+  CUR.roomy=CUR.roomy?0:1;const has=(CUR.ink||[]).length;if(CUR.roomy){if(!CUR.pg&&!INK.hid){const g=INK.tp||pgNow();INK.tp=null;if(!has&&g.w>560){const l=Math.min(g.l,34);g.iw=Math.min(g.iw,(g.w-2*l)*.735);g.l=l;}CUR.pg=g;CUR.iw=+(g.iw/g.fs).toFixed(3);}if(CUR.pg&&has)CUR.pg={...CUR.pg,w:Math.max(CUR.pg.w,CUR.pg.l+CUR.pg.iw*1.36+20)};}else if(!has){delete CUR.pg;delete CUR.iw;}
+  inkDraw();if((CUR.sb||[]).length)sbDraw();inkDraw();trSize();saveSoon();anUI();}
 function inkPad(){let d=$("inkpad");const n=CUR&&AN.live&&CUR.pad||0;if(!n){if(d)d.remove();return;}if(!d){d=document.createElement("div");d.id="inkpad";$("doc").after(d);}const f=inkFs();d.style.height=n*f*22+"px";d.dataset.l=tr("Kladdeplads","Scratch space");}
-function padAdd(n){CUR.pad=Math.max(0,(CUR.pad||0)+n);inkDraw();saveSoon();if(n>0){const T=$("text");T.scrollTo({top:$("inkpad").offsetTop-60,behavior:"smooth"});}}
-function paperApply(){const c=$("text").classList;for(const k of ["lines","dots","grid"])c.toggle("pp-"+k,RV.paper===k);c.toggle("pt-cream",RV.tone==="cream");}
-function inkZoom(z,cx,cy){const T=$("text");z=Math.max(.6,Math.min(4,z));if(Math.abs(z-1)<.05)z=1;if(z===INK.zoom)return;const a=inkFs(),ky=(T.scrollTop+cy)/a,kx=(T.scrollLeft+cx)/a;INK.zoom=z;inkDraw();const b=inkFs();T.scrollTop=ky*b-cy;T.scrollLeft=kx*b-cx;
-  let p=$("zoomP");if(!p){p=document.createElement("button");p.id="zoomP";p.type="button";p.title=tr("Tilbage til 100 %","Back to 100 %");p.onclick=()=>inkZoom(1,T.clientWidth/2,T.clientHeight/3);$("reader").append(p);}p.hidden=z===1;p.textContent=Math.round(z*100)+" % ×";clearTimeout(INK.zt);INK.zt=setTimeout(()=>{if((CUR.sb||[]).length)sbDraw();trSize();},120);}
-$("text").addEventListener("touchstart",e=>{const F=[...e.touches].filter(t=>t.touchType!=="stylus");if(F.length!==2||!AN.live||INK.id!=null&&INK.pt0==="pen"||inkSkip(e.target)){INK.pz=null;return;}const T=$("text"),r=T.getBoundingClientRect(),[a,b]=F;INK.pz={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1,x:(a.clientX+b.clientX)/2-r.left,y:(a.clientY+b.clientY)/2-r.top,z:INK.zoom,on:false};},{passive:true});
-$("text").addEventListener("touchmove",e=>{const p=INK.pz,F=[...e.touches].filter(t=>t.touchType!=="stylus");if(!p||F.length!==2)return;if(e.cancelable)e.preventDefault();else return;const T=$("text"),r=T.getBoundingClientRect(),[a,b]=F,d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),x=(a.clientX+b.clientX)/2-r.left,y=(a.clientY+b.clientY)/2-r.top;if(!p.on&&Math.abs(d/p.d-1)>.1){p.on=true;p.d=d;}
-  T.scrollTop-=y-p.y;T.scrollLeft-=x-p.x;p.x=x;p.y=y;if(p.on){p.to=p.z*d/p.d;if(S.tokens.length<2500){if(!p.f)p.f=requestAnimationFrame(()=>{p.f=0;inkZoom(p.to,p.x,p.y);});}}},{passive:false});
-$("text").addEventListener("touchend",e=>{const p=INK.pz;if(p&&e.touches.length<2){INK.pz=null;if(p.on&&p.to)inkZoom(p.to,p.x,p.y);}},{passive:true});
-$("text").addEventListener("wheel",e=>{if(!e.ctrlKey||!AN.live)return;e.preventDefault();const r=$("text").getBoundingClientRect();inkZoom(INK.zoom*Math.exp(-e.deltaY*.006),e.clientX-r.left,e.clientY-r.top);},{passive:false});
+function padAdd(n){CUR.pad=Math.max(0,(CUR.pad||0)+n);inkDraw();saveSoon();if(n>0){pgSize();const T=$("text");T.scrollTo({top:$("inkpad").offsetTop*INK.z-60,behavior:"smooth"});}}
+function paperApply(){const c=$("page").classList;for(const k of ["lines","dots","grid"])c.toggle("pp-"+k,RV.paper===k);c.toggle("pt-cream",RV.tone==="cream");}
 function zen(on){on=on??!document.body.classList.contains("zen");document.body.classList.toggle("zen",on);let b=$("zenX");if(!b){b=document.createElement("button");b.id="zenX";b.type="button";b.className="ib";b.textContent="×";b.onclick=()=>zen(false);$("reader").append(b);}b.title=tr("Luk fuld skærm","Leave full screen");b.setAttribute("aria-label",b.title);b.hidden=!on;if(on)setTab("text");}
-if(window.ResizeObserver)new ResizeObserver(()=>{if(AN.live&&CUR&&(CUR.iw||INK.els.size))inkDraw();}).observe($("doc"));
-addEventListener("resize",()=>{if(AN.live&&CUR&&(CUR.iw||INK.zoom!==1))inkDraw();if(AN.on)anUI();});
+if(window.ResizeObserver)new ResizeObserver(()=>{INK.bx.clear();if(AN.live&&CUR&&(CUR.pg||INK.tp||INK.els.size))inkDraw();}).observe($("doc"));
+addEventListener("resize",()=>{if(AN.live&&CUR&&(CUR.pg||INK.tp))inkDraw();if(AN.on)anUI();});
 // taps with the fingers: two = undo, three = redo
 INK.g=null;const inkFing=e=>[...e.changedTouches].filter(t=>t.touchType!=="stylus");
-$("text").addEventListener("touchstart",e=>{if(!AN.on||!AN.live||CROP.on||INK.pt==="pen"&&INK.id!=null||Date.now()-INK.t0<300&&INK.pt0==="pen"||e.target.closest("textarea,input,select,button:not(.sb),#np,#sp,#inksel,#objed"))return;const F=inkFing(e);if(!F.length)return;
-  if(e.touches.length===F.length||!INK.g)INK.g={t:Date.now(),n:0,at:new Map(),far:false};const g=INK.g;for(const f of F){g.at.set(f.identifier,[f.clientX,f.clientY]);g.n++;}if(g.n>1&&AN.drag){AN.drag=null;anPrev();}},{passive:true});
+$("text").addEventListener("touchstart",e=>{if(!AN.on||!AN.live||CROP.on||INK.pt==="pen"&&INK.id!=null||INK.pen&&(penBusy(900)||[...e.touches].some(palm))||e.target.closest("textarea,input,select,button:not(.sb),#np,#sp,#inksel,#objed"))return;const F=inkFing(e);if(!F.length)return;
+  if(e.touches.length===F.length||!INK.g)INK.g={t:Date.now(),n:0,at:new Map(),far:false};const g=INK.g;for(const f of F){g.at.set(f.identifier,[f.clientX,f.clientY]);g.n++;g.l=Date.now();}if(g.n>1&&AN.drag){AN.drag=null;anPrev();}},{passive:true});
 $("text").addEventListener("touchmove",e=>{const g=INK.g;if(g)for(const f of e.changedTouches){const o=g.at.get(f.identifier);if(o&&Math.hypot(f.clientX-o[0],f.clientY-o[1])>14)g.far=true;}},{passive:true});
-for(const n of ["touchend","touchcancel"])$("text").addEventListener(n,e=>{const g=INK.g;if(!g||e.touches.length)return;INK.g=null;if(n==="touchcancel"||g.far||Date.now()-g.t>(g.n>1?450:260)||!AN.on)return;
+for(const n of ["touchend","touchcancel"])$("text").addEventListener(n,e=>{const g=INK.g;if(!g||e.touches.length)return;INK.g=null;if(n==="touchcancel"||g.far||g.l-g.t>140||Date.now()-g.t>(g.n>1?450:260)||!AN.on)return;
   if(g.n===2||g.n===3){const re=g.n===3,L=re?AN.re:AN.un;if(e.cancelable)e.preventDefault();if(!L.length){toast(re?"Intet at gentage":"Intet at fortryde",re?"Nothing to redo":"Nothing to undo",900);return;}anUndo(re);toast(re?"Gentaget":"Fortrudt",re?"Redone":"Undone",900);return;}},{passive:false});
+/* Squeezing an Apple Pencil Pro can run a shortcut, and the only thing a shortcut can do that a page notices at once is to flip a setting.
+   With the shortcut "Set Reduce Motion: Toggle" every squeeze flips it, and here every flip means pen <-> eraser. */
+const RMQ=matchMedia("(prefers-reduced-motion: reduce)");RMQ.addEventListener("change",()=>{if(!INK.pen||!AN.live||!AN.on||CROP.on||document.hidden||INK.id!=null)return;const x=AN.tool==="x";if(!store.get("sqz",0))store.set("sqz",1);anTool(x?INK.lk:"x");toast(x?"Pen":"Viskelæder",x?"Pen":"Eraser",800);});
 /* small windows under the toolbar */
 function popClose(){const p=$("inkP");if(p)p.hidden=true;}
 function popOpen(at,kind){let p=$("inkP");if(!p){p=document.createElement("div");p.id="inkP";p.setAttribute("role","dialog");p.hidden=true;document.body.append(p);p.addEventListener("click",popClick);p.addEventListener("input",e=>{if(e.target.id==="ikT"){INK.Z[p._k][INK.W[p._k]]=+e.target.value;store.set("inkz",INK.Z);popPrev();const b=document.querySelector(`#anbar .szs [data-w="${INK.W[p._k]}"] i`);if(b)b.style.cssText=szCss(p._k,INK.W[p._k]);}});const f=document.createElement("input");f.type="file";f.accept="image/*";f.id="inkimg";f.hidden=true;f.onchange=()=>{const x=f.files[0];f.value="";imgAdd(x);};document.body.append(f);}
@@ -6334,21 +6384,22 @@ function popOpen(at,kind){let p=$("inkP");if(!p){p=document.createElement("div")
 const STY=[["b","Kuglepen","Ballpoint"],["f","Fyldepen","Fountain pen"],["n","Blyant","Pencil"],["d","Stiplet","Dashed"],["o","Prikket","Dotted"]],szCss=(k,i)=>{const w=INK.Z[k][i];return k==="h"?`width:16px;height:${Math.max(4,Math.min(16,w/8)).toFixed(1)}px;border-radius:3px;opacity:.6`:`width:${Math.max(3,Math.min(16,w*.95)).toFixed(1)}px;height:${Math.max(3,Math.min(16,w*.95)).toFixed(1)}px`;};
 const samp=(m,W,H)=>{const P=[];for(let i=0;i<=26;i++)P.push([8+i/26*(W-16),H/2+Math.sin(i/26*Math.PI*2.6)*H*.24,.25+.35*Math.sin(i/26*Math.PI)]);const v=document.createElementNS(SVN,"svg");v.setAttribute("viewBox",`0 0 ${W} ${H}`);v.setAttribute("width",W);v.setAttribute("height",H);const w=m.w*.2;v.append(inkEl(m,inkShape(P,w,m),w));return v.outerHTML;};
 function popPrev(){const e=$("ikS");if(e){const k=$("inkP")._k;INK.k=k;e.innerHTML=samp(k==="p"?{k:"p",c:AN.col.p,w:inkW("p"),y:INK.sty}:k==="h"?{k:"h",c:AN.col.h||1,w:inkW("h")}:{k:"p",c:AN.col.g,w:inkW("g"),y:"m"},250,44);}}
+function sqHelp(){return `<h3 style="font-size:14px;color:var(--ink)">${tr("Klem på blyanten: pen og viskelæder","Squeeze the pencil: pen and eraser")}</h3><p>${tr("Virker med Apple Pencil Pro. Sæt det op én gang på iPad’en:","Works with Apple Pencil Pro. Set it up once on the iPad:")}</p><ol><li>${tr("Åbn appen <b>Genveje</b>, og tryk på <b>+</b>.","Open the <b>Shortcuts</b> app and press <b>+</b>.")}</li><li>${tr("Søg efter <b>Reducer bevægelse</b>, og tilføj handlingen, der indstiller den.","Search for <b>Set Reduce Motion</b> and add it.")}</li><li>${tr("Tryk på ordet <b>Slå</b> i handlingen, og vælg <b>Skift</b> (til og fra).","Press the word <b>Turn</b> in the action and choose <b>Toggle</b>.")}</li><li>${tr("Kald genvejen <b>Viskelæder</b>, og gem.","Call the shortcut <b>Eraser</b> and save it.")}</li><li>${tr("Gå til <b>Indstillinger → Apple Pencil → Klem → Genvej</b>, og vælg <b>Viskelæder</b>.","Go to <b>Settings → Apple Pencil → Squeeze → Shortcut</b> and choose <b>Eraser</b>.")}</li></ol><p>${tr("Klem nu, mens værktøjslinjen her er åben. Klemmet kører så også genvejen i andre apps. Dobbelttryk på blyanten kan en hjemmeside ikke mærke.","Now squeeze while the toolbar here is open. The squeeze will run the shortcut in other apps too. A website cannot sense a double tap on the pencil.")}</p>`;}
 function popDraw(){const p=$("inkP"),k=AN.tool,I=(id,ic,da,en,sub)=>`<button type="button" class="it" data-i="${id}">${ic}<span>${tr(da,en)}${sub?`<small>${sub}</small>`:""}</span></button>`;
-  if(p._o==="pen"){p._k=k==="h"?"h":k==="g"?"g":"p";const h=p._k==="h";p.innerHTML=(p._k==="p"?`<div class="sty">${STY.map(([y,da,en])=>`<button type="button" data-y="${y}" aria-pressed="${INK.sty===y}">${samp({k:"p",c:0,w:14,y},64,24)}<span>${tr(da,en)}</span></button>`).join("")}</div>`:"")+`<h3>${tr("Tykkelse","Thickness")}</h3><div id="ikS"></div><input type="range" id="ikT" min="${h?20:2}" max="${h?220:40}" step="${h?5:1}" value="${INK.Z[p._k][INK.W[p._k]]}" aria-label="${tr("Tykkelse","Thickness")}">${p._k!=="g"?`<h3>${tr("Favoritter","Favourites")}</h3><div class="fvs">${INK.fav.map((f,i)=>`<span><button type="button" data-fv="${i}">${samp(f,58,24)}</button><button type="button" class="fx" data-fx="${i}" aria-label="${tr("Fjern favorit","Remove favourite")}">×</button></span>`).join("")}<button type="button" class="btn sm" data-fs>${tr("+ Gem denne","+ Save this one")}</button></div>`:""}`;popPrev();return;}
+  if(p._o==="sq"){p.innerHTML=sqHelp();return;}if(p._o==="pen"){p._k=k==="h"?"h":k==="g"?"g":"p";const h=p._k==="h";p.innerHTML=(p._k==="p"?`<div class="sty">${STY.map(([y,da,en])=>`<button type="button" data-y="${y}" aria-pressed="${INK.sty===y}">${samp({k:"p",c:0,w:14,y},64,24)}<span>${tr(da,en)}</span></button>`).join("")}</div>`:"")+`<h3>${tr("Tykkelse","Thickness")}</h3><div id="ikS"></div><input type="range" id="ikT" min="${h?20:2}" max="${h?220:40}" step="${h?5:1}" value="${INK.Z[p._k][INK.W[p._k]]}" aria-label="${tr("Tykkelse","Thickness")}">${p._k!=="g"?`<h3>${tr("Favoritter","Favourites")}</h3><div class="fvs">${INK.fav.map((f,i)=>`<span><button type="button" data-fv="${i}">${samp(f,58,24)}</button><button type="button" class="fx" data-fx="${i}" aria-label="${tr("Fjern favorit","Remove favourite")}">×</button></span>`).join("")}<button type="button" class="btn sm" data-fs>${tr("+ Gem denne","+ Save this one")}</button></div>`:""}`;popPrev();return;}
   const sg=(k,o,v)=>`<div class="seg">${o.map(([x,da,en])=>`<button type="button" data-${k}="${x}" aria-pressed="${v===x}">${tr(da,en)}</button>`).join("")}</div>`;
-  p.innerHTML=I("w",ICTB,"Tekstboks","Text box")+I("s",ICST,"Seddel","Sticky note")+I("img",ICIM,"Billede eller foto","Picture or photo")+I("z",ICLZ,"Laserpen","Laser pointer")+I("pad",ICPA,"Mere kladdeplads nederst","More scratch space at the end")+(CUR.pad?I("pad0",ICPA,"Fjern tom kladdeplads","Remove scratch space"):"")+I("zen",ICFU,"Fuld skærm","Full screen")+`<h3>${tr("Papir","Paper")}</h3>${sg("pp",[["","Blank","Plain"],["lines","Linjer","Lines"],["dots","Prikker","Dots"],["grid","Tern","Grid"]],RV.paper||"")}${sg("pt",[["","Normal","Normal"],["cream","Cremefarvet","Cream"]],RV.tone||"")}`;}
+  p.innerHTML=I("w",ICTB,"Tekstboks","Text box")+I("s",ICST,"Seddel","Sticky note")+I("img",ICIM,"Billede eller foto","Picture or photo")+I("z",ICLZ,"Laserpen","Laser pointer")+I("pad",ICPA,"Mere kladdeplads nederst","More scratch space at the end")+(CUR.pad?I("pad0",ICPA,"Fjern tom kladdeplads","Remove scratch space"):"")+I("zen",ICFU,"Fuld skærm","Full screen")+(INK.pen||COARSE()?I("sq",ICX,"Klem på blyanten: viskelæder","Squeeze the pencil: eraser","Apple Pencil Pro"):"")+`<h3>${tr("Papir","Paper")}</h3>${sg("pp",[["","Blank","Plain"],["lines","Linjer","Lines"],["dots","Prikker","Dots"],["grid","Tern","Grid"]],RV.paper||"")}${sg("pt",[["","Normal","Normal"],["cream","Cremefarvet","Cream"]],RV.tone||"")}`;}
 function popClick(e){const b=e.target.closest("button"),p=$("inkP");if(!b)return;const d=b.dataset;
   if(d.y){INK.sty=d.y;store.set("inks",d.y);popDraw();anUI();}else if(d.fv!==undefined)favUse(+d.fv);else if(d.fx!==undefined){INK.fav=INK.fav.filter((_,i)=>i!==+d.fx);store.set("inkq",INK.fav);popDraw();anUI();}
   else if("fs" in d){const k=p._k,f=k==="h"?{k:"h",c:AN.col.h||1,w:inkW("h")}:{k:"p",c:AN.col.p,w:inkW("p"),y:INK.sty};if(!INK.fav.some(x=>JSON.stringify(x)===JSON.stringify(f)))INK.fav=[...INK.fav,f].slice(-6);store.set("inkq",INK.fav);popDraw();anUI();}
   else if(d.pp!==undefined||d.pt!==undefined){if(d.pp!==undefined)RV.paper=d.pp;else RV.tone=d.pt;store.set("rv",RV);paperApply();popDraw();}
-  else if(d.i){p.hidden=true;const i=d.i;if("wsz".includes(i))anTool(i);else if(i==="img")$("inkimg").click();else if(i==="pad")padAdd(1);else if(i==="pad0")padAdd(-1);else if(i==="zen")zen(true);}}
+  else if(d.i){p.hidden=true;const i=d.i;if("wsz".includes(i))anTool(i);else if(i==="img")$("inkimg").click();else if(i==="pad")padAdd(1);else if(i==="pad0")padAdd(-1);else if(i==="zen")zen(true);else if(i==="sq"){p.hidden=false;p._o="sq";popDraw();}}}
 function favUse(i){const f=INK.fav[i];if(!f)return;popClose();AN.col[f.k]=f.c;store.set("cols",AN.col);INK.Z[f.k][INK.W[f.k]]=f.w;store.set("inkz",INK.Z);if(f.k==="p"){INK.sty=f.y||"b";store.set("inks",INK.sty);}anTool(f.k);}
 document.addEventListener("pointerdown",e=>{const p=$("inkP");if(p&&!p.hidden&&!e.target.closest("#inkP,#anbar"))p.hidden=true;},true);
 paperApply();
 /* for the PDF: the lines exactly as on the screen */
-function inkPage(){const L=(CUR.ink||[]).filter(s=>s.a>=AN.off&&s.a<AN.off+S.tokens.length);if(!L.length||!EX.ik)return null;const pg=INK.page;INK.page=INK.meas=true;inkFit();const res=inkPage1(L);INK.page=pg;INK.meas=false;inkFit();return res;}
-function inkPage1(L){const fs=inkFs(),d=$("doc"),T=$("text"),x0=d.getBoundingClientRect().left-T.getBoundingClientRect().left+T.scrollLeft+parseFloat(getComputedStyle(d).paddingLeft),B=S.tokens.map((_,i)=>inkBox(i)),iw=inkWide()/fs,ln=[];let n=0;B.forEach((b,i)=>{if(i&&Math.abs(b.y-B[i-1].y)>fs*.5)n++;ln.push(n);});
+function inkPage(){const L=(CUR.ink||[]).filter(s=>s.a>=AN.off&&s.a<AN.off+S.tokens.length);if(!L.length||!EX.ik)return null;const pg=INK.page;INK.page=INK.meas=true;INK.key=null;inkFit();const res=inkPage1(L);INK.page=pg;INK.meas=false;INK.key=null;inkFit();INK.bx.clear();return res;}
+function inkPage1(L){const fs=inkFs(),d=$("doc"),T=$("text"),x0=docL(),B=S.tokens.map((_,i)=>inkBox(i)),iw=inkWide()/fs,ln=[];let n=0;B.forEach((b,i)=>{if(i&&Math.abs(b.y-B[i-1].y)>fs*.5)n++;ln.push(n);});
   let l=0,r=0;for(const s of L)for(const p of inkPx(s,fs)){l=Math.max(l,(x0-p[0])/fs);r=Math.max(r,(p[0]-x0)/fs-iw);}
   return{L,iw,l:l+.2,r:r+.2,ln,x:i=>(B[i].x-x0)/fs,lh:Math.max(1.55,(parseFloat(getComputedStyle(d).lineHeight)||fs*1.75)/fs)};}
 
