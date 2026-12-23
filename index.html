@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Glossa v3.2 · Greek word list</title>
+<title>Glossa · Study Aid for Ancient Greek</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F5F8B'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' font-weight='700' fill='white' text-anchor='middle'%3E%CE%93%3C/text%3E%3C/svg%3E">
-<meta name="description" content="Free word list for Ancient Greek texts: every inflected form grouped under its headword, reading aid, flashcards and quiz. Runs in the browser, also offline.">
+<meta name="description" content="Free study aid for Ancient Greek: turns your text into a word list with every inflected form under its headword, with a reading aid, flashcards and quiz. Runs in the browser, also offline.">
 <meta name="theme-color" content="#1F5F8B">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Glossa">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Glossa · Ancient Greek word list">
-<meta property="og:description" content="Free word list for Ancient Greek texts: every inflected form grouped under its headword, reading aid, flashcards and quiz. Runs in the browser, also offline.">
+<meta property="og:title" content="Glossa · Study Aid for Ancient Greek">
+<meta property="og:description" content="Free study aid for Ancient Greek: turns your text into a word list with every inflected form under its headword, with a reading aid, flashcards and quiz. Runs in the browser, also offline.">
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="da_DK">
 <meta property="og:image" content="https://glossagreek.com/og-image.png">
@@ -690,7 +690,7 @@ span.chip{color:var(--muted)}
 </head>
 <body>
 <header>
-  <h1 id="homeTitle" role="link" tabindex="0" title="Til startskærmen" data-en-title="To the start screen">Γλῶσσα <span data-en="Greek word list · v3.2">græsk ordliste · v3.2</span></h1>
+  <h1 id="homeTitle" role="link" tabindex="0" title="Til startskærmen" data-en-title="To the start screen">Γλῶσσα <span data-en="Study Aid for Ancient Greek">Studiehjælp til oldgræsk</span></h1>
   <span class="sessname" id="sessName" title="Den åbne tekst. Omdøb den under Mine tekster." data-en-title="The open text. Rename it under My texts."></span>
   <div class="sp"></div>
   <div class="seg" role="group" aria-label="Sprog" data-en-aria-label="Language">
@@ -702,7 +702,7 @@ span.chip{color:var(--muted)}
     <button class="ib" id="helpBtn" aria-haspopup="true" aria-expanded="false" aria-label="Hjælp og vejledning" data-en-aria-label="Help and guide" title="Hjælp og vejledning" data-en-title="Help and guide">?</button>
     <div class="helpm" id="helpMenu" hidden role="menu">
       <a role="menuitem" class="hlink" target="_blank" rel="noopener" data-web="guide-da.html" data-web-en="guide.html" data-off="https://glossagreek.com/guide-da.html" data-off-en="https://glossagreek.com/guide.html"><b data-en="How to use Glossa">Sådan bruger du Glossa</b><small data-en="Quick start and the full guide, as a web page">Hurtig start og hele vejledningen som webside</small></a>
-      <a role="menuitem" class="hlink" target="_blank" rel="noopener" data-web="download/Glossa%20manual%20v3.2.pdf" data-off="https://glossagreek.com/download/Glossa%20manual%20v3.2.pdf"><b data-en="User manual (PDF)">Brugermanual (PDF)</b><small data-en="Danish and English, 18 pages, to read or print">Dansk og engelsk, 18 sider, til at læse eller printe</small></a>
+      <a role="menuitem" class="hlink" target="_blank" rel="noopener" data-web="download/Glossa%20manual.pdf" data-off="https://glossagreek.com/download/Glossa%20manual.pdf"><b data-en="User manual (PDF)">Brugermanual (PDF)</b><small data-en="Danish and English, 18 pages, to read or print">Dansk og engelsk, 18 sider, til at læse eller printe</small></a>
       <a role="menuitem" class="hlink" target="_blank" rel="noopener" data-web="https://forms.gle/bn3EnFBMxshNeYF8A" data-off="https://forms.gle/bn3EnFBMxshNeYF8A"><b data-en="Send feedback">Send feedback</b><small data-en="A mistake, an idea, or just hello. You can stay anonymous.">En fejl, en idé eller bare et hej. Du kan være anonym.</small></a>
       <p class="offnote" data-en="These open on the internet.">Disse åbner på internettet.</p>
       <button role="menuitem" class="mi first" id="tipsHere" type="button"></button>
@@ -744,7 +744,7 @@ span.chip{color:var(--muted)}
       <input type="search" id="libQ" placeholder="Søg i dine tekster" data-en-placeholder="Search your texts" aria-label="Søg i dine tekster" data-en-aria-label="Search your texts" hidden></div>
     <div class="libgrid" id="libList"></div>
   </section>
-  <footer class="credit"><span>Γλῶσσα v3.2</span><i>·</i><span>Made with <svg viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> for my <svg viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span><i>·</i><span>© 2026 Bharat Rajagopalan</span><span class="webonly" hidden><i>·</i> <a href="guide-da.html" data-href-en="guide.html" data-en="Guide">Vejledning</a> <i>·</i> <a href="about.html" data-en="About">Om Glossa</a> <i>·</i> <a href="updates.html" data-en="Updates">Opdateringer</a> <i>·</i> <a href="privacy.html" data-en="Privacy">Privatliv</a> <i>·</i> <a href="download/Glossa-v3.2.html" download data-en="Download for offline use">Hent til offline brug</a></span></footer>
+  <footer class="credit"><span>Γλῶσσα</span><i>·</i><span>Made with <svg viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> for my <svg viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span><i>·</i><span>© 2026 Bharat Rajagopalan</span><span class="webonly" hidden><i>·</i> <a href="guide-da.html" data-href-en="guide.html" data-en="Guide">Vejledning</a> <i>·</i> <a href="about.html" data-en="About">Om Glossa</a> <i>·</i> <a href="updates.html" data-en="Updates">Opdateringer</a> <i>·</i> <a href="privacy.html" data-en="Privacy">Privatliv</a> <i>·</i> <a href="download/Glossa.html" download data-en="Download for offline use">Hent til offline brug</a></span></footer>
 </section>
 <div id="ed" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="edT">
   <div class="mbox edbox">
@@ -797,7 +797,7 @@ span.chip{color:var(--muted)}
       <button class="btn" id="csvBtn" data-en="Save as CSV">Gem som CSV</button>
     </div>
     <div id="list"></div>
-    <footer class="credit"><span>Γλῶσσα v3.2</span><i>·</i><span>Made with <svg viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> for my <svg viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span><i>·</i><span>© 2026 Bharat Rajagopalan</span><span class="webonly" hidden><i>·</i> <a href="guide-da.html" data-href-en="guide.html" data-en="Guide">Vejledning</a> <i>·</i> <a href="about.html" data-en="About">Om Glossa</a> <i>·</i> <a href="updates.html" data-en="Updates">Opdateringer</a> <i>·</i> <a href="privacy.html" data-en="Privacy">Privatliv</a> <i>·</i> <a href="download/Glossa-v3.2.html" download data-en="Download for offline use">Hent til offline brug</a></span></footer>
+    <footer class="credit"><span>Γλῶσσα</span><i>·</i><span>Made with <svg viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> for my <svg viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span><i>·</i><span>© 2026 Bharat Rajagopalan</span><span class="webonly" hidden><i>·</i> <a href="guide-da.html" data-href-en="guide.html" data-en="Guide">Vejledning</a> <i>·</i> <a href="about.html" data-en="About">Om Glossa</a> <i>·</i> <a href="updates.html" data-en="Updates">Opdateringer</a> <i>·</i> <a href="privacy.html" data-en="Privacy">Privatliv</a> <i>·</i> <a href="download/Glossa.html" download data-en="Download for offline use">Hent til offline brug</a></span></footer>
   </aside>
 </main>
 <div id="fc" hidden role="dialog" aria-modal="true" aria-label="Flashcards">
@@ -1268,7 +1268,7 @@ document.querySelectorAll(".thm").forEach(b=>b.onclick=()=>{const t=isDark()?"li
 // Fixed texts in the page carry their English version in data-en (and data-en-title / -aria-label / -placeholder).
 function applyLang(){
   const en=EN();document.documentElement.lang=en?"en":"da";
-  document.title=document.title.replace(/·.*/,"· "+(en?"Greek word list":"græsk ordliste"));
+  document.title=document.title.replace(/·.*/,"· "+(en?"Study Aid for Ancient Greek":"Studiehjælp til oldgræsk"));
   document.querySelectorAll("[data-en]").forEach(el=>{if(el.dataset.da==null)el.dataset.da=el.textContent;el.textContent=en?el.dataset.en:el.dataset.da;});
   document.querySelectorAll("[data-href-en]").forEach(el=>{if(el.dataset.hrefDa==null)el.dataset.hrefDa=el.getAttribute("href");el.setAttribute("href",en?el.dataset.hrefEn:el.dataset.hrefDa);});
   // the file on your own computer: links to the website's pages go to glossagreek.com, in a new tab
@@ -1970,7 +1970,7 @@ function repURL(G,formK,ti,where){
   if(ti!=null&&S.tokens[ti]){const a=Math.max(0,ti-8),b=Math.min(S.tokens.length,ti+9);
     L.push(`${T("Sammenhæng","Context")}: ${a>0?"… ":""}${S.tokens.slice(a,b).map((x,k)=>a+k===ti?`[${x.el.textContent}]`:x.el.textContent).join(" ")}${b<S.tokens.length?" …":""}`);}
   if(CUR&&CUR.name)L.push(`${T("Tekst","Text")}: ${CUR.name}`);
-  L.push(`${T("Fundet i","Found in")}: ${where} · Glossa v3.2 ${WEB?"web":"offline"} · ${new Date().toISOString().slice(0,10)}`);
+  L.push(`${T("Fundet i","Found in")}: ${where} · Glossa 6.3.1 ${WEB?"web":"offline"} · ${new Date().toISOString().slice(0,10)}`);
   L.push("",T("Hvad ser forkert ud? ","What doesn't look right? "));
   return FORM_URL+"?usp=pp_url&entry.1970123018="+encodeURIComponent("A mistake in a word or form")+"&entry.1024970786="+encodeURIComponent(L.join("\n"));
 }
