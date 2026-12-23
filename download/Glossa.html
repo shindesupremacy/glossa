@@ -813,6 +813,64 @@ button.fclink{background:none;font-family:inherit;cursor:pointer}
 .w.fg:not(.u){text-decoration:underline dotted 1.5px color-mix(in srgb,var(--note) 60%,transparent);text-underline-offset:5px}.w.fg.wg:not(.ln),.w.fg.nu:not(.ln){text-decoration:none}.w.fg.ln{text-decoration:underline 3px var(--l)}.fgn{color:var(--note);margin-top:3px;max-height:4.6em;overflow:auto}
 #pgP:not([hidden])~.pgv canvas{max-height:170px;width:auto;margin:0 auto}#pgP h3{font:600 15px var(--ui);margin:12px 0 2px}#pgP p{margin:0 0 8px;font-size:13px;color:var(--muted)}#pgP .or{margin:12px 0 4px}.pl{max-height:min(34vh,300px);overflow:auto;border:1px solid var(--line);border-radius:10px;padding:4px}.pl h4{font:600 12px var(--ui);color:var(--muted);margin:10px 8px 3px}.pl h4:first-child{margin-top:5px}
 .pl button{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;border:0;background:none;text-align:left;padding:8px;border-radius:7px}.pl button:hover,.pl button:focus-visible{background:var(--hit)}.pl b{font-weight:500}.pl small{color:var(--muted);white-space:nowrap}
+/* only the side of a card that faces you exists (Safari could show the other one, mirrored) */
+.card .face{transition:visibility 0s .16s}.cardbox.mini .card .face{transition:border-color .2s,box-shadow .2s,visibility 0s .16s}.card:not(.flip) .face.back,.card.flip .face.front{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.card .face{transition:none}}
+#pgT:focus{outline:none}#nav .stp{display:flex;gap:8px;flex:none}#lk .mbox h2{margin-bottom:14px}
+#rvBr[hidden],#rvPop h3[hidden]{display:none}
+@media (pointer:coarse){
+  #pgA,#pgB,#np .ni,#sp #spT,#q,#fcSort,#fcNum,#my input,#my select,#lk input,#ed input,#ed textarea,.modal input,.modal select,.modal textarea,#qz input,#qz select,.sess input,textarea.trx{font-size:max(16px,1em)}
+  input::-webkit-inner-spin-button{display:none}
+  .links a,.links button,.alt button{padding-top:6px;padding-bottom:6px}.links{row-gap:0!important}
+  .ch{padding:6px 11px}#np .btn.sm,#sp .btn.sm{min-height:34px;padding-left:12px;padding-right:12px}
+  #rvSize{height:32px}
+}
+@media (max-width:900px){
+  #nav.none{display:none}
+  #reader{position:relative}
+  body:not(.cropping):not(.anm) #nav:not(.none){position:absolute;left:8px;right:8px;bottom:8px;z-index:7;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 34px rgba(0,0,0,.2);padding:10px 12px;gap:6px 8px;min-height:0}
+  body:not(.cropping) #nav .lem{order:1;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  body:not(.cropping) #nav .pos{order:2}body:not(.cropping) #nav .stp{order:3;display:flex;gap:6px}#nav #clr{order:4}
+  body:not(.cropping) #nav .info{order:5;max-height:28vh;overflow:auto;font-size:14px}#nav .gdo{order:6;padding:7px 11px}
+  #nav .ib{width:36px;height:34px}
+  body:has(#nav:not(.none)):not(.cropping):not(.anm) #rbar{bottom:calc(var(--navh,0px) + 16px)}
+  body:has(#nav:not(.none)):not(.cropping):not(.anm) #text{padding-bottom:calc(var(--navh,0px) + 90px)}
+  .typing #rbar,.typing:not(.cropping) #nav:not(.none){display:none!important}
+  #trbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px;padding:7px 10px;white-space:nowrap}#trbar::-webkit-scrollbar{display:none}#trbar>*{flex:none}
+  #side{overflow:auto;display:block;-webkit-overflow-scrolling:touch}#app[data-tab="text"] #side{display:none}
+  #list{overflow:visible}#stats{padding:10px 14px}
+  #tools{position:sticky;top:calc(56px - var(--toolh,56px));z-index:3;background:var(--panel);padding:10px 14px}
+  #tools .brk{display:none}#tools .btn{order:0}#tools .ck{order:1}#tools #q{order:2;flex-basis:100%}
+  .hasapp header{flex-wrap:nowrap;gap:7px;padding:8px 12px}.hasapp header h1{font-size:0;flex:none}.hasapp header h1 b{font-size:18px}.hasapp header h1 span{display:none}.hasapp header .sessname{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hasapp header .btn{white-space:nowrap;padding:6px 9px}
+}
+@media (max-width:700px){
+  .hasapp header{gap:6px;padding:7px 10px;flex-wrap:wrap}
+  .hasapp header h1{font-size:17px;white-space:nowrap}
+  .hasapp header .sessname{flex:1 1 0;min-width:0;max-width:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hasapp header>.sp{order:2;flex:0 0 100%;height:0}.hasapp header #newBtn{order:1}
+  .hasapp header>.seg,.hasapp header>.ib,.hasapp header>.helpw,.hasapp header>.btn{order:3}
+  .hasapp header #newBtn,.hasapp header #themeBtn{order:1}.hasapp header #editBtn{margin-left:auto}
+  .hasapp header h1{font-size:0}.hasapp header h1 b{font-size:17px}
+  .hasapp header .btn{padding:6px 8px}.hasapp header .seg button{padding-left:7px;padding-right:7px}
+  .hasapp #tabs button{padding:8px}
+  .hasapp #text{padding:20px 16px 96px}
+  #np .chs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-14px;padding-right:14px}#np .chs::-webkit-scrollbar{display:none}#np .ch{flex:none}
+  #np .rw{flex-wrap:nowrap}#np .pens{gap:4px}#np .pen{width:26px;height:26px}
+  #pg .pl{max-height:46vh}.pl button{flex-direction:column;gap:1px;padding:9px 8px}
+  #pg .row{position:sticky;bottom:-24px;background:var(--panel);margin:10px -4px -24px;padding:10px 4px 24px}
+  #fc .fctop>.lang,#fc .fctop>.thm{display:none}#fc .fctop,#fc .fcprog{margin-bottom:8px;gap:8px}
+  #fc .fctop>.srt span{display:none}#fc .fcprog #fcUnit{display:none}#fc .fcprog .fcbar{order:9;flex:0 0 100%}#fc .fcprog #fcMarked{margin-left:auto}#fc .fcprog{flex-wrap:wrap}
+  #fc .cardbox:not(.mini) .face{padding:40px 16px 18px}#fc .cardbox:not(.mini) .face.back{justify-content:flex-start}
+  #fc .cardbox:not(.mini) .face.back::before,#fc .cardbox:not(.mini) .face.back::after{content:"";flex:1 0 0}
+  #fc .cardbox:not(.mini) .card:not(.m) .fclink{margin-top:10px;padding:8px 12px}
+  #cov svg{display:none}
+  #qz .fctop>.lang,#qz .fctop>.thm{display:none}#fcMarked .lbl{display:none}
+}
+@media (max-width:374px){.hasapp header .seg button{padding-left:6px;padding-right:6px}.hasapp header .btn{padding:6px 7px}.hasapp header{gap:5px}#np .rw{flex-wrap:wrap}#fcMode button{padding-left:7px;padding-right:7px;font-size:13px}.fcctl{gap:4px}.fcctl .btn{padding:10px 8px}#fcPrev,#fcNext{min-width:40px}}
+@media (max-height:480px) and (max-width:950px){header{padding-top:4px;padding-bottom:4px}.hasapp #tabs button{padding:4px}.modal{padding:6px!important}.pl{max-height:60vh!important}#np{width:min(560px,calc(100% - 20px))}
+  #fc,#qz{padding-top:8px;padding-bottom:8px}#fc .fctop{flex-wrap:nowrap;margin-bottom:6px}#fc .fctop>.ck,#fc .fctop>.lang,#fc .fctop>.thm,#fc .fctop>.srt span,#fc .fcprog{display:none}#fc .fctop>.srt{order:0;flex:0 1 230px;margin-left:8px}#fc .fctop>.srt select{padding:4px 8px}.fcctl{margin-top:8px}.fcctl .btn{padding:6px 14px}
+  body:not(.cropping) #nav .info{max-height:20vh}}
+@media print{.card .face{visibility:visible}}
 </style>
 <script>try{var t=JSON.parse(localStorage.getItem("gfl:theme"));if(t)document.documentElement.dataset.theme=t;var u=JSON.parse(localStorage.getItem("gfl:tint"));if(u)document.documentElement.dataset.tint=u;}catch(e){}</script>
 </head>
@@ -892,7 +950,7 @@ button.fclink{background:none;font-family:inherit;cursor:pointer}
 <div id="pg" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="pgT">
   <div class="mbox">
     <div class="helpw"><button class="ib hq" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Hjælp og tips" data-en-aria-label="Help and tips" title="Hjælp og tips" data-en-title="Help and tips">?</button></div>
-    <h2 id="pgT" data-en="Choose pages">Vælg sider</h2>
+    <h2 id="pgT" tabindex="-1" data-en="Choose pages">Vælg sider</h2>
     <p id="pgInfo"></p>
     <div id="pgP" hidden></div>
     <div class="pgr">
@@ -1022,7 +1080,7 @@ button.fclink{background:none;font-family:inherit;cursor:pointer}
   <div class="mbox">
     <div class="helpw" style="right:54px"><button class="ib hq" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Hjælp og tips" data-en-aria-label="Help and tips" title="Hjælp og tips" data-en-title="Help and tips">?</button></div>
     <button class="ib mx" id="pdX" type="button" aria-label="Luk" data-en-aria-label="Close">×</button>
-    <h2 id="pdHead" style="padding-right:84px"></h2><div id="pdGl"></div><div id="pdOut"></div><p id="pdNote"></p>
+    <h2 id="pdHead" style="padding-right:84px"></h2><div id="pdGl" class="gl"></div><div id="pdOut"></div><p id="pdNote"></p>
   </div>
 </div>
 <div id="my" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="myT">
@@ -1397,7 +1455,7 @@ function formsHTML(G){
 }
 function renderNav(){
   const nav=$("nav");
-  if(CROP.on){cropNav();return;}
+  nav.classList.toggle("none",S.sel===null&&!CROP.on);if(CROP.on){cropNav();return;}
   if(S.sel===null){nav.innerHTML=`<div class="info">${(matchMedia("(pointer:coarse)").matches?tr("Tryk på et ord i teksten eller i ordlisten for at se, hvor det står.","Tap a word in the text or in the word list to see where it occurs."):tr("Klik på et ord i listen eller i teksten. Piletaster ← → springer mellem forekomster.","Click a word in the list or in the text. The arrow keys ← → jump between occurrences."))}</div>`;return;}
   const G=S.gmap.get(S.sel),I=lemInfo(G.id);
   let fi="";
@@ -1407,9 +1465,13 @@ function renderNav(){
   const g=S.lang==="en"||!I.da?(I.en||"").split(" | ")[0]:I.da;
   const fg=S.fg&&S.cur>=0&&S.fg.get(S.hits[S.cur]);
   nav.innerHTML=`<span class="lem">${esc(I.d)}</span><div class="info">${fi}${esc(g||"")}${fg?`<div class="fgn">✎ ${esc(fg.f)}</div>`:""}${S.selForm?` <b>(${tr("kun formen","only the form")} ${esc(S.forms.get(S.selForm).surf)})</b>`:""}</div>
-  ${typeof G.id==="number"?`<a class="gdo" href="${gdoURL(LEM[G.id].d)}" target="_blank" rel="noopener" title="${tr("Slå op i Græsk-Dansk Ordbog (ordnet.dk)","Look up in the Greek-Danish dictionary (ordnet.dk)")}">${tr("Ordbog","Dictionary")}</a><a class="gdo" href="${wikURL(LEM[G.id].d)}" target="_blank" rel="noopener" title="${WIK_T()}">Wiktionary</a>`:""}${repLink("gdo rep",G,S.selForm,S.cur>=0?S.hits[S.cur]:null,tr("teksten","the text"))}<span class="pos">${S.cur+1} / ${S.hits.length}</span>
-  <button class="ib" id="prev" aria-label="${tr("Forrige forekomst","Previous occurrence")}">‹</button><button class="ib" id="next" aria-label="${tr("Næste forekomst","Next occurrence")}">›</button><button class="ib" id="clr" aria-label="${tr("Ryd valg","Clear selection")}">×</button>`;
-  $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);$("clr").onclick=clearSel;
+  ${typeof G.id==="number"?`<a class="gdo" href="${gdoURL(LEM[G.id].d)}" target="_blank" rel="noopener" title="${tr("Slå op i Græsk-Dansk Ordbog (ordnet.dk)","Look up in the Greek-Danish dictionary (ordnet.dk)")}">${tr("Ordbog","Dictionary")}</a><a class="gdo" href="${wikURL(LEM[G.id].d)}" target="_blank" rel="noopener" title="${WIK_T()}">Wiktionary</a>`:""}${repLink("gdo rep",G,S.selForm,S.cur>=0?S.hits[S.cur]:null,tr("teksten","the text"))}<span class="pos">${S.cur+1} / ${S.hits.length}</span><span class="stp">
+  <button class="ib" id="prev" aria-label="${tr("Forrige forekomst","Previous occurrence")}">‹</button><button class="ib" id="next" aria-label="${tr("Næste forekomst","Next occurrence")}">›</button></span><button class="ib" id="clr" aria-label="${tr("Ryd valg","Clear selection")}">×</button>`;
+  $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);$("clr").onclick=clearSel;navFit();
+}
+const PHONE=()=>matchMedia("(max-width:900px)").matches;
+function navFit(){                                // the chosen word must not hide behind the sheet
+  if(!PHONE()||S.cur<0)return;requestAnimationFrame(()=>{const e=(S.tokens[S.hits[S.cur]]||{}).el,n=$("nav"),T=$("text");if(!e||n.classList.contains("none")||!n.offsetHeight)return;const o=e.getBoundingClientRect().bottom-n.getBoundingClientRect().top+74;if(o>0&&o<T.clientHeight+n.offsetHeight+120)T.scrollBy({top:o,behavior:"smooth"});});
 }
 function clearHL(){document.querySelectorAll(".w.h,.w.c").forEach(e=>e.classList.remove("h","c"));}
 function clearSel(){clearHL();S.sel=null;S.selForm=null;S.hits=[];S.cur=-1;renderNav();renderList();}
@@ -1420,7 +1482,7 @@ function select(gk,formK,tokIdx,silent){
   S.hits.forEach(i=>S.tokens[i].el.classList.add("h"));
   S.cur=tokIdx!=null&&S.hits.includes(tokIdx)?S.hits.indexOf(tokIdx):0;
   goto(S.cur,!silent);
-  if(!silent){S.open.add(String(gk));renderList();const r=document.querySelector(`.r[data-g="${CSS.escape(String(gk))}"]`);if(r&&!isVisible(r,$("list")))r.scrollIntoView({block:"center"});}
+  if(!silent){S.open.add(String(gk));renderList();const r=document.querySelector(`.r[data-g="${CSS.escape(String(gk))}"]`);if(r&&!isVisible(r,$(PHONE()?"side":"list")))r.scrollIntoView({block:"center"});}
 }
 function isVisible(el,box){const a=el.getBoundingClientRect(),b=box.getBoundingClientRect();return a.top>=b.top&&a.bottom<=b.bottom;}
 function goto(i,scroll){
@@ -1461,7 +1523,7 @@ async function start(raw,keepFull,meta){
   process(raw);
   $("start").style.display="none";$("app").classList.add("on");$("newBtn").hidden=false;
   document.body.classList.add("hasapp");setTab("text");cropBtn();$("editBtn").hidden=false;status("");
-  $("text").scrollTop=0;$("list").scrollTop=0;
+  $("text").scrollTop=0;$("list").scrollTop=0;$("side").scrollTop=0;
   sessAfterStart(keepFull,meta);
 }
 const DEMO=`Δαρείου καὶ Παρυσάτιδος γίγνονται παῖδες δύο, πρεσβύτερος μὲν Ἀρταξέρξης, νεώτερος δὲ Κῦρος. ἐπεὶ δὲ ἠσθένει Δαρεῖος καὶ ὑπώπτευε τελευτὴν τοῦ βίου, ἐβούλετο τὼ παῖδε ἀμφοτέρω παρεῖναι. ὁ μὲν οὖν πρεσβύτερος παρὼν ἐτύγχανε· Κῦρον δὲ μεταπέμπεται ἀπὸ τῆς ἀρχῆς ἧς αὐτὸν σατράπην ἐποίησε, καὶ στρατηγὸν δὲ αὐτὸν ἀπέδειξε πάντων ὅσοι εἰς Καστωλοῦ πεδίον ἁθροίζονται. ἀναβαίνει οὖν ὁ Κῦρος λαβὼν Τισσαφέρνην ὡς φίλον, καὶ τῶν Ἑλλήνων ἔχων ὁπλίτας ἀνέβη τριακοσίους, ἄρχοντα δὲ αὐτῶν Ξενίαν Παρράσιον.
@@ -1918,7 +1980,7 @@ function pickPages(pdf,name,scanned){
   let t;A.oninput=B.oninput=()=>{clearTimeout(t);t=setTimeout(preview,250);};
   A.onkeydown=B.onkeydown=e=>{if(e.key==="Enter")$("pgGo").click();};
   $("pgAll").onclick=()=>{A.value=1;B.value=n;preview();};
-  PG.my=(PG.my||0)+1;const mine=PG.my;$("pg").hidden=false;preview();A.focus();A.select();if(!scanned)pgScan(pdf,mine).catch(()=>{});else $("pgP").hidden=true;
+  PG.my=(PG.my||0)+1;const mine=PG.my;$("pg").hidden=false;preview();if(COARSE())$("pgT").focus();else{A.focus();A.select();}if(!scanned)pgScan(pdf,mine).catch(()=>{});else $("pgP").hidden=true;
   return new Promise((res,rej)=>{
     const close=()=>{$("pg").hidden=true;seq++;PG.my++;};
     $("pgP").onclick=e=>{const b=e.target.closest("[data-pc]");if(b){const o=PG.T[+b.dataset.pc];close();res({piece:o});}};
@@ -2337,7 +2399,7 @@ function repURL(G,formK,ti,where){
   if(ti!=null&&S.tokens[ti]){const a=Math.max(0,ti-8),b=Math.min(S.tokens.length,ti+9);
     L.push(`${T("Sammenhæng","Context")}: ${a>0?"… ":""}${S.tokens.slice(a,b).map((x,k)=>a+k===ti?`[${x.el.textContent}]`:x.el.textContent).join(" ")}${b<S.tokens.length?" …":""}`);}
   if(CUR&&CUR.name)L.push(`${T("Tekst","Text")}: ${CUR.name}`);
-  L.push(`${T("Fundet i","Found in")}: ${where} · Glossa 8.1 ${WEB?"web":"offline"} · ${new Date().toISOString().slice(0,10)}`);
+  L.push(`${T("Fundet i","Found in")}: ${where} · Glossa 8.2 ${WEB?"web":"offline"} · ${new Date().toISOString().slice(0,10)}`);
   L.push("",T("Hvad ser forkert ud? ","What doesn't look right? "));
   return FORM_URL+"?usp=pp_url&entry.1970123018="+encodeURIComponent("A mistake in a word or form")+"&entry.1024970786="+encodeURIComponent(L.join("\n"));
 }
@@ -6263,6 +6325,10 @@ $("bergSp").onclick=e=>{e.stopPropagation();store.set("bergsp",bergOrig()?"moder
    choosing pages, flashcards, quiz). One tip at a time, pointing at the thing it is about; Next / Back walk the tour,
    × hides the rest of this screen's tips, "Turn off tips" stops them all. The ? menu (in every window) shows a
    screen's tips again. [[X]] in a text is a key. On a phone (no keyboard) the text without keys is used. ----- */
+document.addEventListener("focusin",e=>document.body.classList.toggle("typing",COARSE()&&e.target.matches("textarea,input:not([type=checkbox]):not([type=range]):not([type=radio])")));
+document.addEventListener("focusout",()=>setTimeout(()=>{if(!document.activeElement||!document.activeElement.matches("textarea,input"))document.body.classList.remove("typing");},60));
+if(window.ResizeObserver){const ro=new ResizeObserver(()=>requestAnimationFrame(()=>{document.documentElement.style.setProperty("--navh",$("nav").offsetHeight+"px");document.documentElement.style.setProperty("--toolh",$("tools").offsetHeight+"px");}));ro.observe($("nav"));ro.observe($("tools"));}
+document.addEventListener("click",e=>{const a=document.activeElement;if(COARSE()&&a&&a.matches("textarea,input")&&!e.target.closest("input,textarea,select,button,label,a,#np,#sp"))a.blur();});   // a tap beside the field puts the keyboard away
 const COARSE=()=>matchMedia("(pointer:coarse)").matches;
 const q1=s=>document.querySelector(s);
 function ctxNow(){
