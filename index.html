@@ -6255,13 +6255,13 @@ $("text").addEventListener("pointerdown",e=>{
   INK.pt=e.pointerType;if(INK.ed&&!e.target.closest("#objed")){objDone();e.preventDefault();e.stopPropagation();INK.t0=Date.now();return;}if(!AN.live||!CUR||CROP.on||e.button>0&&e.button!==5||inkSkip(e.target))return;const pen=e.pointerType==="pen",tch=e.pointerType==="touch";
   if(pen&&!INK.pen){INK.pen=1;store.set("pen",1);if(AN.on)anUI();}
   if(tch&&INK.id!=null){e.preventDefault();e.stopPropagation();if(INK.pt0==="touch"){const y=e.clientY;inkStop();INK.pan={y:new Map([[INK.last0,null],[e.pointerId,y]])};}return;}   // a second finger scrolls instead
-  if(e.button===5||AN.on&&AN.tool==="x"){if((CUR.ink||[]).length&&(!tch||inkFinger()||inkHits(...inkXY(e),12).length)){INK.er={id:e.pointerId,hit:false,x:e.clientX,y:e.clientY,t:Date.now()};if(e.button===5){e.preventDefault();e.stopPropagation();}try{$("text").setPointerCapture(e.pointerId);}catch(x){}inkErase(e);}else if(pen)INK.er={id:e.pointerId,hit:false,x:e.clientX,y:e.clientY,t:Date.now(),no:1};return;}
+  if(e.button===5||AN.on&&AN.tool==="x"){if((CUR.ink||[]).length&&(!tch||inkFinger()||inkHits(...inkXY(e),12).length)){INK.er={id:e.pointerId,hit:false};if(e.button===5){e.preventDefault();e.stopPropagation();}try{$("text").setPointerCapture(e.pointerId);}catch(x){}inkErase(e);}return;}
   const draw=isInk()&&(!tch||inkFinger()||"ws".includes(AN.tool)),auto=!AN.on&&pen&&penNow();if(!draw&&!auto){if(isInk())e.stopPropagation();return;}
   e.preventDefault();e.stopPropagation();anClose();spClose();palClose();popClose();inkUnsel();try{$("text").setPointerCapture(e.pointerId);}catch(x){}
   const [x,y]=inkXY(e);INK.id=INK.last0=e.pointerId;INK.pt0=e.pointerType;INK.auto=auto;INK.k=auto?INK.lk:AN.tool;INK.raw=[[x,y,pen?Math.min(1,(e.pressure||.3)*1.15):.42]];INK.end=null;INK.snap=null;INK.show=!auto&&!"ws".includes(INK.k);INK.dn=[e.clientX,e.clientY];
   if("ws".includes(INK.k)){INK.grab=inkHits(x,y,0,isObj).pop()||null;}else inkSoon();},true);
 $("text").addEventListener("pointermove",e=>{
-  if(INK.er&&e.pointerId===INK.er.id){if(!INK.er.no)inkErase(e);return;}
+  if(INK.er&&e.pointerId===INK.er.id){inkErase(e);return;}
   if(INK.pan&&e.pointerType==="touch"){const o=INK.pan.y.get(e.pointerId);if(o!==undefined){if(o!==null&&!INK.pz&&(INK.pan.a===undefined||INK.pan.a===e.pointerId)){INK.pan.a=e.pointerId;$("text").scrollTop-=e.clientY-o;}INK.pan.y.set(e.pointerId,e.clientY);}return;}
   if(e.pointerId!==INK.id||!INK.raw)return;e.preventDefault();
   if("ws".includes(INK.k)){const dx=e.clientX-INK.dn[0],dy=e.clientY-INK.dn[1];if(INK.grab&&Math.hypot(dx,dy)>6)INK.gm=[dx,dy];if(INK.grab&&INK.gm){const q=INK.els.get(INK.grab);if(q)q.style.transform=`translate(${dx}px,${dy}px) ${q._t}`;}return;}
@@ -6269,13 +6269,12 @@ $("text").addEventListener("pointermove",e=>{
   if(INK.show)inkSoon();if(!p0||Math.hypot(INK.end[0]-p0[0],INK.end[1]-p0[1])>1.2)inkHold();});
 function inkUp(e){
   if(INK.er&&e.pointerId===INK.er.id){const r=INK.er;INK.er=null;if(r.hit&&AN.drag){AN.drag=null;anPrev();}const c=$("inkcur");if(c)c.hidden=true;INK.pt0=e.pointerType;INK.t0=Date.now();
-    if(e.pointerType==="pen"&&AN.on&&AN.tool==="x"&&penTwice(e,r)){if(r.hit)anUndo();inkSwap();return;}if(r.hit&&INK.eb&&AN.on&&AN.tool==="x"){clearTimeout(INK.bt);INK.bt=setTimeout(()=>{if(AN.on&&AN.tool==="x"&&!INK.er)anTool(INK.lk);},350);}return;}
+    if(r.hit&&INK.eb&&AN.on&&AN.tool==="x"){clearTimeout(INK.bt);INK.bt=setTimeout(()=>{if(AN.on&&AN.tool==="x"&&!INK.er)anTool(INK.lk);},350);}return;}
   if(INK.pan&&e.pointerType==="touch"){INK.pan.y.delete(e.pointerId);if(!INK.pan.y.size)INK.pan=null;return;}
   if(e.pointerId!==INK.id)return;const P=INK.raw,k=INK.k,auto=INK.auto,show=INK.show,end=INK.end,snap=INK.snap,grab=INK.grab,gm=INK.gm,m="l"===k?null:inkM(),dn=INK.dn;INK.gm=null;inkStop();INK.t0=Date.now();
   if(e.type==="pointercancel"){if(grab)inkDraw();return;}
   if(k==="w"||k==="s"){if(grab){if(gm){INK.sel=[grab];inkSelBox();inkTurn(gm[0],gm[1],1,0,0,0);inkUnsel();}else if("TS".includes(grab.k))objEdit(grab);else{INK.sel=[grab];inkSelBox();}}else objNew(k==="s"?"S":"T",P[0][0]-6,P[0][1]-14);return;}
   if(auto&&!show){const t=document.elementFromPoint(e.clientX,e.clientY);INK.syn=true;if(t&&$("text").contains(t))t.click();INK.syn=false;return;}   // a tap with the pencil is a click
-  if(e.pointerType==="pen"&&"ph".includes(k)&&!auto){const dot=Math.hypot(e.clientX-dn[0],e.clientY-dn[1])<5&&P.length<4;if(dot&&penTwice(e,{x:dn[0],y:dn[1],t:0})){if(INK.dot===CUR.ink.length&&AN.un.length){anUndo();AN.re=[];}inkSwap();return;}INK.dot=dot?CUR.ink.length+1:-1;}else INK.dt=null;
   if(end&&!snap&&"phz".includes(k)&&Math.hypot(end[0]-P[P.length-1][0],end[1]-P[P.length-1][1])>.7)P.push([end[0],end[1],P[P.length-1][2]*.7]);
   if(k==="l"){inkLasso(INK.lr&&end?shpPts("rect",P[0],end):P);return;}
   if(k==="k"){const t=tapeHit(P[0][0],P[0][1]);if(t&&(!end||Math.hypot(end[0]-P[0][0],end[1]-P[0][1])<8)){tapeFlip(t);return;}const L=tapeAt(P[0],end||P[0]);if(L.length){inkFirst();inkSet([...(CUR.ink||[]),...L.map(t=>inkMake(t.P,{...m,w:t.w}).s)]);anUI();}return;}
@@ -6284,8 +6283,6 @@ function inkUp(e){
   if(snap&&!snap.line){m.y=m.y&&m.y!=="f"?m.y:"m";if(snap.z)m.z=1;inkAdd(snap.P,m);}else inkAdd(P,m);
   if(auto){const T=$("text"),y0=T.getBoundingClientRect().top;AN.tool=k;store.set("tool",k);anToggle(true);T.scrollTop+=T.getBoundingClientRect().top-y0;}}   // the first stroke opens the toolbar; the page stays under the pencil
 addEventListener("pointerup",inkUp,true);addEventListener("pointercancel",inkUp,true);
-// a quick double tap with the tip of the pencil on one spot: pen <-> eraser
-function penTwice(e,r){const n=Date.now(),o=INK.dt,x=e.clientX,y=e.clientY;if(Math.hypot(x-r.x,y-r.y)>7||r.t&&n-r.t>260){INK.dt=null;return false;}if(o&&n-o.t<380&&Math.hypot(x-o.x,y-o.y)<7){INK.dt=null;return true;}INK.dt={t:n,x,y};return false;}
 function tapeFlip(t){inkSet(CUR.ink.map(s=>s===t?{...s,o:s.o?0:1}:s),false);}
 // the pencil never scrolls the page, the finger does; a resting hand is ignored while the pencil writes
 const inkSty=e=>INK.pt==="pen"||[...e.changedTouches].some(t=>t.touchType==="stylus");
@@ -6323,15 +6320,13 @@ $("text").addEventListener("wheel",e=>{if(!e.ctrlKey||!AN.live)return;e.preventD
 function zen(on){on=on??!document.body.classList.contains("zen");document.body.classList.toggle("zen",on);let b=$("zenX");if(!b){b=document.createElement("button");b.id="zenX";b.type="button";b.className="ib";b.textContent="×";b.onclick=()=>zen(false);$("reader").append(b);}b.title=tr("Luk fuld skærm","Leave full screen");b.setAttribute("aria-label",b.title);b.hidden=!on;if(on)setTab("text");}
 if(window.ResizeObserver)new ResizeObserver(()=>{if(AN.live&&CUR&&(CUR.iw||INK.els.size))inkDraw();}).observe($("doc"));
 addEventListener("resize",()=>{if(AN.live&&CUR&&(CUR.iw||INK.zoom!==1))inkDraw();if(AN.on)anUI();});
-// taps with the fingers: two = undo, three = redo, a quick double tap with one = pen or eraser
+// taps with the fingers: two = undo, three = redo
 INK.g=null;const inkFing=e=>[...e.changedTouches].filter(t=>t.touchType!=="stylus");
-function inkSwap(){const x=AN.tool==="x";clearTimeout(INK.bt);if(AN.drag){AN.drag=null;anPrev();}anTool(x?INK.lk:"x");toast(x?"Pen":"Viskelæder",x?"Pen":"Eraser",900);}
 $("text").addEventListener("touchstart",e=>{if(!AN.on||!AN.live||CROP.on||INK.pt==="pen"&&INK.id!=null||Date.now()-INK.t0<300&&INK.pt0==="pen"||e.target.closest("textarea,input,select,button:not(.sb),#np,#sp,#inksel,#objed"))return;const F=inkFing(e);if(!F.length)return;
   if(e.touches.length===F.length||!INK.g)INK.g={t:Date.now(),n:0,at:new Map(),far:false};const g=INK.g;for(const f of F){g.at.set(f.identifier,[f.clientX,f.clientY]);g.n++;}if(g.n>1&&AN.drag){AN.drag=null;anPrev();}},{passive:true});
 $("text").addEventListener("touchmove",e=>{const g=INK.g;if(g)for(const f of e.changedTouches){const o=g.at.get(f.identifier);if(o&&Math.hypot(f.clientX-o[0],f.clientY-o[1])>14)g.far=true;}},{passive:true});
 for(const n of ["touchend","touchcancel"])$("text").addEventListener(n,e=>{const g=INK.g;if(!g||e.touches.length)return;INK.g=null;if(n==="touchcancel"||g.far||Date.now()-g.t>(g.n>1?450:260)||!AN.on)return;
-  if(g.n===2||g.n===3){INK.tap=null;const re=g.n===3,L=re?AN.re:AN.un;if(e.cancelable)e.preventDefault();if(!L.length){toast(re?"Intet at gentage":"Intet at fortryde",re?"Nothing to redo":"Nothing to undo",900);return;}anUndo(re);toast(re?"Gentaget":"Fortrudt",re?"Redone":"Undone",900);return;}
-  if(g.n!==1||!(isInk()||AN.tool==="x")||"ws".includes(AN.tool)||inkFinger())return;const p=[...g.at.values()][0],o=INK.tap;if(o&&Date.now()-o.t<340&&Math.hypot(p[0]-o.p[0],p[1]-o.p[1])<44){INK.tap=null;if(e.cancelable)e.preventDefault();inkSwap();}else INK.tap={t:Date.now(),p};},{passive:false});
+  if(g.n===2||g.n===3){const re=g.n===3,L=re?AN.re:AN.un;if(e.cancelable)e.preventDefault();if(!L.length){toast(re?"Intet at gentage":"Intet at fortryde",re?"Nothing to redo":"Nothing to undo",900);return;}anUndo(re);toast(re?"Gentaget":"Fortrudt",re?"Redone":"Undone",900);return;}},{passive:false});
 /* small windows under the toolbar */
 function popClose(){const p=$("inkP");if(p)p.hidden=true;}
 function popOpen(at,kind){let p=$("inkP");if(!p){p=document.createElement("div");p.id="inkP";p.setAttribute("role","dialog");p.hidden=true;document.body.append(p);p.addEventListener("click",popClick);p.addEventListener("input",e=>{if(e.target.id==="ikT"){INK.Z[p._k][INK.W[p._k]]=+e.target.value;store.set("inkz",INK.Z);popPrev();const b=document.querySelector(`#anbar .szs [data-w="${INK.W[p._k]}"] i`);if(b)b.style.cssText=szCss(p._k,INK.W[p._k]);}});const f=document.createElement("input");f.type="file";f.accept="image/*";f.id="inkimg";f.hidden=true;f.onchange=()=>{const x=f.files[0];f.value="";imgAdd(x);};document.body.append(f);}
@@ -6843,8 +6838,8 @@ const TIPS=[
   en:"Choose the lasso and draw a ring around what you wrote or put in. Drag it to move it, the corner to resize it and the round knob to turn it. You can copy it to another text too."},
  {id:"a_tap",ctx:"reader",el:()=>$("anUn"),if:()=>AN.on&&COARSE(),
   t:["Hurtige tryk med fingrene","Quick taps with your fingers"],
-  da:"To fingre fortryder, tre gentager, og du zoomer ved at knibe. Et hurtigt dobbelttryk ét sted på siden, med blyantens spids eller en finger, skifter mellem pen og viskelæder.",
-  en:"Two fingers undo, three redo, and you pinch to zoom. A quick double tap on one spot of the page, with the tip of the pencil or a finger, switches between pen and eraser."},
+  da:"To fingre fortryder, tre gentager, og du zoomer ved at knibe.",
+  en:"Two fingers undo, three redo, and you pinch to zoom."},
  {id:"a_tape",ctx:"reader",el:()=>q1('#anbar [data-tool="k"]'),if:()=>AN.on,
   t:["Tape: øv dig selv","Tape: test yourself"],
   da:"Træk tapen hen over ord, noter eller din egen håndskrift. Tryk på et stykke tape for at kigge under det, også når du bare læser. Alle kan dækkes igen på én gang.",
