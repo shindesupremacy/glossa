@@ -734,7 +734,7 @@ button.fclink{background:none;font-family:inherit;cursor:pointer}
 @media print{
   header,#tabs,#nav,#side,#rbar,#trbar,.toast,.tip,.tipring,.modal,#fc,#qz,#start{display:none!important}
   html,body{height:auto!important;background:#fff!important;color:#000!important}#app.on,#reader,#text{display:block!important;height:auto!important;overflow:visible!important;border:0!important;padding:0!important}
-  #text .doc{max-width:none;color:#000}.w,.w.h,.w.c{background:none!important;box-shadow:none!important;text-decoration:none!important}.w.wg::after{color:#444}
+  #text .doc{max-width:none;color:#000}.r{content-visibility:visible}.w,.w.h,.w.c{background:none!important;box-shadow:none!important;text-decoration:none!important}.w.wg::after{color:#444}
   .trx{border:0;padding:0;margin-bottom:18px;background:none;color:#000}.trx::placeholder{color:transparent}.s{break-inside:avoid}
 }
 /* ----- annotate: pens, notes over and under the words, my words and notes ----- */
@@ -808,6 +808,11 @@ button.fclink{background:none;font-family:inherit;cursor:pointer}
 @media print{#sp{display:none!important}.sb{background:none!important}}
 .tints{display:flex;align-items:center;gap:6px;padding:8px 11px 4px;font-size:13px;color:var(--muted)}.tints span{flex:1}.tints button{width:28px;height:28px;border-radius:50%;border:2px solid transparent;padding:3px;background:none}.tints button i{display:block;width:100%;height:100%;border-radius:50%}.tints button[aria-pressed="true"]{border-color:var(--accent)}
 #rvPop .tints{padding:14px 0 0;font:600 13px var(--ui);color:var(--ink)}
+.r{content-visibility:auto;contain-intrinsic-size:auto 84px}.trx{field-sizing:content}
+.hd{display:block;font:600 .8em/1.4 var(--ui);color:var(--ink);margin:1.4em 0 .5em}.hd:first-child{margin-top:0}
+.w.fg:not(.u){text-decoration:underline dotted 1.5px color-mix(in srgb,var(--note) 60%,transparent);text-underline-offset:5px}.w.fg.wg:not(.ln),.w.fg.nu:not(.ln){text-decoration:none}.w.fg.ln{text-decoration:underline 3px var(--l)}.fgn{color:var(--note);margin-top:3px;max-height:4.6em;overflow:auto}
+#pgP:not([hidden])~.pgv canvas{max-height:170px;width:auto;margin:0 auto}#pgP h3{font:600 15px var(--ui);margin:12px 0 2px}#pgP p{margin:0 0 8px;font-size:13px;color:var(--muted)}#pgP .or{margin:12px 0 4px}.pl{max-height:min(34vh,300px);overflow:auto;border:1px solid var(--line);border-radius:10px;padding:4px}.pl h4{font:600 12px var(--ui);color:var(--muted);margin:10px 8px 3px}.pl h4:first-child{margin-top:5px}
+.pl button{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;border:0;background:none;text-align:left;padding:8px;border-radius:7px}.pl button:hover,.pl button:focus-visible{background:var(--hit)}.pl b{font-weight:500}.pl small{color:var(--muted);white-space:nowrap}
 </style>
 <script>try{var t=JSON.parse(localStorage.getItem("gfl:theme"));if(t)document.documentElement.dataset.theme=t;var u=JSON.parse(localStorage.getItem("gfl:tint"));if(u)document.documentElement.dataset.tint=u;}catch(e){}</script>
 </head>
@@ -889,6 +894,7 @@ button.fclink{background:none;font-family:inherit;cursor:pointer}
     <div class="helpw"><button class="ib hq" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Hjælp og tips" data-en-aria-label="Help and tips" title="Hjælp og tips" data-en-title="Help and tips">?</button></div>
     <h2 id="pgT" data-en="Choose pages">Vælg sider</h2>
     <p id="pgInfo"></p>
+    <div id="pgP" hidden></div>
     <div class="pgr">
       <label><span data-en="From page">Fra side</span><input type="number" id="pgA" min="1" inputmode="numeric"></label>
       <label><span data-en="to page">til side</span><input type="number" id="pgB" min="1" inputmode="numeric"></label>
@@ -922,7 +928,7 @@ button.fclink{background:none;font-family:inherit;cursor:pointer}
       <div id="rvPop" hidden role="group" aria-label="Læsevisning" data-en-aria-label="Reading view">
         <h3 data-en="Text size">Tekststørrelse</h3><div class="szr"><i aria-hidden="true">α</i><input type="range" id="rvSize" min="15" max="34" step="1" aria-label="Tekststørrelse" data-en-aria-label="Text size"><i aria-hidden="true">α</i></div>
         <h3 data-en="Line spacing">Linjeafstand</h3><div class="seg" id="rvLh"><button type="button" data-v="1.45" data-en="Tight">Tæt</button><button type="button" data-v="1.75" data-en="Normal">Normal</button><button type="button" data-v="2.3" data-en="Wide">Luftig</button></div>
-        <h3 data-en="Meanings under the words">Betydninger under ordene</h3><div class="seg" id="rvGl"><button type="button" data-v="off" data-en="Off">Fra</button><button type="button" data-v="rare" data-en="Rare words">Sjældne ord</button><button type="button" data-v="all" data-en="All words">Alle ord</button></div><p id="rvGlN"></p>
+        <h3 data-en="Meanings under the words">Betydninger under ordene</h3><div class="seg" id="rvGl"><button type="button" data-v="off" data-en="Off">Fra</button><button type="button" data-v="rare" data-en="Rare words">Sjældne ord</button><button type="button" data-v="all" data-en="All words">Alle ord</button><button type="button" data-v="n" id="rvFile" hidden data-en="From the file">Fra filen</button></div><p id="rvGlN"></p>
         <h3 data-en="Line breaks">Linjeskift</h3><div class="seg" id="rvBr" role="group"><button type="button" data-v="join" data-en="Joined">Samlet</button><button type="button" data-v="keep" data-en="As in the file">Som i filen</button></div><div class="tints" role="group"><span data-en="Colour theme">Farvetema</span><button type="button" data-tint="" title="Blå" data-en-title="Blue" aria-label="Blå" data-en-aria-label="Blue"><i style="background:#1F5F8B"></i></button><button type="button" data-tint="pink" title="Pink" data-en-title="Pink" aria-label="Pink" data-en-aria-label="Pink"><i style="background:#D9548F"></i></button><button type="button" data-tint="purple" title="Lilla" data-en-title="Purple" aria-label="Lilla" data-en-aria-label="Purple"><i style="background:#7E4FCB"></i></button></div><button class="btn pr" id="rvPrint" type="button" data-en="Print the text as shown">Udskriv teksten, som den vises</button>
       </div>
     </div>
@@ -1132,6 +1138,7 @@ function bareHits(b){                            // the forms with these letters
   let h=7;for(let i=0;i<b.length;i++)h=Math.imul(h,31)+b.charCodeAt(i)|0;h=(h^h>>>15)&1048575;const r=[];
   for(let j=HH[h];j>=0;j=HN[j]){let i=KO[j],n=0,ok=true;const e=KO[j+1];for(;i<e;i++){const c=KB[i];if(isMark(c))continue;if(c!==b.charCodeAt(n++)){ok=false;break;}}if(ok&&n===b.length)r.push(j);}
   return r.reverse();}
+const LFIX={"d'":"δέ","t'":"τε","pws":"πως","q'":"τε","surakosi/wn":"Συρακούσιος","surako/sioi":"Συρακούσιος","tou":"τις","m'":"ἐγώ","surakosi/ois":"Συρακούσιος","yeudomarturi/wn":"ψευδομαρτυρία","s'":"σύ","h(raklei/dhs":"Ἡρακλείδης","poqen":"ποθεν","a)gw/":"ἐγώ","poi":"ποι","qra|kw=n":"Θρᾷξ","kw":"πω","duei=n":"δύο","kou":"πού","surakosi/ous":"Συρακούσιος","kws":"πως","e)pe/sxon":"ἐπέχω","e)/mpese":"ἐμπίπτω","w)/twn":"οὖς","kataleifqh=nai":"καταλείπω","sune/xon":"συνέχω","e)pi/sxes":"ἐπέχω","kate/xeuen":"καταχεύω","e)sseu/onto":"σεύω","tau)/t'":"αὐτός","periidei=n":"περιοράω","kate/leipen":"καταλείπω","kakkei/ontes":"κατακείω","e)pe/xei":"ἐπέχω","e)/sxeqen":"ἔχω","pare/sxhtai":"παρέχω","belti/ones":"ἀγαθός","a)ntebo/lhsen":"ἀντιβολέω","a)ntebo/lhse":"ἀντιβολέω","sfwin":"σφεῖς","a)ntebo/lhsas":"ἀντιβολέω","o(/":"ὅς","toi":"τοι","kote":"ποτέ"};let LFX=null,ATH=null;
 let TIS=null;
 function lookup(k){
   // a word typed without any accents or breathings is looked up among all accented forms (the bare keys in the data are often stray abbreviations)
@@ -1151,6 +1158,9 @@ function lookup(k){
       c=[...sc.keys()].sort((a,b)=>w(b)-w(a)).map(l=>({l,p:ps.get(l)}));
     }else return{how:"none",c:[]};
   }
+  if(!LFX){LFX=new Map();const by=new Map();LEM.forEach((L,i)=>{const o=by.get(L.d);if(o===undefined||LEM[o].fq<L.fq)by.set(L.d,i);});for(const q in LFIX)if(by.has(LFIX[q]))LFX.set(q,by.get(LFIX[q]));ATH=[by.get("Ἀθήναιος"),by.get("Ἀθηναῖος")];}
+  if(ATH[1]!==undefined&&c.length&&c[0].l===ATH[0]&&!k.startsWith("a)qh/n"))c=[{l:ATH[1],p:c[0].p},...c.filter(e=>e.l!==ATH[1])];
+  const fx=LFX.get(k);if(fx!==undefined&&c.length&&c[0].l!==fx){const j=c.findIndex(e=>e.l===fx);c=j>0?[c[j],...c.slice(0,j),...c.slice(j+1)]:[{l:fx,p:[]},...c];}
   if(TIS===null)TIS=LEM.findIndex(L=>canon(L.d)==="ti/s");
   if(k.startsWith("ti/")&&c.length>1){const j=c.findIndex(e=>e.l===TIS);if(j>0)c.unshift(c.splice(j,1)[0]);}
   return{how,c};
@@ -1266,14 +1276,14 @@ function reflow(raw,force,hy){
 }
 /* paragraphs: at the numbers in the text (1, 2, 3 or [1], [2]), otherwise at the line breaks that are left */
 const PNUM=/[\[(§]?\s?(\d{1,3})(?:\.\d{1,3})*[a-e]?[\])]?\.?\s*$/;
-function numbered(){let p=null,up=0,five=0,n=0;for(let i=0;i<S.tokens.length;i++){const g=S.disp.slice(i?S.tokens[i-1].q:0,S.tokens[i].p),m=g.match(PNUM);if(!m||/[A-Za-zæøåÆØÅ]/.test(g))continue;const v=+m[1];n++;if(p!==null){if(v===p+1)up++;else if(v-p===5)five++;}p=v;}return n>=2&&up>=Math.max(1,(n-1)*.5)&&up>five;}
+function numbered(){let p=null,up=0,five=0,n=0;for(let i=0;i<S.tokens.length;i++){const g=S.disp.slice(i?S.tokens[i-1].q:0,S.tokens[i].p),m=g.match(PNUM);if(!m||/[A-Za-zæøåÆØÅ]/.test(g.split("\n").pop()))continue;const v=+m[1];n++;if(p!==null){if(v===p+1||v===1&&p>1)up++;else if(v-p===5)five++;}p=v;}return n>=2&&up>=Math.max(1,(n-1)*.5)&&up>five;}
 
-const WRX=/\p{Script=Greek}[\p{Script=Greek}\p{M}]*['’ʼ]?/gu;
+const WRX=/\p{Script=Greek}(?:[\p{Script=Greek}\p{M}]|[\[\]⟨⟩<>{}](?=\p{Script=Greek}))*['’ʼ]?/gu,NOBR=/[\[\]⟨⟩<>{}]/g;
 function process(raw){
   S.hy=S.hy||/\p{L}-\r?\n\p{Ll}/u.test(raw);
   raw=nfc(raw.replace(/\r\n?/g,"\n").replace(/([\p{L}])-\n(\p{L})/gu,"$1$2"));
   const doc=document.getElementById("doc");doc.textContent="";
-  AN.live=false;S.tokens=[];S.forms=new Map();S.raw=raw;{const k=S.br||"auto",r=k==="keep"?{t:raw,n:0}:reflow(raw,k==="join",S.hy);S.disp=r.t;S.joined=r.n;S.verse=!!r.verse;}
+  AN.live=false;S.tokens=[];S.forms=new Map();S.raw=raw;{const k=S.br||"auto",r=k==="keep"||S.geo?{t:raw,n:0}:reflow(raw,k==="join",S.hy);S.disp=r.t;S.joined=r.n;S.verse=!!r.verse;}
   const shown=(a,b)=>S.disp.slice(a,b).replace(/ {2,}/g," ");
   const frag=document.createDocumentFragment();let last=0,m;WRX.lastIndex=0;
   while((m=WRX.exec(raw))){
@@ -1284,7 +1294,7 @@ function process(raw){
     const upper=w[0]!==w[0].toLowerCase(),start=j<0||/[.;·;!?:]/.test(raw[j]);
     S.tokens.push({k,el:sp,cap:upper&&!start,mid:!start,p:m.index,q:m.index+w.length});
     let F=S.forms.get(k);
-    if(!F){const r=lookup(k);F={k,surf:w.toLowerCase().replace(/[’ʼ']$/,"’"),n:0,how:r.how,c:r.c};S.forms.set(k,F);}
+    if(!F){const r=lookup(k);F={k,surf:w.replace(NOBR,"").toLowerCase().replace(/[’ʼ']$/,"’"),n:0,how:r.how,c:r.c};S.forms.set(k,F);}
     F.n++;last=m.index+w.length;
   }
   if(last<raw.length)frag.appendChild(document.createTextNode(shown(last)));
@@ -1395,7 +1405,8 @@ function renderNav(){
     const as=e?analyses(F).slice(0,2):[],li=S.lang==="en"?0:1,pos=LEM[F.id]?LEM[F.id].pos:"";
     fi=`<b class="g" style="font-size:17px">${esc(t.el.textContent)}</b> ${as.length?`<span title="${esc(as.map(a=>formLabel(a,li,pos,false)).join(" / "))}">${esc(as.map(a=>formLabel(a,li,pos,true)).join(" / "))}</span>`:""} — `;}
   const g=S.lang==="en"||!I.da?(I.en||"").split(" | ")[0]:I.da;
-  nav.innerHTML=`<span class="lem">${esc(I.d)}</span><div class="info">${fi}${esc(g||"")}${S.selForm?` <b>(${tr("kun formen","only the form")} ${esc(S.forms.get(S.selForm).surf)})</b>`:""}</div>
+  const fg=S.fg&&S.cur>=0&&S.fg.get(S.hits[S.cur]);
+  nav.innerHTML=`<span class="lem">${esc(I.d)}</span><div class="info">${fi}${esc(g||"")}${fg?`<div class="fgn">✎ ${esc(fg.f)}</div>`:""}${S.selForm?` <b>(${tr("kun formen","only the form")} ${esc(S.forms.get(S.selForm).surf)})</b>`:""}</div>
   ${typeof G.id==="number"?`<a class="gdo" href="${gdoURL(LEM[G.id].d)}" target="_blank" rel="noopener" title="${tr("Slå op i Græsk-Dansk Ordbog (ordnet.dk)","Look up in the Greek-Danish dictionary (ordnet.dk)")}">${tr("Ordbog","Dictionary")}</a><a class="gdo" href="${wikURL(LEM[G.id].d)}" target="_blank" rel="noopener" title="${WIK_T()}">Wiktionary</a>`:""}${repLink("gdo rep",G,S.selForm,S.cur>=0?S.hits[S.cur]:null,tr("teksten","the text"))}<span class="pos">${S.cur+1} / ${S.hits.length}</span>
   <button class="ib" id="prev" aria-label="${tr("Forrige forekomst","Previous occurrence")}">‹</button><button class="ib" id="next" aria-label="${tr("Næste forekomst","Next occurrence")}">›</button><button class="ib" id="clr" aria-label="${tr("Ryd valg","Clear selection")}">×</button>`;
   $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);$("clr").onclick=clearSel;
@@ -1445,7 +1456,7 @@ async function start(raw,keepFull,meta){
   status("Analyserer …","Analysing …");await new Promise(r=>setTimeout(r,20));
   S.sel=null;S.selForm=null;S.open=new Set();S.hits=[];S.cur=-1;
   if(!keepFull)S.full=null;
-  {const c=meta&&meta.session?meta.session:meta&&meta.same||keepFull?CUR:null;S.br=c&&c.br||"auto";S.unit=c&&c.unit||store.get("unit","s");S.hy=!!(c&&c.hy);}
+  {const c=meta&&meta.session?meta.session:meta&&meta.same||keepFull?CUR:null;S.br=c&&c.br||"auto";S.geo=!!(c?c.geo:meta&&meta.geo);S.unit=c&&c.unit||store.get("unit","s");S.hy=!!(c&&c.hy);}
   CROP.on=false;CROP.a=CROP.b=null;document.body.classList.remove("cropping");
   process(raw);
   $("start").style.display="none";$("app").classList.add("on");$("newBtn").hidden=false;
@@ -1782,7 +1793,106 @@ async function pdfCanvas(page,width,cv){
   return cv;
 }
 // A page counts as scanned when it shows an image but offers (almost) no Greek text to select.
-async function pdfScanned(page){return greekLetters(await pdfLayer(page))<20&&await pdfHasImage(page);}
+async function pdfScanned(page){const s=await pdfLayer(page);return greekLetters(s)<20&&latin(s)<40&&await pdfHasImage(page);}   // a cover with a picture and a title is not a scan
+
+/* ----- reading a PDF by where the words stand on the page: paragraphs, headings, page numbers, and the texts in a compendium ----- */
+const latin=s=>(s.match(/[A-Za-zÆØÅæøåÄÖÜäöüé]/g)||[]).length,isHeadS=s=>latin(s)>=3&&!greekLetters(s),isGreekL=s=>{const g=greekLetters(s),l=latin(s);return g>=6&&g>1.4*l;};
+async function pdfLines(page,p){
+  const c=await page.getTextContent(),H=page.view[3]-page.view[1],Y0=page.view[1],L=[];let cur=null;
+  for(const it of c.items){const s=it.str;if(!s)continue;const [a,b0,,d,x,y]=it.transform,h=Math.abs(d)||it.height||10;if(Math.abs(b0)>Math.abs(a)*.2)continue;   // turned text
+    if(!s.trim()){if(cur&&!cur.s.endsWith(" "))cur.s+=" ";continue;}
+    if(!cur||Math.abs(y-cur.y)>Math.max(h,cur.h)*.55||x<cur.x1-Math.max(40,h*4)){cur={p,y,h,x0:x,x1:x,s:""};L.push(cur);}
+    if(cur.s&&!cur.s.endsWith(" ")&&x-cur.x1>h*.18)cur.s+=" ";
+    cur.s+=s;cur.x1=Math.max(cur.x1,x+it.width);if(h>cur.h){cur.h=h;cur.y=y;}}
+  return L.map(l=>{l.s=l.s.replace(/\s+/g," ").trim();return l;}).filter(l=>l.s&&!(/^[-–—\s]*(?:\d{1,4}|[ivxl]{1,6})[-–—\s]*$/i.test(l.s)&&(l.y-Y0<H*.09||l.y-Y0>H*.93)));
+}
+function linesText(L){                            // lines of a page -> running text; a line that ends where the next word had no room goes on
+  if(!L.length)return"";const q=(a,f)=>a.length?a.slice().sort((x,y)=>x-y)[Math.floor((a.length-1)*f)]:0,long=L.filter(l=>l.s.length>25),R=q((long.length?long:L).map(l=>l.x1),.95),X=q((long.length?long:L).map(l=>l.x0),.3),
+    gaps=[];for(let i=1;i<L.length;i++)if(L[i].p===L[i-1].p&&L[i-1].y>L[i].y)gaps.push(L[i-1].y-L[i].y);const lead=q(gaps,.4)||14;
+  const END=/[.;;!?:]["”»’)\]]*$/,first=l=>(l.x1-l.x0)*((l.s.match(/^\S+/)||[""])[0].length)/l.s.length,full=(a,b)=>a.x1+a.h*.25+first(b)>R+1;
+  let mid=0,loose=0;for(let i=1;i<L.length;i++)if(isGreekL(L[i-1].s)&&isGreekL(L[i].s)&&!END.test(L[i-1].s)){mid++;if(!full(L[i-1],L[i]))loose++;}
+  const verse=mid>=3&&loose>mid*.4;let out=L[0].s;
+  for(let i=1;i<L.length;i++){const a=L[i-1],b=L[i],same=a.p===b.p,big=same&&a.y-b.y>lead*1.55,f=full(a,b),g=isGreekL(a.s)&&isGreekL(b.s);let j=" ";
+    if(isHeadS(b.s)&&(isGreekL(a.s)||big))j="\n\n";else if(isHeadS(a.s)&&greekLetters(b.s))j="\n";
+    else if(big)j=g&&!END.test(a.s)&&!verse?" ":"\n\n";
+    else if(!f&&!(g&&!END.test(a.s)&&!verse))j="\n";
+    else if(f&&same&&b.x0>X+12&&a.x0<=X+4&&END.test(a.s)&&g)j="\n";
+    if(j===" "&&/[\p{L}\]]-$/u.test(a.s)&&/^[\[(]?\p{Ll}/u.test(b.s)){out=out.slice(0,-1);j="";}
+    out+=j+b.s;}
+  return out;
+}
+const pieceName=s=>s.replace(/^\s*\d{1,3}[.)]\s*/,"").replace(/\s+[–-]\s+[\d–,.= ]+ns\b.*$/i,"").trim();
+// the texts in a compendium: a heading with Greek under it; and the notes to them: the same heading with word: explanation under it
+function pdfPieces(L){
+  const T=[],N=[],M=[];let chap="";
+  for(let i=0;i<L.length-1;i++){if(!isHeadS(L[i].s)||L[i].s.length>90)continue;const nx=L[i+1];
+    if(isHeadS(nx.s)&&nx.s.length<=90){if(/^\s*(\d+\.\s*)?\p{Lu}[\p{L} .]{2,40}$/u.test(L[i].s))chap=pieceName(L[i].s);const no=(L[i].s.match(/^\s*(\d{1,3})[.)]/)||[])[1];if(no)M.push({i,p:L[i].p,name:pieceName(L[i].s),no,chap});continue;}
+    if(!/^\s*(?:\d{1,3}[.)]\s*)?["“”(]?\p{Lu}/u.test(L[i].s)||/[a-zæøå)][.,;:]$/.test(L[i].s))continue;   // a title begins with a number or a capital and is not the end of a sentence
+    const glo=s=>/^[^\p{L}]{0,3}\p{Script=Greek}[^<:=]{0,70}[<:=]/u.test(s)&&latin(s)>=2||/^\p{Script=Greek}[^<:=]{0,40}\s<\s/u.test(s)||/^\p{Script=Greek}[^<:=]{0,40},\s*(?:ὁ|ἡ|τό|adv|adj)/u.test(s)&&latin(s)>=2,sec=s=>/^\d{1,3}(?:\.\d{1,3})*$/.test(s);
+    let k=i+1;while(k<i+3&&L[k]&&sec(L[k].s))k++;
+    const o={i,p:L[i].p,name:pieceName(L[i].s),no:(L[i].s.match(/^\s*(\d{1,3})[.)]/)||[])[1]||"",chap};
+    if(L[k]&&glo(L[k].s)){if(o.no)N.push(o);}else if(k===i+1&&isGreekL(nx.s))T.push(o);else if(o.no)M.push(o);}
+  const word=s=>(s.match(/\p{L}{4,}/u)||[""])[0].toLowerCase(),key=s=>s.toLowerCase().replace(/[^\p{L}\d]+/gu,"");
+  // notes that begin with an introduction in Danish or English: the same title as one of the texts, further on in the file
+  for(const m of M)if(T.length&&m.i>T[T.length-1].i&&T.some(o=>key(o.name)===key(m.name)||o.no===m.no&&word(o.name)===word(m.name)&&/\d/.test(m.name)))N.push(m);
+  N.sort((a,b)=>a.i-b.i);
+  const stop=(o,A)=>{let e=o.i+1;while(e<L.length&&!(isHeadS(L[e].s)&&L[e].s.length<=90&&(A.some(q=>q.i===e)||isHeadS((L[e+1]||{s:""}).s))))e++;return e;};
+  for(const o of T){o.e=stop(o,T);o.w=L.slice(o.i+1,o.e).reduce((n,l)=>n+(l.s.match(WRX)||[]).length,0);}
+  for(const o of N)o.e=(()=>{let e=o.i+1;while(e<L.length&&!N.some(q=>q.i===e))e++;return e;})();
+  for(const o of T){const n=N.find(q=>key(q.name)===key(o.name))||N.find(q=>q.no===o.no&&word(q.name)===word(o.name)&&!T.some(t=>t!==o&&key(t.name)===key(q.name)));if(n)o.n=n;}
+  return T.filter(o=>o.w>=8);
+}
+const ABBR=/(?:^|[\s(])(?:\p{L}|\d+|aor|pass|ptc|mask|fem|neut|dat|plur|sing|sg|pl|gen|akk|nom|vok|dvs|bl|fx|perf|præt|præs|imp|impf|fut|med|akt|jf|evt|sc|cf|lex|adj|adv|konj|opt|ind|inf|no|nr|kap|ca|osv|m\.fl|bl\.a|f\.kr|årh|ss|eds?|forb|lit|eg|egl|pers|præp|subst|part|komp|superl)$/iu;
+function cutS(s){for(let i=0;i<s.length-1;i++){if(s[i]===";"&&i>2)return s.slice(0,i);if(s.startsWith(" – ",i)&&i>5)return s.slice(0,i);if(s[i]==="."&&/^\.\s+[\p{Lu}”“"(–]/u.test(s.slice(i,i+4))&&!ABBR.test(s.slice(0,i)))return s.slice(0,i);}return s;}
+function pieceNotes(L){                           // "μυθεῖται < μυθέομαι: siger." -> {h: words in the text, l: headword, m: short, f: all}
+  const out=[],X=new Map(),E=[];let sec="";for(const l of L)X.set(l.p,Math.min(X.get(l.p)??1e9,l.x0));
+  // an entry starts at the left edge with Greek; the lines under it go on with it
+  const num=s=>/^\d{1,3}(?:\.\d{1,3})*$/.test(s);
+  for(const l of L){const st=num(l.s)||/^[^\p{L}]{0,2}\p{Script=Greek}[^:<=]{0,70}(?:[:<=]|,\s|\s\.\.\.|\s…)/u.test(l.s);
+    if(isHeadS(l.s)&&(l.x0>X.get(l.p)+90||l.s.length<45&&!/[:.]$/.test(l.s)&&E.length&&/[.:]$/.test(E[E.length-1])&&l.x0<X.get(l.p)+4))continue;
+    if(l.x0<X.get(l.p)+6&&st||!E.length)E.push(l.s);else E[E.length-1]+=(num(E[E.length-1])?"\n":" ")+l.s;}
+  for(let e of E){if(/^\d/.test(e)){sec=e.split("\n")[0].trim();continue;}
+    e=e.replace(/(\p{L})-\s(?=\p{Ll})/gu,"$1").trim();const p=e.search(/[<:=]/);let h,l="",m="";
+    if(p<0){const q=e.match(/^([^,]+?)\s*,\s*(.*)$/);if(!q)continue;h=q[1];m=q[2];}
+    else{h=e.slice(0,p);let r=e.slice(p+1);const c=/:\s/.exec(e.slice(p));
+      if(e[p]===":")m=r;else{const k=c?p+c.index:-1;if(e[p]==="<")l=e.slice(p+1,k<0?undefined:k).split(",")[0].trim();m=k<0?(e[p]==="="?"= "+r.trim():""):e.slice(k+1);}}
+    h=h.replace(/\s*,.*$/,"").replace(/\s*(?:\.\.\.|…).*$/,"").trim();if(!greekLetters(h)||latin(h)>3)continue;
+    let s=cutS(m.trim().replace(/^[Ss]e (?=BJ|Smyth|CGCG|note|ovenfor)/,"\u0001")).replace(/\u0001.*/,"").replace(/\s*[(–]?\s*\b(?:[Ss]e|[Jj]f)\.?\s+(?:også\s+)?(?:BJ|Smyth|CGCG|LSJ|Lex|note|ovenfor|https?).*$/,"").replace(/[”“"]/g,"").replace(/^[’'‘](.*?)[’'‘]$/,"$1").replace(/[.,;:\s–]+$/,"").trim();
+    if(/^[’'‘]/.test(s)&&!/[’'‘]/.test(s.slice(1)))s=s.slice(1);
+    out.push({s:sec,h,l,m:s.length>70?s.slice(0,69).trimEnd()+"…":s,f:e});}
+  return out;
+}
+// which words of the text do the notes belong to? They follow the numbers of the text, and mostly its order
+function fgSync(){
+  S.fg=new Map();const G=CUR&&CUR.gl;if(!G||!G.length)return;const N=S.tokens.length,K=S.tokens.map(t=>t.k),B=K.map(bare),FS=K.map(k=>S.forms.get(k));
+  const nums=K.map((_,i)=>(S.disp.slice(i?S.tokens[i-1].q:0,S.tokens[i].p).split("\n").pop().match(/\d{1,3}/g)||[]).map(Number));
+  let at=0,sec=null,from=0;const lem=w=>{const k=anKeys(w)[0];return k?new Set(lookup(k).c.slice(0,3).map(c=>c.l)):new Set();},isL=(i,L)=>L.size>0&&(L.has(FS[i].gk)||FS[i].c.slice(0,3).some(e=>L.has(e.l)));
+  const seek=(a,z,f)=>{for(let i=Math.max(0,a);i<z;i++)if(f(i))return i;return -1;};
+  for(const g of G){
+    if(g.s!==sec){sec=g.s;const v=(sec.match(/\d+/g)||[]).map(Number);if(v.length){const n=v[v.length-1];let p=-1;
+        if(v.length>1){const c=v[v.length-2],q=seek(0,N,i=>nums[i].includes(c)&&(nums[i].length>1||!nums[i].includes(n)||c===n));p=seek(Math.max(q,from),N,i=>nums[i].includes(n));}
+        if(p<0)p=seek(from,N,i=>nums[i].includes(n));if(p<0)p=seek(0,N,i=>nums[i].includes(n));if(p>=0){from=p;at=p;}}}
+    const ks=anKeys(g.h);if(!ks.length)continue;const bs=ks.map(bare),eq=i=>bs.every((b,j)=>B[i+j]===b),z=Math.min(N,from+420);
+    let i=seek(at,z,eq),n=ks.length;if(i<0)i=seek(from,z,eq);
+    if(i<0){const Ls=ks.map((k,j)=>new Set([...lem(g.h.split(/\s+/)[j]||""),...(j===0&&g.l?lem(g.l.split(/\s+/)[0]):[])]));
+      if(n===1){i=seek(at,z,i=>isL(i,Ls[0]));if(i<0)i=seek(from,z,i=>isL(i,Ls[0]));}
+      else{i=seek(from,z,i=>Ls.every((L,j)=>i+j<N&&isL(i+j,L)));if(i<0){const big=ks.map((k,j)=>j).sort((x,y)=>bs[y].length-bs[x].length)[0];i=bs[big].length>4?seek(from,z,i=>B[i]===bs[big]||isL(i,Ls[big])&&typeof FS[i].gk==="number"&&!SMALL.has(LEM[FS[i].gk].pos)):-1;n=1;}}
+      if(i<0)i=seek(0,N,eq);if(i<0&&n===1)i=seek(0,N,i=>isL(i,Ls[0]));}
+    if(i<0)continue;
+    for(let j=0;j<n;j++)if(!S.fg.has(i+j))S.fg.set(i+j,j?{...g,m:"",cont:1}:g);else if(!j){const o=S.fg.get(i);if(!o.f.includes(g.f))S.fg.set(i,{...o,m:o.m&&!o.cont?o.m:g.m,cont:0,f:o.f+" ✎ "+g.f});}
+    at=i;}
+  S.tokens.forEach((t,i)=>t.el.classList.toggle("fg",S.fg.has(i)));
+}
+async function pgScan(pdf,my){                    // fills the list of texts in the page dialog
+  const box=$("pgP");box.hidden=true;box.innerHTML="";PG.L=null;const n=pdf.numPages;if(n<3||n>600)return;const L=[];
+  for(let p=1;p<=n;p++){if(PG.my!==my)return;L.push(...await pdfLines(await pdf.getPage(p),p));if(p%12===0)await rest();}
+  if(PG.my!==my)return;const T=pdfPieces(L);PG.L=L;PG.T=T;
+  const gp=[...new Set(L.filter(l=>isGreekL(l.s)&&l.s.length>30).map(l=>l.p))];
+  if(gp.length&&T.length&&$("pgA").value==="1"&&+$("pgB").value===n){const a=T[0].p,b=L[T[T.length-1].e-1].p;$("pgA").value=a;$("pgB").value=b;$("pgA").oninput();}
+  if(T.length<2)return;let c=null;
+  box.innerHTML=`<h3>${tr("Tekster i filen","Texts in the file")}</h3><p>${tr("Vælg den, du vil læse. Hver tekst gemmes for sig under Mine tekster.","Choose the one you want to read. Each is saved separately under My texts.")}${T.some(o=>o.n)?" "+tr("✎ = filen har noter til den; de følger med.","✎ = the file has notes to it; they come along."):""}</p><div class="pl">${T.map((o,i)=>`${o.chap&&o.chap!==c?(c=o.chap,`<h4>${esc(o.chap)}</h4>`):""}<button type="button" data-pc="${i}"><b>${esc(o.name)}</b><small>${o.n?"✎ ":""}${fmt(o.w)} ${tr("ord · side","words · page")} ${o.p}</small></button>`).join("")}</div><p class="or">${tr("… eller vælg sider:","… or choose pages:")}</p>`;
+  box.hidden=false;
+}
 
 // Dialog: which pages, and whether to recognise the text from the page images. Resolves to {a,b,force}.
 function pickPages(pdf,name,scanned){
@@ -1806,9 +1916,10 @@ function pickPages(pdf,name,scanned){
   let t;A.oninput=B.oninput=()=>{clearTimeout(t);t=setTimeout(preview,250);};
   A.onkeydown=B.onkeydown=e=>{if(e.key==="Enter")$("pgGo").click();};
   $("pgAll").onclick=()=>{A.value=1;B.value=n;preview();};
-  $("pg").hidden=false;preview();A.focus();A.select();
+  PG.my=(PG.my||0)+1;const mine=PG.my;$("pg").hidden=false;preview();A.focus();A.select();if(!scanned)pgScan(pdf,mine).catch(()=>{});else $("pgP").hidden=true;
   return new Promise((res,rej)=>{
-    const close=()=>{$("pg").hidden=true;seq++;};
+    const close=()=>{$("pg").hidden=true;seq++;PG.my++;};
+    $("pgP").onclick=e=>{const b=e.target.closest("[data-pc]");if(b){const o=PG.T[+b.dataset.pc];close();res({piece:o});}};
     $("pgGo").onclick=()=>{close();res({...val(),force:$("pgOcr").checked});};
     $("pgCancel").onclick=PG.cancel=()=>{close();rej(new Stop());};
   });
@@ -1816,26 +1927,30 @@ function pickPages(pdf,name,scanned){
 const PG={cancel:null};
 async function readPdf(file){
   const pdf=await pdfOpen(file),n=pdf.numPages;
-  let a=1,b=n,force=false;
+  let a=1,b=n,force=false,piece=null;PG.meta=null;
   if(n>1){
     status("Ser på siderne …","Looking at the pages …");
     let scanned=true;                            // look at up to three pages to suggest the right setting
     for(const p of [...new Set([1,Math.ceil(n/2),n])])if(!await guard(pdfScanned(await pdf.getPage(p)))){scanned=false;break;}
     status("");
-    ({a,b,force}=await pickPages(pdf,file.name,scanned));
+    ({a,b,force,piece}=await pickPages(pdf,file.name,scanned));
+    if(piece){const o=piece,gl=o.n?pieceNotes(PG.L.slice(o.n.i+1,o.n.e)):[];PG.meta={name:o.name,geo:1,gl:gl.length?gl:null,src:file.name.replace(/\.[^.]+$/,"")};return linesText(PG.L.slice(o.i+1,o.e));}
   }
-  const out=[];let failed=0;
+  const out=[];let failed=0,run=[];const flush=()=>{if(run.length){out.push(linesText(run));run=[];}};
   for(let p=a;p<=b;p++){
     const page=await guard(pdf.getPage(p)),k=p-a+1,m=b-a+1;
     status(`Læser side ${k} af ${m} …`,`Reading page ${k} of ${m} …`);
     let txt=await guard(pdfLayer(page));
+    if(!force&&(greekLetters(txt)>=20||latin(txt)>=40)){run.push(...await guard(pdfLines(page,p)));continue;}
     if(force||(greekLetters(txt)<20&&await guard(pdfHasImage(page)))){
+      flush();
       try{txt=await ocr(await guard(pdfCanvas(page,OCR_WIDTH)),[`Genkender tekst på side ${k} af ${m}`,`Recognising text on page ${k} of ${m}`]);}
       catch(e){if(e instanceof Stop)throw e;failed++;if(!greekLetters(out.join("")+txt))throw e;}   // keep going if other pages gave text
     }
     out.push(txt.trim());
   }
   if(failed)toast(`${failed} ${failed===1?"side":"sider"} kunne ikke genkendes`,`${failed} ${failed===1?"page":"pages"} could not be recognised`);
+  flush();if(!force&&out.length)PG.meta={geo:failed||out.length>1?0:1};
   return out.filter(Boolean).join("\n\n");
 }
 
@@ -1873,7 +1988,7 @@ async function openFiles(files){
   files=[...(files||[])];if(!files.length||BUSY.on)return;
   if(!READY){status("Ordbogen indlæses stadig …","The dictionary is still loading …");return;}
   busy(true);BUSY.rot=0;BUSY.conf=[];
-  let raw=null,msg=["",""];
+  let raw=null,msg=["",""];PG.meta=null;
   try{raw=await readFiles(files);}
   catch(err){
     msg=err instanceof Stop?["Afbrudt.","Cancelled."]:err instanceof Msg?[err.message,err.en]
@@ -1884,7 +1999,8 @@ async function openFiles(files){
   BUSY.prog=null;busy(false);
   if(raw==null){status(...msg);return;}
   if(!greekLetters(raw)){status("Fandt ingen græske ord i filen.","Found no Greek words in the file.");return;}
-  await start(raw,false,{kind:"file",name:files[0].name.replace(/\.[^.]+$/,"")+(files.length>1?` (+${files.length-1})`:"")});
+  const pm=PG.meta||{};
+  await start(raw,false,{kind:"file",geo:pm.geo,gl:pm.gl,src:pm.src,name:pm.name||files[0].name.replace(/\.[^.]+$/,"")+(files.length>1?` (+${files.length-1})`:"")});
 }
 $("cancelBtn").onclick=()=>{if(BUSY.rej)BUSY.rej(new Stop());};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("pg").hidden&&PG.cancel){e.stopImmediatePropagation();PG.cancel();}},true);
@@ -2219,7 +2335,7 @@ function repURL(G,formK,ti,where){
   if(ti!=null&&S.tokens[ti]){const a=Math.max(0,ti-8),b=Math.min(S.tokens.length,ti+9);
     L.push(`${T("Sammenhæng","Context")}: ${a>0?"… ":""}${S.tokens.slice(a,b).map((x,k)=>a+k===ti?`[${x.el.textContent}]`:x.el.textContent).join(" ")}${b<S.tokens.length?" …":""}`);}
   if(CUR&&CUR.name)L.push(`${T("Tekst","Text")}: ${CUR.name}`);
-  L.push(`${T("Fundet i","Found in")}: ${where} · Glossa 8.0 ${WEB?"web":"offline"} · ${new Date().toISOString().slice(0,10)}`);
+  L.push(`${T("Fundet i","Found in")}: ${where} · Glossa 8.1 ${WEB?"web":"offline"} · ${new Date().toISOString().slice(0,10)}`);
   L.push("",T("Hvad ser forkert ud? ","What doesn't look right? "));
   return FORM_URL+"?usp=pp_url&entry.1970123018="+encodeURIComponent("A mistake in a word or form")+"&entry.1024970786="+encodeURIComponent(L.join("\n"));
 }
@@ -2760,13 +2876,16 @@ function sessAfterStart(keepFull,meta){
   meta=meta||{};
   if(meta.session){CUR=meta.session;sessReset();sessApply(CUR);}
   else if(!keepFull&&!meta.same){
-    const h=hashText(S.raw),old=SESS.find(x=>x.hash===h);
+    const h=hashText(S.raw),wk=t=>hashText(anKeys(t).join(" "));let old=SESS.find(x=>x.hash===h);
+    if(!old&&S.tokens.length>30){const me=hashText(S.tokens.map(t=>t.k).join(" "));old=SESS.find(x=>!x.raw&&Math.abs((x.words||0)-S.tokens.length)<=3&&wk(x.full)===me);if(old){old.full=S.raw;old.hash=h;old.geo=meta.geo?1:0;delete old.br;}}
+    if(old&&meta.gl&&!old.gl)old.gl=meta.gl;
     if(old){CUR=old;sessReset();sessApply(old);
       toast("Teksten lå allerede i Mine tekster. Den er åbnet med dine gemte kort og din quiz.","This text was already in My texts. It has been opened with your saved cards and quiz.");}
-    else{CUR={id:newId(),name:meta.name||autoName(S.raw),kind:meta.kind||"paste",created:Date.now(),used:Date.now(),hash:h};SESS.push(CUR);sessReset();S.hideKnown=false;$("hideKnown").checked=false;}
+    else{CUR={id:newId(),name:meta.name||autoName(S.raw),kind:meta.kind||"paste",created:Date.now(),used:Date.now(),hash:h,...(meta.geo?{geo:1}:{}),...(meta.gl?{gl:meta.gl}:{}),...(meta.src?{src:meta.src}:{})};SESS.push(CUR);sessReset();S.hideKnown=false;$("hideKnown").checked=false;}
   }
   if(!keepFull&&!meta.same)document.body.classList.toggle("trm",!!(CUR&&CUR.trOn));
   anSync();trDraw();
+  if(CUR&&CUR.gl&&S.fg&&S.fg.size&&!CUR.glSeen){CUR.glSeen=1;if(RV.gl==="off"){RV.gl="n";rvSave();wgApply();}toast(`Filens ${CUR.gl.length} noter til teksten er med. De står under ordene.`,`The file’s ${CUR.gl.length} notes to this text came along. They are under the words.`,6000);}
   $("sessName").textContent=CUR?CUR.name:"";
   saveNow();
 }
@@ -5323,16 +5442,17 @@ function wgText(G){const I=lemInfo(G.id);if(I.unk||I.pos==="name"||G.name||I.d[0
   let s=EN()||!I.da?(I.en||I.da||""):I.da;s=s.replace(/\([^)]*\)|\[[^\]]*\]/g," ").split(/[;,|/:·]/).map(x=>x.replace(/\s+/g," ").trim()).find(x=>x&&x!=="…")||"";s=s.replace(/^to (?=\w)/,"");
   return s.length>24?s.slice(0,23).trimEnd()+"…":s;}
 function wgApply(){
-  const m=RV.gl,on=m!=="off";
+  const m=RV.gl==="n"&&!(CUR&&CUR.gl)?"rare":RV.gl,on=m!=="off";
+  if(m==="n"){S.tokens.forEach((t,i)=>{const g=S.fg&&S.fg.get(i),el=t.el;if(g&&g.m){el.dataset.gl=clip(g.m,34);el.classList.add("wg");}else if(el.classList.contains("wg")){el.classList.remove("wg");delete el.dataset.gl;}});return;}
   for(const G of S.groups){
     let t="";if(on&&typeof G.id==="number"&&!isKn(G)&&!SMALL.has(lemInfo(G.id).pos)&&(m==="all"||LEM[G.id].fq<fqCut()))t=wgText(G);
     for(const i of G.toks){const el=S.tokens[i].el;if(t){el.dataset.gl=t;el.classList.add("wg");}else if(el.classList.contains("wg")){el.classList.remove("wg");delete el.dataset.gl;}}
   }
 }
 function rvApply(){const d=document.documentElement.style;if(RV.size)d.setProperty("--rvs",RV.size+"px");else d.removeProperty("--rvs");d.setProperty("--rvl",RV.lh);}
-function rvUI(){const kp=S.br==="keep"||S.br!=="join"&&S.verse;document.querySelectorAll("#rvBr button").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.v==="keep")===!!kp));$("rvSize").value=RV.size||(innerWidth<=900?19:20);
+function rvUI(){$("rvBr").hidden=$("rvBr").previousElementSibling.hidden=!!S.geo;$("rvFile").hidden=!(CUR&&CUR.gl);const kp=S.br==="keep"||S.br!=="join"&&S.verse;document.querySelectorAll("#rvBr button").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.v==="keep")===!!kp));$("rvSize").value=RV.size||(innerWidth<=900?19:20);
   document.querySelectorAll("#rvLh button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===RV.lh));document.querySelectorAll("#rvGl button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===RV.gl));
-  $("rvGlN").textContent=({off:tr("Betydningen vises kun, når du klikker på et ord.","The meaning shows only when you click a word."),rare:tr("Under de sjældnere ord: dem uden for de 500 hyppigste på græsk, undtagen dem du har sat ✓ ved.","Under the rarer words: those outside the 500 most common in Greek, except the ones you ticked ✓."),all:tr("Under alle ord, undtagen småord, navne og dem du har sat ✓ ved.","Under every word, except small words, names and the ones you ticked ✓.")})[RV.gl];}
+  $("rvGlN").textContent=({off:tr("Betydningen vises kun, når du klikker på et ord.","The meaning shows only when you click a word."),rare:tr("Under de sjældnere ord: dem uden for de 500 hyppigste på græsk, undtagen dem du har sat ✓ ved.","Under the rarer words: those outside the 500 most common in Greek, except the ones you ticked ✓."),n:tr("Noterne i den fil, teksten kommer fra (✎).","The notes in the file the text comes from (✎)."),all:tr("Under alle ord, undtagen småord, navne og dem du har sat ✓ ved.","Under every word, except small words, names and the ones you ticked ✓.")})[RV.gl];}
 function rvSave(){store.set("rv",RV);rvApply();rvUI();trSize();}
 function rvToggle(o){const p=$("rvPop");o=o??p.hidden;p.hidden=!o;$("rvBtn").setAttribute("aria-expanded",o);if(o){tipHide();rvUI();}}
 $("rvBtn").onclick=e=>{e.stopPropagation();rvToggle();};
@@ -5346,19 +5466,23 @@ rvApply();
 
 /* ----- my translation: a field under each sentence, saved with the text ----- */
 // the text is cut into sentences (.s) when it is shown; what is between them (.sg) is only hidden while translating
+const HDL=/^[^\S\n]*([^\n]*)\n/,NM="(?:[\\[(§]?\\d{1,3}[a-e]?(?:\\.\\d{1,3})*[\\])]?\\.?\\s?){1,2}";
 function sentences(doc,mode){
-  const num=mode==="p"&&numbered(),CUT=mode==="l"?/(?=\n)/:mode==="p"?(num?/(?=(?:^|\s)[\[(§]?\s?\d{1,3}(?:\.\d{1,3})*[a-e]?[\])]?\.?\s*$)/:S.verse?/(?=\s*\n\s*\n)/:/(?=\s*\n)/):/[.;;!?]["”»’)\]]*(?=\s|$)|(?=\s*\n\s*\n)/;
+  const num=mode==="p"&&numbered(),CUT=mode==="l"?/(?=\n)/:mode==="p"?(num?new RegExp("\\s(?="+NM+"$)"):S.verse?/(?=\s*\n\s*\n)/:/(?=\s*\n)/):/[.;;!?]["”»’)\]]*(?=\s|$)|(?=\s*\n\s*\n)/;
   const out=document.createDocumentFragment();let cur=null;
   const open=()=>{if(!cur){cur=document.createElement("span");cur.className="s";}return cur;},close=()=>{if(cur){out.appendChild(cur);cur=null;}};
-  const gap=t=>{if(!t)return;const g=document.createElement("span");g.className="sg";g.textContent=t;out.appendChild(g);};
+  const put=(t,c)=>{if(!t)return;const g=document.createElement("span");g.className=c;g.textContent=t;out.appendChild(g);};
   for(const n of [...doc.childNodes]){
     if(n.nodeType!==3){open().appendChild(n);continue;}
     let t=n.data;
     while(t){
-      if(!cur){const m=t.match(/^\s+/);if(m){gap(m[0]);t=t.slice(m[0].length);continue;}}
-      const m=cur&&cur.querySelector(".w")?t.match(CUT):null;
-      if(!m){open().appendChild(document.createTextNode(t));break;}
-      const i=m.index+m[0].length;if(i)cur.appendChild(document.createTextNode(t.slice(0,i)));close();t=t.slice(i);
+      if(!cur){const h=t.match(/^(\s*)([^\n]+)\n/);if(h&&isHeadS(h[2])&&h[2].length<=110){put(h[1].replace(/\n$/,""),"sg");put(h[2].trim(),"hd");t=t.slice(h[0].length);continue;}
+        const m=t.match(/^\s+/);if(m){put(m[0],"sg");t=t.slice(m[0].length);continue;}}
+      if(!cur||!cur.querySelector(".w")){open().appendChild(document.createTextNode(t));break;}
+      const m=t.match(CUT);let i=m?m.index+m[0].length:-1;
+      for(let q=t.indexOf("\n");q>=0&&(i<0||q<i);q=t.indexOf("\n",q+1)){const e=t.indexOf("\n",q+1),l=t.slice(q+1,e<0?undefined:e);if(e>0&&isHeadS(l)&&l.length<=110){i=q;break;}}   // a heading ends what stands before it
+      if(i<0){open().appendChild(document.createTextNode(t));break;}
+      if(i)cur.appendChild(document.createTextNode(t.slice(0,i)));close();t=t.slice(i);
     }
   }
   close();doc.textContent="";doc.appendChild(out);
@@ -5377,8 +5501,9 @@ function trFind(ws,here){                             // the saved translation; 
   let best=0,t="";const a=new Set(ws);for(const [q,x] of Object.entries(T)){if(here.has(q)||(x.m||"s")!==S.unit)continue;const b=new Set(x.w);let n=0;b.forEach(v=>{if(a.has(v))n++;});const j=n/(a.size+b.size-n);if(j>best){best=j;t=x.t;}}
   return best>=.6?t:ps.length?ps[0][1]:"";
 }
-const trSizeOne=t=>{t.style.height="auto";t.style.height=t.scrollHeight+2+"px";};
-function trSize(){document.querySelectorAll(".trx").forEach(trSizeOne);}
+const trSizeOne=t=>{if(FSZ)return;t.style.height="auto";t.style.height=t.scrollHeight+2+"px";};
+const FSZ=window.CSS&&CSS.supports&&CSS.supports("field-sizing","content");
+function trSize(){if(FSZ)return;const a=[...document.querySelectorAll(".trx")];a.forEach(t=>t.style.height="auto");const h=a.map(t=>t.scrollHeight);a.forEach((t,i)=>t.style.height=h[i]+2+"px");}
 function trBar(){const a=[...document.querySelectorAll(".trx")],n=a.filter(t=>t.value.trim()).length;$("trN").innerHTML=tr(`<b>${n} / ${a.length}</b> ${UNITS[S.unit][0]} oversat`,`<b>${n} / ${a.length}</b> ${UNITS[S.unit][1]} translated`);document.querySelectorAll("#trUn button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===S.unit));}
 function trDraw(){
   document.querySelectorAll(".trx").forEach(t=>t.remove());$("trBtn").setAttribute("aria-pressed",trOn());if(!trOn())return;
@@ -5469,7 +5594,7 @@ function anSync(){                                // after a text is shown: find
     CUR.sb=CUR.sb.map(x=>{const r=x.a<0?null:mv(x);return r&&{...x,a:r[0],b:r[1]};}).filter(Boolean);
     AN.un=[];AN.re=[];
   }
-  CUR.anK=K.join(" ");AN.live=true;anDraw();anUI();
+  CUR.anK=K.join(" ");fgSync();AN.live=true;if(RV.gl==="n")wgApply();anDraw();anUI();
 }
 const anState=()=>JSON.stringify([CUR.hl,CUR.nt,MINE,CUR.sb]);
 function anSnap(){AN.un.push(anState());if(AN.un.length>80)AN.un.shift();AN.re=[];}
@@ -5573,6 +5698,7 @@ function npChips(p){                              // suggestions: your earlier n
   const out=[],seen=new Set(),n=npGet();const add=(t,w,k)=>{t=(t||"").replace(/\s+/g," ").trim();const q=t.toLowerCase();if(!t||t.length>60||seen.has(q)||t===n.o||t===n.u)return;seen.add(q);out.push([t,w,k]);};
   const ks=[];for(let i=p.a;i<=p.b;i++)ks.push(S.tokens[i-AN.off].k);
   if(p.a===p.b){
+    const fg=S.fg&&S.fg.get(p.a-AN.off);if(fg)add(fg.m,"u","my");
     const gk=gkOf(p.a-AN.off),d=mineKey(gk),m=myNote(d);if(m&&!p.all){add(m.u,"u","my");add(m.o,"o","my");}
     const T=S.gmap.get(gk).toks.map(i=>i+AN.off);let q=0;for(const x of CUR.nt)if(x.a===x.b&&x.a!==p.a&&T.includes(x.a)&&q<2){add(x.u,"u","my");add(x.o,"o","my");q++;}
     if(typeof gk==="number"){const I=lemInfo(gk),F=S.forms.get(ks[0]);
@@ -5593,8 +5719,9 @@ function npPut(ch){                               // write to the note (or to th
   if(p.all){const d=mineKey(gkOf(p.a-AN.off)),m=Object.assign({},myNote(d)||{},ch);if(!m.o)delete m.o;if(!m.u)delete m.u;if(!m.i)delete m.i;if(!m.c){delete m.c;delete m.s;}if(Object.keys(m).length)MINE[d]=m;else delete MINE[d];mineSave();}
   else{if("c" in ch){hlSet(p.a,p.b,ch.c,ch.s);}
     if("o" in ch||"u" in ch||"i" in ch){let n=ntFind(p.a,p.b);if(!n){n={id:newId(),a:p.a,b:p.b};if(AN.col.n&&!("i" in ch))n.i=AN.col.n;CUR.nt.push(n);}Object.assign(n,ch);n.x=anText(p.a,p.b);n.k=S.tokens.slice(p.a-AN.off,p.b-AN.off+1).map(t=>t.k).join(" ");if("i" in ch&&!n.i)delete n.i;if(!n.o&&!n.u)CUR.nt=CUR.nt.filter(q=>q!==n);}}
-  anDraw();anUI();saveSoon();
+  anSoon();anUI();saveSoon();
 }
+let anTm=0;function anSoon(){clearTimeout(anTm);if(S.tokens.length<4000)anDraw();else anTm=setTimeout(anDraw,220);}   // a very long text is redrawn when the typing pauses
 function npCol(c){const p=AN.np;if(!p)return;const n=npGet(),k=AN.kd;if(k==="n"){if(!n.o&&!n.u){toast("Skriv en note først.","Write a note first.");return;}npPut({i:n.i===c?0:c});}
   else{const cur=p.all?n.s===k&&n.c:(hlAt(p.a,p.b,k)[0]||{}).c;npPut({c:cur===c?0:c,s:k});AN.col[k]=c;store.set("cols",AN.col);}npDraw();npPlace();}
 function npCommit(){const p=AN.np;if(p&&p.base!==anState()){AN.un.push(p.base);AN.re=[];p.base=anState();}}
@@ -5820,7 +5947,8 @@ const exSbS=s=>16+(s.t?s.v?13:74:0);
 function exModel(){
   const off=AN.off,N=S.tokens.length,own=EX.nt||EX.col?Object.keys(MINE).length:0,W=S.tokens.map((t,i)=>{const m=own?myNote(mineKey(gkOf(i))):null,w={t:t.el.textContent,g:"",m:null,u:null,c:null,o:"",b:"",i:0,gl:""};
     if(m){if(EX.col&&m.c)w[{m:"m",u:"u",t:"c"}[m.s]||"m"]={c:m.c,id:"g"+i};if(EX.nt){w.o=m.o||"";w.b=m.u||"";w.i=m.i||0;}}
-    if(EX.gl){const G=S.gmap.get(gkOf(i));if(typeof G.id==="number"&&!isKn(G)&&!SMALL.has(lemInfo(G.id).pos))w.gl=wgText(G);}return w;});
+    if(EX.gl&&RV.gl==="n"&&CUR.gl){const g=S.fg.get(i);if(g)w.gl=clip(g.m||"",40);}
+    else if(EX.gl){const G=S.gmap.get(gkOf(i));if(typeof G.id==="number"&&!isKn(G)&&!SMALL.has(lemInfo(G.id).pos))w.gl=wgText(G);}return w;});
   for(let i=0;i<N;i++){const t=S.tokens[i],n=S.tokens[i+1];W[i].g=S.disp.slice(t.q,n?n.p:S.disp.length);}
   if(EX.col)CUR.hl.forEach((h,j)=>{for(let i=Math.max(h.a,off);i<=Math.min(h.b,off+N-1);i++)W[i-off][{m:"m",u:"u",t:"c"}[h.s]||"m"]={c:h.c,id:j};});
   const ph=[],list=[];
@@ -5829,9 +5957,10 @@ function exModel(){
     else if(b-a<=6&&S.tokens[a].el.closest(".s")===S.tokens[b].el.closest(".s")&&!ph.some(p=>p.a<=b&&p.b>=a))ph.push({a,b,o:n.o||"",u:n.u||"",i:n.i||0});else list.push({a,b,n});}
   list.forEach((x,i)=>{(W[x.b].no=W[x.b].no||[]).push(i+1);});
   const lead=S.disp.slice(0,S.tokens[0].p),units=[];
-  if(EX.tr&&trOn())document.querySelectorAll("#doc .s").forEach(s=>{const w=s.querySelectorAll(".w");if(!w.length)return;const x=s.nextElementSibling;units.push({a:+w[0].dataset.i,b:+w[w.length-1].dataset.i,tr:x&&x.matches(".trx")?x.value.trim():"",pre:s.firstChild!==w[0]&&s.textContent.slice(0,s.textContent.indexOf(w[0].textContent))||""});});
+  if(EX.tr&&trOn())document.querySelectorAll("#doc .s").forEach(s=>{const w=s.querySelectorAll(".w");if(!w.length)return;const x=s.nextElementSibling,ed=document.createRange();ed.setStartAfter(w[w.length-1]);ed.setEndAfter(s.lastChild);units.push({tail:ed.toString().replace(/\s+/g," ").trimEnd(),a:+w[0].dataset.i,b:+w[w.length-1].dataset.i,tr:x&&x.matches(".trx")?x.value.trim():"",pre:s.firstChild!==w[0]&&s.textContent.slice(0,s.textContent.indexOf(w[0].textContent))||""});});
   else{let a=0;for(let i=0;i<N;i++)if(i===N-1||/\n/.test(W[i].g.replace(/^\s*\n?\s*$/,m=>/\n/.test(m)?"\n":""))){units.push({a,b:i,tr:"",pre:a?((W[a-1].g.match(/\n([^\n]*)$/)||[])[1]||"").trimStart():lead.trimStart().replace(/\s+/g," ")});a=i+1;}}
   const sb=EX.nt?(CUR.sb||[]).filter(s=>s.a>=0&&s.b>=off&&s.a<off+N).map(s=>({...s,a:Math.max(0,s.a-off),b:Math.min(N-1,s.b-off)})):[];
+  for(const U of units){const g=S.disp.slice(U.a?S.tokens[U.a-1].q:0,S.tokens[U.a].p),q=g.split("\n");U.hd=q.slice(U.a?1:0,-1).map(x=>x.trim()).filter(Boolean);}
   return{W,ph,list,units,sb,at:(()=>{let m=sbOff(sb,exSbS);const w=r=>Math.max(0,...sb.filter(s=>!!s.r===r).map(s=>m.get(s)+exSbS(s)));for(const r of [false,true])if(w(r)>104)sb.filter(s=>!!s.r===r).forEach(s=>s.v=true);return sbOff(sb,exSbS);})(),legend:EX.col?[...new Set(CUR.hl.map(h=>h.c))].filter(c=>PLAB[c]):[]};
 }
 const gapIn=g=>g.split("\n")[0].replace(/\s+/g," "),gapTail=g=>/\n/.test(g)?g.split("\n")[0].trimEnd():g.replace(/\s+/g," ");
@@ -5855,9 +5984,10 @@ async function exPDF(){
   // boxes: a word (or a few words with one note), as wide as its widest part
   const phAt=new Map(M.ph.map(p=>[p.a,p]));
   for(const U of M.units){
+    for(const h of U.hd||[]){y-=6;if(y<MB+70)page();plain(h,greekLetters(h)?"g":"b",11.5,"#1e2430",1.5);y-=4;}
     const B=[];
     for(let i=U.a;i<=U.b;i++){const p=phAt.get(i),e=p&&p.b<=U.b?p.b:i,ws=[];let w=0;
-      for(let j=i;j<=e;j++){const q=M.W[j],tw=wd(q.t,"g",Z),last=j===e,gt=j===U.b?gapTail(q.g):gapIn(q.g),gg=last?gt.trimEnd():gt,gw=wd(gg,"g",Z),nw=q.no?wd(q.no.join(","),"b",Z*.52)+1:0,iw=!p?0:Math.max(0,Math.max(wd(q.o,"u",NZ),wd(q.b||q.gl,"u",NZ))+4-tw);
+      for(let j=i;j<=e;j++){const q=M.W[j],tw=wd(q.t,"g",Z),last=j===e,gt=j===U.b?U.tail??gapTail(q.g):gapIn(q.g),gg=last?gt.trimEnd():gt,gw=wd(gg,"g",Z),nw=q.no?wd(q.no.join(","),"b",Z*.52)+1:0,iw=!p?0:Math.max(0,Math.max(wd(q.o,"u",NZ),wd(q.b||q.gl,"u",NZ))+4-tw);
         ws.push({q,j,x:w+iw/2,tw,g:gg,gw,nw,sp:/\s$/.test(gt)});w+=tw+iw+nw+gw;}
       const q=M.W[i],o=p?p.o:q.o,u=p?p.u:q.b||q.gl,tail=ws[ws.length-1].gw,core=w-tail,nw=Math.max(o?wd(o,"u",NZ):0,u?wd(u,"u",NZ):0),big=nw>W*.5,bw=big?core:Math.max(core,nw+3);
       B.push({ws,w:bw+tail,core,bw,tail,o,u,big,p,ink:hexQ((p?p.i:q.i)||0)||INKN,gu:!p&&!q.b&&!!q.gl,sp:ws[ws.length-1].sp});i=e;}
@@ -5919,8 +6049,8 @@ function exWord(){
   const all=[...M.ph.map(p=>[p.a,p.b,[p.o,p.u],p.i]),...M.list.map(x=>[x.a,x.b,[x.n.o,x.n.u],x.n.i])];M.W.forEach((q,i)=>{if(q.o||q.b)all.push([i,i,[q.o,q.b],q.i]);});
   all.sort((a,b)=>a[1]-b[1]||b[0]-a[0]).forEach(x=>put(x[0],x[1],x[2].filter(Boolean).join(" · "),x[3]));
   let body=P(R(CUR.name,ui+"<w:b/>"+sz(32)),200);if(M.legend.length)body+=P(M.legend.map(c=>R(` ${PLAB[c]} `,ui+sz(20)+`<w:shd w:val="clear" w:color="auto" w:fill="${hx(hexK(c))}"/>`)+R("   ",ui)).join(""),200);
-  for(const U of M.units){const sb=M.sb.find(s=>s.a<=U.b&&s.b>=U.a),bd=sb&&hx(hexQ(sb.c));for(const s of M.sb)if(s.a>=U.a&&s.a<=U.b&&s.t)body+=P(R(s.t,ui+`<w:b/><w:color w:val="${hx(hexQ(s.c))}"/>`+sz(20)),20,0,hx(hexQ(s.c)));let x=R(U.pre,gf+sz(Z));for(let i=U.a;i<=U.b;i++){const q=M.W[i],nx=i<U.b?M.W[i+1]:null;x+=R(q.t,pr(q));for(const k of at.get(i)||[])x+=R(String(k+1),ui+'<w:color w:val="A2411B"/>'+sz(Math.round(Z*.8))+'<w:vertAlign w:val="superscript"/>');
-      if(q.gl&&!q.b)x+=R(` (${q.gl})`,ui+'<w:color w:val="1F5F8B"/>'+sz(Math.round(Z*.65)));x+=R(i===U.b?gapTail(q.g):gapIn(q.g),pr(q,true,nx));}
+  for(const U of M.units){for(const h of U.hd||[])body+=P(R(h,ui+"<w:b/>"+sz(24)),80);const sb=M.sb.find(s=>s.a<=U.b&&s.b>=U.a),bd=sb&&hx(hexQ(sb.c));for(const s of M.sb)if(s.a>=U.a&&s.a<=U.b&&s.t)body+=P(R(s.t,ui+`<w:b/><w:color w:val="${hx(hexQ(s.c))}"/>`+sz(20)),20,0,hx(hexQ(s.c)));let x=R(U.pre,gf+sz(Z));for(let i=U.a;i<=U.b;i++){const q=M.W[i],nx=i<U.b?M.W[i+1]:null;x+=R(q.t,pr(q));for(const k of at.get(i)||[])x+=R(String(k+1),ui+'<w:color w:val="A2411B"/>'+sz(Math.round(Z*.8))+'<w:vertAlign w:val="superscript"/>');
+      if(q.gl&&!q.b)x+=R(` (${q.gl})`,ui+'<w:color w:val="1F5F8B"/>'+sz(Math.round(Z*.65)));x+=R(i===U.b?U.tail??gapTail(q.g):gapIn(q.g),pr(q,true,nx));}
     body+=P(x,U.tr?60:EX.tr&&trOn()?EX.sp==="w"?500:240:160,LH,bd);if(U.tr)body+=U.tr.split("\n").map(t=>P(R(t,ui+sz(22)),0)).join("")+P("",160);}
   if(notes.length)body+=P(R(tr("Noter","Notes"),ui+"<w:b/>"+sz(26)),100)+notes.map(([a,b,t,ink],i)=>P(R(`${i+1}. `,ui+sz(21))+R(clip(anText(a+AN.off,b+AN.off),70),gf+sz(23))+R(": "+t,ui+`<w:color w:val="${hx(hexQ(ink||0)||INKN)}"/>`+sz(21)),50)).join("");
   return docxPack(body);
@@ -6223,6 +6353,10 @@ const TIPS=[
   en:"Type a Greek form as it stands (ἔλυσε or ελυσε), the word in Latin letters (logos) or a meaning (house). The [[/]] key opens it anywhere.",
   daT:"Skriv en græsk form, som den står (ἔλυσε eller ελυσε), ordet med latinske bogstaver (logos) eller en betydning (hus). Luppen øverst åbner det overalt.",
   enT:"Type a Greek form as it stands (ἔλυσε or ελυσε), the word in Latin letters (logos) or a meaning (house). The magnifier at the top opens it anywhere."},
+ {id:"r_fg",ctx:"reader",el:()=>q1("#doc .w.fg"),if:()=>!!(CUR&&CUR.gl)&&vis($("doc")),
+  t:["Filens egne noter","The file’s own notes"],
+  da:"Ord med prikket streg har en note i den fil, teksten kommer fra. Klik på ordet for at læse hele noten. Under Læsevisning kan du vise dem under ordene.",
+  en:"Words with a dotted line have a note in the file the text comes from. Click the word to read the whole note. In Reading view you can show them under the words."},
  {id:"r_kn",ctx:"reader",el:()=>q1("#list .kn"),if:()=>vis($("list")),
   t:["Ord, du kan","Words you know"],
   da:"Sæt ✓ ved de ord, du kan. Det gælder i alle dine tekster: flashcards springer dem over, og øverst ser du, hvor meget af teksten du kan. [[W]] gør det for det valgte ord.",
