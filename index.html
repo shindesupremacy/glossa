@@ -931,6 +931,14 @@ html,body{overscroll-behavior:none}
 #inkP p{font-size:13px;color:var(--muted);margin:6px 2px}#inkP ol{margin:6px 0;padding-left:20px;font-size:13.5px;line-height:1.5}#inkP li{margin:5px 0}
 /* the toolbar has the same height whatever is chosen */
 .isl>.g1,.isl>.g3{height:40px}.isl>.g2{height:42px;box-sizing:border-box;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;justify-content:safe center}.isl>.g2::-webkit-scrollbar{display:none}.isl>.g2>*{flex:none}
+#sy .syn a{color:var(--accent)}
+.syb svg{width:20px;height:20px;display:block}.syb[data-k="ok"],.sys i[data-k="ok"]{color:var(--accent)}.syb[data-k="err"],.sys i[data-k="err"]{color:#B4452F}.syb[data-k="go"] svg,.sys i[data-k="go"] svg{animation:syg 1.2s ease-in-out infinite alternate}@keyframes syg{from{opacity:1}to{opacity:.45}}
+#sy .mbox{width:min(460px,100%)}#sy .seg{display:flex;margin:0 0 14px}#sy .seg button{flex:1;min-height:40px}#sy label{display:block;font-size:13px;font-weight:600;margin:0 0 5px}#sy label small{font-weight:400;color:var(--muted)}
+#sy input{width:100%;box-sizing:border-box;font:16px var(--ui);padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin:0 0 12px}#sy input:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.syp{position:relative}.syp input{padding-right:70px!important}.syp button{position:absolute;right:4px;top:4px;height:36px;padding:0 12px;border:0;background:none;color:var(--accent);font:600 13px var(--ui);cursor:pointer}
+#syGo{width:100%;min-height:44px;justify-content:center}.syl{border:0;background:none;color:var(--accent);font:13px var(--ui);padding:12px 0 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}#sy .syn{margin:14px 0 0;font-size:12.5px}#sy .sye{color:#B4452F;font-size:13.5px;margin:0 0 10px}#sy .sye:empty{display:none}#sy .sye.ok{color:var(--accent)}
+.sys{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin:8px 0 14px}.sys i svg{width:28px;height:28px;display:block}.sys b{display:block;overflow-wrap:anywhere}.sys span{font-size:13px;color:var(--muted)}#syDq{margin-top:12px;padding-top:14px;border-top:1px solid var(--line)}.btn.dng{background:#B4452F;border-color:#B4452F;color:#fff}
+@media print{#sy{display:none!important}}
 </style>
 <script>try{var t=JSON.parse(localStorage.getItem("gfl:theme"));if(t)document.documentElement.dataset.theme=t;var u=JSON.parse(localStorage.getItem("gfl:tint"));if(u)document.documentElement.dataset.tint=u;}catch(e){}</script>
 </head>
@@ -945,6 +953,7 @@ html,body{overscroll-behavior:none}
     <button data-lang="both" aria-pressed="true" title="Dansk, med betydninger og grammatik også på engelsk" data-en-title="Danish, with meanings and grammar in English as well" data-en="Both">Begge</button>
   </div>
   <button class="ib" id="lkBtn" type="button" aria-label="Slå et ord op" data-en-aria-label="Look up a word" title="Slå et ord op (/)" data-en-title="Look up a word (/)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
+  <button class="ib syb" id="syBtn" type="button" aria-label="Konto og synkronisering"></button>
   <div class="helpw">
     <button class="ib" id="helpBtn" aria-haspopup="true" aria-expanded="false" aria-label="Hjælp og vejledning" data-en-aria-label="Help and guide" title="Hjælp og vejledning" data-en-title="Help and guide">?</button>
     <div class="helpm" id="helpMenu" hidden role="menu">
@@ -954,6 +963,7 @@ html,body{overscroll-behavior:none}
       <p class="offnote" data-en="These open on the internet.">Disse åbner på internettet.</p>
       <div class="tints" role="group"><span data-en="Colour theme">Farvetema</span><button type="button" data-tint="" title="Blå" data-en-title="Blue" aria-label="Blå" data-en-aria-label="Blue"><i style="background:#1F5F8B"></i></button><button type="button" data-tint="pink" title="Pink" data-en-title="Pink" aria-label="Pink" data-en-aria-label="Pink"><i style="background:#D9548F"></i></button><button type="button" data-tint="purple" title="Lilla" data-en-title="Purple" aria-label="Lilla" data-en-aria-label="Purple"><i style="background:#7E4FCB"></i></button></div>
       <button role="menuitem" class="mi first" id="myMenu" type="button" data-en="My words and notes">Mine ord og noter</button>
+      <button role="menuitem" class="mi" id="syMenu" type="button" data-en="Account and sync">Konto og synkronisering</button>
       <button role="menuitem" class="mi" id="tipsHere" type="button"></button>
       <button role="menuitem" class="mi" id="keysBtn" type="button"></button>
       <button role="menuitem" id="tipsT" type="button"></button>
@@ -980,6 +990,7 @@ html,body{overscroll-behavior:none}
       <button class="btn" id="demo" data-en="Try with Xenophon">Prøv med Xenofon</button>
       <button class="btn" id="lkStart" type="button" data-en="Look up a word">Slå et ord op</button>
       <button class="btn" id="myStart" type="button" data-en="My words and notes">Mine ord og noter</button>
+      <button class="btn" id="syStart" type="button" data-en="Log in to sync">Log ind og synkronisér</button>
     </div>
     <p class="webonly guidehint" hidden><a href="guide-da.html" data-href-en="guide.html" data-en="New here? Read how to use Glossa">Ny her? Læs hvordan du bruger Glossa</a></p>
     <input type="file" id="file" multiple accept=".pdf,.docx,.txt,.md,.png,.jpg,.jpeg,.webp,text/plain,application/pdf,image/png,image/jpeg,image/webp,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
@@ -1150,6 +1161,14 @@ html,body{overscroll-behavior:none}
     <button class="ib mx" id="myX" type="button" aria-label="Luk" data-en-aria-label="Close">×</button>
     <h2 id="myT" data-en="My words and notes">Mine ord og noter</h2>
     <div id="myTabs" role="tablist"></div><div id="myBar"></div><div id="myL"></div><div id="myF"></div>
+  </div>
+</div>
+<div id="sy" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="syT">
+  <div class="mbox">
+    <div class="helpw" style="right:54px"><button class="ib hq" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Hjælp og tips" data-en-aria-label="Help and tips" title="Hjælp og tips" data-en-title="Help and tips">?</button></div>
+    <button class="ib mx" id="syX" type="button" aria-label="Luk" data-en-aria-label="Close">×</button>
+    <h2 id="syT" data-en="Your texts on all your devices" style="padding-right:84px">Dine tekster på alle dine enheder</h2>
+    <div id="syB"></div>
   </div>
 </div>
 <div id="ex" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="exT">
@@ -1652,6 +1671,7 @@ function applyLang(){
   });
   $("status").textContent=STAT[en?1:0];
   if(typeof tipUI==="function"&&$("tipsT")){tipUI();if(tipBox)tipHide();}
+  if($("syBtn")&&READY){$("syB").dataset.m="";syDraw();}
   if(typeof bergUI==="function"&&$("bergSp"))bergUI();
 }
 function setLang(l){
@@ -2452,7 +2472,7 @@ function repURL(G,formK,ti,where){
   if(ti!=null&&S.tokens[ti]){const a=Math.max(0,ti-8),b=Math.min(S.tokens.length,ti+9);
     L.push(`${T("Sammenhæng","Context")}: ${a>0?"… ":""}${S.tokens.slice(a,b).map((x,k)=>a+k===ti?`[${x.el.textContent}]`:x.el.textContent).join(" ")}${b<S.tokens.length?" …":""}`);}
   if(CUR&&CUR.name)L.push(`${T("Tekst","Text")}: ${CUR.name}`);
-  L.push(`${T("Fundet i","Found in")}: ${where} · Glossa 9.2 ${WEB?"web":"offline"} · ${new Date().toISOString().slice(0,10)}`);
+  L.push(`${T("Fundet i","Found in")}: ${where} · Glossa 10.0 ${WEB?"web":"offline"} · ${new Date().toISOString().slice(0,10)}`);
   L.push("",T("Hvad ser forkert ud? ","What doesn't look right? "));
   return FORM_URL+"?usp=pp_url&entry.1970123018="+encodeURIComponent("A mistake in a word or form")+"&entry.1024970786="+encodeURIComponent(L.join("\n"));
 }
@@ -2932,6 +2952,7 @@ async function dbAll(){
   return out;
 }
 async function dbPut(s){
+  if(!SY.own)syMark();
   const v=JSON.parse(JSON.stringify(s));
   if(IDB)try{await dbTx("readwrite",st=>st.put(v));return true;}catch(e){}
   try{localStorage.setItem("gfl:s:"+s.id,JSON.stringify(v));return true;}
@@ -3080,6 +3101,7 @@ function libGroups(list,flat){const F=[...new Set(list.map(s=>s.fold||""))].filt
 function sessFold(card,s){const sn=card.querySelector(".sn"),F=[...new Set(SESS.map(x=>x.fold||""))].filter(Boolean);sn.innerHTML=`<input type="text" maxlength="60" list="fdl" value="${esc(s.fold||"")}" placeholder="${tr("Mappens navn, fx Herodot","Name of the folder, e.g. Herodotus")}" aria-label="${tr("Mappe","Folder")}"><datalist id="fdl">${F.map(f=>`<option value="${esc(f)}">`).join("")}</datalist>`;
   const inp=sn.querySelector("input");inp.focus();inp.select();let done=false;const fin=ok=>{if(done)return;done=true;const v=inp.value.trim();if(ok&&v!==(s.fold||"")){if(v)s.fold=v;else delete s.fold;dbPut(s);}renderLib();};inp.onkeydown=e=>{e.stopPropagation();if(e.key==="Enter")fin(true);else if(e.key==="Escape")fin(false);};inp.onblur=()=>fin(true);inp.onclick=e=>e.stopPropagation();}
 async function sessDelete(id){
+  await syGone(SESS.find(x=>x.id===id));
   SESS=SESS.filter(x=>x.id!==id);if(CUR&&CUR.id===id)CUR=null;
   await dbDel(id);mediaOf(id).then(L=>{if(L&&L.length)mediaDel(L.map(o=>o.id));});renderLib();contBtn();toast("Teksten er slettet","The text has been deleted");
 }
@@ -6586,6 +6608,7 @@ $("ex").addEventListener("change",e=>{if(e.target.dataset.k){EX[e.target.dataset
 /* ----- keys ----- */
 addEventListener("keydown",e=>{
   if(!$("ex").hidden){if($("helpMenu").hidden&&e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();exClose();}else if(e.key!=="Escape")e.stopPropagation();return;}
+  if(!$("sy").hidden){if(e.key==="Escape"&&$("helpMenu").hidden){e.preventDefault();e.stopImmediatePropagation();syHide();}else if(e.key!=="Escape")e.stopPropagation();return;}
   if(!$("my").hidden){if($("helpMenu").hidden&&e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();if(e.target.matches("#myQ")&&MY.q){MY.q="";e.target.value="";myList();}else myClose();}else if(!(e.key==="Escape"))e.stopPropagation();
     if((e.key==="Enter"||e.key===" ")&&e.target.dataset&&e.target.dataset.col){e.preventDefault();e.target.click();}return;}
   if(!appOn()||FC.on||QZ.on||ctxNow()!=="reader")return;
@@ -6680,6 +6703,222 @@ if(WEB){
   }
 }
 
+/* ---------- Account and sync ----------
+   Everything is saved on the device first, exactly as without an account. With an account, each text (and the known words,
+   word notes and pen settings, as one record) is also kept online, in the reader's own part of the database.
+   Every online version has a name (v). A text remembers which version it was made from (s.bv), and that version is kept
+   on the device. So when two devices have both changed a text, the changes since the common version are put together,
+   stroke by stroke and note by note, and nothing is overwritten. */
+const SYC={key:"AIzaSyCKqd8vQ1RXpww3_Vsiym_xqJSKEYo50G0",pid:"glossagreek"},SYF="https://firestore.googleapis.com/v1/",SYR=`projects/${SYC.pid}/databases/(default)/documents`;
+const SY={u:store.get("sy",null),id:"",exp:0,st:"",at:0,cur:"",rem:new Map(),run:null,again:0,full:false,own:0,t:0,tp:0,hot:0,seen:Date.now(),msg:"",mode:"in",n:null,
+  gone:store.get("sygone",[]),med:new Set(store.get("symed",[]))};
+const syOn=()=>!!(SY.u&&SY.u.rt),syCl=x=>JSON.parse(JSON.stringify(x)),syPl=x=>x&&typeof x==="object"&&!Array.isArray(x);
+class SyE extends Error{constructor(c,s){super(c);this.c=c;this.s=s;}}
+
+/* putting two versions together */
+function syEq(a,b){
+  if(a===b)return true;if(a==null||b==null)return a==null&&b==null;if(typeof a!=="object"||typeof b!=="object"||Array.isArray(a)!==Array.isArray(b))return false;
+  if(Array.isArray(a)){if(a.length!==b.length)return false;for(let i=0;i<a.length;i++)if(!syEq(a[i],b[i]))return false;return true;}
+  for(const k in a)if(!syEq(a[k],b[k]))return false;for(const k in b)if(a[k]==null&&b[k]!=null)return false;return true;}
+const SYK={hl:x=>x.a+"-"+x.b+"-"+(x.s||"m"),nt:x=>x.id,sb:x=>x.id,ink:x=>x.i||JSON.stringify(x),marks:x=>x[0]},SYW=new Set(["nt","tr","sb","ink","mine"]),SYT=new Set(["o","u","t","s"]),SYA=new Set(["qz","pg","gl"]);
+const syBoth=(n,o)=>n.includes(o)?n:o.includes(n)?o:n+" / "+o;              // the same note written differently in two places: keep both
+function syMerge(b,l,r,nw,k,root){                                           // b: the common version, l: here, r: online, nw: is the one here newer?
+  if(syEq(l,r))return l;const key=SYK[k];
+  if(key&&(Array.isArray(l)||Array.isArray(r))){l=l||[];r=r||[];const B=new Map((b||[]).map(x=>[key(x),x])),L=new Map(l.map(x=>[key(x),x])),R=new Set(),out=[];
+    for(const x of r){const i=key(x);if(R.has(i))continue;R.add(i);if(L.has(i))out.push(syMerge(B.get(i),L.get(i),x,nw,"",root||k));else if(!(B.has(i)&&syEq(B.get(i),x)))out.push(x);}
+    for(const [i,x] of L)if(!R.has(i)&&!(B.has(i)&&syEq(B.get(i),x)))out.push(x);
+    if(k==="hl")out.sort((x,y)=>x.a-y.a);return out;}
+  if(b!==undefined&&syEq(b,l))return r;if(b!==undefined&&syEq(b,r))return l;
+  if(l==null)return r;if(r==null)return l;
+  if(syPl(l)&&syPl(r)&&!SYA.has(k)){const o={};b=syPl(b)?b:{};for(const i of new Set([...Object.keys(r),...Object.keys(l)])){const v=syMerge(b[i],l[i],r[i],nw,i,root||(SYW.has(k)?k:""));if(v!==undefined)o[i]=v;}return o;}
+  if(typeof l==="string"&&typeof r==="string"&&SYW.has(root)&&SYT.has(k)&&l.trim()&&r.trim())return nw?syBoth(l,r):syBoth(r,l);
+  return nw?l:r;}
+const SYX=new Set(["used","ui","words","heads","bv","hash","anK"]);          // follows from the text, or belongs to the device
+const sySt=s=>{const o={};for(const k in s)if(!SYX.has(k)&&s[k]!==undefined)o[k]=s[k];return o;};
+const syPay=s=>{const o=syCl(s);delete o.bv;if(o.ui){delete o.ui.scroll;delete o.ui.q;}return o;};
+function syRemap(s,K){                                                       // the notes of a version whose words are numbered differently
+  if(!s||!s.anK||s.anK===K)return s;const M=anMap(s.anK.split(" "),K.split(" ")),mv=x=>{let a=-1,b=-1;for(let i=x.a;i<=x.b&&i<M.length;i++)if(M[i]>=0){if(a<0)a=M[i];b=M[i];}return a<0?null:{...x,a,b};},
+    m1=i=>{for(let d=0;d<M.length;d++){if(M[i-d]>=0)return M[i-d];if(M[i+d]>=0)return M[i+d];}return 0;};
+  return {...s,anK:K,hl:(s.hl||[]).map(mv).filter(Boolean),sb:(s.sb||[]).map(x=>x.a<0?null:mv(x)).filter(Boolean),nt:(s.nt||[]).map(x=>x.a<0?x:mv(x)||{...x,a:-1,b:-1}),
+    ink:(s.ink||[]).map(q=>{const r={...q,a:m1(q.a)};if(q.b!=null){const b=m1(q.b);if(b>r.a)r.b=b;else{delete r.b;delete r.bx;}}return r;})};}
+function sySess(b,l,r){
+  const nw=(l.used||0)>=(r.used||0),none=!b;
+  if(l.anK&&r.anK&&l.anK!==r.anK){const K=(b&&l.full===b.full&&(l.raw||"")===(b.raw||"")?r:b&&r.full===b.full&&(r.raw||"")===(b.raw||"")?l:nw?l:r).anK;l=syRemap(l,K);r=syRemap(r,K);b=b&&syRemap(b,K);}
+  const o=syMerge(b?sySt(b):{},sySt(l),sySt(r),nw,"","");
+  if(none){                                                                   // the same text put in on two devices: one note for each place, the sheet of the one with the writing
+    const S=new Map(),nt=[];for(const n of o.nt||[]){const q=n.a>=0&&S.get(n.a+"-"+n.b);if(!q){const c={...n};if(n.a>=0)S.set(n.a+"-"+n.b,c);nt.push(c);}else for(const k of ["o","u"])if(n[k])q[k]=q[k]?syBoth(q[k],n[k]):n[k];}
+    if(o.nt)o.nt=nt;const p=(l.ink||[]).length>=(r.ink||[]).length&&l.pg?l:r.pg?r:l;for(const k of ["pg","iw"])if(p[k]!=null)o[k]=p[k];}
+  o.id=r.id;o.anK=l.anK&&r.anK?l.anK:r.anK||l.anK;o.used=Math.max(l.used||0,r.used||0);for(const k of ["words","heads","hash"])o[k]=(nw?l:r)[k];o.ui=l.ui||r.ui;return o;}
+
+/* the versions the device has started from */
+let SYD=null;
+const syDb=()=>SYD||(SYD=new Promise(res=>{try{const q=indexedDB.open("glossa-sync",1);q.onupgradeneeded=()=>q.result.createObjectStore("b",{keyPath:"v"}).createIndex("id","id");q.onsuccess=()=>res(q.result);q.onerror=()=>res(null);}catch(e){res(null);}}));
+async function syTx(mode,f){const d=await syDb();if(!d)return null;return new Promise(res=>{try{const t=d.transaction("b",mode),q=f(t.objectStore("b"));t.oncomplete=()=>res(q?q.result:true);t.onerror=t.onabort=()=>res(null);}catch(e){res(null);}});}
+const syBase=async v=>{const o=v&&await syTx("readonly",s=>s.get(v));return o?o.o:null;};
+async function syBasePut(id,v,o){await syTx("readwrite",s=>s.put({v,id,o,at:Date.now()}));const L=await syTx("readonly",s=>s.index("id").getAll(id));if(L&&L.length>4){L.sort((a,b)=>b.at-a.at);await syTx("readwrite",s=>{L.slice(4).forEach(x=>s.delete(x.v));});}}
+
+/* talking to the server */
+async function syJson(url,body,head){let q;const c=new AbortController(),to=setTimeout(()=>c.abort(),45000);
+  try{q=await fetch(url,{method:"POST",signal:c.signal,headers:{"Content-Type":"application/json",...head},body:JSON.stringify(body)});const j=await q.json().catch(()=>null);
+    if(!q.ok){const e=(Array.isArray(j)?j[0]:j)||{};throw new SyE(String(e.error&&(e.error.status&&q.status!==400?e.error.status:e.error.message)||q.status),q.status);}return j;}
+  catch(e){throw e instanceof SyE?e:new SyE("NET",0);}finally{clearTimeout(to);}}
+const syAuth=(m,b,h)=>syJson(`https://identitytoolkit.googleapis.com/v1/accounts:${m}?key=${SYC.key}`,b,h);
+async function syTok(){if(SY.id&&Date.now()<SY.exp)return SY.id;
+  try{const j=await syJson(`https://securetoken.googleapis.com/v1/token?key=${SYC.key}`,{grant_type:"refresh_token",refresh_token:SY.u.rt});SY.id=j.id_token;SY.exp=Date.now()+(+j.expires_in-120)*1e3;if(SY.u&&j.refresh_token!==SY.u.rt){SY.u.rt=j.refresh_token;store.set("sy",SY.u);}return SY.id;}
+  catch(e){if(e.s===400&&/TOKEN|USER|CREDENTIAL/.test(e.c)){SY.u={em:SY.u.em};store.set("sy",SY.u);throw new SyE("LOGIN",401);}throw e;}}
+const syCall=async(m,b)=>{const t=await syTok();try{return await syJson(SYF+SYR+m,b,{Authorization:"Bearer "+t});}catch(e){if(e.s===401)SY.id="";throw e;}};const syP=x=>`${SYR}/users/${SY.u.uid}/${x}`;
+const syV=v=>({...("s" in v?{stringValue:v.s}:"n" in v?{integerValue:String(v.n)}:"b" in v?{booleanValue:v.b}:{bytesValue:v.y})});
+async function syPipe(b,T){return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(T)).arrayBuffer());}
+const SYZ=700000,syCut=u=>{const n=Math.max(1,Math.ceil(u.length/SYZ)),r=[];for(let i=0;i<n;i++)r.push(b64(u.slice(i*SYZ,(i+1)*SYZ)));return r;};
+const syCh=(id,v,k)=>syP(`c/${encodeURIComponent(id)}~${v}~${k}`);
+async function syList(){                                                     // what has changed online since last time
+  const q={from:[{collectionId:"t"}],select:{fields:["v","at","del","n"].map(f=>({fieldPath:f}))},orderBy:[{field:{fieldPath:"at"}}]};
+  if(SY.cur)q.where={fieldFilter:{field:{fieldPath:"at"},op:"GREATER_THAN",value:{timestampValue:SY.cur}}};
+  const j=await syCall(`/users/${SY.u.uid}:runQuery`,{structuredQuery:q}),out=[];let top=0;
+  for(const x of j||[])if(x.document){const f=x.document.fields||{},m={id:decodeURIComponent(x.document.name.split("/").pop()),v:f.v&&f.v.stringValue||"",n:+(f.n&&f.n.integerValue||0),del:!!(f.del&&f.del.booleanValue),ut:x.document.updateTime},o=SY.rem.get(m.id);
+    top=Math.max(top,Date.parse(f.at.timestampValue));if(!o||o.v!==m.v||o.ut!==m.ut){SY.rem.set(m.id,m);}out.push(m);}
+  if(top)SY.cur=new Date(top-20000).toISOString();return out;}
+async function syGet(names){const out=new Map();for(let i=0;i<names.length;i+=8)for(const x of await syCall(":batchGet",{documents:names.slice(i,i+8)})||[])if(x.found)out.set(x.found.name,x.found.fields||{});return out;}
+async function syLoad(m){const N=Array.from({length:m.n},(_,k)=>syCh(m.id,m.v,k)),G=await syGet(N);let L=[],len=0;for(const n of N){const f=G.get(n);if(!f)throw new SyE("MOVED",409);const u=new Uint8Array(un64(f.d.bytesValue||""));L.push(u);len+=u.length;}
+  const u=new Uint8Array(len);let p=0;for(const x of L){u.set(x,p);p+=x.length;}
+  return JSON.parse(new TextDecoder().decode(u[0]===31&&u[1]===139?await syPipe(u,new DecompressionStream("gzip")):u));}
+async function syStore(id,o,del){                                            // all or nothing, and only if nobody else has saved in the meantime
+  const old=SY.rem.get(id),v=newId(),W=[],rm=[];let C=[];
+  if(!del){let u=new TextEncoder().encode(JSON.stringify(o));if(typeof CompressionStream!=="undefined")u=await syPipe(u,new CompressionStream("gzip"));C=syCut(u);}
+  if(C.length>8)for(let i=0;i<C.length;i+=8)await syCall(":commit",{writes:C.slice(i,i+8).map((d,k)=>({update:{name:syCh(id,v,i+k),fields:{d:syV({y:d})}}}))});
+  else C.forEach((d,k)=>W.push({update:{name:syCh(id,v,k),fields:{d:syV({y:d})}}}));
+  if(old)for(let k=0;k<old.n;k++)rm.push({delete:syCh(id,old.v,k)});
+  W.unshift({update:{name:syP("t/"+encodeURIComponent(id)),fields:{v:syV({s:v}),n:syV({n:C.length}),del:syV({b:!!del})}},updateTransforms:[{fieldPath:"at",setToServerValue:"REQUEST_TIME"}],currentDocument:old?{updateTime:old.ut}:{exists:false}});
+  const j=await syCall(":commit",{writes:[...W,...rm]});SY.rem.set(id,{id,v,n:C.length,del:!!del,ut:j.writeResults[0].updateTime});return v;}
+const syClash=e=>e.s===409||e.s===412||/FAILED_PRECONDITION|ALREADY_EXISTS|ABORTED|MOVED|does not match|already exists/i.test(e.c);
+
+/* pictures: they never change, so they are sent once */
+const syImgs=s=>(s.ink||[]).filter(x=>x.k==="I"&&x.m).map(x=>x.m);
+async function syMedUp(s){for(const id of syImgs(s)){if(SY.med.has(id))continue;const o=await mediaGet(id);if(!o)continue;const C=syCut(new Uint8Array(o.buf));
+  for(let k=0;k<C.length;k++)await syCall(":commit",{writes:[{update:{name:syCh("m",id,k),fields:{d:syV({y:C[k]}),n:syV({n:C.length}),w:syV({n:o.w||0}),h:syV({n:o.h||0})}}}]});
+  SY.med.add(id);store.set("symed",[...SY.med]);}}
+async function syMedDown(s){for(const id of syImgs(s)){const have=await mediaGet(id);if(have){if(have.sess!==s.id)await mediaPut({...have,sess:s.id});continue;}
+  const f=[...(await syGet([syCh("m",id,0)])).values()][0];if(!f)continue;const n=+f.n.integerValue,L=[f.d.bytesValue];for(let k=1;k<n;k++){const g=[...(await syGet([syCh("m",id,k)])).values()][0];if(!g)return;L.push(g.d.bytesValue);}
+  const P=L.map(x=>new Uint8Array(un64(x))),u=new Uint8Array(P.reduce((a,x)=>a+x.length,0));let p=0;for(const x of P){u.set(x,p);p+=x.length;}
+  await mediaPut({id,sess:s.id,type:"image/jpeg",w:+f.w.integerValue,h:+f.h.integerValue,at:Date.now(),buf:u.buffer});SY.med.add(id);}store.set("symed",[...SY.med]);}
+
+/* known words, word notes and pens: one record */
+const KVK=new Set(["known","mine","pens","ovr","cols","fav","inkq","inkz","tint","rv"]),RVK=["lh","gl","paper","tone","pen"];   // the text size stays with the device
+const syKv=()=>({known:Object.fromEntries([...KNOWN].map(k=>[k,1])),mine:MINE,pens:PLAB,ovr:OVR,cols:AN.col,fav:AN.fav,inkq:INK.fav,inkz:INK.Z,tint:store.get("tint",null)||"",rv:Object.fromEntries(RVK.filter(k=>RV[k]!=null).map(k=>[k,RV[k]]))});
+function syIn(o,n){for(const k in o)if(!Object.hasOwn(n,k))delete o[k];Object.assign(o,n);}
+function syKvSet(o){
+  if(o.known){KNOWN.clear();for(const k in o.known)KNOWN.add(k);store.set("known",[...KNOWN]);if(!FC.on&&FC.src){FC.pend=FC.i;FC.pendJ=FC.j;FC.src=null;}}
+  if(o.mine){syIn(MINE,o.mine);store.set("mine",MINE);}if(o.pens){PLAB={...o.pens};store.set("pens",PLAB);}
+  if(o.ovr&&!syEq(OVR,o.ovr)){syIn(OVR,o.ovr);store.set("ovr",OVR);if(S.groups.length)try{regroup();}catch(e){}}
+  if(o.cols){Object.assign(AN.col,o.cols);store.set("cols",AN.col);}if(Array.isArray(o.fav)){AN.fav=o.fav;store.set("fav",AN.fav);}if(Array.isArray(o.inkq)){INK.fav=o.inkq;store.set("inkq",INK.fav);}
+  if(o.inkz){Object.assign(INK.Z,o.inkz);store.set("inkz",INK.Z);}if(o.tint!=null&&o.tint!==(store.get("tint",null)||"")){store.set("tint",o.tint||null);setTint(o.tint);}
+  if(o.rv&&RVK.some(k=>!syEq(RV[k],o.rv[k])&&o.rv[k]!=null)){for(const k of RVK)if(o.rv[k]!=null)RV[k]=o.rv[k];store.set("rv",RV);rvApply();paperApply();trSize();if(S.groups.length)wgApply();if(CUR&&AN.live)anSync();}}
+function syKvLook(){if(S.groups.length){renderStats();renderList();wgApply();}if(CUR&&AN.live){AN.un=[];AN.re=[];anDraw();anUI();}if(!$("my").hidden)myDraw();}
+
+/* one round: fetch what is new, put it together, send what has changed here */
+const syOpen=s=>s===CUR&&document.body.classList.contains("hasapp")&&AN.live;
+function syBusy(){const a=document.activeElement;if(INK.sel&&INK.id==null&&Date.now()-SY.seen>15000)inkUnsel();return INK.id!=null||!!INK.er||!!INK.raw||!!AN.np||!!AN.sp||!!INK.sel||!!AN.drag||FC.on||QZ.on||CROP.on||BUSY.on||TG.m==="pan"||TG.m==="pinch"||INK.pt0==="pen"&&Date.now()-INK.t0<1500||!["reader","start","sy"].includes(ctxNow())||!!(a&&a.closest&&a.closest("#app textarea,#app input[type=text],.sess input"));}
+function syPutIn(s,o,v){                                                     // the new version into the text that is there, open or not
+  const open=syOpen(s),was=open?{full:s.full,raw:s.raw,br:s.br,unit:s.unit,pg:s.pg,iw:s.iw,pad:s.pad,roomy:s.roomy,fc:syCl(s.fc||{}),qz:syCl(s.qz||{}),tr:s.tr,trOn:s.trOn,gl:s.gl}:null,y=$("text").scrollTop;
+  const keep=o.ui;for(const k in s)if(!(k in o))delete s[k];Object.assign(s,o);s.ui=keep;s.bv=v;if(s.raw===undefined)s.raw=null;
+  if(!open)return;AN.un=[];AN.re=[];$("sessName").textContent=s.name;
+  if(was.full!==s.full||(was.raw||"")!==(s.raw||"")||was.br!==s.br||was.unit!==s.unit){s.ui={...s.ui,scroll:y};SY.own++;openSession(s.id).finally(()=>SY.own--);return;}
+  if(!syEq(was.fc,s.fc)||!syEq(was.qz,s.qz)){s.ui={...(s.ui||{}),scroll:y};sessReset();sessApply(s);}
+  if(!syEq(was.pg,s.pg)||was.iw!==s.iw||was.pad!==s.pad||was.roomy!==s.roomy||!syEq(was.gl,s.gl)){anSync();$("text").scrollTop=y;}
+  else{anDraw();anUI();}
+  if(!syEq(was.tr,s.tr)||was.trOn!==s.trOn){document.body.classList.toggle("trm",!!s.trOn);trDraw();}
+  if(S.groups.length)renderList();}
+const sySave=async s=>{SY.own++;try{await dbPut(s);}finally{SY.own--;}};
+async function syTake(m){                                                    // returns true if something here changed
+  if(m.id==="_kv"){if(m.v===SY.u.kv)return false;const r=await syLoad(m),b=await syBase(SY.u.kv);await syFree();const l=syCl(syKv()),nw=false,o=syMerge(b||{},l,r,nw,"","");SY.own++;try{syKvSet(syCl(o));}finally{SY.own--;}SY.u.kv=m.v;store.set("sy",SY.u);await syBasePut("_kv",m.v,r);if(!syEq(l,o))syKvLook();return true;}
+  let s=SESS.find(x=>x.id===m.id);
+  if(m.del){if(!s)return false;const b=await syBase(s.bv);if(syOpen(s)){await syFree(s);sessCollect();if(b&&syEq(sySt(b),sySt(s))){SY.own++;try{goHome();}finally{SY.own--;}CUR=null;toast("Teksten er slettet på en anden enhed.","The text was deleted on another device.",4000);}}
+    if(!syOpen(s)&&b&&syEq(sySt(b),sySt(s))){SESS=SESS.filter(x=>x!==s);if(CUR===s)CUR=null;await dbDel(s.id);const L=await mediaOf(s.id);if(L&&L.length)mediaDel(L.map(o=>o.id));return true;}delete s.bv;return false;}
+  if(s&&s.bv===m.v)return false;if(SY.gone.some(g=>g.id===m.id&&g.v===m.v))return false;
+  const r=await syLoad(m);r.id=m.id;if(!r.full)return false;await syMedDown(r);
+  if(!s){s=SESS.find(x=>!x.bv&&!SY.rem.has(x.id)&&x.hash===r.hash&&(x.raw||"")===(r.raw||""));    // the same text, put in on this device before
+    if(!s){await syBasePut(m.id,m.v,r);const n=syCl(r);n.bv=m.v;SESS.push(n);await sySave(n);return true;}}
+  const b=await syBase(s.bv);await syFree(s);if(syOpen(s))sessCollect();
+  const id=s.id,o=sySess(b,s,r);syPutIn(s,o,m.v);s.id=m.id;if(id!==m.id){await dbDel(id);const L=await mediaOf(id)||[];for(const x of L)await mediaPut({...x,sess:m.id});if(CUR===s)AN.cur=s.id;}
+  await syBasePut(m.id,m.v,r);await sySave(s);return true;}
+async function syFree(s){if(s&&!syOpen(s))return;if(syBusy())throw new SyE("LATER",0);}     // never while the pencil or the keyboard is in use
+async function syRound(full){
+  const L=full||!SY.cur?await syList():[];let ch=false,later=false,i=0;
+  const T=L.filter(m=>m.id==="_kv"?m.v!==SY.u.kv:!m.del&&(SESS.find(x=>x.id===m.id)||{}).bv!==m.v).length;
+  for(const m0 of L){const m=SY.rem.get(m0.id)||m0;try{if(T>3){SY.n=[++i,L.length];syDraw();}if(await syTake(m))ch=true;}catch(e){if(e.c==="LATER")later=true;else throw e;}}
+  SY.n=null;if(ch){if(!document.activeElement.closest(".sess input"))renderLib();contBtn();}
+  for(const g of [...SY.gone]){const r=SY.rem.get(g.id);if(r&&!r.del&&r.v===g.v){await syStore(g.id,null,true);if(g.m&&g.m.length)for(const [id,n] of g.m)await syCall(":commit",{writes:Array.from({length:n},(_,k)=>({delete:syCh("m",id,k)}))});}
+    SY.gone=SY.gone.filter(x=>x!==g);store.set("sygone",SY.gone);}
+  if(CUR&&syOpen(CUR)&&!BUSY.on)sessCollect();
+  for(const s of [...SESS]){const r=SY.rem.get(s.id);if(r&&!r.del&&s.bv!==r.v)continue;const b=await syBase(s.bv);if(b&&r&&!r.del&&syEq(sySt(b),sySt(s)))continue;
+    if(!s.full)continue;const o=syPay(s);await syMedUp(o);const v=await syStore(s.id,o);s.bv=v;await syBasePut(s.id,v,o);await sySave(s);SY.hot=Date.now();}
+  const k=SY.rem.get("_kv");if(!k||k.v===SY.u.kv){const o=syCl(syKv()),b=await syBase(SY.u.kv);if(!k||!b||!syEq(b,o)){const v=await syStore("_kv",o);SY.u.kv=v;store.set("sy",SY.u);await syBasePut("_kv",v,o);}}
+  if(ch)SY.hot=Date.now();return later;}
+async function sySync(full){
+  if(!syOn()||!SY.up)return;if(SY.run){SY.again=Math.max(SY.again,full?2:1);return SY.run;}
+  clearTimeout(SY.t);SY.t=0;SY.t0=0;
+  if(navigator.onLine===false){SY.st="off";syDraw();return;}
+  const go=async()=>{let later=false;for(let i=0;;i++){try{later=await syRound(full||i>0);break;}catch(e){if(syClash(e)&&i<4){SY.cur="";await new Promise(r=>setTimeout(r,200+Math.random()*500));continue;}throw e;}}
+    SY.st="ok";SY.at=Date.now();if(later)SY.again=Math.max(SY.again,3);};
+  SY.st=SY.at&&SY.st==="ok"?"go":"busy";syDraw();
+  SY.run=(navigator.locks?navigator.locks.request("glossa-sync",go):go()).catch(e=>{SY.n=null;SY.err=e;SY.st=e.c==="LOGIN"?"login":e.c==="NET"?"off":"err";if(!(e instanceof SyE))console.error(e);});
+  await SY.run;SY.run=null;syDraw();const a=SY.again;SY.again=0;
+  if(syOn()&&SY.st==="ok"&&a)a===3?setTimeout(()=>sySync(true),2500):sySync(a===2);
+  else if(syOn()&&SY.st==="err")setTimeout(()=>sySync(true),60000);}
+function syMark(){if(SY.own||!syOn()||!SY.up)return;const n=Date.now();SY.t0=SY.t0||n;clearTimeout(SY.t);SY.t=setTimeout(()=>sySync(false),Math.max(200,Math.min(3000,SY.t0+10000-n)));}
+{const set=store.set;store.set=(k,v)=>{set(k,v);if(KVK.has(k))syMark();};}
+function syGone(s){if(!syOn()||!s||!s.bv)return Promise.resolve();return mediaOf(s.id).then(L=>{SY.gone.push({id:s.id,v:s.bv,m:(L||[]).map(o=>[o.id,Math.max(1,Math.ceil(o.buf.byteLength/SYZ))])});store.set("sygone",SY.gone);syMark();});}
+// while Glossa is in front, look for news: often when something is happening, seldom otherwise, not at all when left alone
+setInterval(()=>{const n=Date.now();if(!syOn()||!SY.up||document.hidden||SY.run||n-SY.seen>6e5)return;if(n-Math.max(SY.tp,SY.at)>(n-SY.hot<3e5||n-SY.seen<6e4?5000:30000)){SY.tp=n;sySync(true);}},1500);
+for(const t of ["pointerdown","keydown","wheel","touchstart"])addEventListener(t,()=>{const n=Date.now(),old=n-SY.seen>6e5;SY.seen=n;if(old)sySync(true);},{passive:true,capture:true});
+document.addEventListener("visibilitychange",()=>{SY.seen=Date.now();sySync(!document.hidden);});
+addEventListener("focus",()=>{SY.seen=Date.now();if(Date.now()-SY.at>2500)sySync(true);});addEventListener("online",()=>sySync(true));addEventListener("offline",()=>{if(syOn()){SY.st="off";syDraw();}});
+addEventListener("storage",e=>{if(e.key==="gfl:sy"){const o=SY.u;SY.u=store.get("sy",null);if((o&&o.uid)!==(SY.u&&SY.u.uid)||!o||!SY.u||!o.rt!==!SY.u.rt){SY.id="";SY.cur="";SY.rem.clear();sySync(true);}syDraw();}
+  else if(e.key==="gfl:known"||e.key==="gfl:mine"||e.key==="gfl:pens"){SY.own++;try{const n=store.get("known",[]);syKvSet({known:Object.fromEntries(n.map(k=>[k,1])),mine:store.get("mine",{}),pens:store.get("pens",{})});}finally{SY.own--;}syKvLook();}});
+
+/* the window */
+const SYI={no:'<path d="M7 18.500a4.500 4.500 0 0 1-.6-8.960 6 6 0 0 1 11.500 1.300A3.900 3.900 0 0 1 17.500 18.500z"/>',ok:'<path d="M7 18.500a4.500 4.500 0 0 1-.6-8.960 6 6 0 0 1 11.500 1.300A3.900 3.900 0 0 1 17.500 18.500z"/><path d="M9.200 13.700l2.100 2.100 3.900-4.100"/>',
+  go:'<path d="M7 18.500a4.500 4.500 0 0 1-.6-8.960 6 6 0 0 1 11.500 1.300A3.900 3.900 0 0 1 17.500 18.500z"/><path d="M12 16v-4.600M10 13.200l2-2 2 2"/>',off:'<path d="M8 18.500H7a4.500 4.500 0 0 1-.6-8.960M9.300 6.500a6 6 0 0 1 8.600 4.340A3.900 3.900 0 0 1 20.300 17M4 4l16 16"/>',
+  err:'<path d="M7 18.500a4.500 4.500 0 0 1-.6-8.960 6 6 0 0 1 11.500 1.300A3.900 3.900 0 0 1 17.500 18.500z"/><path d="M12 10.200v3.200M12 15.800v.1"/>'};
+const sySvg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SYI[k]}</svg>`;
+function sySay(){const s=SY.st;if(SY.u&&!SY.u.rt)return["err",tr("Log ind igen for at synkronisere","Log in again to sync")];if(!syOn())return["no",tr("Log ind, og hav dine tekster på alle dine enheder","Log in and have your texts on all your devices")];
+  if(s==="off")return["off",tr("Ingen forbindelse. Alt er gemt på enheden og sendes, når du er online.","No connection. Everything is saved on the device and is sent when you are online.")];
+  if(s==="err")return["err",tr("Synkroniseringen virkede ikke lige nu. Alt er gemt på enheden; Glossa prøver igen.","Syncing did not work just now. Everything is saved on the device; Glossa tries again.")];
+  if(SY.n)return["go",tr(`Henter ${SY.n[0]} af ${SY.n[1]} …`,`Fetching ${SY.n[0]} of ${SY.n[1]} …`)];if(!SY.at)return["go",tr("Synkroniserer …","Syncing …")];
+  return["ok",tr("Alt er synkroniseret. Sidst ","Everything is synced. Last ")+fmtWhen(SY.at)];}
+function syDraw(){const [k,t]=sySay(),b=$("syBtn");if(!b)return;if(b.dataset.k!==k){b.dataset.k=k;b.innerHTML=sySvg(k);}b.title=t;b.setAttribute("aria-label",tr("Konto og synkronisering","Account and sync")+": "+t);
+  $("syStart").hidden=syOn();if($("sy").hidden)return;
+  if(syOn()){if($("syB").dataset.m!=="on"){$("syB").dataset.m="on";$("syB").innerHTML=`<div class="sys"><i id="syS"></i><div><b>${esc(SY.u.em)}</b><span id="syL" role="status"></span></div></div><p>${tr("Log ind med samme e-mail på dine andre enheder. Så følger tekster, håndskrift, noter, oversættelser, flashcards og kendte ord med af sig selv.","Log in with the same email on your other devices. Your texts, handwriting, notes, translations, flashcards and known words then come along by themselves.")}</p><div class="row"><button class="btn" type="button" id="syOut">${tr("Log ud","Log out")}</button><button class="btn primary" type="button" id="syNow">${tr("Synkronisér nu","Sync now")}</button></div><button type="button" class="syl" id="syDel">${tr("Slet konto …","Delete account …")}</button><form id="syDq" hidden><p>${tr("Kontoen og alt, der ligger online, slettes for altid. Teksterne på denne enhed bliver her.","The account and everything online are deleted for good. The texts on this device stay here.")}</p><input id="syDp" type="password" autocomplete="current-password" placeholder="${tr("Din adgangskode","Your password")}"><div class="row"><button class="btn" type="button" id="syDn">${tr("Behold kontoen","Keep the account")}</button><button class="btn dng" id="syDy">${tr("Slet for altid","Delete for good")}</button></div></form><p class="sye" id="syE" role="alert"></p>`;}
+    $("syS").innerHTML=sySvg(k);$("syS").dataset.k=k;$("syL").textContent=t;$("syNow").disabled=!!SY.run;}
+  else{const nw=SY.mode==="new",m="in"+SY.mode+S.lang;if($("syB").dataset.m!==m){const em=$("syM")?$("syM").value:SY.u&&SY.u.em||"",pw=$("syP")?$("syP").value:"";$("syB").dataset.m=m;
+    $("syB").innerHTML=`<p>${tr("Læs videre på iPad, computer og telefon. Tekster, håndskrift, noter, oversættelser og kendte ord følger med, og det, der allerede ligger på denne enhed, kommer med op.","Carry on reading on your iPad, computer and phone. Texts, handwriting, notes, translations and known words come along, and what is already on this device comes too.")}</p><div class="seg" role="group"><button type="button" data-sm="in" aria-pressed="${!nw}">${tr("Log ind","Log in")}</button><button type="button" data-sm="new" aria-pressed="${nw}">${tr("Ny konto","New account")}</button></div>
+     <form id="syF" novalidate><label for="syM">${tr("E-mail","Email")}</label><input id="syM" type="email" name="email" autocomplete="username" autocapitalize="off" spellcheck="false" value="${esc(em)}"><label for="syP">${tr("Adgangskode","Password")}${nw?` <small>${tr("mindst 8 tegn","at least 8 characters")}</small>`:""}</label><div class="syp"><input id="syP" type="password" name="password" autocomplete="${nw?"new-password":"current-password"}" value="${esc(pw)}"><button type="button" id="syV">${tr("Vis","Show")}</button></div><p class="sye" id="syE" role="alert"></p>
+     <button class="btn primary" id="syGo">${nw?tr("Opret konto","Create account"):tr("Log ind","Log in")}</button></form>${nw?"":`<button type="button" class="syl" id="syF0">${tr("Glemt adgangskoden?","Forgot your password?")}</button>`}<p class="syn">${tr("Det er gratis. Dine tekster gemmes på Googles servere i EU, og kun din konto har adgang gennem Glossa.","It is free. Your texts are kept on Google’s servers in the EU, and only your account has access through Glossa.")} <a href="${WEB?"":"https://glossagreek.com/"}privacy.html" target="_blank" rel="noopener">${tr("Privatliv","Privacy")}</a></p>`;}}}
+function syShow(){helpToggle(false);SY.back=document.activeElement;$("sy").hidden=false;$("syB").dataset.m="";$("syB").innerHTML="";syDraw();if(!syOn()&&!COARSE())$("syM").focus();}
+function syHide(){$("sy").hidden=true;$("syB").innerHTML="";$("syB").dataset.m="";if(SY.back&&SY.back.isConnected)SY.back.focus();}
+const SYM={EMAIL_EXISTS:["Der er allerede en konto med den e-mail. Vælg Log ind.","There is already an account with that email. Choose Log in."],INVALID_LOGIN_CREDENTIALS:["E-mail og adgangskode passer ikke sammen. Er du ny her, så vælg Ny konto.","The email and password do not match. If you are new here, choose New account."],WEAK_PASSWORD:["Vælg en adgangskode på mindst 8 tegn.","Choose a password of at least 8 characters."],INVALID_EMAIL:["Tjek e-mailadressen.","Check the email address."],TOO_MANY_ATTEMPTS_TRY_LATER:["For mange forsøg. Vent lidt, og prøv igen.","Too many attempts. Wait a little and try again."],NET:["Ingen forbindelse til internettet.","No connection to the internet."]};
+SYM.EMAIL_NOT_FOUND=SYM.INVALID_PASSWORD=SYM.INVALID_LOGIN_CREDENTIALS;SYM.MISSING_EMAIL=SYM.INVALID_EMAIL;
+const syErr=(e,ok)=>{const m=typeof e==="string"?null:SYM[String(e.c).split(" ")[0]]||["Det virkede ikke. Prøv igen om lidt.","That did not work. Try again in a moment."],x=$("syE");if(x){x.textContent=m?tr(...m):e;x.classList.toggle("ok",!!ok);}};
+async function syEnter(){const em=$("syM").value.trim(),pw=$("syP").value,nw=SY.mode==="new",b=$("syGo");if(!/^\S+@\S+\.\S+$/.test(em)){syErr({c:"INVALID_EMAIL"});$("syM").focus();return;}if(!pw||nw&&pw.length<8){syErr({c:nw?"WEAK_PASSWORD":"INVALID_LOGIN_CREDENTIALS"});$("syP").focus();return;}
+  b.disabled=true;syErr("");try{const j=await syAuth(nw?"signUp":"signInWithPassword",{email:em,password:pw,returnSecureToken:true}),same=SY.u&&SY.u.uid===j.localId;
+    SY.u={uid:j.localId,em:j.email||em,rt:j.refreshToken,kv:same?SY.u.kv:""};store.set("sy",SY.u);SY.id=j.idToken;SY.exp=Date.now()+(+j.expiresIn-120)*1e3;SY.cur="";SY.rem.clear();SY.at=0;SY.st="";if(!same){SY.med.clear();store.set("symed",[]);SY.gone=[];store.set("sygone",[]);if(store.get("sylast",null)!==j.localId)for(const s of SESS)delete s.bv;}store.set("sylast",j.localId);
+    syDraw();try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}sySync(true);}
+  catch(e){syErr(e);}finally{if(b.isConnected)b.disabled=false;}}
+function syLeave(){const l=SY.u&&SY.u.uid;SY.u=null;store.set("sy",null);SY.id="";SY.cur="";SY.rem.clear();SY.at=0;SY.st="";SY.mode="in";$("syB").dataset.m="";$("syB").innerHTML="";syDraw();return l;}
+async function syWipe(){const pw=$("syDp").value,b=$("syDy");b.disabled=true;syErr("");try{const j=await syAuth("signInWithPassword",{email:SY.u.em,password:pw,returnSecureToken:true});SY.id=j.idToken;SY.exp=Date.now()+3e6;if(SY.run)await SY.run;const uid=SY.u.uid,rt=SY.u.rt;SY.u.rt="";
+    try{for(const c of ["c","t"])for(;;){const q=await syCall(`/users/${uid}:runQuery`,{structuredQuery:{from:[{collectionId:c}],select:{fields:[{fieldPath:"__name__"}]},limit:200}}),N=(q||[]).filter(x=>x.document).map(x=>x.document.name);if(!N.length)break;await syCall(":commit",{writes:N.map(n=>({delete:n}))});}
+      await syAuth("delete",{idToken:SY.id});}catch(e){SY.u.rt=rt;SY.cur="";SY.rem.clear();throw e;}
+    for(const s of SESS){delete s.bv;}store.set("sylast",null);syLeave();toast("Kontoen er slettet. Teksterne på denne enhed er her stadig.","The account is deleted. The texts on this device are still here.",6000);}
+  catch(e){syErr(e.c==="INVALID_LOGIN_CREDENTIALS"||e.c==="INVALID_PASSWORD"?tr("Adgangskoden passer ikke.","The password does not match."):e);}finally{if(b.isConnected)b.disabled=false;}}
+$("syBtn").onclick=e=>{e.stopPropagation();syShow();};$("syStart").onclick=$("syMenu").onclick=syShow;$("syX").onclick=syHide;
+$("sy").addEventListener("submit",e=>{e.preventDefault();e.target.id==="syDq"?syWipe():syEnter();});
+$("sy").addEventListener("click",async e=>{if(e.target===$("sy")){syHide();return;}const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.sm){SY.mode=b.dataset.sm;syDraw();$("syM").focus();}
+  else if(b.id==="syV"){const p=$("syP"),on=p.type==="password";p.type=on?"text":"password";b.textContent=on?tr("Skjul","Hide"):tr("Vis","Show");}
+  else if(b.id==="syNow")sySync(true);else if(b.id==="syDel"){$("syDq").hidden=!$("syDq").hidden;if(!$("syDq").hidden)$("syDp").focus();}else if(b.id==="syDn")$("syDq").hidden=true;
+  else if(b.id==="syOut"){b.disabled=true;if(SY.st!=="off")await sySync(true);syLeave();toast("Du er logget ud. Dine tekster er stadig på denne enhed.","You are logged out. Your texts are still on this device.",5000);}
+  else if(b.id==="syF0"){const em=$("syM").value.trim();if(!/^\S+@\S+\.\S+$/.test(em)){syErr({c:"INVALID_EMAIL"});$("syM").focus();return;}b.disabled=true;try{await syAuth("sendOobCode",{requestType:"PASSWORD_RESET",email:em},{"X-Firebase-Locale":EN()?"en":"da"});syErr(tr("Hvis der er en konto med den e-mail, er der sendt et link til en ny adgangskode. Kig også i spam.","If there is an account with that email, a link for a new password has been sent. Check your spam folder too."),true);}catch(x){syErr(x);}b.disabled=false;}});
+
 /* ---------- Boot ---------- */
 (async()=>{
   setTheme(store.get("theme",null));setTint(store.get("tint",null));
@@ -6689,14 +6928,14 @@ if(WEB){
   const a=LEM.length,b=NF;
   status(`Ordbog klar: ${a.toLocaleString("da-DK")} opslagsord, ${b.toLocaleString("da-DK")} bøjningsformer.`,
     `Dictionary ready: ${a.toLocaleString("en-GB")} headwords, ${b.toLocaleString("en-GB")} inflected forms.`);
-  contBtn();renderLib();
+  contBtn();renderLib();SY.up=true;syDraw();sySync(true);
 })();
 
 /* ----- help menu ----- */
 function helpLinks(){const en=S.lang==="en";document.querySelectorAll("#helpMenu a.hlink").forEach(a=>{const d=a.dataset,k=WEB?"web":"off";a.href=(en&&d[k+"En"])||d[k];});
   document.querySelector("#helpMenu .offnote").hidden=WEB;}
 // one help menu, shown under the ? of whichever window you are in (the menu moves to that button)
-function helpBtnHere(){const c=typeof ctxNow==="function"?ctxNow():"start";return ({fc:q1("#fc .hq"),qz:q1("#qz .hq"),ed:q1("#ed .hq"),pg:q1("#pg .hq"),lk:q1("#lk .hq"),pd:q1("#pd .hq"),my:q1("#my .hq"),ex:q1("#ex .hq")})[c]||$("helpBtn");}
+function helpBtnHere(){const c=typeof ctxNow==="function"?ctxNow():"start";return ({fc:q1("#fc .hq"),qz:q1("#qz .hq"),ed:q1("#ed .hq"),pg:q1("#pg .hq"),lk:q1("#lk .hq"),pd:q1("#pd .hq"),my:q1("#my .hq"),ex:q1("#ex .hq"),sy:q1("#sy .hq")})[c]||$("helpBtn");}
 var helpCur=null;
 function helpToggle(open,btn){const m=$("helpMenu");btn=btn||helpCur||$("helpBtn");open=open??(m.hidden||btn!==helpCur);
   if(open){if(m.parentElement!==btn.parentElement)btn.parentElement.appendChild(m);helpCur=btn;helpLinks();if(typeof tipUI==="function")tipUI();
@@ -6766,9 +7005,9 @@ document.addEventListener("click",e=>{const a=document.activeElement;if(COARSE()
 const COARSE=()=>matchMedia("(pointer:coarse)").matches;
 const q1=s=>document.querySelector(s);
 function ctxNow(){
-  if(!$("ex").hidden)return "ex";if(!$("my").hidden)return "my";if(!$("pd").hidden)return "pd";if(!$("lk").hidden)return "lk";if(!$("ed").hidden)return "ed";if(!$("pg").hidden)return "pg";if(!$("fc").hidden)return "fc";if(!$("qz").hidden)return "qz";
+  if(!$("sy").hidden)return "sy";  if(!$("ex").hidden)return "ex";if(!$("my").hidden)return "my";if(!$("pd").hidden)return "pd";if(!$("lk").hidden)return "lk";if(!$("ed").hidden)return "ed";if(!$("pg").hidden)return "pg";if(!$("fc").hidden)return "fc";if(!$("qz").hidden)return "qz";
   if(typeof CROP!=="undefined"&&CROP.on)return "crop";if($("app").classList.contains("on"))return "reader";return "start";}
-const CTXN={start:["Startskærmen","The start screen"],reader:["Teksten og ordlisten","The text and the word list"],crop:["Udsnit","Excerpt"],
+const CTXN={sy:["Konto og synkronisering","Account and sync"],start:["Startskærmen","The start screen"],reader:["Teksten og ordlisten","The text and the word list"],crop:["Udsnit","Excerpt"],
   ed:["Ret tekst","Edit text"],pg:["Vælg sider","Choose pages"],fc:["Flashcards","Flashcards"],qz:["Quiz","Quiz"],lk:["Slå et ord op","Look up a word"],pd:["Alle former","All forms"],my:["Mine ord og noter","My words and notes"],ex:["Gem eller del","Save or share"]};
 const qzView=v=>!$("qz").hidden&&typeof QZ!=="undefined"&&(v==="res"?QZ.view==="run"&&!!QZ.res:v==="run"?QZ.view==="run"&&!QZ.res:QZ.view!=="run");
 const TIPS=[
@@ -6797,10 +7036,14 @@ const TIPS=[
   en:"The ? button is in every window: the guide, the manual, feedback and these tips again. The button next to it switches between light and dark."},
  {id:"lib",ctx:"start",el:()=>$("lib").querySelector("h2"),if:()=>READY&&vis($("lib")),
   t:["Dine tekster","Your texts"],
-  da:"Alt, hvad du åbner, gemmes her, kun i denne browser. Intet bliver sendt nogen steder hen. Klik på en tekst for at fortsætte, hvor du slap.",
-  en:"Everything you open is saved here, in this browser only. Nothing is sent anywhere. Click a text to carry on where you left off.",
-  daT:"Alt, hvad du åbner, gemmes her, kun i denne browser. Intet bliver sendt nogen steder hen. Tryk på en tekst for at fortsætte, hvor du slap.",
-  enT:"Everything you open is saved here, in this browser only. Nothing is sent anywhere. Tap a text to carry on where you left off."},
+  da:"Alt, hvad du åbner, gemmes her, og med en konto følger det med til dine andre enheder. Uden konto bliver det i denne browser. Klik på en tekst for at fortsætte, hvor du slap.",
+  en:"Everything you open is saved here, and with an account it comes along to your other devices. Without one it stays in this browser. Click a text to carry on where you left off.",
+  daT:"Alt, hvad du åbner, gemmes her, og med en konto følger det med til dine andre enheder. Uden konto bliver det i denne browser. Tryk på en tekst for at fortsætte, hvor du slap.",
+  enT:"Everything you open is saved here, and with an account it comes along to your other devices. Without one it stays in this browser. Tap a text to carry on where you left off."},
+ {id:"sy",ctx:"start",el:()=>$("syBtn"),if:()=>READY&&!syOn(),
+  t:["På alle dine enheder","On all your devices"],
+  da:"Tryk på skyen, og lav en konto. Så følger tekster, håndskrift, noter og kendte ord med mellem iPad, computer og telefon.",
+  en:"Press the cloud and create an account. Your texts, handwriting, notes and known words then follow you between iPad, computer and phone."},
  {id:"l_act",ctx:"start",el:()=>q1("#libList .sess .sa"),if:()=>READY&&vis($("lib")),
   t:["Omdøb eller slet","Rename or delete"],
   da:"Giv en tekst et bedre navn med blyanten. Skraldespanden sletter den; tryk to gange, så du ikke kommer til det ved et uheld.",
