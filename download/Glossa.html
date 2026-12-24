@@ -1647,7 +1647,7 @@ function renderStats(){
 }
 function visibleGroups(){
   const q=S.q.trim();
-  if(!q)return S.groups.filter(G=>!(S.hideSmall&&SMALL.has(lemInfo(G.id).pos)||S.hideKnown&&isKn(G)||S.newOnly&&!kxIsNew(G)));
+  if(!q||fdNone(q))return S.groups.filter(G=>!(S.hideSmall&&SMALL.has(lemInfo(G.id).pos)||S.hideKnown&&isKn(G)||S.newOnly&&!kxIsNew(G)));
   // a search looks among all the words of the text, whatever is hidden, and puts the best match first
   const D=new Map(),U=[],qb=bare(canon(q)).replace(/'/g,""),V=qb?null:new Set(fdLat(q)),ql=q.toLowerCase();for(const G of S.groups)typeof G.id==="number"?D.set(G.id,G):U.push(G);
   const r=fdFind(q,D,l=>D.get(l).n,fdForms()).map(x=>D.get(x.l));
@@ -1661,7 +1661,7 @@ function renderList(){
   for(const G of known)h+=rowHTML(G,max,N);
   if(unk.length){h+=`<div class="sec">${tr(`Ikke genkendt (${unk.length}): navne, sjældne ord eller tekstfejl`,`Not recognised (${unk.length}): names, rare words or errors in the text`)}</div>`;for(const G of unk)h+=rowHTML(G,max,N);}
   if(!vg.length)h=`<div class="empty">${S.q.trim()?tr("Ordet er ikke i teksten.","The word is not in the text."):tr("Ingen ord at vise.","No words to show.")}</div>`;
-  if(S.q.trim())h+=`<div class="qlk"><button class="btn sm" type="button" id="qLk">${tr(`Slå „${esc(clip(S.q.trim(),24))}“ op i ordbogen`,`Look up “${esc(clip(S.q.trim(),24))}” in the dictionary`)}</button></div>`;
+  if(S.q.trim()&&!fdNone(S.q))h+=`<div class="qlk"><button class="btn sm" type="button" id="qLk">${tr(`Slå „${esc(clip(S.q.trim(),24))}“ op i ordbogen`,`Look up “${esc(clip(S.q.trim(),24))}” in the dictionary`)}</button></div>`;
   $("list").innerHTML=h;
 }
 function rowHTML(G,max,N){
@@ -2653,7 +2653,7 @@ function repURL(G,formK,ti,where){
   if(ti!=null&&S.tokens[ti]){const a=Math.max(0,ti-8),b=Math.min(S.tokens.length,ti+9);
     L.push(`${T("Sammenhæng","Context")}: ${a>0?"… ":""}${S.tokens.slice(a,b).map((x,k)=>a+k===ti?`[${x.el.textContent}]`:x.el.textContent).join(" ")}${b<S.tokens.length?" …":""}`);}
   if(CUR&&CUR.name)L.push(`${T("Tekst","Text")}: ${CUR.name}`);
-  L.push(`${T("Fundet i","Found in")}: ${where} · Glossa 10.7 ${WEB?"web":"offline"} · ${new Date().toISOString().slice(0,10)}`);
+  L.push(`${T("Fundet i","Found in")}: ${where} · Glossa 10.7.1 ${WEB?"web":"offline"} · ${new Date().toISOString().slice(0,10)}`);
   L.push("",T("Hvad ser forkert ud? ","What doesn't look right? "));
   return FORM_URL+"?usp=pp_url&entry.1970123018="+encodeURIComponent("A mistake in a word or form")+"&entry.1024970786="+encodeURIComponent(L.join("\n"));
 }
@@ -3134,12 +3134,12 @@ async function dbAll(){
 }
 async function dbPut(s){
   if(!SY.own){SY.dirty.add(s.id);syMark();}
-  const v=JSON.parse(JSON.stringify(s));
-  if(IDB)try{await dbTx("readwrite",st=>st.put(v));return true;}catch(e){}
+  const {v,own}=await tbPut(s);
+  if(IDB)try{await dbTx("readwrite",st=>st.put(v));tbTok(s.id,own);return true;}catch(e){}
   try{localStorage.setItem("gfl:s:"+s.id,JSON.stringify(v));return true;}
   catch(e){toast("Der er ikke plads til at gemme teksten. Slet nogle gamle tekster under Mine tekster.","There is no room to save the text. Delete some old texts under My texts.");return false;}
 }
-async function dbDel(id){if(IDB)try{await dbTx("readwrite",st=>st.delete(id));}catch(e){}try{localStorage.removeItem("gfl:s:"+id);}catch(e){}}
+async function dbDel(id){tbTok(id,true,"-");if(IDB)try{await dbTx("readwrite",st=>st.delete(id));}catch(e){}try{localStorage.removeItem("gfl:s:"+id);}catch(e){}}
 
 // state of the open text -> CUR
 function sessCollect(){
@@ -3163,7 +3163,7 @@ function saveSoon(){if(!CUR)return;clearTimeout(saveT);saveT=setTimeout(saveNow,
 function saveFinal(){
   if(!CUR||!document.body.classList.contains("hasapp"))return;
   saveNow();
-  try{localStorage.setItem("gfl:pending",JSON.stringify(CUR));}catch(e){}
+  try{localStorage.setItem("gfl:pending",JSON.stringify({...CUR,pw:TB.k[CUR.id]}));}catch(e){}
 }
 addEventListener("pagehide",saveFinal);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)saveFinal();});
@@ -3195,12 +3195,12 @@ function sessApply(s){                           // saved state -> flashcards, q
 // called at the end of start(): which session does this text belong to?
 function sessAfterStart(keepFull,meta){
   meta=meta||{};
-  if(meta.session){CUR=meta.session;sessReset();sessApply(CUR);}
+  if(meta.session){CUR=meta.session;tbBase(CUR);sessReset();sessApply(CUR);}
   else if(!keepFull&&!meta.same){
     const h=hashText(S.raw),wk=t=>hashText(anKeys(fixLat(t)).join(" "));let old=SESS.find(x=>x.hash===h);
     if(!old&&S.tokens.length>30){const me=hashText(S.tokens.map(t=>t.k).join(" "));old=SESS.find(x=>!x.raw&&Math.abs((x.words||0)-S.tokens.length)<=3&&wk(x.full)===me);if(old){old.full=S.raw;old.hash=h;old.geo=meta.geo?1:0;delete old.br;}}
     if(old&&meta.gl&&!old.gl)old.gl=meta.gl;
-    if(old){CUR=old;sessReset();sessApply(old);
+    if(old){CUR=old;tbBase(CUR);sessReset();sessApply(old);
       toast("Teksten lå allerede i Mine tekster. Den er åbnet med dine gemte kort og din quiz.","This text was already in My texts. It has been opened with your saved cards and quiz.");}
     else{CUR={id:newId(),name:meta.name||autoName(S.raw),kind:meta.kind||"paste",created:Date.now(),used:Date.now(),hash:h,...(meta.geo?{geo:1}:{}),...(meta.gl?{gl:meta.gl}:{}),...(meta.src?{src:meta.src}:{})};SESS.push(CUR);sessReset();S.hideKnown=false;$("hideKnown").checked=false;}
   }
@@ -3222,7 +3222,7 @@ async function sessBoot(){
   try{                                           // a copy written while the page was closing
     const p=JSON.parse(localStorage.getItem("gfl:pending")||"null");
     if(p&&p.id&&p.full){const i=SESS.findIndex(x=>x.id===p.id);
-      if(i<0||(p.used||0)>(SESS[i].used||0)){if(i<0)SESS.push(p);else SESS[i]=p;await dbPut(p);}}
+      const pw=p.pw;delete p.pw;if(i<0||(p.used||0)>(SESS[i].used||0)){if(i<0)SESS.push(p);else if(pw&&tbHas()[p.id]&&pw!==tbHas()[p.id]){const r=SESS[i];SESS[i]={...sySess(null,p,syCl(r)),...(r.bv?{bv:r.bv}:{})};}else SESS[i]=p;await dbPut(i<0?p:SESS[i]);}}
     localStorage.removeItem("gfl:pending");
   }catch(e){}
   // a text from version 3.1 and earlier ("Fortsæt med sidste tekst") becomes the first saved text
@@ -3373,6 +3373,13 @@ function fdSense(t,q){
     if(v>best)best=v;}
   if(!best&&q.w.length>2&&new RegExp("(^|[^\\p{L}])"+fdRe(q.w),"u").test(s))best=12;
   return best;}
+const FDI=new Map();("barn:børn børnene barnet|mand:mænd mændene manden|sige:sagde sagt siger|gå:gik gået går|være:er var været|have:havde haft har|blive:blev blevet bliver|komme:kom kommet kommer|tage:tog taget|give:gav givet|få:fik fået|dø:døde dør|bror:brødre broder|far:fædre fader|mor:mødre moder|søn:sønner sønnen|datter:døtre|bonde:bønder|hånd:hænder|fod:fødder|øje:øjne|vide:vidste vidst ved|gøre:gjorde gjort gør|stå:stod stået|ligge:lå ligget|sidde:sad siddet|løbe:løb løbet|skrive:skrev skrevet|bringe:bragte bragt|føre:førte ført|spørge:spurgte spurgt|sælge:solgte solgt|vælge:valgte valgt|finde:fandt fundet|holde:holdt|falde:faldt faldet|slå:slog slået|bede:bad bedt|se:så set ser|høre:hørte hørt|stor:større størst|god:bedre bedst|gammel:ældre ældst|lang:længere længst|lille:mindre mindst små|kriger:krigere|Zeus:zevs|by:byen byer byerne|okse:okser|ske:skete sket|flygte:flygtede|drage:drog draget|bryde:brød brudt|lade:lod ladet|nyde:nød|tænke:tænkte tænkt"+
+"|man:men|woman:women|child:children|go:went gone goes|say:said says|see:saw seen|come:came|be:was were is are been am|have:had has|do:did done does|give:gave given|take:took taken|know:knew known|think:thought|die:died|fight:fought|bring:brought|send:sent|run:ran|speak:spoke spoken|write:wrote written|make:made|become:became|find:found|lead:led|hold:held|stand:stood|sit:sat|fall:fell fallen|win:won|lose:lost|enemy:enemies|sell:sold|buy:bought|ox:oxen|foot:feet|wife:wives|leave:left|tell:told|hear:heard|flee:fled|choose:chose chosen|rise:rose risen|begin:began begun|show:shown|good:better best|bad:worse worst").split("|").forEach(g=>{const [b,f]=g.toLowerCase().split(":");f.split(" ").forEach(x=>{if(!FDI.has(x))FDI.set(x,[]);FDI.get(x).push(b);});});
+function fdBase(w){                                // the word this is a form of: krigen -> krig, women -> woman; only if it is much more common as a meaning
+  const r=new Set(FDI.get(w)||[]),n=LKW.get(w)||0;
+  if(w.length>4&&!r.size)for(const [e,a] of [["erne",""],["erne","e"],["ene",""],["ene","e"],["ede","e"],["ede",""],["er",""],["er","e"],["en",""],["en","e"],["et",""],["et","e"],["te","e"],["ies","y"],["es",""],["s",""],["ed",""],["ed","e"],["ing",""],["ing","e"]])if(w.endsWith(e)){
+    const c=w.slice(0,-e.length);if(c.length<3)continue;for(const x of [c+a,/([bcdfgklmnprst])\1$/.test(c)&&!a?c.slice(0,-1):""])if(x&&(LKW.get(x)||0)>=Math.max(2,2*n))r.add(x);}
+  return[...r];}
 function fdQ(raw){                                   // what is being asked: the word; with an ending added; with an ending taken off
   const w=fdSt(fdN(raw).normalize("NFC")),mk=vs=>{vs.delete(w);return{w,vs,core:[w,...[...vs].filter(v=>v.length>2&&v.length<w.length)]};},a=new Set(),b=new Set();
   if(w.length>2)for(const e of ["e","r","er","en","et","s","n"])a.add(w+e);
@@ -3386,8 +3393,8 @@ function fdLat(raw){
   const T=[["ngch","gx"],["nch","gx"],["nkh","gx"],["nx","gc"],["ng","gg"],["nk","gk"],["ph","f"],["th","q"],["kh","x"],["ch","x"],["ps","y"],["ks","c"],["rrh","rr"],["rh","r"],["ou","ou"],["ae","ai"],["oe","oi"],["a","a"],["b","b"],["c","k"],["d","d"],["e^","h"],["e","e|h"],["f","f"],["g","g"],["i","i"],["j","i"],["k","k"],["l","l"],["m","m"],["n","n"],["o^","w"],["o","o|w"],["p","p"],["q","k"],["r","r"],["s","s"],["t","t"],["u","u|ou"],["v","b"],["w","w"],["x","c"],["y","u"],["z","z"],["h",""],["^",""]];
   let R=[""];while(s){const x=T.find(x=>s.startsWith(x[0]));if(!x)return[];s=s.slice(x[0].length);const o=x[1].split("|");const n=[];for(const r of R)for(const y of o)n.push(r+y);R=n.length>3000?n.slice(0,3000):n;}
   return R;}
-const LKW=new Set();                              // every word that is a meaning by itself
-function fdWords(t){for(const p of t.replace(/\([^)]*\)/g," ").split(/ \| |[;,/·]/)){const x=fdSt(p.replace(/[“”"’'().:]/g," ").replace(/\s+/g," ").trim());if(x&&x.length<26)LKW.add(x);}}
+const LKW=new Map();                              // every word that is a meaning by itself, and how often
+function fdWords(t){for(const p of t.replace(/\([^)]*\)/g," ").split(/ \| |[;,/·]/)){const x=fdSt(p.replace(/[“”"’'().:]/g," ").replace(/\s+/g," ").trim());if(x&&x.length<26)LKW.set(x,(LKW.get(x)||0)+1);}}
 const fdJunk=l=>{const L=LEM[l];return !mean1(l)&&L.fq<4||!/[/=]/.test(canon(L.d))&&L.d.length>3;};
 /* the headwords a Greek spelling can belong to: [headword, points, looked-up form] */
 function fdGreek(k,put,top){
@@ -3398,8 +3405,15 @@ function fdGreek(k,put,top){
   c.slice(0,8).forEach(([l,v])=>put(l,top*(.45+.55*v),{k,l}));return c.length;}
 /* F: the forms in the text(s), [{b: letters, k: spelling, l: headword}] */
 /* q: what was typed; D: the headwords to look among (null = the whole dictionary); cnt: how common each is there. -> [{l,s,f,o}] best first */
+const FDM={a:"α",e:"ε",i:"ι",o:"ο",u:"υ",v:"ν",p:"ρ",k:"κ",t:"τ",x:"χ",y:"υ",n:"η",w:"ω",A:"Α",B:"Β",E:"Ε",Z:"Ζ",H:"Η",I:"Ι",K:"Κ",M:"Μ",N:"Ν",O:"Ο",P:"Ρ",T:"Τ",Y:"Υ",X:"Χ"};
+const fdNone=q=>!/\p{Script=Greek}/u.test(q)&&(q=fdN(q).replace(/[^\p{L}\d ]/gu,"").trim(),q.length<2&&!/^[iåø]$/.test(q));   // nothing to search for yet
 function fdFind(raw,D,cnt,F){
-  const M=new Map(),put=(l,s,f,o)=>{if(D&&!D.has(l)||!LEM[l].d)return;const x=M.get(l);if(!x)M.set(l,{l,s,f,o});else{if(f&&!x.f)x.f=f;if(s>x.s){x.s=s;x.o=o;}}};
+  if(/\p{Script=Greek}/u.test(raw))raw=raw.replace(/[\p{L}\p{M}]+/gu,w=>/\p{Script=Greek}/u.test(w)&&/[A-Za-z]/.test(w)?w.replace(/[A-Za-z]/g,c=>FDM[c]||c):w);   // a Latin o among Greek letters
+  else{lkIndex();const ws=fdN(raw).split(" ").filter(w=>w.length>1);
+    if(ws.length>1&&ws.length<6){const r=fdOne(raw,D,cnt,F);if(r.length)return r;const seen=new Set(),o=[];for(const w of ws)for(const x of fdOne(w,D,cnt,F,1).slice(0,2))if(!seen.has(x.l)&&x.s>60){seen.add(x.l);o.push(x);}return o;}}   // kalos kagathos
+  return fdOne(raw,D,cnt,F);}
+function fdOne(raw,D,cnt,F,lat){
+  const M=new Map(),put=(l,s,f,hw)=>{if(D&&!D.has(l)||!LEM[l].d)return;const x=M.get(l);if(!x)M.set(l,{l,s,f,hw});else{if(hw){x.hw=1;x.f=null;}else if(f&&!x.f&&!x.hw)x.f=f;if(s>x.s)x.s=s;}};
   const gr=(raw.match(WRX)||[]).filter(w=>canon(w)),each=f=>{if(D)D.forEach((_,l)=>f(l));else for(let i=0;i<LEM.length;i++)if(LEM[i].d)f(i);};
   if(gr.length){
     gr.slice(0,5).forEach((w,i)=>{const k=canon(w).replace(/'$/,""),b=bare(k),X=lkIndex(),one=gr.length===1;let ok=false,fx=false;fdGreek(k,(l,s,f)=>{if(!fdJunk(l))ok=true;put(l,s,f);},(one?100:96-i));
@@ -3409,21 +3423,24 @@ function fdFind(raw,D,cnt,F){
       if(b.length>1)each(l=>{const h=X[l]&&X[l][0];if(!h)return;if(h===b)put(l,k!==b&&canon(LEM[l].d)!==k&&ok?62:92);else if(h.startsWith(b))put(l,56-Math.min(24,1.4*(h.length-b.length)));else if(b.length>3&&h.includes(b))put(l,24);});});
   }else{
     const q=fdQ(raw);if(!q.w)return[];const da=S.lang!=="en",X=lkIndex();
-    const strong=LKW.has(q.w);let hit=strong;
-    if(q.w.length>1)for(const qq of strong?[q.L[0]]:[q.L[1],q.L[2]]){const H=[];each(l=>{const L=LEM[l],m=myNote(L.d),Y=X[l],a=m&&(m.u||m.o)?[m.u,m.o,Y[2]].filter(Boolean).join(" ; ").toLowerCase():Y[2],x=a?fdSense(a,qq):0,y=Y[3]?fdSense(Y[3],qq):0;if(x>=80||y>=80)hit=true;
+    const strong=!lat&&LKW.has(q.w),bs=lat?[]:fdBase(q.w);let hit=strong;
+    // a form of a common word: its meaning first (women -> woman), or after the word itself if that is a word too (men, så)
+    for(const w of bs){const t=!strong?FDI.has(q.w)?1:.85:(LKW.get(w)||0)>2*LKW.get(q.w)?1:.85,qb={w,vs:new Set(),core:[w]};each(l=>{const Y=X[l],x=Y[2]?fdSense(Y[2],qb):0,y=Y[3]?fdSense(Y[3],qb):0,s=t*Math.max(x*(da?1:.8),y*(S.lang==="da"?.8:1));if(s>=(D?20:40))put(l,s,null);if(s>=80&&FDI.has(q.w))hit=true;});}
+    if(!lat&&(q.w.length>1||strong))for(const qq of strong||bs.length?[q.L[0]]:[q.L[1],q.L[2]]){const H=[];each(l=>{const L=LEM[l],m=myNote(L.d),Y=X[l],a=m&&(m.u||m.o)?[m.u,m.o,Y[2]].filter(Boolean).join(" ; ").toLowerCase():Y[2],x=a?fdSense(a,qq):0,y=Y[3]?fdSense(Y[3],qq):0;if(x>=55||y>=55)hit=true;
       const s1=da?x:x*.8,s2=(S.lang==="da"?.8:1)*y;if(s1||s2)H.push([l,Math.max(s1,s2)]);});
-      if(hit||qq===q.L[2]){H.forEach(x=>put(x[0],x[1],null));break;}}
+      if(hit||qq===q.L[2]||qq===q.L[0]){H.forEach(x=>put(x[0],x[1],null));break;}}
     // the Greek word in Latin letters
     if(!/[æøå ]/.test(q.w)&&q.w.length>1){const W=raw.trim().toLowerCase(),V=fdLat(W),seen=new Set(),short=W.length<4;
-      const run=(V,t)=>{let n=0;for(const b of V){if(seen.has(b)||!bareHits(b).length)continue;seen.add(b);n+=fdGreek(b,(l,s,f)=>{const hw=X[l]&&X[l][0]===b;if(!hw&&strong)return;put(l,(hw?s:s*.8)*t-(LEM[l].fq<3?12:0),hw?null:f);},short?72:94);}return n;};
+      const run=(V,t)=>{let n=0;for(const b of V){if(seen.has(b)||!bareHits(b).length)continue;seen.add(b);n+=fdGreek(b,(l,s,f)=>{const hw=X[l]&&X[l][0]===b;if(!hw&&(strong||hit))return;put(l,(hw?s:s*.8)*t-(LEM[l].fq<3?12:0),hw?null:f,hw);},short?72:94);}return n;};
       if(!run(V,1)&&/tt/.test(W))run(fdLat(W.replace(/tt/g,"ss")),.95);
-      if(F&&!strong){const P=new Set([...V,...(/tt/.test(W)?fdLat(W.replace(/tt/g,"ss")):[])]),ls=[...new Set([...P].map(v=>v.length))];for(const f of F){if(P.has(f.b))put(f.l,short?72:92,f);else if(W.length>3)for(const n of ls)if(f.b.length>n&&P.has(f.b.slice(0,n))){put(f.l,50-Math.min(24,2*(f.b.length-n)),f);break;}}}
-      if(W.length>2&&!strong){const P=new Set(V),n=V.length?V[0].length:0;if(n)each(l=>{const h=X[l]&&X[l][0];if(h&&h.length>n-2)for(const len of new Set(V.length<200?V.map(v=>v.length):[n]))if(h.length>len&&P.has(h.slice(0,len))){put(l,54-Math.min(26,2*(h.length-len))-(LEM[l].fq<3?14:0));break;}});}}
+      if(F&&!strong&&!hit){const P=new Set([...V,...(/tt/.test(W)?fdLat(W.replace(/tt/g,"ss")):[])]),ls=[...new Set([...P].map(v=>v.length))];for(const f of F){if(P.has(f.b))put(f.l,short?72:92,f);else if(W.length>3)for(const n of ls)if(f.b.length>n&&P.has(f.b.slice(0,n))){put(f.l,50-Math.min(24,2*(f.b.length-n)),f);break;}}}
+      if(W.length>2&&!strong&&!hit){const P=new Set(V),n=V.length?V[0].length:0;if(n)each(l=>{const h=X[l]&&X[l][0];if(h&&h.length>n-2)for(const len of new Set(V.length<200?V.map(v=>v.length):[n]))if(h.length>len&&P.has(h.slice(0,len))){put(l,54-Math.min(26,2*(h.length-len))-(LEM[l].fq<3?14:0));break;}});}}
   }
   const out=[...M.values()];for(const x of out){const n=cnt?cnt(x.l):LEM[x.l].fq;x.s+=cnt?Math.min(14,5*Math.log10(n+1)):Math.min(23,6*Math.log10(n+1))-(!D&&fdJunk(x.l)?38:0)-(!gr.length&&LEM[x.l].pos==="name"&&!x.f&&x.s<60?8:0);}
   out.sort((a,b)=>b.s-a.s);const top=out.length?out[0].s:0;
-  const H=new Set(out.filter(x=>!fdJunk(x.l)).map(x=>lkIndex()[x.l][0]));
-  return out.filter(x=>!(fdJunk(x.l)&&H.has(lkIndex()[x.l][0]))&&x.s>=(top>85?Math.max(20,top*(D?.2:.3)):top>50?20:5));}
+  const odd=l=>fdJunk(l)||/[^\p{L}\p{M}'’ʼ\- ]/u.test(LEM[l].d)||/^[aehiouw]/.test(canon(LEM[l].d))&&!/[)(]/.test(canon(LEM[l].d));
+  const H=new Set(out.filter(x=>!odd(x.l)).map(x=>lkIndex()[x.l][0]));
+  return out.filter(x=>!(odd(x.l)&&(H.has(lkIndex()[x.l][0])||/[)(]/.test(LEM[x.l].d)))&&x.s>=(top>85?Math.max(20,top*(D?.2:.3)):top>50?20:5));}
 /* the same words next to each other in the texts of a folder: "ὦ βασιλεῦ"; the last one may be half written */
 function fdPhrase(raw,A){const w=(raw.match(WRX)||[]).map(x=>bare(canon(x)).replace(/'/g,"")).filter(Boolean),r=[];if(w.length<2)return r;
   for(const {s,o} of A){if(!o.B){o.B=[];for(let i=0;i<o.n;i++)o.B.push(bare(canon(o.raw.slice(o.P[i],o.Q[i]))).replace(/'/g,""));}
@@ -3441,7 +3458,7 @@ function lkItem(l,form){
 }
 function lkRun(more){
   const q=$("lkQ").value.trim(),out=$("lkOut");let h="";
-  if(!q){out.innerHTML=`<p class="none">${tr("Skriv et græsk ord, som det står i teksten (accenter er valgfrie), det græske ord med latinske bogstaver (logos), eller en betydning på dansk eller engelsk.","Type a Greek word as it stands in the text (accents are optional), the Greek word in Latin letters (logos), or a meaning in English or Danish.")}</p>`;return;}
+  if(!q||fdNone(q)){out.innerHTML=`<p class="none">${tr("Skriv et græsk ord, som det står i teksten (accenter er valgfrie), det græske ord med latinske bogstaver (logos), eller en betydning på dansk eller engelsk.","Type a Greek word as it stands in the text (accents are optional), the Greek word in Latin letters (logos), or a meaning in English or Danish.")}</p>`;return;}
   const gk=/\p{Script=Greek}/u.test(q),r=fdFind(q),max=more===true?60:12,A=[],B=[];for(const x of r)(gk&&!x.f?B:A).push(x);
   const it=x=>lkItem(x.l,x.f&&x.f.k?fdForm(x.f,q,gk):null);let n=0;const some=L=>L.slice(0,Math.max(0,max-n)).map(x=>{n++;return it(x);}).join("");
   h=some(A);if(B.length&&n<max)h+=(A.length?`<h3>${tr("Ord, der ligner","Similar words")}</h3>`:"")+some(B);
@@ -3450,7 +3467,7 @@ function lkRun(more){
 }
 /* the form that was found, with its parses; typed without accents: the form as it is spelled in the dictionary */
 function fdForm(f,q,gk){const b=bare(f.k);let k=f.k,c=null;if(k===b){let best=-1;for(const j of bareHits(b)){const e=entry(j).find(e=>e.l===f.l);if(!e)continue;const v=(e.p.some(i=>PAR[i]&&isAttic(PAR[i]))?4:e.p.some(i=>PAR[i])?2:0)+(/[)(\/=]/.test(keyAt(j))?1:0);if(v>best){best=v;c=[e];k=keyAt(j);}}}
-  if(!c)c=lookup(k).c;if(bare(canon(LEM[f.l].d))===b&&!gk)return null;return{k,c,id:f.l,surf:unkey(k)};}
+  if(!c)c=lookup(k).c;if(bare(canon(LEM[f.l].d))===b&&!gk)return null;let surf=unkey(k);if(/^\p{Lu}/u.test(LEM[f.l].d))surf=surf[0].toUpperCase()+surf.slice(1);return{k,c,id:f.l,surf};}
 let lkT,lkBack=null;
 function lkOpen(q){if(!READY){toast("Ordbogen indlæses stadig …","The dictionary is still loading …");return;}
   lkBack=document.activeElement;tipHide();$("lk").hidden=false;if(q!==undefined)$("lkQ").value=q;if(COARSE()&&q===undefined)$("lkQ").value="";lkRun();$("lkQ").focus();if(!COARSE())$("lkQ").select();}
@@ -5857,7 +5874,8 @@ function sentences(doc,mode){
   const out=document.createDocumentFragment();let cur=null;
   const open=()=>{if(!cur){cur=document.createElement("span");cur.className="s";}return cur;},close=()=>{if(cur){out.appendChild(cur);cur=null;}};
   const put=(t,c)=>{if(!t)return;const g=document.createElement("span");g.className=c;g.textContent=t;out.appendChild(g);};
-  for(const n of [...doc.childNodes]){
+  const all=[...doc.childNodes];doc.textContent="";
+  for(const n of all){
     if(n.nodeType!==3){open().appendChild(n);continue;}
     let t=n.data;
     while(t){
@@ -7234,8 +7252,8 @@ function kxFind(){
 function kxRes(){
   const {A,sum}=KX,q=KX.q.trim(),R=$("kxR");if(!R)return;let h="",lem=[];
   if(KX.l!=null)lem=[KX.l];
-  else if(q)lem=fdFind(q,sum.M,l=>sum.M.get(l).n,kxForms(sum,A)).slice(0,12).map(x=>x.l);
-  if(!q&&KX.l==null){R.innerHTML=`<p class="none">${tr("Skriv et ord, og se alle steder, det står, med henvisning. Søg på dansk for at finde det græske, eller find en forklaring i filens noter, fx “dativ” eller “Smyth”.","Type a word to see every place it occurs, with references. Search in English to find the Greek, or find an explanation in the notes of the file, such as “Smyth”.")}</p>`;return;}
+  else if(q&&!fdNone(q))lem=fdFind(q,sum.M,l=>sum.M.get(l).n,kxForms(sum,A)).slice(0,12).map(x=>x.l);
+  if((!q||fdNone(q))&&KX.l==null){R.innerHTML=`<p class="none">${tr("Skriv et ord, og se alle steder, det står, med henvisning. Søg på dansk for at finde det græske, eller find en forklaring i filens noter, fx “dativ” eller “Smyth”.","Type a word to see every place it occurs, with references. Search in English to find the Greek, or find an explanation in the notes of the file, such as “Smyth”.")}</p>`;return;}
   if(KX.l==null){const ph=fdPhrase(q,A);if(ph.length)h+=`<h4>${tr("Præcis disse ord","Exactly these words")}<small>${ph.length}×</small></h4>`+ph.slice(0,KX.n).map(([s,o,i])=>`<button type="button" class="kc1" data-kw="${esc(s.id)}" data-i="${i}"><small>${esc((kxAb(s.name)||s.name)+" "+kxRef(o.R,i))}</small><span class="g">${kxCut(o,i,60)}</span></button>`).join("");}
   const cur=KX.pick!=null&&lem.includes(KX.pick)?KX.pick:lem[0];
   if(lem.length>1)h+=`<div class="kch">${lem.map(l=>`<button type="button" data-kp="${l}" aria-pressed="${l===cur}"><b>${esc(kxD(l))}</b> ${sum.M.get(l).n}×</button>`).join("")}</div>`;
@@ -7516,6 +7534,41 @@ document.addEventListener("visibilitychange",()=>{SY.seen=Date.now();sySync(!doc
 addEventListener("focus",()=>{SY.seen=Date.now();if(Date.now()-SY.at>2500)sySync(true);});addEventListener("online",()=>sySync(true));addEventListener("offline",()=>{if(syOn()){SY.st="off";syDraw();}});
 addEventListener("storage",e=>{if(e.key==="gfl:sy"){const o=SY.u;SY.u=store.get("sy",null);if((o&&o.uid)!==(SY.u&&SY.u.uid)||!o||!SY.u||!o.rt!==!SY.u.rt){SY.id="";SY.cur="";SY.rem.clear();SY.all=true;sySync(true);}syDraw();}
   else if(e.key==="gfl:known"||e.key==="gfl:mine"||e.key==="gfl:pens"){SY.own++;try{const n=store.get("known",[]);syKvSet({known:Object.fromEntries(n.map(k=>[k,1])),mine:store.get("mine",{}),pens:store.get("pens",{})});}finally{SY.own--;}syKvLook();}});
+
+/* ---------- The same texts open in two tabs or windows ----------
+   Every save of a text gets a stamp that all tabs can see. A tab that is about to save, or comes to the front, and finds a stamp
+   it does not know, first puts the two versions together (as when two devices are synced), so nothing is overwritten. */
+const TB={id:null,s:null,k:store.get("w",{}),t:0,on:false};                 // s: the open text as this tab last read or wrote it
+const tbHas=()=>store.get("w",{}),tbBase=s=>{TB.id=s.id;TB.s=syCl(s);};
+function tbTok(id,own=true,v){const m=tbHas();delete m[id];v=v||Date.now().toString(36)+Math.random().toString(36).slice(2,6);m[id]=v;const K=Object.keys(m);for(const k of K.slice(0,Math.max(0,K.length-500)))delete m[k];store.set("w",m);if(own)TB.k[id]=v;}
+const tbGet=async id=>{try{return await dbTx("readonly",st=>st.get(id));}catch(e){return null;}};
+const tbV=(s,b,r)=>b&&s.bv!==b.bv&&s.bv?s.bv:r.bv;                          // the version online that the text now comes from
+async function tbPut(s){                                                     // what is to be written: the text itself, or put together with what another tab has written
+  const t=tbHas()[s.id];let own=true,v=null;
+  if(IDB&&t&&t!=="-"&&t!==TB.k[s.id]){const r=await tbGet(s.id);
+    if(r&&r.full){const b=TB.id===s.id?TB.s:null,o=sySess(b,syCl(s),syCl(r)),bv=tbV(s,b,r);
+      if(!syOpen(s)||!syBusy())syPutIn(s,o,bv);else{own=false;v={...syCl(o),bv};if(!bv)delete v.bv;if(TB.id===s.id)TB.s=syCl(s);tbSoon(1500);}}}
+  if(own){v=syCl(s);if(s===CUR)tbBase(s);}
+  return{v,own};}
+function tbSoon(ms){clearTimeout(TB.t);TB.t=setTimeout(tbSync,ms);}
+async function tbSync(){                                                     // take in what another tab has saved
+  if(!IDB||!SY.up)return;if(TB.on)return tbSoon(300);TB.on=true;let ch=false,later=false;
+  try{const m=tbHas();for(const id in m){if(m[id]===TB.k[id])continue;const s=SESS.find(x=>x.id===id);
+      if(m[id]==="-"){if(s&&CUR!==s){SESS=SESS.filter(x=>x!==s);ch=true;}else if(s&&!syOpen(s)){SESS=SESS.filter(x=>x!==s);CUR=null;ch=true;}TB.k[id]="-";continue;}
+      if(s&&syOpen(s)&&syBusy()){later=true;continue;}
+      const r=await tbGet(id);if(!r||!r.full){TB.k[id]=m[id];continue;}
+      if(!s){if(!SESS.some(x=>x.id===id))SESS.push(r);}
+      else{if(syOpen(s)&&syBusy()){later=true;continue;}
+        if(syOpen(s)){const u=s.used;sessCollect();s.used=u;}
+        const b=TB.id===id?TB.s:null,same=!b||syEq(sySt(b),sySt(s)),o=same?syCl(r):sySess(b,syCl(s),syCl(r));if(same&&s.ui)o.ui=s.ui;
+        syPutIn(s,o,tbV(s,b,r));if(!s.bv)delete s.bv;if(TB.id===id)TB.s=syCl(r);if(!same&&s===CUR)saveSoon();}
+      TB.k[id]=m[id];SY.dirty.add(id);ch=true;}}
+  finally{TB.on=false;}
+  if(ch){const a=document.activeElement;if(!(a&&a.closest&&a.closest(".sess input")))renderLib();contBtn();syMark();}
+  if(later)tbSoon(1500);}
+addEventListener("storage",e=>{if(e.key==="gfl:w")tbSoon(60);
+  else if(e.key==="gfl:srs"||e.key==="gfl:ovr"){SY.own++;try{syKvSet(e.key==="gfl:srs"?{srs:store.get("srs",{})}:{ovr:store.get("ovr",{})});}finally{SY.own--;}}});
+for(const t of ["focus","pageshow"])addEventListener(t,()=>tbSoon(30));document.addEventListener("visibilitychange",()=>{if(!document.hidden)tbSoon(30);});
 
 /* the window */
 const SYI={no:'<path d="M7 18.500a4.500 4.500 0 0 1-.6-8.960 6 6 0 0 1 11.500 1.300A3.900 3.900 0 0 1 17.500 18.500z"/>',ok:'<path d="M7 18.500a4.500 4.500 0 0 1-.6-8.960 6 6 0 0 1 11.500 1.300A3.900 3.900 0 0 1 17.500 18.500z"/><path d="M9.200 13.700l2.100 2.100 3.900-4.100"/>',
