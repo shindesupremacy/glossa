@@ -812,7 +812,7 @@ button.fclink{background:none;font-family:inherit;cursor:pointer}
 #rvPop .tints{padding:14px 0 0;font:600 13px var(--ui);color:var(--ink)}
 .r{content-visibility:auto;contain-intrinsic-size:auto 84px}.trx{field-sizing:content}
 .hd{display:block;font:600 .8em/1.4 var(--ui);color:var(--ink);margin:1.4em 0 .5em}.hd:first-child{margin-top:0}
-.w.fg:not(.u){text-decoration:underline dotted 1.5px color-mix(in srgb,var(--note) 60%,transparent);text-underline-offset:5px}.w.fg.wg:not(.ln),.w.fg.nu:not(.ln){text-decoration:none}.w.fg.ln{text-decoration:underline 3px var(--l)}.fgn{color:var(--note);margin-top:3px;max-height:4.6em;overflow:auto}
+.fgs .w.fg:not(.u){text-decoration:underline dotted 1.5px color-mix(in srgb,var(--note) 60%,transparent);text-underline-offset:5px}.w.fg.wg:not(.ln),.w.fg.nu:not(.ln){text-decoration:none}.w.fg.ln{text-decoration:underline 3px var(--l)}.fgn{color:var(--note);margin-top:3px;max-height:4.6em;overflow:auto}
 #pgP:not([hidden])~.pgv canvas{max-height:170px;width:auto;margin:0 auto}#pgP h3{font:600 15px var(--ui);margin:12px 0 2px}#pgP p{margin:0 0 8px;font-size:13px;color:var(--muted)}#pgP .or{margin:12px 0 4px}.pl{max-height:min(34vh,300px);overflow:auto;border:1px solid var(--line);border-radius:10px;padding:4px}.pl h4{font:600 12px var(--ui);color:var(--muted);margin:10px 8px 3px}.pl h4:first-child{margin-top:5px}
 .pl button{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;border:0;background:none;text-align:left;padding:8px;border-radius:7px}.pl button:focus-visible{background:var(--hit)}@media (hover:hover){.pl button:hover{background:var(--hit)}}.pl b{font-weight:500}.pl small{color:var(--muted);white-space:nowrap}
 /* only the side of a card that faces you exists (Safari could show the other one, mirrored) */
@@ -973,6 +973,7 @@ html{-webkit-tap-highlight-color:transparent}#doc .w{transition:none}@media (min
 .fbar>span{flex:1;min-width:0}.fbar>button{flex:none}.fbar{grid-column:1/-1;display:flex;align-items:center;gap:8px 12px;font-size:13px;color:var(--muted);margin:-2px 0 6px}.pall{width:100%;margin:8px 0 6px}#pgP .pallp{margin:0 0 14px}
 @media (max-width:520px){#kx{padding:0}#kx .mbox{padding:14px 16px 0;margin-top:0;height:100%;border-radius:0;border:0}#kxTabs,#kxB{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}#kxTabs button{padding:10px 8px;font-size:13.5px}.kxs b{font-size:20px}.kp{width:58px}#kxB .mr .m{white-space:normal}.kc1 .g{font-size:16px}}
 @media (max-width:900px){body:not(.cropping) #nav .rf{order:2;padding:4px 6px}}
+#np .sgb{margin:8px 0 0;font-size:12.5px;color:var(--muted)}#np .nos{font-size:12.5px;color:var(--muted)}#nav .fgb{color:var(--note);font-size:13px;margin-left:8px;white-space:nowrap}
 </style>
 <script>try{var t=JSON.parse(localStorage.getItem("gfl:theme"));if(t)document.documentElement.dataset.theme=t;var u=JSON.parse(localStorage.getItem("gfl:tint"));if(u!=="blue")document.documentElement.dataset.tint=u||"pink";}catch(e){document.documentElement.dataset.tint="pink";}</script>
 </head>
@@ -1702,7 +1703,7 @@ function renderNav(){
     fi=`<b class="g" style="font-size:17px">${esc(t.el.textContent)}</b> ${as.length?`<span${more?` class="hr"`:""} title="${esc(as.map(a=>formLabel(a,li,pos,false)).join(" / ")+(more?". "+tr("Valgt ud fra ordene omkring. Formen kan også være: ","Chosen from the words around it. The form can also be: ")+al.map(a=>formLabel(a,li,pos,true)).join(" / "):""))}">${esc(as.map(a=>formLabel(a,li,pos,true)).join(" / "))}</span>${more?`<span class="hm" title="${tr("Alle de former, ordet kan være","All the forms this word can be")}"> (${tr("mulige","possible")}: ${esc(al.slice(0,3).map(a=>formLabel(a,li,pos,true)).join(" / "))}${al.length>3?" …":""})</span>`:""}`:""} — `;}
   const g=S.lang==="en"||!I.da?(I.en||"").split(" | ")[0]:I.da;
   const fg=S.fg&&S.cur>=0&&S.fg.get(S.hits[S.cur]);
-  const rf=S.cur>=0?kxHere(S.hits[S.cur]):"",rfl=rf&&(kxAb(CUR.name||"")+" "+rf).trim();nav.innerHTML=`<span class="lem">${esc(I.d)}</span><div class="info">${fi}${esc(g||"")}${fg?`<div class="fgn">✎ ${esc(fg.f)}</div>`:""}${S.selForm?` <b>(${tr("kun formen","only the form")} ${esc(S.forms.get(S.selForm).surf)})</b>`:""}</div>
+  const rf=S.cur>=0?kxHere(S.hits[S.cur]):"",rfl=rf&&(kxAb(CUR.name||"")+" "+rf).trim();nav.innerHTML=`<span class="lem">${esc(I.d)}</span><div class="info">${fi}${esc(g||"")}${fg?RV.gl==="n"||S.fgo===S.hits[S.cur]?`<div class="fgn">✎ ${esc(fg.f)}</div>`:`<button type="button" class="lnk fgb" data-fgo="${S.hits[S.cur]}">✎ ${tr("Vis noten","Show the note")}</button>`:""}${S.selForm?` <b>(${tr("kun formen","only the form")} ${esc(S.forms.get(S.selForm).surf)})</b>`:""}</div>
   ${typeof G.id==="number"?`<a class="gdo" href="${gdoURL(LEM[G.id].d)}" target="_blank" rel="noopener" title="${tr("Slå op i Græsk-Dansk Ordbog (ordnet.dk)","Look up in the Greek-Danish dictionary (ordnet.dk)")}">${tr("Ordbog","Dictionary")}</a><a class="gdo" href="${wikURL(LEM[G.id].d)}" target="_blank" rel="noopener" title="${WIK_T()}">Wiktionary</a>`:""}${kxNav(G.id)}${repLink("gdo rep",G,S.selForm,S.cur>=0?S.hits[S.cur]:null,tr("teksten","the text"))}${rf?`<button type="button" class="rf" data-rf="${esc(rfl)}" title="${tr("Stedet i teksten. Klik for at kopiere sætningen med henvisning","The place in the text. Click to copy the sentence with its reference")}">${esc(rf)}</button>`:""}<span class="pos">${S.cur+1} / ${S.hits.length}</span><span class="stp">
   <button class="ib" id="prev" aria-label="${tr("Forrige forekomst","Previous occurrence")}">‹</button><button class="ib" id="next" aria-label="${tr("Næste forekomst","Next occurrence")}">›</button></span><button class="ib" id="clr" aria-label="${tr("Ryd valg","Clear selection")}">×</button>`;
   $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);$("clr").onclick=clearSel;navFit();
@@ -2178,7 +2179,7 @@ function pieceNotes(L){                           // "μυθεῖται < μυθ
 }
 // which words of the text do the notes belong to? They follow the numbers of the text, and mostly its order
 function fgSync(){
-  S.fg=new Map();const G=CUR&&CUR.gl;if(!G||!G.length)return;const N=S.tokens.length,K=S.tokens.map(t=>t.k),B=K.map(bare),FS=S.tokens.map(tF);
+  S.fg=new Map();S.fgo=null;const G=CUR&&CUR.gl;if(!G||!G.length)return;const N=S.tokens.length,K=S.tokens.map(t=>t.k),B=K.map(bare),FS=S.tokens.map(tF);
   const nums=K.map((_,i)=>(S.disp.slice(i?S.tokens[i-1].q:0,S.tokens[i].p).split("\n").pop().match(/\d{1,3}/g)||[]).map(Number));
   let at=0,sec=null,from=0;const lem=w=>{const k=anKeys(w)[0];return k?new Set(lookup(k).c.slice(0,3).map(c=>c.l)):new Set();},isL=(i,L)=>L.size>0&&(L.has(FS[i].gk)||FS[i].c.slice(0,3).some(e=>L.has(e.l)));
   const seek=(a,z,f)=>{for(let i=Math.max(0,a);i<z;i++)if(f(i))return i;return -1;};
@@ -2649,7 +2650,7 @@ function repURL(G,formK,ti,where){
   if(ti!=null&&S.tokens[ti]){const a=Math.max(0,ti-8),b=Math.min(S.tokens.length,ti+9);
     L.push(`${T("Sammenhæng","Context")}: ${a>0?"… ":""}${S.tokens.slice(a,b).map((x,k)=>a+k===ti?`[${x.el.textContent}]`:x.el.textContent).join(" ")}${b<S.tokens.length?" …":""}`);}
   if(CUR&&CUR.name)L.push(`${T("Tekst","Text")}: ${CUR.name}`);
-  L.push(`${T("Fundet i","Found in")}: ${where} · Glossa 10.5.1 ${WEB?"web":"offline"} · ${new Date().toISOString().slice(0,10)}`);
+  L.push(`${T("Fundet i","Found in")}: ${where} · Glossa 10.6 ${WEB?"web":"offline"} · ${new Date().toISOString().slice(0,10)}`);
   L.push("",T("Hvad ser forkert ud? ","What doesn't look right? "));
   return FORM_URL+"?usp=pp_url&entry.1970123018="+encodeURIComponent("A mistake in a word or form")+"&entry.1024970786="+encodeURIComponent(L.join("\n"));
 }
@@ -3202,7 +3203,7 @@ function sessAfterStart(keepFull,meta){
   }
   if(!keepFull&&!meta.same)document.body.classList.toggle("trm",!!(CUR&&CUR.trOn));
   anSync();trDraw();
-  if(CUR&&CUR.gl&&S.fg&&S.fg.size&&!CUR.glSeen){CUR.glSeen=1;if(RV.gl==="off"){RV.gl="n";rvSave();wgApply();}toast(`Filens ${CUR.gl.length} noter til teksten er med. De står under ordene.`,`The file’s ${CUR.gl.length} notes to this text came along. They are under the words.`,6000);}
+  if(CUR&&CUR.gl&&S.fg&&S.fg.size&&!CUR.glSeen){CUR.glSeen=1;if(0)toast(`Filens ${CUR.gl.length} noter til teksten er med. De står under ordene.`,`The file’s ${CUR.gl.length} notes to this text came along. They are under the words.`,6000);}
   $("sessName").textContent=CUR?CUR.name:"";kxName();if(S.newOnly)renderList();
   saveNow();
 }
@@ -5762,12 +5763,12 @@ function pdClose(){$("pd").hidden=true;if(pdBack&&pdBack.focus&&pdBack.isConnect
 $("pdX").onclick=pdClose;$("pd").addEventListener("click",e=>{if(e.target===$("pd"))pdClose();});
 
 /* ----- reading view: text size, line spacing, meanings under the words, print ----- */
-const RV=Object.assign({size:0,lh:1.75,gl:"off"},store.get("rv",{}));
+const RV=Object.assign({size:0,lh:1.75,gl:"off"},store.get("rv",{}));if(!store.get("glq",0)){store.set("glq",1);if(RV.gl==="n"){RV.gl="off";store.set("rv",RV);}}   // an earlier version had switched the notes on by itself
 function wgText(G){const I=lemInfo(G.id);if(I.unk||I.pos==="name"||G.name||I.d[0]!==I.d[0].toLowerCase())return "";
   let s=EN()||!I.da?(I.en||I.da||""):I.da;s=s.replace(/\([^)]*\)|\[[^\]]*\]/g," ").split(/[;,|/:·]/).map(x=>x.replace(/\s+/g," ").trim()).find(x=>x&&x!=="…")||"";s=s.replace(/^to (?=\w)/,"");
   return s.length>24?s.slice(0,23).trimEnd()+"…":s;}
-function wgApply(){
-  const m=RV.gl==="n"&&!(CUR&&CUR.gl)?"rare":RV.gl,on=m!=="off";
+function wgApply(){document.body.classList.toggle("fgs",RV.gl==="n");
+  const m=RV.gl==="n"&&!(CUR&&CUR.gl)?"off":RV.gl,on=m!=="off";
   if(m==="n"){S.tokens.forEach((t,i)=>{const g=S.fg&&S.fg.get(i),el=t.el;if(g&&g.m){el.dataset.gl=clip(g.m,34);el.classList.add("wg");}else if(el.classList.contains("wg")){el.classList.remove("wg");delete el.dataset.gl;}});return;}
   for(const G of S.groups){
     let t="";if(on&&typeof G.id==="number"&&!isKn(G)&&!SMALL.has(lemInfo(G.id).pos)&&(m==="all"||LEM[G.id].fq<fqCut()))t=wgText(G);
@@ -6016,8 +6017,8 @@ function npDraw(){
   const ic=(id,t,da,en)=>`<button class="ib" type="button" id="${id}" title="${tr(da,en)}" aria-label="${tr(da,en)}">${t}</button>`;
   $("np").innerHTML=`<input class="ni" id="npO" maxlength="200" autocomplete="off" placeholder="${tr("Note over","Note above")}" value="${esc(n.o||"")}" aria-label="${tr("Note over ordet","Note above the word")}">
   <div class="nw">${ic("npL","+◂","Tag ordet før med","Include the word before")}<b><span style="padding:.05em .25em;border-radius:4px;${st}">${esc(clip(anText(p.a,p.b),70))}</span></b>${one?"":ic("npM","−","Slip det sidste ord","Drop the last word")}${ic("npR","▸+","Tag ordet efter med","Include the word after")}</div>
-  <input class="ni" id="npU" maxlength="200" autocomplete="off" placeholder="${tr("Note under, fx en betydning","Note below, e.g. a meaning")}" value="${esc(n.u||"")}" aria-label="${tr("Note under ordet","Note below the word")}">
-  <div class="chs">${npChips(p).map(c=>`<button class="ch${c[2]==="my"?" my":""}" type="button" data-w="${c[1]}" data-t="${esc(c[0])}" title="${esc(c[0])}">${esc(clip(c[0],34))}</button>`).join("")}</div>
+  <input class="ni" id="npU" maxlength="200" autocomplete="off" placeholder="${tr("Note under","Note below")}" value="${esc(n.u||"")}" aria-label="${tr("Note under ordet","Note below the word")}">
+  ${p.sg?`<div class="chs">${npChips(p).map(c=>`<button class="ch${c[2]==="my"?" my":""}" type="button" data-w="${c[1]}" data-t="${esc(c[0])}" title="${esc(c[0])}">${esc(clip(c[0],34))}</button>`).join("")||`<span class="nos">${tr("Ingen forslag","No suggestions")}</span>`}</div>`:`<button class="lnk sgb" type="button" id="npSg">${tr("Vis forslag","Show suggestions")}</button>`}
   <div class="rw"><span class="kds" role="group">${[["m",ICM,"Overstregning","Highlighter"],["u",ICU,"Understregning","Underline"],["t",ICT,"Tekstfarve","Text colour"],["n",ICN,"Notens farve","Colour of the note"]].map(([k,ic,da,en])=>`<button type="button" data-kd="${k}" aria-pressed="${kd===k}" title="${tr(da,en)}" aria-label="${tr(da,en)}">${ic}</button>`).join("")}</span><span class="pens">${dots(cc,true)}</span></div>
   <div class="rw">${any||n.o||n.u?`<button class="btn sm wbtn" type="button" id="npDel">${tr("Fjern","Remove")}</button>`:""}<span class="sp"></span><button class="btn sm primary" type="button" id="npOk">OK</button></div>
   ${one?`<div class="seg" role="group"><button type="button" data-all="0" aria-pressed="${!p.all}">${tr("Kun her","Only here")}</button><button type="button" data-all="1" aria-pressed="${!!p.all}" title="${tr("Alle former af ordet, i alle dine tekster","All forms of the word, in all your texts")}">${tr("Hver gang ordet står","Every time it occurs")}${cnt>1?` (${cnt})`:""}</button></div>`:""}`;
@@ -6062,6 +6063,7 @@ $("np").addEventListener("focusin",e=>{if(AN.np&&e.target.matches(".ni"))AN.np.l
 $("np").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing&&e.target.matches(".ni")){e.preventDefault();e.stopPropagation();anClose();}});
 $("np").addEventListener("click",e=>{const p=AN.np,b=e.target.closest("button");if(!p||!b)return;e.stopPropagation();
   if(b.id==="npOk")return anClose();
+  if(b.id==="npSg"){p.sg=1;npDraw();npPlace();return;}
   if(b.id==="npDel"){if(p.all){delete MINE[mineKey(gkOf(p.a-AN.off))];mineSave();}else{hlCut(p.a,p.b);CUR.nt=CUR.nt.filter(n=>!(n.a===p.a&&n.b===p.b));}anClose();anDone();toast("Fjernet. Fortryd med Ctrl+Z.","Removed. Undo with Ctrl+Z.");return;}
   if(b.id==="npL")return npMove(p.a-1,p.b);if(b.id==="npR")return npMove(p.a,p.b+1);if(b.id==="npM")return npMove(p.a,p.b-1);
   if(b.dataset.kd){AN.kd=b.dataset.kd;npDraw();return;}
@@ -7120,7 +7122,7 @@ function kxOver(){
   const {A,sum}=KX,all=new Map([...sum.M].map(([l,x])=>[l,x.n])),K=kxKnown(all,sum.tot),done=A.filter(x=>x.s.done),seen=new Set(),ns=A.reduce((a,x)=>a+(x.s.ns||0),0),nd=done.reduce((a,x)=>a+(x.s.ns||0),0),nf=v=>v.toLocaleString(LOC(),{maximumFractionDigits:1});
   const act=A.filter(x=>!x.s.done),last=act.slice().sort((a,b)=>kxAt(b.s)-kxAt(a.s))[0],next=last&&kxAt(last.s)?last:act[0],Q=kxQueue(A,sum,"");const due=Q.due.length,nw=Math.min(Q.left,Q.fresh.length);
   let h=`<div class="kxs"><div><b>${done.length} / ${A.length}</b><span>${tr("tekster læst","texts read")}${ns?` · ${nf(nd)} / ${nf(ns)} ns`:""}</span></div><div><b>${K[0]} %</b><span>${tr("af ordene kan du","of the words you know")}${K[1]?` · ${K[1]} % ${tr("på vej","on the way")}`:""}</span></div><div><b>${fmt(sum.tot)}</b><span>${tr("ord","words")} · ${fmt(sum.M.size)} ${tr("opslagsord","headwords")}</span></div></div>${kxBar(K)}
-  <div class="kxa">${next?`<button class="btn primary" type="button" data-ko="${esc(next.s.id)}">${kxAt(next.s)?tr("Fortsæt","Continue"):tr("Begynd","Start")}: ${esc(next.s.name)}</button>`:""}<button class="btn" type="button" data-kt="learn">${tr("Dagens ord","Words of the day")}${due+nw?` <span class="kn1">${due+nw}</span>`:""}</button></div>`,chap=null;
+  <div class="kxa">${next?`<button class="btn primary" type="button" data-ko="${esc(next.s.id)}">${kxAt(next.s)?tr("Fortsæt","Continue"):tr("Begynd","Start")}: ${esc(next.s.name)}</button>`:""}<button class="btn" type="button" data-kt="learn">${tr("Dagens ord","Words of the day")}</button></div>`,chap=null;
   const by=new Map();A.forEach(x=>{const c=x.s.chap||"";by.set(c,(by.get(c)||0)+x.o.n);});
   for(const {s,o} of A){if((s.chap||"")!==chap){chap=s.chap||"";if(chap)h+=`<h4>${esc(chap)}<small>${fmt(by.get(chap))} ${tr("ord","words")}</small></h4>`;}
     let nu=0;for(const l of o.C.keys())if(!seen.has(l)){seen.add(l);if(!KNOWN.has(LEM[l].d))nu++;}const k=kxKnown(o.C,o.n),t=s.trn;
@@ -7252,7 +7254,7 @@ async function kxImport(T,L,file){
   T.forEach((o,i)=>{const raw=nfc(linesText(L.slice(o.i+1,o.e)).replace(/\r\n?/g,"\n").replace(/([\p{L}])-\n(\p{L})/gu,"$1$2")),gl=o.n?pieceNotes(L.slice(o.n.i+1,o.n.e)):[],ns=(L[o.i].s.match(/([\d]+(?:[.,]\d+)?)\s*ns\b/)||[])[1];
     let s=OW.get(wk(raw));if(s)had++;else{nn++;s={id:newId(),name:o.name,kind:"file",created:now+i,used:now-1000-i,hash:hashText(raw),geo:1,full:raw,raw:null,words:(raw.match(WRX)||[]).length,src:file.replace(/\.[^.]+$/,"")};SESS.push(s);}
     if(gl.length&&!s.gl)s.gl=gl;if(s.gl){s.glSeen=1;hasN=true;}s.fold=f;s.ord=i+1;if(o.chap)s.chap=o.chap;if(ns)s.ns=parseFloat(ns.replace(",","."));PG.put=(PG.put||[]);PG.put.push(s);});
-  for(const s of PG.put||[])await dbPut(s);PG.put=null;if(hasN&&RV.gl==="off"){RV.gl="n";rvSave();}FSHUT.add(f);store.set("fshut",[...FSHUT]);renderLib();contBtn();
+  for(const s of PG.put||[])await dbPut(s);PG.put=null;FSHUT.add(f);store.set("fshut",[...FSHUT]);renderLib();contBtn();
   toast(had?`${nn} nye tekster, ${had} havde du i forvejen. De ligger samlet i mappen.`:`${nn} tekster lagt i mappen “${f}”.`,had?`${nn} new texts, ${had} you already had. They are together in the folder.`:`${nn} texts put in the folder “${f}”.`,5000);kxOpen(f,"over");}
 function kxGloss(){                                 // "ἀποδεχθέντα < ἀποδείκνυμι": the teacher knows better than the computer
   if(!S.fg||!S.fg.size||!S.fbase)return false;let n=0;const e=k=>{const b=bare(k).replace(/tt/g,"ss").replace(/omai$/,"w");return b;};
@@ -7272,7 +7274,7 @@ function kxNewSet(){                                 // the headwords met in the
 const kxIsNew=G=>{const N=kxNewSet();return !N||typeof G.id!=="number"||!N.has(G.id)&&!isKn(G);};
 function kxTool(){const l=$("newOnlyL"),h=kxHas();l.hidden=!h;if(!h)return;$("newOnly").checked=!!S.newOnly;const N=kxNewSet();l.querySelector("span").textContent=tr("Kun nye","Only new")+(N?` (${S.groups.filter(kxIsNew).length})`:"");}
 $("newOnly").onchange=e=>{S.newOnly=e.target.checked;FC.src=null;FC.pend=null;if(!kxNewSet())kxWarm();renderList();saveSoon();};
-$("nav").addEventListener("click",e=>{const b=e.target.closest("[data-kxn]");if(b){e.preventDefault();e.stopPropagation();kxOpen(CUR.fold,"find",+b.dataset.kxn);return;}
+$("nav").addEventListener("click",e=>{const fo=e.target.closest("[data-fgo]");if(fo){e.preventDefault();e.stopPropagation();S.fgo=+fo.dataset.fgo;renderNav();return;}const b=e.target.closest("[data-kxn]");if(b){e.preventDefault();e.stopPropagation();kxOpen(CUR.fold,"find",+b.dataset.kxn);return;}
   const r=e.target.closest("[data-rf]");if(r){const i=S.hits[S.cur],el=S.tokens[i].el.closest(".s"),t=(el?[...el.querySelectorAll(".w")].length?el.textContent:"":"").replace(/\d{0,3}\.?\s*\(\d{1,3}\)\s*/g," ").replace(/\s+/g," ").trim(),c=`${t} (${r.dataset.rf})`;
     const yes=()=>toast("Sætningen er kopieret med henvisning.","The sentence has been copied with its reference."),old=()=>{const a=document.createElement("textarea");a.value=c;a.style.cssText="position:fixed;opacity:0;font-size:16px";document.body.appendChild(a);a.select();let k=false;try{k=document.execCommand("copy");}catch(x){}a.remove();k?yes():toast("Kunne ikke kopiere.","Could not copy.");};if(navigator.clipboard)navigator.clipboard.writeText(c).then(yes,old);else old();}},true);
 $("sessName").addEventListener("click",()=>{if(kxHas()){KX.pr=null;kxOpen(CUR.fold,"over");}});
@@ -7690,8 +7692,8 @@ const TIPS=[
   enT:"Type a Greek form as it stands (ἔλυσε or ελυσε), the word in Latin letters (logos) or a meaning (house). The magnifier at the top opens it anywhere."},
  {id:"r_fg",ctx:"reader",el:()=>q1("#doc .w.fg"),if:()=>!!(CUR&&CUR.gl)&&vis($("doc")),
   t:["Filens egne noter","The file’s own notes"],
-  da:"Ord med prikket streg har en note i den fil, teksten kommer fra. Klik på ordet for at læse hele noten. Under Læsevisning kan du vise dem under ordene.",
-  en:"Words with a dotted line have a note in the file the text comes from. Click the word to read the whole note. In Reading view you can show them under the words."},
+  da:"Filen har noter til teksten. Klik på et ord og så på “Vis noten”, eller slå dem alle til under Læsevisning med “Fra filen”.",
+  en:"The file has notes to the text. Click a word and then “Show the note”, or switch them all on in Reading view with “From the file”."},
  {id:"r_kn",ctx:"reader",el:()=>q1("#list .kn"),if:()=>vis($("list")),
   t:["Ord, du kan","Words you know"],
   da:"Sæt ✓ ved de ord, du kan. Det gælder i alle dine tekster: flashcards springer dem over, og øverst ser du, hvor meget af teksten du kan. [[W]] gør det for det valgte ord.",
@@ -7734,8 +7736,8 @@ const TIPS=[
   en:"Under the plus: text box, sticky note, picture, laser pointer, scratch space, paper and full screen."},
  {id:"a_note",ctx:"reader",el:()=>q1('#anbar [data-tool="n"]'),if:()=>AN.on,
   t:["Skriv over og under","Write above and below"],
-  da:"Vælg Note, og klik på et ord (eller træk over flere). Forslagene kommer fra ordbogen, bøjningen og dine egne tidligere noter.",
-  en:"Choose Note and click a word (or drag across several). The suggestions come from the dictionary, the form and your own earlier notes."},
+  da:"Vælg Note, og klik på et ord (eller træk over flere). “Vis forslag” henter ideer fra ordbogen, bøjningen og dine egne tidligere noter.",
+  en:"Choose Note and click a word (or drag across several). “Show suggestions” brings ideas from the dictionary, the form and your own earlier notes."},
  {id:"a_auto",ctx:"reader",el:()=>$("anAuto"),if:()=>AN.on,
   t:["Lad Glossa markere","Let Glossa mark"],
   da:"Tænd for alle verber, participier, genitiver eller de ord, du ikke kan, og sluk igen, når du vil. Dine egne farver røres ikke. Former, der kan være flere ting, vælges ud fra sætningen, så tjek selv efter.",
@@ -7897,7 +7899,7 @@ const TIPS=[
 ];
 function vis(el){return !!el&&el.getClientRects().length>0&&getComputedStyle(el).visibility!=="hidden";}
 function appOn(){return $("app").classList.contains("on")&&$("fc").hidden&&$("qz").hidden&&$("pg").hidden&&$("ed").hidden&&$("lk").hidden&&$("pd").hidden;}
-function tipState(){const s=store.get("tips",{off:false,seen:[]});s.seen=s.seen||[];return s;}
+function tipState(){const s=store.get("tips",{off:false,seen:[]});s.seen=s.seen||[];s.off=!s.on;return s;}let TIPC="";
 function tipSeen(id){return tipState().seen.includes(id);}
 function tipOK(T){if(T.ctx!==ctxNow())return false;try{if(T.if&&!T.if())return false;return vis(T.el());}catch(e){return false;}}
 const tipTour=ctx=>TIPS.filter(T=>T.ctx===ctx&&tipOK(T));
@@ -7910,7 +7912,7 @@ function tipNext(){if(!tipCur)return;const tour=tipTour(tipCur.ctx),i=tour.index
 function tipBack(){if(!tipCur)return;const tour=tipTour(tipCur.ctx),i=tour.indexOf(tipCur);if(i>0){tipHide();tipShow(tour[i-1]);}}
 function tipSkipScreen(){if(!tipCur)return;const c=tipCur.ctx;tipMark(TIPS.filter(T=>T.ctx===c).map(T=>T.id));tipHide();
   toast(tr("Tips til denne skærm er skjult. Du kan se dem igen under ?.","Tips for this screen are hidden. You can see them again under ?."));}
-function tipDone(off){if(off){const s=tipState();s.off=true;store.set("tips",s);tipHide();tipUI();toast("Tips er slået fra. Slå dem til igen under ?.","Tips are off. Turn them back on under ?.");}else tipNext();}
+function tipDone(off){if(off){const s=tipState();TIPC="";s.on=false;s.off=true;store.set("tips",s);tipHide();tipUI();}else tipNext();}
 const BULB='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2l.1.7h4.8l.1-.7c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg>';
 function tipShow(T){
   tipCur=T;const tour=tipTour(T.ctx),i=Math.max(0,tour.indexOf(T)),n=tour.length;
@@ -7920,7 +7922,7 @@ function tipShow(T){
   tipBox.innerHTML=`<div class="th"><span class="ti">${BULB}</span><span class="tt">${esc(tr(T.t[0],T.t[1]))}</span>${n>1?`<span class="tn">${i+1} / ${n}</span>`:""}
     <button class="tx" type="button" title="${tr("Skjul tips til denne skærm","Hide tips for this screen")}" aria-label="${tr("Skjul tips til denne skærm","Hide tips for this screen")}">×</button></div>
     <div class="tb">${tipFmt(alt?tr(T.daT,T.enT):tr(T.da,T.en))}</div>
-    <div class="tr">${i===0?`<button class="off" type="button">${tr("Slå tips fra","Turn off tips")}</button>`:dots}
+    <div class="tr">${i===0?`<button class="off" type="button">${tipState().on?tr("Slå tips fra","Turn off tips"):tr("Luk","Close")}</button>`:dots}
     ${i>0?`<button class="bk" type="button">${tr("← Tilbage","← Back")}</button>`:""}
     <button class="ok" type="button">${i<n-1?tr("Næste →","Next →"):tr("Forstået","Got it")}</button></div>`;
   const on=(s,f)=>{const b=tipBox.querySelector(s);if(b)b.onclick=e=>{e.stopPropagation();f();};};
@@ -7943,13 +7945,13 @@ function tipPlace(){if(!tipBox||!tipCur)return;if(tipBox.classList.contains("she
     Object.assign(tipRing.style,{left:Math.round(L)+"px",top:Math.round(T)+"px",width:Math.round(R-L)+"px",height:Math.round(B-T)+"px"});}}
 if(typeof ResizeObserver!=="undefined"){const o=new ResizeObserver(()=>{if(tipCur)tipPlace();});for(const e of[$("sessName"),document.querySelector("header"),$("rbar")])if(e)o.observe(e);}
 function tipTick(){const s=tipState();
-  if(s.off){if(tipBox&&!tipBox.classList.contains("sheet"))tipHide();return;}
+  if(s.off&&TIPC!==ctxNow()){TIPC="";if(tipBox&&!tipBox.classList.contains("sheet"))tipHide();return;}
   if(tipBox&&tipBox.classList.contains("sheet"))return;
   if(tipCur){if(!tipOK(tipCur))tipHide();else{tipPlace();return;}}
-  if(!$("helpMenu").hidden)return;
+  if(!$("helpMenu").hidden)return;if(s.off){TIPC="";return;}
   const T=tipTour(ctxNow()).find(T=>!s.seen.includes(T.id));if(T)tipShow(T);}
 // ? menu: this screen's tips again (turns tips on, if they were off)
-function tipsHere(){const c=ctxNow(),s=tipState();s.off=false;s.seen=s.seen.filter(id=>!TIPS.some(T=>T.ctx===c&&T.id===id));store.set("tips",s);
+function tipsHere(){const c=ctxNow(),s=tipState();TIPC=c;s.seen=s.seen.filter(id=>!TIPS.some(T=>T.ctx===c&&T.id===id));store.set("tips",s);
   helpToggle(false);tipHide();tipUI();const T=tipTour(c)[0];
   if(T)tipShow(T);else toast(tr("Ingen tips til det, der er på skærmen lige nu.","No tips for what is on the screen right now."));}
 // ? menu: the keys, for the screen you are on first
@@ -7975,11 +7977,11 @@ function keysSheet(){helpToggle(false);tipHide();const c=ctxNow(),en=S.lang==="e
     order.map(([k,rows])=>`<h4>${esc(tr(nm[k][0],nm[k][1]))}</h4><dl>${rows.map(([a,b,d])=>`<dt>${K(a)}${b?` ${tr("el.","or")} ${K(b)}`:""}</dt><dd>${esc(tr(d[0],d[1]))}</dd>`).join("")}</dl>`).join("");
   tipBox.querySelector(".tx").onclick=e=>{e.stopPropagation();tipHide();};
   document.body.appendChild(tipBox);tipCur={ctx:c,el:()=>document.body};tipBox.querySelector(".tx").focus();}
-function tipUI(){const off=tipState().off;$("tipsT").textContent=off?tr("Slå tips til igen","Turn tips back on"):tr("Slå alle tips fra","Turn off all tips");
+function tipUI(){const off=tipState().off;$("tipsT").textContent=off?tr("Vis tips, når noget er nyt","Show tips when something is new"):tr("Vis ikke tips af sig selv","Do not show tips by themselves");
   $("tipsHere").textContent=tr("Vis tips til denne skærm","Show tips for this screen");$("keysBtn").textContent=tr("Tastaturgenveje","Keyboard shortcuts");
-  const g=document.querySelector(".guidehint");if(g)g.style.display=off?"none":"";}
-$("tipsT").onclick=e=>{e.stopPropagation();const s=tipState();if(s.off){s.off=false;s.seen=[];}else s.off=true;store.set("tips",s);tipHide();tipUI();helpToggle(false);
-  if(s.off)toast("Tips er slået fra.","Tips are off.");else toast("Tips er slået til igen.","Tips are back on.");};
+  }
+$("tipsT").onclick=e=>{e.stopPropagation();const s=tipState();s.on=!s.on;s.off=!s.on;if(s.on)s.seen=[];TIPC="";store.set("tips",s);tipHide();tipUI();helpToggle(false);
+  if(s.off)toast("Tips kommer kun, når du beder om dem.","Tips only come when you ask for them.");else toast("Glossa viser et kort tip, når du åbner noget nyt.","Glossa shows a short tip when you open something new.");};
 $("tipsHere").onclick=e=>{e.stopPropagation();tipsHere();};
 $("keysBtn").onclick=e=>{e.stopPropagation();keysSheet();};
 // a tip stays put if its target moves; any new step (a click, a key) is the user doing something, so look again then
