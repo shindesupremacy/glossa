@@ -2589,7 +2589,7 @@ function fcGroups(){
   if($("fcAdj").checked)k.add("adj");
   if($("fcPron").checked){k.add("pron");k.add("det");}
   const skip=$("fcKn").checked&&FC.view!=="marked";
-  return S.groups.filter(G=>typeof G.id==="number"&&!G.name&&k.has(lemInfo(G.id).pos)&&!(skip&&isKn(G)));
+  return S.groups.filter(G=>typeof G.id==="number"&&!G.name&&k.has(lemInfo(G.id).pos)&&!(skip&&isKn(G))&&!(S.newOnly&&FC.view!=="marked"&&!kxIsNew(G)));
 }
 // deck items: classic {G} · morph {G,F} · group {G,Fs}.  In the marked view only the marked cards are dealt.
 function fcBuild(){
@@ -7271,7 +7271,7 @@ function kxNewSet(){                                 // the headwords met in the
   if(!kxHas())return null;const k=CUR.fold+CUR.id+KX.ix.size;if(KX.nk===k&&KX.ns)return KX.ns;const L=kxL(CUR.fold),i=L.findIndex(s=>s.id===CUR.id),B=L.slice(0,i),r=new Set();if(B.some(s=>!KX.ix.has(s.id)))return null;for(const s of B)for(const l of KX.ix.get(s.id).C.keys())r.add(l);KX.nk=k;return KX.ns=r;}
 const kxIsNew=G=>{const N=kxNewSet();return !N||typeof G.id!=="number"||!N.has(G.id)&&!isKn(G);};
 function kxTool(){const l=$("newOnlyL"),h=kxHas();l.hidden=!h;if(!h)return;$("newOnly").checked=!!S.newOnly;const N=kxNewSet();l.querySelector("span").textContent=tr("Kun nye","Only new")+(N?` (${S.groups.filter(kxIsNew).length})`:"");}
-$("newOnly").onchange=e=>{S.newOnly=e.target.checked;if(!kxNewSet())kxWarm();renderList();saveSoon();};
+$("newOnly").onchange=e=>{S.newOnly=e.target.checked;FC.src=null;FC.pend=null;if(!kxNewSet())kxWarm();renderList();saveSoon();};
 $("nav").addEventListener("click",e=>{const b=e.target.closest("[data-kxn]");if(b){e.preventDefault();e.stopPropagation();kxOpen(CUR.fold,"find",+b.dataset.kxn);return;}
   const r=e.target.closest("[data-rf]");if(r){const i=S.hits[S.cur],el=S.tokens[i].el.closest(".s"),t=(el?[...el.querySelectorAll(".w")].length?el.textContent:"":"").replace(/\d{0,3}\.?\s*\(\d{1,3}\)\s*/g," ").replace(/\s+/g," ").trim(),c=`${t} (${r.dataset.rf})`;
     const yes=()=>toast("Sætningen er kopieret med henvisning.","The sentence has been copied with its reference."),old=()=>{const a=document.createElement("textarea");a.value=c;a.style.cssText="position:fixed;opacity:0;font-size:16px";document.body.appendChild(a);a.select();let k=false;try{k=document.execCommand("copy");}catch(x){}a.remove();k?yes():toast("Kunne ikke kopiere.","Could not copy.");};if(navigator.clipboard)navigator.clipboard.writeText(c).then(yes,old);else old();}},true);
