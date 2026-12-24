@@ -2347,13 +2347,14 @@ function cropClick(i){
   else CROP.b=i;
   cropMark();cropNav();
 }
+const exAt=()=>S.at!=null&&S.at>=0&&S.full.startsWith(S.raw,S.at)?S.at:S.full.indexOf(S.raw);
 function cropApply(){
   const raw=S.raw;let s=S.tokens[CROP.a].p,e=S.tokens[CROP.b].q;
   while(s>0&&/["“«(\[]/.test(raw[s-1]))s--;                       // keep an opening quote or bracket
   while(e<raw.length&&!/\s/.test(raw[e])&&!/\p{Script=Greek}/u.test(raw[e]))e++;   // and the punctuation after the last word
   const full=S.full||raw;
   document.body.classList.remove("cropping");
-  S.full=full;start(raw.slice(s,e),true);
+  S.at=(S.full?exAt():0)+s;S.full=full;start(raw.slice(s,e),true);
 }
 $("cropBtn").onclick=()=>{
   if(CROP.on)cropEnd();
@@ -2654,7 +2655,7 @@ function repURL(G,formK,ti,where){
   if(ti!=null&&S.tokens[ti]){const a=Math.max(0,ti-8),b=Math.min(S.tokens.length,ti+9);
     L.push(`${T("Sammenhæng","Context")}: ${a>0?"… ":""}${S.tokens.slice(a,b).map((x,k)=>a+k===ti?`[${x.el.textContent}]`:x.el.textContent).join(" ")}${b<S.tokens.length?" …":""}`);}
   if(CUR&&CUR.name)L.push(`${T("Tekst","Text")}: ${CUR.name}`);
-  L.push(`${T("Fundet i","Found in")}: ${where} · Glossa 10.7.2 ${WEB?"web":"offline"} · ${new Date().toISOString().slice(0,10)}`);
+  L.push(`${T("Fundet i","Found in")}: ${where} · Glossa 10.7.3 ${WEB?"web":"offline"} · ${new Date().toISOString().slice(0,10)}`);
   L.push("",T("Hvad ser forkert ud? ","What doesn't look right? "));
   return FORM_URL+"?usp=pp_url&entry.1970123018="+encodeURIComponent("A mistake in a word or form")+"&entry.1024970786="+encodeURIComponent(L.join("\n"));
 }
@@ -3122,30 +3123,43 @@ const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 function hashText(t){let h=5381;for(let i=0;i<t.length;i++)h=(h*33+t.charCodeAt(i))|0;return (h>>>0).toString(36)+"."+t.length;}
 const sessRecent=()=>SESS.slice().sort((a,b)=>(b.used||0)-(a.used||0));
 function autoName(raw){const ws=raw.match(WRX)||[];return ws.slice(0,5).join(" ")+(ws.length>5?" …":"");}
-function dbOpen(){return new Promise(res=>{
+/* Safari can drop the connection to the storage while the page is in the background, and can be slow to open it.
+   A lost connection is opened again, and what had to be saved outside in the meantime is moved in. */
+let IDBP=null;
+function dbConn(){return IDBP||(IDBP=new Promise(res=>{const no=()=>{IDBP=null;res(null);};
   try{const r=indexedDB.open("glossa",1);r.onupgradeneeded=()=>r.result.createObjectStore("sessions",{keyPath:"id"});
-    r.onsuccess=()=>{IDB=r.result;res();};r.onerror=r.onblocked=()=>res();}catch(e){res();}
-  setTimeout(res,3000);
-});}
-const dbTx=(mode,f)=>new Promise((res,rej)=>{const t=IDB.transaction("sessions",mode),r=f(t.objectStore("sessions"));t.oncomplete=()=>res(r&&r.result);t.onerror=t.onabort=()=>rej(t.error);});
+    r.onsuccess=()=>{const d=r.result,off=()=>{if(IDB===d)IDB=null;IDBP=null;};IDB=d;d.onclose=off;d.onversionchange=()=>{try{d.close();}catch(e){}off();};res(d);};r.onerror=no;}catch(e){no();}}));}
+let dbLate=false;
+function dbOpen(){return new Promise(res=>{let done=false;const go=()=>{if(done)return;done=true;res();};
+  dbConn().then(d=>{if(done&&d)dbLateIn();go();});setTimeout(()=>{if(!done)dbLate=true;go();},4000);});}
+async function dbLateIn(){                       // the storage opened after all: the texts in it come into the list
+  if(!dbLate)return;dbLate=false;let ch=false;for(const s of await dbAll()){if(!s||!s.id||!s.full)continue;const o=SESS.find(x=>x.id===s.id);if(!o){SESS.push(s);ch=true;}else if(o!==CUR&&(s.used||0)>(o.used||0)){for(const k in o)delete o[k];Object.assign(o,s);ch=true;}}
+  if(ch){renderLib();contBtn();}}
+const dbDo=(d,store,mode,f)=>new Promise((res,rej)=>{const t=d.transaction(store,mode),r=f(t.objectStore(store));t.oncomplete=()=>res(r&&r.result);t.onerror=t.onabort=()=>rej(t.error||new Error("abort"));});
+const dbFull=e=>!!e&&(e.name==="QuotaExceededError"||/quota/i.test(e.message||""));
+async function dbTx(mode,f){let d=IDB||await Promise.race([dbConn(),new Promise(r=>setTimeout(()=>r(null),4000))]);if(!d)throw new Error("storage");
+  try{return await dbDo(d,"sessions",mode,f);}catch(e){if(dbFull(e))throw e;if(IDB===d)IDB=null;IDBP=null;try{d.close();}catch(x){}d=await Promise.race([dbConn(),new Promise(r=>setTimeout(()=>r(null),4000))]);if(!d)throw e;return dbDo(d,"sessions",mode,f);}}
+function dbOut(){const out=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith("gfl:s:"))try{out.push(JSON.parse(localStorage.getItem(k)));}catch(e){}}}catch(e){}return out.filter(s=>s&&s.id&&s.full);}
 async function dbAll(){
-  if(IDB)try{return await dbTx("readonly",st=>st.getAll());}catch(e){}
-  const out=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith("gfl:s:"))try{out.push(JSON.parse(localStorage.getItem(k)));}catch(e){}}}catch(e){}
-  return out;
+  let L=null;try{L=await dbTx("readonly",st=>st.getAll());}catch(e){}
+  const out=dbOut();if(!L)return out;
+  for(const s of out){const i=L.findIndex(x=>x.id===s.id);if(i<0)L.push(s);else if((s.used||0)>(L[i].used||0))L[i]=s;else{try{localStorage.removeItem("gfl:s:"+s.id);}catch(e){}continue;}
+    try{await dbTx("readwrite",st=>st.put(s));localStorage.removeItem("gfl:s:"+s.id);}catch(e){}}
+  return L;
 }
 async function dbPut(s){
   if(!SY.own){SY.dirty.add(s.id);syMark();}
-  const {v,own}=await tbPut(s);
-  if(IDB)try{await dbTx("readwrite",st=>st.put(v));tbTok(s.id,own);return true;}catch(e){}
+  const {v,own}=await tbPut(s),bs=TB.id===s.id?TB.s:null;
+  try{await dbTx("readwrite",st=>st.put(v));tbTok(s.id,own);if(bs)TB.ok=bs;try{localStorage.removeItem("gfl:s:"+s.id);}catch(e){}return true;}catch(e){}
   try{localStorage.setItem("gfl:s:"+s.id,JSON.stringify(v));return true;}
   catch(e){toast("Der er ikke plads til at gemme teksten. Slet nogle gamle tekster under Mine tekster.","There is no room to save the text. Delete some old texts under My texts.");return false;}
 }
-async function dbDel(id){tbTok(id,true,"-");if(IDB)try{await dbTx("readwrite",st=>st.delete(id));}catch(e){}try{localStorage.removeItem("gfl:s:"+id);}catch(e){}}
+async function dbDel(id){tbTok(id,true,"-");try{await dbTx("readwrite",st=>st.delete(id));}catch(e){}try{localStorage.removeItem("gfl:s:"+id);}catch(e){}}
 
 // state of the open text -> CUR
 function sessCollect(){
   const s=CUR;if(!s||!S.raw)return;
-  if(S.hy)s.hy=1;s.full=S.full||S.raw;s.raw=S.full?S.raw:null;
+  if(S.hy)s.hy=1;s.full=S.full||S.raw;s.raw=S.full?S.raw:null;if(S.full)s.at=exAt();else delete s.at;
   s.words=S.tokens.length;s.heads=S.groups.filter(G=>!String(G.key).startsWith("u:")).length;
   const live=FC.src===S.groups;
   s.fc={mode:FC.mode,sort:FC.sort,adj:$("fcAdj").checked,pron:$("fcPron").checked,view:FC.view,
@@ -3164,7 +3178,7 @@ function saveSoon(){if(!CUR)return;clearTimeout(saveT);saveT=setTimeout(saveNow,
 function saveFinal(){
   if(!CUR||!document.body.classList.contains("hasapp"))return;
   saveNow();
-  try{localStorage.setItem("gfl:pending",JSON.stringify({...CUR,pw:TB.k[CUR.id]}));}catch(e){}
+  {const k="gfl:pending:"+TB.me,o={...CUR,pw:TB.k[CUR.id]};try{localStorage.setItem(k,JSON.stringify(TB.ok&&TB.ok.id===CUR.id?{...o,pb:TB.ok}:o));}catch(e){try{localStorage.setItem(k,JSON.stringify(o));}catch(x){}}}
 }
 addEventListener("pagehide",saveFinal);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)saveFinal();});
@@ -3196,12 +3210,12 @@ function sessApply(s){                           // saved state -> flashcards, q
 // called at the end of start(): which session does this text belong to?
 function sessAfterStart(keepFull,meta){
   meta=meta||{};
-  if(meta.session){CUR=meta.session;tbBase(CUR);sessReset();sessApply(CUR);}
+  if(meta.session){CUR=meta.session;tbBase(CUR);TB.ok=TB.s;sessReset();sessApply(CUR);}
   else if(!keepFull&&!meta.same){
     const h=hashText(S.raw),wk=t=>hashText(anKeys(fixLat(t)).join(" "));let old=SESS.find(x=>x.hash===h);
     if(!old&&S.tokens.length>30){const me=hashText(S.tokens.map(t=>t.k).join(" "));old=SESS.find(x=>!x.raw&&Math.abs((x.words||0)-S.tokens.length)<=3&&wk(x.full)===me);if(old){old.full=S.raw;old.hash=h;old.geo=meta.geo?1:0;delete old.br;}}
     if(old&&meta.gl&&!old.gl)old.gl=meta.gl;
-    if(old){CUR=old;tbBase(CUR);sessReset();sessApply(old);
+    if(old){CUR=old;tbBase(CUR);TB.ok=TB.s;sessReset();sessApply(old);
       toast("Teksten lå allerede i Mine tekster. Den er åbnet med dine gemte kort og din quiz.","This text was already in My texts. It has been opened with your saved cards and quiz.");}
     else{CUR={id:newId(),name:meta.name||autoName(S.raw),kind:meta.kind||"paste",created:Date.now(),used:Date.now(),hash:h,...(meta.geo?{geo:1}:{}),...(meta.gl?{gl:meta.gl}:{}),...(meta.src?{src:meta.src}:{})};SESS.push(CUR);sessReset();S.hideKnown=false;$("hideKnown").checked=false;}
   }
@@ -3214,18 +3228,21 @@ function sessAfterStart(keepFull,meta){
 async function openSession(id){
   const s=SESS.find(x=>x.id===id);if(!s||BUSY.on)return;
   if(!READY){status("Ordbogen indlæses stadig …","The dictionary is still loading …");return;}
-  S.full=s.raw?s.full:null;
+  S.full=s.raw?s.full:null;S.at=s.raw&&Number.isInteger(s.at)?s.at:null;
   await start(s.raw||s.full,!!s.raw,{session:s});
 }
 async function sessBoot(){
   await dbOpen();
   SESS=(await dbAll()).filter(s=>s&&s.id&&s.full);
-  try{                                           // a copy written while the page was closing
-    const p=JSON.parse(localStorage.getItem("gfl:pending")||"null");
-    if(p&&p.id&&p.full){const i=SESS.findIndex(x=>x.id===p.id);
-      const pw=p.pw;delete p.pw;if(i<0||(p.used||0)>(SESS[i].used||0)){if(i<0)SESS.push(p);else if(pw&&tbHas()[p.id]&&pw!==tbHas()[p.id]){const r=SESS[i];SESS[i]={...sySess(null,p,syCl(r)),...(r.bv?{bv:r.bv}:{})};}else SESS[i]=p;await dbPut(i<0?p:SESS[i]);}}
-    localStorage.removeItem("gfl:pending");
-  }catch(e){}
+  // copies written while a page was closing: what was not saved in time is put together with what was
+  const pk=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith("gfl:pending"))pk.push(k);}}catch(e){}
+  for(const k of pk)try{const p=JSON.parse(localStorage.getItem(k)||"null");
+    if(p&&p.id&&p.full){const {pw,pb}=p;delete p.pw;delete p.pb;const i=SESS.findIndex(x=>x.id===p.id),r=SESS[i];let o=null;
+      if(!r){if(tbHas()[p.id]!=="-"){SESS.push(p);await dbPut(p);}}
+      else if(pb){const m=sySess(pb,p,syCl(r));if(!syEq(sySt(m),sySt(r)))o={...m,...(r.bv?{bv:r.bv}:{})};}
+      else if((p.used||0)>(r.used||0))o=pw&&tbHas()[p.id]&&pw!==tbHas()[p.id]?{...sySess(null,p,syCl(r)),...(r.bv?{bv:r.bv}:{})}:p;
+      if(o){SESS[i]=o;await dbPut(o);}}
+    localStorage.removeItem(k);}catch(e){try{localStorage.removeItem(k);}catch(x){}}
   // a text from version 3.1 and earlier ("Fortsæt med sidste tekst") becomes the first saved text
   const old=store.get("text",null);
   if(old&&!SESS.length){
@@ -5990,7 +6007,7 @@ function anSync(){                                // after a text is shown: find
   if(AN.cur!==CUR.id){AN.cur=CUR.id;AN.un=[];AN.re=[];}
   CUR.hl=CUR.hl||[];CUR.nt=CUR.nt||[];CUR.sb=CUR.sb||[];CUR.ink=CUR.ink||[];INK.last=null;INK.page=false;INK.zoom=1;INK.tp=null;INK.key=null;INK.bx.clear();objDone();inkUnsel();if($("zoomP"))$("zoomP").hidden=true;
   const K=S.full?anKeys(S.full):S.tokens.map(t=>t.k);AN.off=0;
-  if(S.full){const p=S.full.indexOf(S.raw);AN.off=p>0?anKeys(S.full.slice(0,p)).length:0;}
+  if(S.full){const p=exAt();AN.off=p>0?anKeys(S.full.slice(0,p)).length:0;}
   const old=CUR.anK?CUR.anK.split(" "):null;
   if(old&&(CUR.hl.length||CUR.nt.length||CUR.sb.length||CUR.ink.length)&&CUR.anK!==K.join(" ")){
     const M=anMap(old,K),mv=x=>{let a=-1,b=-1;for(let i=x.a;i<=x.b&&i<M.length;i++)if(M[i]>=0){if(a<0)a=M[i];b=M[i];}return a<0?null:[a,b];};
@@ -6507,8 +6524,8 @@ async function imgAdd(f){if(!f)return;try{const u=URL.createObjectURL(f),im=new 
   }catch(e){toast("Billedet kunne ikke åbnes.","The picture could not be opened.");}}
 /* pictures live in a database of their own, so the texts stay small and quick to save */
 let MDB=null;const MURL=new Map();
-const mediaOpen=()=>MDB||(MDB=new Promise(res=>{try{const r=indexedDB.open("glossa-media",1);r.onupgradeneeded=()=>r.result.createObjectStore("m",{keyPath:"id"}).createIndex("sess","sess");r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);}catch(e){res(null);}}));
-async function mediaTx(mode,f){const d=await mediaOpen();if(!d)return null;return new Promise(res=>{try{const t=d.transaction("m",mode),r=f(t.objectStore("m"));t.oncomplete=()=>res(r?r.result:true);t.onerror=t.onabort=()=>res(null);}catch(e){res(null);}});}
+const mediaOpen=()=>MDB||(MDB=new Promise(res=>{try{const r=indexedDB.open("glossa-media",1);r.onupgradeneeded=()=>r.result.createObjectStore("m",{keyPath:"id"}).createIndex("sess","sess");r.onsuccess=()=>{r.result.onclose=()=>{MDB=null;};res(r.result);};r.onerror=()=>{MDB=null;res(null);};}catch(e){MDB=null;res(null);}}));
+async function mediaTx(mode,f,again){const d=await mediaOpen();if(!d)return null;let gone=false;const v=await new Promise(res=>{try{const t=d.transaction("m",mode),r=f(t.objectStore("m"));t.oncomplete=()=>res(r?r.result:true);t.onerror=t.onabort=()=>{gone=!dbFull(t.error);res(null);};}catch(e){gone=true;res(null);}});if(gone&&!again){MDB=null;return mediaTx(mode,f,true);}return v;}
 const mediaPut=async o=>{const r=await mediaTx("readwrite",s=>{s.put(o);});if(!r)toast("Der er ikke plads til at gemme filen på denne enhed.","There is no room to save the file on this device.",4500);return r;},mediaGet=id=>mediaTx("readonly",s=>s.get(id)),mediaOf=sess=>mediaTx("readonly",s=>s.index("sess").getAll(sess)),mediaDel=ids=>mediaTx("readwrite",s=>{ids.forEach(i=>s.delete(i));});
 async function mediaURL(id){if(!MURL.has(id)){const o=await mediaGet(id);if(!o)return null;MURL.set(id,URL.createObjectURL(new Blob([o.buf],{type:o.type})));}return MURL.get(id);}
 const b64=b=>{const a=new Uint8Array(b);let s="";for(let i=0;i<a.length;i+=32768)s+=String.fromCharCode.apply(null,a.subarray(i,i+32768));return btoa(s);},un64=s=>{const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a.buffer;};
@@ -6701,6 +6718,8 @@ $("text").addEventListener("wheel",e=>{if(!AN.live)return;if(!e.ctrlKey){if(TG.v
 for(const n of ["gesturestart","gesturechange","gestureend"])document.addEventListener(n,e=>{if(document.body.classList.contains("hasapp"))e.preventDefault();if(TG.T.size||!tgOwn()||!e.target.closest||!e.target.closest("#text"))return;if(n==="gesturestart")TG.gs=1;else if(n==="gesturechange"){const [x,y]=tgAt(e);tgPad(x,y,e.scale/(TG.gs||1));TG.gs=e.scale;}},{passive:false});   // and Safari must not magnify the page around it
 addEventListener("resize",()=>{if(TG.v){cancelAnimationFrame(TG.raf);TG.raf=0;TG.m="";for(const f of TG.T.values())f.ign=true;viewOff();}});
 addEventListener("blur",()=>{if(TG.m&&!TG.T.size)TG.m="";});
+{let tt=0;addEventListener("resize",()=>{clearTimeout(tt);tt=setTimeout(()=>{if(AN.np&&!$("np").hidden){AN.np.sc=0;npPlace();}if(AN.sp&&!$("sp").hidden)spPlace();},180);});
+  if(window.visualViewport)visualViewport.addEventListener("resize",()=>{if(document.body.classList.contains("hasapp")&&visualViewport.scale<1.01&&visualViewport.height>innerHeight-2&&(scrollY||document.documentElement.scrollTop))scrollTo(0,0);});}
 function zoomPill(z){z=z||INK.zoom;let p=$("zoomP");if(!p){p=document.createElement("button");p.id="zoomP";p.type="button";p.onclick=()=>{const g=(viewOn(),tgGeo(INK.fit)),v=TG.v,H=$("text").clientHeight,k=INK.fit/v.z;viewTo(INK.fit,g.x0,Math.max(g.y0,Math.min(g.y1,H/2-(H/2-v.y)*k)));};$("reader").append(p);}
   const s=Math.round(z*100)+" % ×",h=Math.abs(z-1)<.005;if(p.hidden!==h)p.hidden=h;if(p.textContent!==s)p.textContent=s;p.title=tr("Tilbage til hele bredden","Back to full width");}
 function inkZoom(z,x,y){                          // at once, e.g. from the slider
@@ -7087,7 +7106,7 @@ $("impFile").onchange=async e=>{
   let d=null;try{d=JSON.parse(await f.text());}catch(err){}
   const list=d&&d.glossa==="texts"&&Array.isArray(d.sessions)?d.sessions.filter(s=>s&&typeof s.id==="string"&&typeof s.full==="string"&&s.full).map(sessClean):null;
   if(!list){toast("Filen er ikke en Glossa-tekstfil.","The file is not a Glossa texts file.",4000);return;}
-  if(!IDB)await dbOpen();await mediaIn(d.media);
+  await mediaIn(d.media);
   let n=0;
   for(const s of list){                         // keep whichever copy was used last
     const i=SESS.findIndex(x=>x.id===s.id);
@@ -7417,8 +7436,8 @@ function sySess(b,l,r){
 
 /* the versions the device has started from */
 let SYD=null;
-const syDb=()=>SYD||(SYD=new Promise(res=>{try{const q=indexedDB.open("glossa-sync",1);q.onupgradeneeded=()=>q.result.createObjectStore("b",{keyPath:"v"}).createIndex("id","id");q.onsuccess=()=>res(q.result);q.onerror=()=>res(null);}catch(e){res(null);}}));
-async function syTx(mode,f){const d=await syDb();if(!d)return null;return new Promise(res=>{try{const t=d.transaction("b",mode),q=f(t.objectStore("b"));t.oncomplete=()=>res(q?q.result:true);t.onerror=t.onabort=()=>res(null);}catch(e){res(null);}});}
+const syDb=()=>SYD||(SYD=new Promise(res=>{try{const q=indexedDB.open("glossa-sync",1);q.onupgradeneeded=()=>q.result.createObjectStore("b",{keyPath:"v"}).createIndex("id","id");q.onsuccess=()=>{q.result.onclose=()=>{SYD=null;};res(q.result);};q.onerror=()=>{SYD=null;res(null);};}catch(e){SYD=null;res(null);}}));
+async function syTx(mode,f,again){const d=await syDb();if(!d)return null;let gone=false;const v=await new Promise(res=>{try{const t=d.transaction("b",mode),q=f(t.objectStore("b"));t.oncomplete=()=>res(q?q.result:true);t.onerror=t.onabort=()=>{gone=!dbFull(t.error);res(null);};}catch(e){gone=true;res(null);}});if(gone&&!again){SYD=null;return syTx(mode,f,true);}return v;}
 const syBase=async v=>{if(v&&SY.bc&&SY.bc.v===v)return SY.bc.o;const o=v&&await syTx("readonly",s=>s.get(v));if(o&&CUR&&CUR.bv===v)SY.bc={v,o:o.o};return o?o.o:null;};
 async function syBasePut(id,v,o){if(CUR&&CUR.id===id)SY.bc={v,o:syCl(o)};await syTx("readwrite",s=>s.put({v,id,o,at:Date.now()}));const L=await syTx("readonly",s=>s.index("id").getAll(id));if(L&&L.length>4){L.sort((a,b)=>b.at-a.at);await syTx("readwrite",s=>{L.slice(4).forEach(x=>s.delete(x.v));});}}
 
@@ -7485,10 +7504,10 @@ function syKvLook(){if(S.groups.length){renderStats();renderList();wgApply();}if
 const syOpen=s=>s===CUR&&document.body.classList.contains("hasapp")&&AN.live;
 function syBusy(){const a=document.activeElement;if(INK.sel&&INK.id==null&&Date.now()-SY.seen>15000)inkUnsel();return INK.id!=null||!!INK.er||!!INK.raw||!!AN.np||!!AN.sp||!!INK.sel||!!AN.drag||FC.on||QZ.on||CROP.on||BUSY.on||handBusy()||INK.pt0==="pen"&&Date.now()-INK.t0<1500||!["reader","start","sy"].includes(ctxNow())||!!(a&&a.closest&&a.closest("#app textarea,#app input[type=text],.sess input"));}
 function syPutIn(s,o,v){                                                     // the new version into the text that is there, open or not
-  const open=syOpen(s),was=open?{full:s.full,raw:s.raw,br:s.br,unit:s.unit,pg:s.pg,iw:s.iw,pad:s.pad,roomy:s.roomy,fc:syCl(s.fc||{}),qz:syCl(s.qz||{}),tr:s.tr,trOn:s.trOn,trh:s.trh,trHand:s.trHand,gl:s.gl}:null,y=$("text").scrollTop;
+  const open=syOpen(s),was=open?{full:s.full,raw:s.raw,at:s.at,br:s.br,unit:s.unit,pg:s.pg,iw:s.iw,pad:s.pad,roomy:s.roomy,fc:syCl(s.fc||{}),qz:syCl(s.qz||{}),tr:s.tr,trOn:s.trOn,trh:s.trh,trHand:s.trHand,gl:s.gl}:null,y=$("text").scrollTop;
   const keep=o.ui;for(const k in s)if(!(k in o))delete s[k];Object.assign(s,o);s.ui=keep;s.bv=v;if(s.raw===undefined)s.raw=null;
   if(!open)return;AN.un=[];AN.re=[];$("sessName").textContent=s.name;
-  if(was.full!==s.full||(was.raw||"")!==(s.raw||"")||was.br!==s.br||was.unit!==s.unit){s.ui={...s.ui,scroll:y};SY.own++;openSession(s.id).finally(()=>SY.own--);return;}
+  if(was.full!==s.full||(was.raw||"")!==(s.raw||"")||s.raw&&was.at!==s.at||was.br!==s.br||was.unit!==s.unit){s.ui={...s.ui,scroll:y};SY.own++;openSession(s.id).finally(()=>SY.own--);return;}
   if(!syEq(was.fc,s.fc)||!syEq(was.qz,s.qz)){s.ui={...(s.ui||{}),scroll:y};sessReset();sessApply(s);}
   if(!syEq(was.pg,s.pg)||was.iw!==s.iw||was.pad!==s.pad||was.roomy!==s.roomy||!syEq(was.gl,s.gl)){anSync();$("text").scrollTop=y;}
   else{anDraw();anUI();}
@@ -7546,30 +7565,30 @@ addEventListener("storage",e=>{if(e.key==="gfl:sy"){const o=SY.u;SY.u=store.get(
 /* ---------- The same texts open in two tabs or windows ----------
    Every save of a text gets a stamp that all tabs can see. A tab that is about to save, or comes to the front, and finds a stamp
    it does not know, first puts the two versions together (as when two devices are synced), so nothing is overwritten. */
-const TB={id:null,s:null,k:store.get("w",{}),t:0,on:false};                 // s: the open text as this tab last read or wrote it
+const TB={me:Math.random().toString(36).slice(2,8),ok:null,id:null,s:null,k:store.get("w",{}),t:0,on:false};                 // s: the open text as this tab last read or wrote it
 const tbHas=()=>store.get("w",{}),tbBase=s=>{TB.id=s.id;TB.s=syCl(s);};
 function tbTok(id,own=true,v){const m=tbHas();delete m[id];v=v||Date.now().toString(36)+Math.random().toString(36).slice(2,6);m[id]=v;const K=Object.keys(m);for(const k of K.slice(0,Math.max(0,K.length-500)))delete m[k];store.set("w",m);if(own)TB.k[id]=v;}
 const tbGet=async id=>{try{return await dbTx("readonly",st=>st.get(id));}catch(e){return null;}};
 const tbV=(s,b,r)=>b&&s.bv!==b.bv&&s.bv?s.bv:r.bv;                          // the version online that the text now comes from
 async function tbPut(s){                                                     // what is to be written: the text itself, or put together with what another tab has written
   const t=tbHas()[s.id];let own=true,v=null;
-  if(IDB&&t&&t!=="-"&&t!==TB.k[s.id]){const r=await tbGet(s.id);
+  if(t&&t!=="-"&&t!==TB.k[s.id]){const r=await tbGet(s.id);
     if(r&&r.full){const b=TB.id===s.id?TB.s:null,o=sySess(b,syCl(s),syCl(r)),bv=tbV(s,b,r);
       if(!syOpen(s)||!syBusy())syPutIn(s,o,bv);else{own=false;v={...syCl(o),bv};if(!bv)delete v.bv;if(TB.id===s.id)TB.s=syCl(s);tbSoon(1500);}}}
   if(own){v=syCl(s);if(s===CUR)tbBase(s);}
   return{v,own};}
 function tbSoon(ms){clearTimeout(TB.t);TB.t=setTimeout(tbSync,ms);}
 async function tbSync(){                                                     // take in what another tab has saved
-  if(!IDB||!SY.up)return;if(TB.on)return tbSoon(300);TB.on=true;let ch=false,later=false;
+  if(!SY.up)return;if(TB.on)return tbSoon(300);TB.on=true;let ch=false,later=false;
   try{const m=tbHas();for(const id in m){if(m[id]===TB.k[id])continue;const s=SESS.find(x=>x.id===id);
       if(m[id]==="-"){if(s&&CUR!==s){SESS=SESS.filter(x=>x!==s);ch=true;}else if(s&&!syOpen(s)){SESS=SESS.filter(x=>x!==s);CUR=null;ch=true;}TB.k[id]="-";continue;}
       if(s&&syOpen(s)&&syBusy()){later=true;continue;}
-      const r=await tbGet(id);if(!r||!r.full){TB.k[id]=m[id];continue;}
+      let r=null;try{r=await dbTx("readonly",st=>st.get(id));}catch(e){later=true;continue;}if(!r||!r.full){TB.k[id]=m[id];continue;}
       if(!s){if(!SESS.some(x=>x.id===id))SESS.push(r);}
       else{if(syOpen(s)&&syBusy()){later=true;continue;}
         if(syOpen(s)){const u=s.used;sessCollect();s.used=u;}
         const b=TB.id===id?TB.s:null,same=!b||syEq(sySt(b),sySt(s)),o=same?syCl(r):sySess(b,syCl(s),syCl(r));if(same&&s.ui)o.ui=s.ui;
-        syPutIn(s,o,tbV(s,b,r));if(!s.bv)delete s.bv;if(TB.id===id)TB.s=syCl(r);if(!same&&s===CUR)saveSoon();}
+        syPutIn(s,o,tbV(s,b,r));if(!s.bv)delete s.bv;if(TB.id===id)TB.ok=TB.s=syCl(r);if(!same&&s===CUR)saveSoon();}
       TB.k[id]=m[id];SY.dirty.add(id);ch=true;}}
   finally{TB.on=false;}
   if(ch){const a=document.activeElement;if(!(a&&a.closest&&a.closest(".sess input")))renderLib();contBtn();syMark();}
@@ -7673,7 +7692,7 @@ async function edGo(){
   if(v===S.edWas){edClose();return;}
   edClose();saveNow();
   if(S.full){                                   // excerpt: put the edited part back into the whole text
-    const full=S.full,i=full.indexOf(S.raw);
+    const full=S.full,i=exAt();S.at=i;
     S.full=i<0?full:full.slice(0,i)+v+full.slice(i+S.raw.length);
     await start(v,true);
     if(CUR){CUR.hash=hashText(S.full);saveNow();}
