@@ -974,6 +974,7 @@ html{-webkit-tap-highlight-color:transparent}#doc .w{transition:none}@media (min
 @media (max-width:520px){#kx{padding:0}#kx .mbox{padding:14px 16px 0;margin-top:0;height:100%;border-radius:0;border:0}#kxTabs,#kxB{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}#kxTabs button{padding:10px 8px;font-size:13.5px}.kxs b{font-size:20px}.kp{width:58px}#kxB .mr .m{white-space:normal}.kc1 .g{font-size:16px}}
 @media (max-width:900px){body:not(.cropping) #nav .rf{order:2;padding:4px 6px}}
 #np .sgb{margin:8px 0 0;font-size:12.5px;color:var(--muted)}#np .nos{font-size:12.5px;color:var(--muted)}#nav .fgb{color:var(--note);font-size:13px;margin-left:8px;white-space:nowrap}
+.qlk{padding:12px 4px 4px;text-align:center}#lkMore{display:block;margin:14px auto 4px}@media (pointer:coarse){.kxf input,.kxf select,#libQ,#myQ{font-size:16px!important}}
 </style>
 <script>try{var t=JSON.parse(localStorage.getItem("gfl:theme"));if(t)document.documentElement.dataset.theme=t;var u=JSON.parse(localStorage.getItem("gfl:tint"));if(u!=="blue")document.documentElement.dataset.tint=u||"pink";}catch(e){document.documentElement.dataset.tint="pink";}</script>
 </head>
@@ -1040,7 +1041,7 @@ html{-webkit-tap-highlight-color:transparent}#doc .w{transition:none}@media (min
   </div>
   <section class="lib" id="lib" hidden>
     <div class="libhead"><h2 data-en="My texts">Mine tekster</h2><span class="n" id="libN"></span>
-      <input type="search" id="libQ" placeholder="Søg i dine tekster" data-en-placeholder="Search your texts" aria-label="Søg i dine tekster" data-en-aria-label="Search your texts" hidden></div>
+      <input type="search" id="libQ" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Søg i dine tekster" data-en-placeholder="Search your texts" aria-label="Søg i dine tekster" data-en-aria-label="Search your texts" hidden></div>
     <div class="libgrid" id="libList"></div>
   </section>
   <footer class="credit"><span>Γλῶσσα · Glossa</span><i>·</i><span>Made with <svg viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> for my <svg viewBox="0 0 24 24" role="img" aria-label="love"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span><i>·</i><span>© 2026 Bharat Rajagopalan</span><span class="webonly" hidden><i>·</i> <a href="guide-da.html" data-href-en="guide.html" data-en="Guide">Vejledning</a> <i>·</i> <a href="about.html" data-en="About">Om Glossa</a> <i>·</i> <a href="updates.html" data-en="Updates">Opdateringer</a> <i>·</i> <a href="privacy.html" data-en="Privacy">Privatliv</a> <i>·</i> <a href="download/Glossa.html" download data-en="Download for offline use">Hent til offline brug</a></span></footer>
@@ -1104,7 +1105,7 @@ html{-webkit-tap-highlight-color:transparent}#doc .w{transition:none}@media (min
   <aside id="side">
     <div id="stats"></div>
     <div id="tools">
-      <input id="q" type="search" placeholder="Søg (græsk, dansk, engelsk)" aria-label="Søg i ordlisten" data-en-placeholder="Search (Greek, Danish, English)" data-en-aria-label="Search the word list">
+      <input id="q" type="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Søg (græsk, dansk, engelsk)" aria-label="Søg i ordlisten" data-en-placeholder="Search (Greek, Danish, English)" data-en-aria-label="Search the word list">
       <label class="ck"><input type="checkbox" id="hideSmall"> <span data-en="Hide small words">Skjul småord</span></label>
       <label class="ck"><input type="checkbox" id="hideKnown"> <span data-en="Hide known" title="Skjul de ord, du har sat ✓ ved" data-en-title="Hide the words you ticked ✓">Skjul kendte</span></label>
       <label class="ck" id="newOnlyL" hidden title="Kun de ord, der ikke står i mappens tekster før denne, og som du ikke kan" data-en-title="Only the words that are not in the texts before this one in the folder, and that you do not know"><input type="checkbox" id="newOnly"> <span>Kun nye</span></label>
@@ -1183,7 +1184,7 @@ html{-webkit-tap-highlight-color:transparent}#doc .w{transition:none}@media (min
     <div class="helpw" style="right:54px"><button class="ib hq" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Hjælp og tips" data-en-aria-label="Help and tips" title="Hjælp og tips" data-en-title="Help and tips">?</button></div>
     <button class="ib mx" id="lkX" type="button" aria-label="Luk" data-en-aria-label="Close">×</button>
     <h2 id="lkT" data-en="Look up a word">Slå et ord op</h2>
-    <input id="lkQ" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ἔλυσε, λογος, logos, hus …" data-en-placeholder="ἔλυσε, λογος, logos, house …" aria-labelledby="lkT">
+    <input id="lkQ" type="search" autocorrect="off" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ἔλυσε, λογος, logos, hus …" data-en-placeholder="ἔλυσε, λογος, logos, house …" aria-labelledby="lkT">
     <div id="lkOut" aria-live="polite"></div>
   </div>
 </div>
@@ -1645,15 +1646,13 @@ function renderStats(){
   <div>${tr("De 20 hyppigste ord dækker","The 20 most frequent words cover")} <b style="color:var(--ink)">${cov(20)} %</b> ${tr("af teksten, de 100 hyppigste","of the text, the 100 most frequent")} <b style="color:var(--ink)">${cov(100)} %</b>.</div></div>`+knStats();
 }
 function visibleGroups(){
-  const q=S.q.trim().toLowerCase(),qk=canon(q),qb=bare(qk);
-  return S.groups.filter(G=>{
-    const I=lemInfo(G.id);
-    if(S.hideSmall&&SMALL.has(I.pos))return false;
-    if(S.hideKnown&&!q&&isKn(G))return false;if(S.newOnly&&!q&&!kxIsNew(G))return false;
-    if(!q)return true;
-    if(qk&&(bare(canon(I.d)).includes(qb)||G.forms.some(F=>bare(F.k).includes(qb))))return true;
-    return (I.en+" "+I.da).toLowerCase().includes(q);
-  });
+  const q=S.q.trim();
+  if(!q)return S.groups.filter(G=>!(S.hideSmall&&SMALL.has(lemInfo(G.id).pos)||S.hideKnown&&isKn(G)||S.newOnly&&!kxIsNew(G)));
+  // a search looks among all the words of the text, whatever is hidden, and puts the best match first
+  const D=new Map(),U=[],qb=bare(canon(q)).replace(/'/g,""),V=qb?null:new Set(fdLat(q)),ql=q.toLowerCase();for(const G of S.groups)typeof G.id==="number"?D.set(G.id,G):U.push(G);
+  const r=fdFind(q,D,l=>D.get(l).n,fdForms()).map(x=>D.get(x.l));
+  for(const G of U)if(G.forms.some(f=>{const b=bare(f.k);return qb?b.startsWith(qb)||qb.length>3&&b.includes(qb):V.size&&[...V].some(v=>v.length>1&&b.startsWith(v));})||G.surf&&G.surf.toLowerCase().includes(ql))r.push(G);
+  return r;
 }
 function renderList(){
   const vg=visibleGroups(),max=S.groups.length?S.groups[0].n:1,N=S.tokens.length||1;
@@ -1661,7 +1660,8 @@ function renderList(){
   let h="";
   for(const G of known)h+=rowHTML(G,max,N);
   if(unk.length){h+=`<div class="sec">${tr(`Ikke genkendt (${unk.length}): navne, sjældne ord eller tekstfejl`,`Not recognised (${unk.length}): names, rare words or errors in the text`)}</div>`;for(const G of unk)h+=rowHTML(G,max,N);}
-  if(!vg.length)h=`<div class="empty">${tr("Ingen ord matcher søgningen.","No words match the search.")}</div>`;
+  if(!vg.length)h=`<div class="empty">${S.q.trim()?tr("Ordet er ikke i teksten.","The word is not in the text."):tr("Ingen ord at vise.","No words to show.")}</div>`;
+  if(S.q.trim())h+=`<div class="qlk"><button class="btn sm" type="button" id="qLk">${tr(`Slå „${esc(clip(S.q.trim(),24))}“ op i ordbogen`,`Look up “${esc(clip(S.q.trim(),24))}” in the dictionary`)}</button></div>`;
   $("list").innerHTML=h;
 }
 function rowHTML(G,max,N){
@@ -1817,7 +1817,10 @@ $("list").onclick=e=>{
     else{select(key);}
   }
 };
-let qt;$("q").oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{S.q=e.target.value;renderList();saveSoon();},120);};
+let qt;$("q").oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{qGo();},140);};
+function qGo(){clearTimeout(qt);const v=$("q").value;if(v===S.q)return;S.q=v;renderList();let e=$("list");while(e&&e!==document.body){if(e.id==="side"||e.id==="list")e.scrollTop=0;e=e.parentElement;}}
+$("q").addEventListener("keydown",e=>{if(e.isComposing)return;if(e.key==="Enter"){e.preventDefault();qGo();if(COARSE())$("q").blur();else{const r=$("list").querySelector(".r");if(S.q.trim()&&r&&!r.classList.contains("sel"))select(r.dataset.g.startsWith("u:")?r.dataset.g:+r.dataset.g);}}else if(e.key==="Escape"&&$("q").value){e.preventDefault();e.stopPropagation();$("q").value="";qGo();}});
+$("list").addEventListener("click",e=>{if(e.target.id==="qLk"){e.stopPropagation();lkOpen(S.q.trim());}},true);
 $("hideSmall").onchange=e=>{S.hideSmall=e.target.checked;renderList();saveSoon();};
 $("text").addEventListener("scroll",()=>posSoon(),{passive:true});
 // light / dark: follows the system until the user picks one
@@ -2650,7 +2653,7 @@ function repURL(G,formK,ti,where){
   if(ti!=null&&S.tokens[ti]){const a=Math.max(0,ti-8),b=Math.min(S.tokens.length,ti+9);
     L.push(`${T("Sammenhæng","Context")}: ${a>0?"… ":""}${S.tokens.slice(a,b).map((x,k)=>a+k===ti?`[${x.el.textContent}]`:x.el.textContent).join(" ")}${b<S.tokens.length?" …":""}`);}
   if(CUR&&CUR.name)L.push(`${T("Tekst","Text")}: ${CUR.name}`);
-  L.push(`${T("Fundet i","Found in")}: ${where} · Glossa 10.6 ${WEB?"web":"offline"} · ${new Date().toISOString().slice(0,10)}`);
+  L.push(`${T("Fundet i","Found in")}: ${where} · Glossa 10.7 ${WEB?"web":"offline"} · ${new Date().toISOString().slice(0,10)}`);
   L.push("",T("Hvad ser forkert ud? ","What doesn't look right? "));
   return FORM_URL+"?usp=pp_url&entry.1970123018="+encodeURIComponent("A mistake in a word or form")+"&entry.1024970786="+encodeURIComponent(L.join("\n"));
 }
@@ -3148,7 +3151,7 @@ function sessCollect(){
     i:live?FC.i:(FC.pend||0),j:live?FC.j:(FC.pendJ||0),marks:[...FC.again].map(([k,v])=>[k,v?[...v]:null]),n:fcAgainN()};
   s.qz={cls:QZ.cls,type:QZ.type,count:QZ.count,pick:QZ.pick,view:QZ.view,picked:QZ.view==="run"?QZ.picked.map(G=>String(G.key)):[],
     ans:QZ.view==="run"?QZ.ans:{},res:QZ.view==="run"?QZ.res:null,score:QZ.res?[QZ.res.score,QZ.res.total]:(s.qz&&s.qz.score)||null};
-  s.ui={hideSmall:S.hideSmall,hideKnown:!!S.hideKnown,...(S.newOnly?{newOnly:1}:{}),q:S.q,scroll:$("text").scrollTop};
+  s.ui={hideSmall:S.hideSmall,hideKnown:!!S.hideKnown,...(S.newOnly?{newOnly:1}:{}),scroll:$("text").scrollTop};
   s.used=Date.now();
 }
 function saveNow(){clearTimeout(saveT);saveT=null;if(!document.hidden&&handBusy()&&CUR&&(SVP.t0=SVP.t0||Date.now(),Date.now()-SVP.t0<15000)){saveT=setTimeout(saveNow,450);return;}SVP.t0=0;if(!CUR||!document.body.classList.contains("hasapp"))return;sessCollect();dbPut(CUR);}
@@ -3186,7 +3189,7 @@ function sessApply(s){                           // saved state -> flashcards, q
     const gs=q.picked.map(k=>S.gmap.get(/^\d+$/.test(k)?+k:k)).filter(Boolean);
     if(gs.length){QZ.picked=gs;QZ.src=S.groups;qzMake();QZ.ans=q.ans||{};QZ.res=q.res||null;QZ.warned=false;}
   }
-  S.hideSmall=!!u.hideSmall;$("hideSmall").checked=S.hideSmall;S.hideKnown=!!u.hideKnown;$("hideKnown").checked=S.hideKnown;S.q=u.q||"";$("q").value=S.q;renderList();
+  S.hideSmall=!!u.hideSmall;$("hideSmall").checked=S.hideSmall;S.hideKnown=!!u.hideKnown;$("hideKnown").checked=S.hideKnown;S.q="";$("q").value="";renderList();
   const y=SVP.pos[s.id]??u.scroll??0;requestAnimationFrame(()=>{$("text").scrollTop=y;});
 }
 // called at the end of start(): which session does this text belong to?
@@ -3347,26 +3350,88 @@ $("fcKn").checked=store.get("fckn",true);$("fcKn").onchange=e=>{store.set("fckn"
 let LKB=null;                                    // per headword: letters only, and spelled with Latin letters
 const latSk=s=>s.toLowerCase().normalize("NFD").replace(/[^a-z]/g,"").replace(/ph/g,"f").replace(/k?kh/g,"ch").replace(/^h/,"").replace(/rh/g,"r").replace(/n(?=g|k|ch|x)/g,"g").replace(/c(?!h)/g,"k").replace(/u/g,"y").replace(/ph|f/g,"ph");
 const SKM={h:"e",q:"th",c:"x",f:"ph",x:"ch",y:"ps",w:"o",u:"y"},keySk=b=>{let s="";for(const c of b)s+=SKM[c]||c;return s;};
-let lkAt=0;
+let lkAt=0;const L_da=i=>lkDa(LEM[i]).toLowerCase();
 function lkFill(n){                              // the index is made in small pieces while the page is idle; a search finishes it at once
-  if(!LKB)LKB=[];for(const e=Math.min(LEM.length,lkAt+n);lkAt<e;lkAt++){const b=bare(canon(LEM[lkAt].d)).replace(/'/g,"");LKB.push([b,keySk(b)]);}return lkAt>=LEM.length;}
+  if(!LKB)LKB=[];for(const e=Math.min(LEM.length,lkAt+n);lkAt<e;lkAt++){const b=bare(canon(LEM[lkAt].d)).replace(/'/g,"");const da=L_da(lkAt),en=(LEM[lkAt].en||"").toLowerCase();if(LEM[lkAt].d){fdWords(da);fdWords(en);}LKB.push([b,keySk(b),da,en]);}return lkAt>=LEM.length;}
 function lkIndex(){lkFill(1e9);return LKB;}
 const idle=window.requestIdleCallback||(f=>setTimeout(()=>f({timeRemaining:()=>8}),30));
 function lkWarm(){idle(function go(d){while(d.timeRemaining()>3)if(lkFill(400))return;idle(go);});}
 const lkDa=L=>DA[L.d]||L.od||bergText(L)||"";
-function lkMeaning(q){
-  const w=q.toLowerCase().trim(),vs=new Set([w,w+"r",w.replace(/^to /,""),w.replace(/^at /,"")+"r",w.replace(/^at /,"")]),re=new RegExp("(^|[^\\p{L}])("+[...vs].map(v=>v.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")($|[^\\p{L}])","iu"),out=[];
-  const core=[...vs].sort((a,b)=>a.length-b.length)[0];
-  LEM.forEach((L,i)=>{if(!L.d)return;let best=0;
-    const da=S.lang==="en"?"":lkDa(L),en=S.lang==="da"?"":L.en||"";
-    for(const [s,sep] of [[da,/[;,/]/],[en,/ \| |[;,]/]]){
-      if(!s||!s.toLowerCase().includes(core)||!re.test(s))continue;
-      const ps=s.toLowerCase().replace(/\([^)]*\)/g,"").split(sep).map(x=>x.trim().replace(/^(to|a|an|the|at|en|et) /,""));
-      const j=ps.findIndex(x=>vs.has(x));best=Math.max(best,j===0?5:j>0?4-Math.min(j,4)*.35:1.2);
-    }
-    if(best)out.push([best+Math.log10(L.fq+1)*.8-(L.pos==="name"?1.5:0),i]);});
-  return out.sort((a,b)=>b[0]-a[0]).slice(0,12).map(x=>x[1]);
-}
+/* ======================= One search for everything: the word list, the look-up and "Find everywhere" =======================
+   Greek with or without accents, in any form; Greek in Latin letters (logou, thalatta); a meaning in Danish or English,
+   also half written or inflected. Every hit gets points; the best come first. */
+const fdN=s=>s.toLowerCase().replace(/[“”"„?!.]/g," ").replace(/\s+/g," ").trim(),fdSt=s=>s.replace(/^(?:at|to|en|et|a|an|the) (?=\S)/,"");
+const fdRe=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+/* the points of one meaning text for the word w; vs: the word and its other endings */
+function fdSense(t,q){
+  const s=t;if(!q.core.some(c=>s.includes(c)))return 0;let best=0;
+  const J=[],ps=[];s.replace(/\([^)]*\)/g," ").split(/ \| |;/).forEach((g,i)=>g.split(/[,/·]/).forEach((x,j)=>{x=fdSt(x.replace(/[“”"’'().:]/g," ").replace(/\s+/g," ").trim());if(x){ps.push(x);J.push(Math.min(6,i+j*.4));}}));
+  for(let j=0;j<ps.length;j++){const p=ps[j],d=J[j],ws=p.split(" "),long=ws.length>4?22:ws.length>2?10:0;let v=0;
+    if(p===q.w)v=100-5*d;else if(q.vs.has(p))v=90-5*d;
+    else if(ws[0]===q.w)v=66-4*d-long;else if(ws.includes(q.w)||q.w.includes(" ")&&(" "+p+" ").includes(" "+q.w+" "))v=52-4*d-long;else if(ws.some(x=>q.vs.has(x)))v=46-4*d-long;
+    else if(q.w.length>2){const i=ws.findIndex(x=>x.startsWith(q.w));if(i>=0)v=(ws[i].length-q.w.length<4?50:34)-4*d-long-(i?6:0);else if(q.w.length>3&&p.includes(q.w))v=18-2*d-long/2;}
+    if(v>best)best=v;}
+  if(!best&&q.w.length>2&&new RegExp("(^|[^\\p{L}])"+fdRe(q.w),"u").test(s))best=12;
+  return best;}
+function fdQ(raw){                                   // what is being asked: the word; with an ending added; with an ending taken off
+  const w=fdSt(fdN(raw).normalize("NFC")),mk=vs=>{vs.delete(w);return{w,vs,core:[w,...[...vs].filter(v=>v.length>2&&v.length<w.length)]};},a=new Set(),b=new Set();
+  if(w.length>2)for(const e of ["e","r","er","en","et","s","n"])a.add(w+e);
+  for(const x of a)b.add(x);
+  if(w.length>3)for(const e of ["erne","ene","er","en","et","es","ed","e","r","s","t","n"])if(w.endsWith(e)&&w.length-e.length>2){const c=w.slice(0,-e.length);b.add(c);b.add(c+"e");if(/([bcdfgklmnprst])\1$/.test(c)&&c.length>3)b.add(c.slice(0,-1));}
+  if(w.length>4&&w.endsWith("e"))b.add(w+"r");
+  return{w,L:[mk(new Set()),mk(a),mk(b)]};}
+/* Latin letters -> the ways it can be spelled in Greek (letters only) */
+function fdLat(raw){
+  let s=raw.toLowerCase().normalize("NFD").replace(/\u0304|\u0302/g,"^").replace(/[^a-z^]/g,"");if(!s||s.length>24)return[];
+  const T=[["ngch","gx"],["nch","gx"],["nkh","gx"],["nx","gc"],["ng","gg"],["nk","gk"],["ph","f"],["th","q"],["kh","x"],["ch","x"],["ps","y"],["ks","c"],["rrh","rr"],["rh","r"],["ou","ou"],["ae","ai"],["oe","oi"],["a","a"],["b","b"],["c","k"],["d","d"],["e^","h"],["e","e|h"],["f","f"],["g","g"],["i","i"],["j","i"],["k","k"],["l","l"],["m","m"],["n","n"],["o^","w"],["o","o|w"],["p","p"],["q","k"],["r","r"],["s","s"],["t","t"],["u","u|ou"],["v","b"],["w","w"],["x","c"],["y","u"],["z","z"],["h",""],["^",""]];
+  let R=[""];while(s){const x=T.find(x=>s.startsWith(x[0]));if(!x)return[];s=s.slice(x[0].length);const o=x[1].split("|");const n=[];for(const r of R)for(const y of o)n.push(r+y);R=n.length>3000?n.slice(0,3000):n;}
+  return R;}
+const LKW=new Set();                              // every word that is a meaning by itself
+function fdWords(t){for(const p of t.replace(/\([^)]*\)/g," ").split(/ \| |[;,/·]/)){const x=fdSt(p.replace(/[“”"’'().:]/g," ").replace(/\s+/g," ").trim());if(x&&x.length<26)LKW.add(x);}}
+const fdJunk=l=>{const L=LEM[l];return !mean1(l)&&L.fq<4||!/[/=]/.test(canon(L.d))&&L.d.length>3;};
+/* the headwords a Greek spelling can belong to: [headword, points, looked-up form] */
+function fdGreek(k,put,top){
+  const b=bare(k),plain=b===k;let c,how;
+  if(plain){const sc=new Map();for(const j of bareHits(b))entry(j).forEach((e,r)=>{const at=e.p.some(i=>PAR[i]&&isAttic(PAR[i]))?1:e.p.some(i=>PAR[i])?.6:.25,v=Math.log(LEM[e.l].fq+2)*at/(1+.6*r)*(bare(canon(LEM[e.l].d))===b?1.5:1);if(v>(sc.get(e.l)||0))sc.set(e.l,v);});
+    c=[...sc].sort((x,y)=>y[1]-x[1]);const m=c.length?c[0][1]:1;c=c.map(x=>[x[0],x[1]/m]);if(!c.length){const r=lookup(k);c=r.c.map((e,i)=>[e.l,1/(1+.5*i)]);}}
+  else c=lookup(k).c.map((e,i)=>[e.l,1/(1+.35*i)]);
+  c.slice(0,8).forEach(([l,v])=>put(l,top*(.45+.55*v),{k,l}));return c.length;}
+/* F: the forms in the text(s), [{b: letters, k: spelling, l: headword}] */
+/* q: what was typed; D: the headwords to look among (null = the whole dictionary); cnt: how common each is there. -> [{l,s,f,o}] best first */
+function fdFind(raw,D,cnt,F){
+  const M=new Map(),put=(l,s,f,o)=>{if(D&&!D.has(l)||!LEM[l].d)return;const x=M.get(l);if(!x)M.set(l,{l,s,f,o});else{if(f&&!x.f)x.f=f;if(s>x.s){x.s=s;x.o=o;}}};
+  const gr=(raw.match(WRX)||[]).filter(w=>canon(w)),each=f=>{if(D)D.forEach((_,l)=>f(l));else for(let i=0;i<LEM.length;i++)if(LEM[i].d)f(i);};
+  if(gr.length){
+    gr.slice(0,5).forEach((w,i)=>{const k=canon(w).replace(/'$/,""),b=bare(k),X=lkIndex(),one=gr.length===1;let ok=false,fx=false;fdGreek(k,(l,s,f)=>{if(!fdJunk(l))ok=true;put(l,s,f);},(one?100:96-i));
+      if(F)for(const f of F)if(f.b===b){fx=true;put(f.l,k!==b&&f.k!==k?70:97,f);}
+      if(!one&&i<gr.length-1)return;
+      if(F&&b.length>2&&!fx)for(const f of F)if(f.b.length>b.length&&f.b.startsWith(b))put(f.l,54-Math.min(24,2*(f.b.length-b.length)),f);
+      if(b.length>1)each(l=>{const h=X[l]&&X[l][0];if(!h)return;if(h===b)put(l,k!==b&&canon(LEM[l].d)!==k&&ok?62:92);else if(h.startsWith(b))put(l,56-Math.min(24,1.4*(h.length-b.length)));else if(b.length>3&&h.includes(b))put(l,24);});});
+  }else{
+    const q=fdQ(raw);if(!q.w)return[];const da=S.lang!=="en",X=lkIndex();
+    const strong=LKW.has(q.w);let hit=strong;
+    if(q.w.length>1)for(const qq of strong?[q.L[0]]:[q.L[1],q.L[2]]){const H=[];each(l=>{const L=LEM[l],m=myNote(L.d),Y=X[l],a=m&&(m.u||m.o)?[m.u,m.o,Y[2]].filter(Boolean).join(" ; ").toLowerCase():Y[2],x=a?fdSense(a,qq):0,y=Y[3]?fdSense(Y[3],qq):0;if(x>=80||y>=80)hit=true;
+      const s1=da?x:x*.8,s2=(S.lang==="da"?.8:1)*y;if(s1||s2)H.push([l,Math.max(s1,s2)]);});
+      if(hit||qq===q.L[2]){H.forEach(x=>put(x[0],x[1],null));break;}}
+    // the Greek word in Latin letters
+    if(!/[æøå ]/.test(q.w)&&q.w.length>1){const W=raw.trim().toLowerCase(),V=fdLat(W),seen=new Set(),short=W.length<4;
+      const run=(V,t)=>{let n=0;for(const b of V){if(seen.has(b)||!bareHits(b).length)continue;seen.add(b);n+=fdGreek(b,(l,s,f)=>{const hw=X[l]&&X[l][0]===b;if(!hw&&strong)return;put(l,(hw?s:s*.8)*t-(LEM[l].fq<3?12:0),hw?null:f);},short?72:94);}return n;};
+      if(!run(V,1)&&/tt/.test(W))run(fdLat(W.replace(/tt/g,"ss")),.95);
+      if(F&&!strong){const P=new Set([...V,...(/tt/.test(W)?fdLat(W.replace(/tt/g,"ss")):[])]),ls=[...new Set([...P].map(v=>v.length))];for(const f of F){if(P.has(f.b))put(f.l,short?72:92,f);else if(W.length>3)for(const n of ls)if(f.b.length>n&&P.has(f.b.slice(0,n))){put(f.l,50-Math.min(24,2*(f.b.length-n)),f);break;}}}
+      if(W.length>2&&!strong){const P=new Set(V),n=V.length?V[0].length:0;if(n)each(l=>{const h=X[l]&&X[l][0];if(h&&h.length>n-2)for(const len of new Set(V.length<200?V.map(v=>v.length):[n]))if(h.length>len&&P.has(h.slice(0,len))){put(l,54-Math.min(26,2*(h.length-len))-(LEM[l].fq<3?14:0));break;}});}}
+  }
+  const out=[...M.values()];for(const x of out){const n=cnt?cnt(x.l):LEM[x.l].fq;x.s+=cnt?Math.min(14,5*Math.log10(n+1)):Math.min(23,6*Math.log10(n+1))-(!D&&fdJunk(x.l)?38:0)-(!gr.length&&LEM[x.l].pos==="name"&&!x.f&&x.s<60?8:0);}
+  out.sort((a,b)=>b.s-a.s);const top=out.length?out[0].s:0;
+  const H=new Set(out.filter(x=>!fdJunk(x.l)).map(x=>lkIndex()[x.l][0]));
+  return out.filter(x=>!(fdJunk(x.l)&&H.has(lkIndex()[x.l][0]))&&x.s>=(top>85?Math.max(20,top*(D?.2:.3)):top>50?20:5));}
+/* the same words next to each other in the texts of a folder: "ὦ βασιλεῦ"; the last one may be half written */
+function fdPhrase(raw,A){const w=(raw.match(WRX)||[]).map(x=>bare(canon(x)).replace(/'/g,"")).filter(Boolean),r=[];if(w.length<2)return r;
+  for(const {s,o} of A){if(!o.B){o.B=[];for(let i=0;i<o.n;i++)o.B.push(bare(canon(o.raw.slice(o.P[i],o.Q[i]))).replace(/'/g,""));}
+    for(let i=0;i+w.length<=o.n;i++){let k=0;while(k<w.length&&(k===w.length-1?o.B[i+k].startsWith(w[k]):o.B[i+k]===w[k]))k++;if(k===w.length)r.push([s,o,i]);}}return r;}
+/* the forms of the open text */
+function fdForms(){if(S.fdF&&S.fdF.g===S.groups)return S.fdF;const F=[];for(const G of S.groups)if(typeof G.id==="number")for(const f of G.forms){const k=f.k.replace(/'$/,"");F.push({b:bare(k).replace(/'/g,""),k,l:G.id});}F.g=S.groups;return S.fdF=F;}
+/* the forms of the texts in a folder */
+function kxForms(sum,A){if(sum.F)return sum.F;const M=new Map();for(const {o} of A)for(let i=0;i<o.n;i++){const l=o.L[i];if(l<0)continue;const w=o.raw.slice(o.P[i],o.Q[i]);const q=w+"@"+l;if(!M.has(q)){const k=canon(w).replace(/'$/,"");M.set(q,{b:bare(k).replace(/'/g,""),k,l});}}return sum.F=[...M.values()];}
 function lkItem(l,form){
   const I=lemInfo(l),L=LEM[l],li=EN()?0:1,G=S.groups.length?S.gmap.get(l):null;let an="";
   if(form){const as=analyses(form);if(as.length)an=`<div class="an"><b>${esc(form.surf)}</b> &nbsp;${as.slice(0,5).map(a=>esc(formLabel(a,li,L.pos,true))).join(" · ")}</div>`;}
@@ -3374,33 +3439,26 @@ function lkItem(l,form){
   return `<div class="lki"><div class="lm">${esc(I.d)}${pos?`<span class="pos">${pos}</span>`:""}</div>${an}<div class="gl">${glossHTML(I,false)||tr("Ingen betydning i ordbogen.","No meaning in the dictionary.")}</div>
   <div class="links">${G?`<button class="has" type="button" data-lkgo="${l}">${tr(`I din tekst: ${G.n}×`,`In your text: ${G.n}×`)}</button>`:""}${PDPOS.has(L.pos)?`<button type="button" data-pd="${l}">${tr("Alle former","All forms")}</button>`:""}<button type="button" data-kn="${esc(L.d)}">${KNOWN.has(L.d)?tr("✓ Du kan ordet","✓ You know it"):tr("Jeg kan ordet","I know this word")}</button><a href="${gdoURL(L.d)}" target="_blank" rel="noopener">${tr("Græsk-Dansk Ordbog","Greek-Danish dictionary")}</a><a href="${wikURL(L.d)}" target="_blank" rel="noopener">Wiktionary</a><a href="https://logeion.uchicago.edu/${encodeURIComponent(L.d)}" target="_blank" rel="noopener">Logeion</a></div></div>`;
 }
-function lkRun(){
+function lkRun(more){
   const q=$("lkQ").value.trim(),out=$("lkOut");let h="";
   if(!q){out.innerHTML=`<p class="none">${tr("Skriv et græsk ord, som det står i teksten (accenter er valgfrie), det græske ord med latinske bogstaver (logos), eller en betydning på dansk eller engelsk.","Type a Greek word as it stands in the text (accents are optional), the Greek word in Latin letters (logos), or a meaning in English or Danish.")}</p>`;return;}
-  const sec=(t,ls)=>ls.length?`<h3>${t}</h3>`+ls.map(l=>lkItem(l)).join(""):"";
-  if(/\p{Script=Greek}/u.test(q)){
-    const word=(q.match(WRX)||[q])[0],k=canon(word),r=lookup(k),seen=new Set();
-    for(const e of r.c.slice(0,5)){seen.add(e.l);h+=lkItem(e.l,{k,c:r.c,id:e.l,surf:nfc(word)});}
-    const b=bare(k).replace(/'/g,"");
-    if(b.length>1){const X=lkIndex(),ls=[];X.forEach((x,i)=>{if(x[0].startsWith(b)&&!seen.has(i))ls.push(i);});
-      h+=sec(tr(`Opslagsord, der begynder med ${esc(q)}`,`Headwords beginning with ${esc(q)}`),ls.sort((a,c)=>LEM[c].fq-LEM[a].fq).slice(0,8));}
-  }else if(q.length>1){
-    const X=lkIndex(),s=latSk(q),ex=[],pre=[];
-    if(s.length>1)X.forEach((x,i)=>{if(x[1]===s)ex.push(i);else if(s.length>2&&x[1].startsWith(s))pre.push(i);});
-    const f=(a,b)=>LEM[b].fq-LEM[a].fq;ex.sort(f);pre.sort(f);const m=lkMeaning(q),t=tr("Græske ord, der staves sådan","Greek words spelled like this");
-    const mm=sec(tr(`Ord, der betyder „${esc(q)}“`,`Words that mean “${esc(q)}”`),m),strong=s.length>3&&ex.some(i=>LEM[i].fq>0);
-    h=strong?sec(t,ex.slice(0,4))+mm:mm+sec(t,[...ex,...pre].slice(0,m.length?4:8));
-  }
-  out.innerHTML=h||`<p class="none">${tr("Fandt ikke ordet. Prøv en anden form eller færre bogstaver.","Did not find the word. Try another form or fewer letters.")}</p>`;out.scrollTop=0;
+  const gk=/\p{Script=Greek}/u.test(q),r=fdFind(q),max=more===true?60:12,A=[],B=[];for(const x of r)(gk&&!x.f?B:A).push(x);
+  const it=x=>lkItem(x.l,x.f&&x.f.k?fdForm(x.f,q,gk):null);let n=0;const some=L=>L.slice(0,Math.max(0,max-n)).map(x=>{n++;return it(x);}).join("");
+  h=some(A);if(B.length&&n<max)h+=(A.length?`<h3>${tr("Ord, der ligner","Similar words")}</h3>`:"")+some(B);
+  if(r.length>n)h+=`<button class="btn sm" type="button" id="lkMore">${tr(`Vis flere (${r.length-n})`,`Show more (${r.length-n})`)}</button>`;
+  out.innerHTML=h||`<p class="none">${tr("Fandt ikke ordet. Prøv en anden form eller færre bogstaver.","Did not find the word. Try another form or fewer letters.")}</p>`;if(more!==true)out.scrollTop=0;
 }
+/* the form that was found, with its parses; typed without accents: the form as it is spelled in the dictionary */
+function fdForm(f,q,gk){const b=bare(f.k);let k=f.k,c=null;if(k===b){let best=-1;for(const j of bareHits(b)){const e=entry(j).find(e=>e.l===f.l);if(!e)continue;const v=(e.p.some(i=>PAR[i]&&isAttic(PAR[i]))?4:e.p.some(i=>PAR[i])?2:0)+(/[)(\/=]/.test(keyAt(j))?1:0);if(v>best){best=v;c=[e];k=keyAt(j);}}}
+  if(!c)c=lookup(k).c;if(bare(canon(LEM[f.l].d))===b&&!gk)return null;return{k,c,id:f.l,surf:unkey(k)};}
 let lkT,lkBack=null;
 function lkOpen(q){if(!READY){toast("Ordbogen indlæses stadig …","The dictionary is still loading …");return;}
-  lkBack=document.activeElement;tipHide();$("lk").hidden=false;if(q!==undefined)$("lkQ").value=q;lkRun();$("lkQ").focus();$("lkQ").select();}
+  lkBack=document.activeElement;tipHide();$("lk").hidden=false;if(q!==undefined)$("lkQ").value=q;if(COARSE()&&q===undefined)$("lkQ").value="";lkRun();$("lkQ").focus();if(!COARSE())$("lkQ").select();}
 function lkClose(){$("lk").hidden=true;if(lkBack&&lkBack.focus)lkBack.focus();}
-$("lkQ").oninput=()=>{clearTimeout(lkT);lkT=setTimeout(lkRun,160);};
+$("lkQ").oninput=()=>{clearTimeout(lkT);lkT=setTimeout(()=>lkRun(),160);};
 $("myStart").onclick=()=>myOpen();$("myMenu").onclick=()=>{helpToggle(false);myOpen();};
 $("lkBtn").onclick=$("lkStart").onclick=()=>lkOpen();$("lkX").onclick=lkClose;
-$("lk").addEventListener("click",e=>{if(e.target===$("lk"))lkClose();const g=e.target.closest("[data-lkgo]");if(g){lkClose();select(+g.dataset.lkgo);if(innerWidth<=900)setTab("text");}});
+$("lk").addEventListener("click",e=>{if(e.target===$("lk"))lkClose();if(e.target.id==="lkMore"){lkRun(true);return;}const g=e.target.closest("[data-lkgo]");if(g){lkClose();select(+g.dataset.lkgo);if(innerWidth<=900)setTab("text");}});
 
 /* ----- all forms of a word, from the dictionary's list of forms (Attic and unmarked forms only) ----- */
 const PDPOS=new Set(["noun","verb","adj","pron","det","article","name","num"]);
@@ -6150,7 +6208,7 @@ function myDraw(full){
 const css1=h=>h.s==="u"?`border-bottom:3px solid ${qv(h.c)};border-radius:0`:h.s==="t"?`color:${qv(h.c)}`:`background:${kv(h.c)}`;
 const opt=(v,t,c)=>`<option value="${v}"${c===v?" selected":""}>${t}</option>`;
 function myHead(){
-  const sr=`<input type="search" id="myQ" value="${esc(MY.q)}" placeholder="${tr("Søg","Search")}" aria-label="${tr("Søg","Search")}">`,add=(da,en)=>`<form id="myAdd"><input id="myAddI" autocomplete="off" spellcheck="false" placeholder="${tr(da,en)}" aria-label="${tr("Tilføj ord","Add words")}"><button class="btn primary">${tr("Tilføj","Add")}</button></form>`;
+  const sr=`<input type="search" id="myQ" autocorrect="off" enterkeyhint="search" value="${esc(MY.q)}" placeholder="${tr("Søg","Search")}" aria-label="${tr("Søg","Search")}">`,add=(da,en)=>`<form id="myAdd"><input id="myAddI" autocomplete="off" spellcheck="false" placeholder="${tr(da,en)}" aria-label="${tr("Tilføj ord","Add words")}"><button class="btn primary">${tr("Tilføj","Add")}</button></form>`;
   const leg=`<div class="lgd">${(myHere()?[...new Set([...CUR.hl,...CUR.sb].map(h=>h.c))]:[]).map(c=>`<label><i data-col="${c}" style="background:${kv(c)};box-shadow:inset 0 0 0 1.5px ${qv(c)}" class="${MY.col===c?"on":""}" role="button" tabindex="0" title="${tr("Vis kun denne farve","Show only this colour")}"></i><input data-pen="${c}" maxlength="30" value="${esc(PLAB[c]||"")}" placeholder="${typeof c==="number"?PENS[c-1][EN()?1:0]+" = …":tr("betyder …","means …")}" aria-label="${tr("Hvad betyder farven?","What does the colour mean?")}"></label>`).join("")}</div>`;
   if(MY.tab==="known"){
     $("myBar").innerHTML=add("Tilføj græske ord, gerne flere","Add Greek words, several if you like")+sr+`<select id="mySort" aria-label="${tr("Rækkefølge","Order")}">${opt("new",tr("Senest tilføjet","Last added"),MY.sort)}${opt("az",tr("Alfabetisk","Alphabetical"),MY.sort)}${opt("fq",tr("Hyppigste først","Most common first"),MY.sort)}</select>`;
@@ -6978,7 +7036,7 @@ addEventListener("keydown",e=>{
   const top=!$("pd").hidden?"pd":!$("lk").hidden?"lk":null;
   if(top){if(!$("helpMenu").hidden)return;
     if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();top==="pd"?pdClose():lkClose();}
-    else{if(e.key==="Enter"&&e.target===$("lkQ")){clearTimeout(lkT);lkRun();}e.stopPropagation();}return;}
+    else{if(e.key==="Enter"&&e.target===$("lkQ")&&!e.isComposing){clearTimeout(lkT);lkRun();if(COARSE())$("lkQ").blur();}e.stopPropagation();}return;}
   if(e.ctrlKey||e.metaKey||e.altKey||e.target.matches("input,textarea,select"))return;
   if(e.key==="Escape"&&!$("rvPop").hidden){e.preventDefault();e.stopImmediatePropagation();rvToggle(false);$("rvBtn").focus();return;}
   if(e.key==="/"&&$("ed").hidden&&$("pg").hidden&&!QZ.on){e.preventDefault();e.stopImmediatePropagation();lkOpen();return;}
@@ -7172,13 +7230,13 @@ function kxUndo(){const p=KX.pr,u=p&&p.un;if(!u)return;const d=LEM[u.l].d,i=p.q.
 const kxLab=(s,o,i)=>{const r=kxRef(o.R,i),a=kxAb(s.name||"");return r?(a?a+" "+r:/\d/.test(s.name||"")?r:s.name+" "+r):s.name;};
 /* ----- find a word, a meaning or a note in all the texts ----- */
 function kxFind(){
-  $("kxB").innerHTML=`<div class="kxf"><input type="search" id="kxQ" value="${esc(KX.q)}" placeholder="${tr("Græsk ord, dansk betydning eller en note","Greek word, meaning or a note")}" aria-label="${tr("Find i alle teksterne","Find in all the texts")}" autocapitalize="off" autocomplete="off" spellcheck="false"></div><div id="kxR"></div>`;kxRes();if(!COARSE()&&KX.l==null)$("kxQ").focus();}
+  $("kxB").innerHTML=`<div class="kxf"><input type="search" id="kxQ" autocorrect="off" enterkeyhint="search" value="${esc(KX.q)}" placeholder="${tr("Græsk ord, dansk betydning eller en note","Greek word, meaning or a note")}" aria-label="${tr("Find i alle teksterne","Find in all the texts")}" autocapitalize="off" autocomplete="off" spellcheck="false"></div><div id="kxR"></div>`;kxRes();if(!COARSE()&&KX.l==null)$("kxQ").focus();}
 function kxRes(){
   const {A,sum}=KX,q=KX.q.trim(),R=$("kxR");if(!R)return;let h="",lem=[];
   if(KX.l!=null)lem=[KX.l];
-  else if(greekLetters(q)){const k=anKeys(q)[0]||"",b=bare(k);const c=k?lookup(k).c.map(x=>x.l).filter(l=>sum.M.has(l)):[];const pre=b.length>1?[...sum.M.keys()].filter(l=>bare(canon(LEM[l].d)).startsWith(b)).sort((x,y)=>sum.M.get(y).n-sum.M.get(x).n):[];lem=[...new Set([...c.slice(0,3),...pre])].slice(0,12);}
-  else if(q.length>1){const w=q.toLowerCase(),sc=l=>{const t=(kxMean(l)+" ; "+(LEM[l].en||"")).toLowerCase(),i=t.indexOf(w);if(i<0)return 0;const wd=new RegExp("(^|[^\\p{L}])"+w.replace(/[^\p{L}\d ]/gu,".")+"([^\\p{L}]|$)","u").test(t);return(wd?3:1)+(i<20?1:0);};lem=[...sum.M.values()].map(x=>[sc(x.l),x]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]||b[1].n-a[1].n).slice(0,12).map(x=>x[1].l);}
+  else if(q)lem=fdFind(q,sum.M,l=>sum.M.get(l).n,kxForms(sum,A)).slice(0,12).map(x=>x.l);
   if(!q&&KX.l==null){R.innerHTML=`<p class="none">${tr("Skriv et ord, og se alle steder, det står, med henvisning. Søg på dansk for at finde det græske, eller find en forklaring i filens noter, fx “dativ” eller “Smyth”.","Type a word to see every place it occurs, with references. Search in English to find the Greek, or find an explanation in the notes of the file, such as “Smyth”.")}</p>`;return;}
+  if(KX.l==null){const ph=fdPhrase(q,A);if(ph.length)h+=`<h4>${tr("Præcis disse ord","Exactly these words")}<small>${ph.length}×</small></h4>`+ph.slice(0,KX.n).map(([s,o,i])=>`<button type="button" class="kc1" data-kw="${esc(s.id)}" data-i="${i}"><small>${esc((kxAb(s.name)||s.name)+" "+kxRef(o.R,i))}</small><span class="g">${kxCut(o,i,60)}</span></button>`).join("");}
   const cur=KX.pick!=null&&lem.includes(KX.pick)?KX.pick:lem[0];
   if(lem.length>1)h+=`<div class="kch">${lem.map(l=>`<button type="button" data-kp="${l}" aria-pressed="${l===cur}"><b>${esc(kxD(l))}</b> ${sum.M.get(l).n}×</button>`).join("")}</div>`;
   if(cur!==undefined){const x=sum.M.get(cur);h+=`<div class="khd"><b class="g">${esc(kxD(cur))}</b> <span>${esc(kxMean(cur))}</span><small>${x?`${x.n}× ${tr("i","in")} ${x.t} ${x.t===1?tr("tekst","text"):tr("tekster","texts")}`:""}</small></div>`;let n=0;
