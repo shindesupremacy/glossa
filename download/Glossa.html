@@ -2666,7 +2666,7 @@ function repURL(G,formK,ti,where){
   if(ti!=null&&S.tokens[ti]){const a=Math.max(0,ti-8),b=Math.min(S.tokens.length,ti+9);
     L.push(`${T("Sammenhæng","Context")}: ${a>0?"… ":""}${S.tokens.slice(a,b).map((x,k)=>a+k===ti?`[${x.el.textContent}]`:x.el.textContent).join(" ")}${b<S.tokens.length?" …":""}`);}
   if(CUR&&CUR.name)L.push(`${T("Tekst","Text")}: ${CUR.name}`);
-  L.push(`${T("Fundet i","Found in")}: ${where} · Glossa 10.9 ${WEB?"web":"offline"} · ${new Date().toISOString().slice(0,10)}`);
+  L.push(`${T("Fundet i","Found in")}: ${where} · Glossa 10.9.1 ${WEB?"web":"offline"} · ${new Date().toISOString().slice(0,10)}`);
   L.push("",T("Hvad ser forkert ud? ","What doesn't look right? "));
   return FORM_URL+"?usp=pp_url&entry.1970123018="+encodeURIComponent("A mistake in a word or form")+"&entry.1024970786="+encodeURIComponent(L.join("\n"));
 }
@@ -7256,7 +7256,7 @@ const kxBar=([k,s])=>`<span class="kb" aria-hidden="true"><i style="width:${k}%"
 /* ---------- Notes from an older copy of the same texts ----------
    The words of the old text are found again in the texts of the folder (runs of the same words, wherever they stand now),
    and colours, notes, brackets, handwriting and translations are copied to the same words. The old text is left as it is. */
-const mvHas=s=>["hl","nt","sb","ink"].some(k=>(s[k]||[]).length)||["tr","trh"].some(k=>Object.keys(s[k]||{}).length);
+const mvHas=s=>["hl","nt","sb","ink"].some(k=>(s[k]||[]).length)||["tr","trh"].some(k=>Object.keys(s[k]||{}).length)||((s.fc||{}).marks||[]).length>0;
 const mvB=k=>bare(k).replace(/'/g,"");
 function mvIndex(L){const W=[],T=[],P=[],X=new Map();L.forEach((s,t)=>{const K=anKeys(s.full);s=K.map(mvB);for(let i=0;i<s.length;i++){W.push(s[i]);T.push(t);P.push(i);}});
   for(let i=0;i+4<=W.length;i++)if(T[i]===T[i+3]){const g=W[i]+" "+W[i+1]+" "+W[i+2]+" "+W[i+3],a=X.get(g);if(!a)X.set(g,[i]);else if(a.length<40)a.push(i);}
@@ -7269,9 +7269,9 @@ function mvAlign(K,{W,T,X}){                          // word i of the old text 
   for(let a=0;a<n;a++)if(M[a]>=0&&a+1<n&&M[a+1]<0){let e=a+1;while(e<n&&M[e]<0)e++;if(e<n&&T[M[e]]===T[M[a]]){const d=M[e]-M[a];if(d===e-a)for(let q=1;q<d;q++)M[a+q]=M[a]+q;}a=e-1;}
   return M;}
 function mvPlan(f,from){
-  const L=kxL(f).filter(s=>s.ord!=null),R={L,n:0,miss:0,from:[],P:new Map()};if(!L.length||!from.length)return R;
+  const L=kxL(f).filter(s=>s.ord!=null),R={L,n:0,miss:0,from:[],hit:new Set(),P:new Map()};if(!L.length||!from.length)return R;
   const I=mvIndex(L),{T,P}=I,put=(t,k,x)=>{let p=R.P.get(t);if(!p)R.P.set(t,p={hl:[],nt:[],sb:[],ink:[],tr:{},trh:{}});if(k==="tr"||k==="trh")p[k][x[0]]=x[1];else p[k].push(x);return p;};
-  for(const s of from){const K=(s.anK?s.anK.split(" "):anKeys(s.full)).map(mvB),M=mvAlign(K,I),n0=R.n;let miss=0;{let k=0;for(const m of M)if(m>=0)k++;if(k<Math.min(40,K.length*.5))continue;}
+  for(const s of from){const K=(s.anK?s.anK.split(" "):anKeys(s.full)).map(mvB),M=mvAlign(K,I),n0=R.n;let miss=0;{let k=0;for(const m of M)if(m>=0)k++;if(k<Math.min(40,K.length*.5))continue;R.hit.add(s);if(s.mvd)continue;}
     const near=i=>{for(let d=0;d<12;d++)for(const q of [i-d,i+d])if(M[q]>=0)return M[q];return -1;};
     const parts=x=>{const o=[];for(let i=Math.max(0,x.a);i<=x.b&&i<M.length;i++){const m=M[i];if(m<0)continue;const l=o[o.length-1];if(l&&T[l.b]===T[m]&&m>l.b&&m-l.b<8)l.b=m;else o.push({a:m,b:m});}return o.map(q=>({t:T[q.a],a:P[q.a],b:P[q.b]}));};
     for(const h of s.hl||[]){const o=parts(h);o.length?R.n++:miss++;o.forEach(q=>put(q.t,"hl",{...h,a:q.a,b:q.b}));}
@@ -7283,20 +7283,38 @@ function mvPlan(f,from){
       for(const [a,c] of A)if(t<0||c>A.get(t))t=a;if(t<0){miss++;continue;}R.n++;const p=put(t,k,[q,x]);for(const u of ["unit","br"])if(s[u]!=null&&p[u]==null)p[u]=s[u];}
     if(R.n>n0){R.from.push(s);R.miss+=miss;}}
   return R;}
-/* by itself, once for each old text: when its folder is there too, nobody is writing, and the old text is not open */
-let mvT=0;const mvSoon=ms=>{clearTimeout(mvT);mvT=setTimeout(()=>mvAuto().catch(e=>console.error(e)),ms||1500);};
+/* marked flashcards: a headword is marked in every text where it stands, a single form where that form stands */
+function mvMarks(old,A){
+  const N=new Map(),T=A.map(({s,o})=>{const K=[];for(let i=0;i<o.n;i++)K.push(canon(o.raw.slice(o.P[i],o.Q[i])));return{s,o,K};});
+  const add=(s,k,f)=>{let m=N.get(s);if(!m)N.set(s,m=new Map());if(!f)m.set(k,null);else if(m.get(k)!==null)m.set(k,(m.get(k)||new Set()).add(f));};
+  for(const [k0,fs] of (old.fc||{}).marks||[]){const id=/^\d+$/.test(k0)?JN.has(+k0)?JN.get(+k0):+k0:-1,k=id>=0?String(id):k0;
+    if(!fs){let n=0;for(const {s,o,K} of T)if(id>=0?o.C.has(id):K.includes(k0.slice(2))){add(s,k,null);n++;}
+      if(!n&&id>=0)for(const {s,o,K} of T)K.forEach((q,i)=>{const F=kxB.get(q);if(o.L[i]>=0&&F&&F.c.some(c=>c.l===id))add(s,String(o.L[i]),null);});continue;}
+    for(const f of fs){let n=0;for(const {s,o,K} of T)if(K.some((q,i)=>q===f&&(id<0||o.L[i]===id))){add(s,k,f);n++;}
+      if(!n)for(const {s,o,K} of T){const i=K.indexOf(f);if(i>=0&&o.L[i]>=0)add(s,String(o.L[i]),f);}}}   // read as another headword there
+  return N;}
+/* by itself, once for each old text: when its folder is there too, nobody is writing, and the old text is not open.
+   mvd: 1 = notes moved (10.9), 2 = marked cards and settings too */
+let mvT=0;const MVN=new WeakMap(),mvSoon=ms=>{clearTimeout(mvT);mvT=setTimeout(()=>mvAuto().catch(e=>console.error(e)),ms||1500);};
 async function mvAuto(){
   const F=new Map();for(const s of SESS)if(s.fold&&s.ord!=null&&s.full)F.set(s.fold,Math.min(F.get(s.fold)??1/0,s.created||0));
-  for(const [f,t0] of F){const from=SESS.filter(s=>!s.mvd&&s.full&&s.fold!==f&&(s.created||0)<t0&&mvHas(s));if(!from.length)continue;
+  for(const [f,t0] of F){const cand=()=>SESS.filter(s=>(s.mvd||0)<2&&s.full&&s.fold!==f&&(s.created||0)<t0&&mvHas(s)&&MVN.get(s)!==f+t0);if(!cand().length)continue;
+    if(!READY){mvSoon(3000);return;}const A=await kxAll(f),from=cand();
     if(from.some(syOpen)||(KX.on&&!(CUR&&syOpen(CUR))?handBusy():syBusy())||SY.run){mvSoon(6000);return;}
-    if(CUR&&AN.live&&syOpen(CUR))sessCollect();const R=mvPlan(f,from);let nt=0;
-    for(const [t,p] of R.P){const s=R.L[t],K=anKeys(s.full).join(" ");let l=syCl(s);l=l.anK&&l.anK!==K?syRemap(l,K):{...l,anK:K};
-      const r={...syCl(l),hl:p.hl,nt:p.nt,sb:p.sb,ink:p.ink,tr:p.tr,trh:p.trh};if(p.pg){r.pg=syCl(p.pg);r.iw=p.iw;}else{delete r.pg;delete r.iw;}
-      if(!Object.keys(l.tr||{}).length&&!Object.keys(l.trh||{}).length){for(const u of ["unit","br"])if(p[u]!=null)l[u]=r[u]=p[u];
-      if(Object.keys(p.tr).length){const m={};for(const x of Object.values(p.tr))m[x.m||"s"]=(m[x.m||"s"]||0)+1;l.unit=r.unit=Object.keys(m).sort((x,y)=>m[y]-m[x])[0];}}   // the view that shows them
-      const o=sySess(null,l,r);o.used=s.used;if(syEq(sySt(o),sySt(l)))continue;nt++;const v=s.bv;syPutIn(s,o,v);if(!v)delete s.bv;await dbPut(s);}
-    for(const s of from){s.mvd=1;await dbPut(s);}
-    if(nt){renderLib();if(KX.on)kxDraw();toast("Noterne fra din gamle tekst er nu også i mappens tekster.","The notes from your old text are now in the texts of the folder too.",5000);}}}
+    if(CUR&&AN.live&&syOpen(CUR))sessCollect();const R=mvPlan(f,from),D=[...R.hit];let nt=0;for(const s of from)if(!R.hit.has(s))MVN.set(s,f+t0);if(!D.length)continue;
+    const MK=D.map(s=>mvMarks(s,A)),src=D.slice().sort((a,b)=>(b.used||0)-(a.used||0))[0];
+    for(const [t,s] of R.L.entries()){const p=R.P.get(t),K=anKeys(s.full).join(" "),l0=syCl(s);let l=syCl(s),o=l;
+      const m=new Map(((l.fc||{}).marks||[]).map(([k,v])=>[k,v&&new Set(v)]));for(const N of MK)for(const [k,v] of N.get(s)||[])m.set(k,v===null||m.get(k)===null?null:new Set([...(m.get(k)||[]),...v]));
+      if(!l.fc){const c=src.fc||{},q=src.qz||{},u=src.ui||{};l.fc={mode:c.mode,sort:c.sort,adj:c.adj,pron:c.pron,view:"all",i:0,j:0};if(!l.qz)l.qz={cls:q.cls,type:q.type,count:q.count,pick:q.pick};if(!l.ui)l.ui={hideSmall:!!u.hideSmall,hideKnown:!!u.hideKnown};}   // not opened yet: set up like the old one
+      l.fc.marks=[...m].map(([k,v])=>[k,v?[...v]:null]);l.fc.n=[...m.values()].reduce((a,v)=>a+(v?v.size:1),0);
+      if(p){l=l.anK&&l.anK!==K?syRemap(l,K):{...l,anK:K};
+        const r={...syCl(l),hl:p.hl,nt:p.nt,sb:p.sb,ink:p.ink,tr:p.tr,trh:p.trh};if(p.pg){r.pg=syCl(p.pg);r.iw=p.iw;}else{delete r.pg;delete r.iw;}
+        if(!Object.keys(l.tr||{}).length&&!Object.keys(l.trh||{}).length){for(const u of ["unit","br"])if(p[u]!=null)l[u]=r[u]=p[u];
+          if(Object.keys(p.tr).length){const c={};for(const x of Object.values(p.tr))c[x.m||"s"]=(c[x.m||"s"]||0)+1;l.unit=r.unit=Object.keys(c).sort((x,y)=>c[y]-c[x])[0];}}   // the view that shows them
+        o=sySess(null,l,r);}
+      o.used=s.used;if(syEq(sySt(o),sySt(l0)))continue;nt++;const v=s.bv,ui=o.ui;syPutIn(s,o,v);if(!s.ui&&ui)s.ui=ui;if(!v)delete s.bv;await dbPut(s);}
+    for(const s of D){s.mvd=2;await dbPut(s);}
+    if(nt){renderLib();if(KX.on)kxDraw();toast("Dine noter og markerede kort fra den gamle tekst er nu også i mappens tekster.","Your notes and marked cards from the old text are now in the texts of the folder too.",5000);}}}
 function kxOver(){
   const {A,sum}=KX,all=new Map([...sum.M].map(([l,x])=>[l,x.n])),K=kxKnown(all,sum.tot),done=A.filter(x=>x.s.done),seen=new Set(),ns=A.reduce((a,x)=>a+(x.s.ns||0),0),nd=done.reduce((a,x)=>a+(x.s.ns||0),0),nf=v=>v.toLocaleString(LOC(),{maximumFractionDigits:1});
   const act=A.filter(x=>!x.s.done),last=act.slice().sort((a,b)=>kxAt(b.s)-kxAt(a.s))[0],next=last&&kxAt(last.s)?last:act[0],Q=kxQueue(A,sum,"");const due=Q.due.length,nw=Math.min(Q.left,Q.fresh.length);
