@@ -979,6 +979,9 @@ html{-webkit-tap-highlight-color:transparent}#doc .w{transition:none}@media (min
 .r.sel>.rh :is(.pos,.gl,.gl>span:not(.da),small,.tag,.car),.r.sel>.rh>.rk,.r.sel>.rh>.car{color:color-mix(in srgb,var(--ink) 34%,var(--muted))}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wbtn:not(:disabled){color:#F0A08C}}:root[data-theme="dark"] .wbtn:not(:disabled){color:#F0A08C}
 @media (max-width:560px){#erB{width:16px}#erB svg{width:13px;height:13px}}
+#pm{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:90;box-sizing:border-box;width:min(420px,calc(100vw - 40px));padding:30px 28px 24px;border-radius:22px;background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:0 18px 60px rgba(120,30,80,.28);text-align:center;animation:pmIn .35s ease-out}
+#pm svg{width:38px;height:38px;fill:var(--heart);display:block;margin:0 auto 14px}#pm p{margin:0 0 20px;font-size:20px;line-height:1.5}
+@keyframes pmIn{from{opacity:0;transform:translate(-50%,-46%)}}@media(prefers-reduced-motion:reduce){#pm{animation:none}}
 </style>
 <script>try{var t=JSON.parse(localStorage.getItem("gfl:theme"));if(t)document.documentElement.dataset.theme=t;var u=JSON.parse(localStorage.getItem("gfl:tint"));if(u!=="blue")document.documentElement.dataset.tint=u||"pink";}catch(e){document.documentElement.dataset.tint="pink";}</script>
 </head>
@@ -7581,9 +7584,9 @@ async function syMedDown(s){for(const id of syImgs(s)){const have=await mediaGet
 
 /* known words, word notes and pens: one record */
 const KVK=new Set(["known","mine","pens","ovr","cols","fav","inkq","inkz","tint","rv","srs"]),RVK=["lh","gl","paper","tone","pen"];   // the text size stays with the device
-const syKv=()=>({known:Object.fromEntries([...KNOWN].map(k=>[k,1])),mine:MINE,pens:PLAB,ovr:OVR,srs:SRS,cols:AN.col,fav:AN.fav,inkq:INK.fav,inkz:INK.Z,tint:store.get("tint",null)||"",rv:Object.fromEntries(RVK.filter(k=>RV[k]!=null).map(k=>[k,RV[k]]))});
+const syKv=()=>({...(store.get("pm","")?{pm:store.get("pm","")}:{}),known:Object.fromEntries([...KNOWN].map(k=>[k,1])),mine:MINE,pens:PLAB,ovr:OVR,srs:SRS,cols:AN.col,fav:AN.fav,inkq:INK.fav,inkz:INK.Z,tint:store.get("tint",null)||"",rv:Object.fromEntries(RVK.filter(k=>RV[k]!=null).map(k=>[k,RV[k]]))});
 function syIn(o,n){for(const k in o)if(!Object.hasOwn(n,k))delete o[k];Object.assign(o,n);}
-function syKvSet(o){
+function syKvSet(o){if(typeof o.pm==="string"&&o.pm)store.set("pm",o.pm);
   if(o.mine)mvKeys(o.mine);if(o.known){KNOWN.clear();for(const k in o.known)KNOWN.add(Object.hasOwn(MOVED,k)?MOVED[k]:k);store.set("known",[...KNOWN]);if(!FC.on&&FC.src){FC.pend=FC.i;FC.pendJ=FC.j;FC.src=null;}}
   if(o.mine){syIn(MINE,o.mine);store.set("mine",MINE);}if(o.pens){PLAB={...o.pens};store.set("pens",PLAB);}
   if(o.srs){syIn(SRS,o.srs);store.set("srs",SRS);}
@@ -7595,6 +7598,16 @@ function syKvLook(){if(S.groups.length){renderStats();renderList();wgApply();}if
 
 /* one round: fetch what is new, put it together, send what has changed here */
 const syOpen=s=>s===CUR&&document.body.classList.contains("hasapp")&&AN.live;
+/* a message for one account: written so that only its own id opens it; shown once, stays until it is closed */
+const PM=[["m1", "k3SbE1icbs7VtZRC/lDQo8Dpp7u/WtQNQb29ouINUbYJMj7dbVGOcFKaGgMgqptXqPu/LDgjKeB1/BwZzr8oWj1CBsvJf7atRyzJfaSstCEW8XO/K4Zgk7XO3jJS/aoavxPvUH7u6dMO"]];let pmU="",pmM=null;
+async function pmLook(){
+  if(!SY.u||!SY.u.uid||!SY.u.rt||SY.st!=="ok"||SY.run||document.hidden||$("pm"))return;
+  if(pmU!==SY.u.uid){const u=SY.u.uid;pmM=null;pmU=u;for(const [i,c] of PM)try{const b=Uint8Array.from(atob(c),x=>x.charCodeAt(0)),k=await crypto.subtle.importKey("raw",await crypto.subtle.digest("SHA-256",new TextEncoder().encode("glossa:"+u)),"AES-GCM",false,["decrypt"]);
+    const m=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},k,b.slice(12)));if(pmU===u)pmM=[i,m];}catch(e){}}
+  if(!pmM||store.get("pm","")===pmM[0]||syBusy()||$("pm"))return;
+  const d=document.createElement("div");d.id="pm";d.setAttribute("role","dialog");d.setAttribute("aria-label",tr("Besked","Message"));d.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54z"/></svg><p></p><button type="button" class="btn primary"></button>';
+  d.querySelector("p").textContent=pmM[1];const b=d.querySelector("button"),i=pmM[0];b.textContent=tr("Luk","Close");b.onclick=()=>{store.set("pm",i);d.remove();SY.kvd=true;syMark();};document.body.appendChild(d);}
+if(PM.length)setInterval(()=>pmLook().catch(()=>{}),2500);
 function syBusy(){const a=document.activeElement;if(INK.sel&&INK.id==null&&Date.now()-SY.seen>15000)inkUnsel();return INK.id!=null||!!INK.er||!!INK.raw||!!AN.np||!!AN.sp||!!INK.sel||!!AN.drag||FC.on||QZ.on||CROP.on||BUSY.on||handBusy()||INK.pt0==="pen"&&Date.now()-INK.t0<1500||!["reader","start","sy"].includes(ctxNow())||!!(a&&a.closest&&a.closest("#app textarea,#app input[type=text],.sess input"));}
 function syPutIn(s,o,v){                                                     // the new version into the text that is there, open or not
   const open=syOpen(s),was=open?{full:s.full,raw:s.raw,at:s.at,br:s.br,unit:s.unit,pg:s.pg,iw:s.iw,pad:s.pad,roomy:s.roomy,fc:syCl(s.fc||{}),qz:syCl(s.qz||{}),tr:s.tr,trOn:s.trOn,trh:s.trh,trHand:s.trHand,gl:s.gl}:null,y=$("text").scrollTop;
