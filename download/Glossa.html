@@ -980,7 +980,7 @@ html{-webkit-tap-highlight-color:transparent}#doc .w{transition:none}@media (min
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wbtn:not(:disabled){color:#F0A08C}}:root[data-theme="dark"] .wbtn:not(:disabled){color:#F0A08C}
 @media (max-width:560px){#erB{width:16px}#erB svg{width:13px;height:13px}}
 #pm{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:90;box-sizing:border-box;width:min(420px,calc(100vw - 40px));padding:30px 28px 24px;border-radius:22px;background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:0 18px 60px rgba(120,30,80,.28);text-align:center;animation:pmIn .35s ease-out}
-#pm svg{width:38px;height:38px;fill:var(--heart);display:block;margin:0 auto 14px}#pm p{margin:0 0 20px;font-size:20px;line-height:1.5}
+#pm svg{width:38px;height:38px;fill:var(--heart);display:block;margin:0 auto 14px}#pm p{white-space:pre-line;margin:0 0 20px;font-size:20px;line-height:1.5}
 @keyframes pmIn{from{opacity:0;transform:translate(-50%,-46%)}}@media(prefers-reduced-motion:reduce){#pm{animation:none}}
 </style>
 <script>try{var t=JSON.parse(localStorage.getItem("gfl:theme"));if(t)document.documentElement.dataset.theme=t;var u=JSON.parse(localStorage.getItem("gfl:tint"));if(u!=="blue")document.documentElement.dataset.tint=u||"pink";}catch(e){document.documentElement.dataset.tint="pink";}</script>
@@ -7599,7 +7599,7 @@ function syKvLook(){if(S.groups.length){renderStats();renderList();wgApply();}if
 /* one round: fetch what is new, put it together, send what has changed here */
 const syOpen=s=>s===CUR&&document.body.classList.contains("hasapp")&&AN.live;
 /* a message for one account: written so that only its own id opens it; shown once, stays until it is closed */
-const PM=[["m1", "k3SbE1icbs7VtZRC/lDQo8Dpp7u/WtQNQb29ouINUbYJMj7dbVGOcFKaGgMgqptXqPu/LDgjKeB1/BwZzr8oWj1CBsvJf7atRyzJfaSstCEW8XO/K4Zgk7XO3jJS/aoavxPvUH7u6dMO"]];let pmU="",pmM=null;
+const PM=[["m2", "jw0p/qpnmnXefIeLwJ02em+GMNEfSeJ2GmRw6P2EHMmDrRdL9QO5AKQpWSLK+qEX5x/6X0u2BEq0FcP9so5Z54d7D69uhiSkeDquTyHre3O34bAealfTn8rIEmlz4K7G1/WQbg12yWtJlpb9ePCy1oflUbY6WXnwcRQgwNzDDumhojM1cEoEi5fXSfH6YDTW86TAcA=="]];let pmU="",pmM=null;
 async function pmLook(){
   if(!SY.u||!SY.u.uid||!SY.u.rt||SY.st!=="ok"||SY.run||document.hidden||$("pm"))return;
   if(pmU!==SY.u.uid){const u=SY.u.uid;pmM=null;pmU=u;for(const [i,c] of PM)try{const b=Uint8Array.from(atob(c),x=>x.charCodeAt(0)),k=await crypto.subtle.importKey("raw",await crypto.subtle.digest("SHA-256",new TextEncoder().encode("glossa:"+u)),"AES-GCM",false,["decrypt"]);
