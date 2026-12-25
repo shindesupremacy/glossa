@@ -2673,7 +2673,7 @@ function repURL(G,formK,ti,where){
   if(ti!=null&&S.tokens[ti]){const a=Math.max(0,ti-8),b=Math.min(S.tokens.length,ti+9);
     L.push(`${T("Sammenhæng","Context")}: ${a>0?"… ":""}${S.tokens.slice(a,b).map((x,k)=>a+k===ti?`[${x.el.textContent}]`:x.el.textContent).join(" ")}${b<S.tokens.length?" …":""}`);}
   if(CUR&&CUR.name)L.push(`${T("Tekst","Text")}: ${CUR.name}`);
-  L.push(`${T("Fundet i","Found in")}: ${where} · Glossa 10.8 ${WEB?"web":"offline"} · ${new Date().toISOString().slice(0,10)}`);
+  L.push(`${T("Fundet i","Found in")}: ${where} · Glossa 10.9 ${WEB?"web":"offline"} · ${new Date().toISOString().slice(0,10)}`);
   L.push("",T("Hvad ser forkert ud? ","What doesn't look right? "));
   return FORM_URL+"?usp=pp_url&entry.1970123018="+encodeURIComponent("A mistake in a word or form")+"&entry.1024970786="+encodeURIComponent(L.join("\n"));
 }
@@ -3352,25 +3352,23 @@ $("libQ").oninput=renderLib;
 const CHK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
 /* ----- words I know: a set of headwords, the same for all texts ----- */
-const KNOWN=new Set(store.get("known",[]).map(d=>Object.hasOwn(MOVED,d)?MOVED[d]:d));let knBulk=null;
+const KNOWN=new Set(store.get("known",[]).map(d=>Object.hasOwn(MOVED,d)?MOVED[d]:d));
 const isKn=G=>typeof G.id==="number"&&KNOWN.has(LEM[G.id].d);
 function knSet(ds,on){for(const d of ds)if(on)KNOWN.add(d);else KNOWN.delete(d);store.set("known",[...KNOWN]);
   if(!FC.on&&FC.src){FC.pend=FC.i;FC.pendJ=FC.j;FC.src=null;}          // the flashcards are dealt again next time, at the same place
   if(S.groups.length){renderStats();renderList();wgApply();}}
-function knToggle(d){const on=!KNOWN.has(d);knBulk=null;knSet([d],on);return on;}
+function knToggle(d){const on=!KNOWN.has(d);knSet([d],on);return on;}
 const knBtn=(d,on)=>`<button class="kn" type="button" data-kn="${esc(d)}" aria-pressed="${on}" aria-label="${tr("Jeg kan ordet","I know this word")}" title="${on?tr("Du kan ordet. Klik for at fortryde.","You know this word. Click to undo."):tr("Jeg kan ordet","I know this word")}">${CHK}</button>`;
 let FQCUT=null;
 const fqCut=()=>FQCUT??(FQCUT=LEM.filter(L=>L.pos!=="name").map(L=>L.fq).sort((a,b)=>b-a)[500]||0);
 function knStats(){
   const N=S.tokens.length||1,real=S.groups.filter(G=>typeof G.id==="number"),kn=real.filter(isKn),n=kn.reduce((a,G)=>a+G.n,0),p=Math.round(100*n/N);
-  if(!KNOWN.size)return `<div id="knw"><span>${tr("Sæt ✓ ved de ord, du kan. Så viser Glossa, hvor meget af teksten du kan læse.","Tick ✓ the words you know, and Glossa shows how much of the text you can read.")}</span><button class="lnk" id="knTop" type="button">${tr("Sæt ✓ ved de 100 hyppigste","Tick the 100 most common")}</button></div>`;
-  return `<div id="knw"><div class="kb" role="img" aria-label="${p} %"><i style="width:${p}%"></i></div><span>${tr(`Du kan <b>${p} %</b> af teksten`,`You know <b>${p} %</b> of this text`)} (${tr(`${fmt(kn.length)} af ${fmt(real.length)} opslagsord`,`${fmt(kn.length)} of ${fmt(real.length)} headwords`)})</span>${knBulk?`<button class="lnk" id="knUndo" type="button">${tr("Fortryd","Undo")}</button>`:""}<button class="lnk" id="knList" type="button">${tr("Se og ret listen","See and edit the list")}</button></div>`;
+  if(!KNOWN.size)return `<div id="knw"><span>${tr("Sæt ✓ ved de ord, du kan. Så viser Glossa, hvor meget af teksten du kan læse.","Tick ✓ the words you know, and Glossa shows how much of the text you can read.")}</span></div>`;
+  return `<div id="knw"><div class="kb" role="img" aria-label="${p} %"><i style="width:${p}%"></i></div><span>${tr(`Du kan <b>${p} %</b> af teksten`,`You know <b>${p} %</b> of this text`)} (${tr(`${fmt(kn.length)} af ${fmt(real.length)} opslagsord`,`${fmt(kn.length)} of ${fmt(real.length)} headwords`)})</span><button class="lnk" id="knList" type="button">${tr("Se og ret listen","See and edit the list")}</button></div>`;
 }
 $("stats").addEventListener("click",e=>{
-  if(e.target.id==="knTop"){const top=LEM.filter(L=>L.pos!=="name"&&L.d[0]===L.d[0].toLowerCase()).sort((a,b)=>b.fq-a.fq).slice(0,100).map(L=>L.d);knBulk=top;knSet(top,true);
-    toast("De 100 hyppigste græske ord har fået ✓.","The 100 most common Greek words are ticked.",4000);}
-  else if(e.target.id==="knList")myOpen("known");
-  else if(e.target.id==="knUndo"){const b=knBulk;knBulk=null;knSet(b,false);}});
+  if(e.target.id==="knList")myOpen("known");
+});
 $("hideKnown").onchange=e=>{S.hideKnown=e.target.checked;renderList();saveSoon();};
 // one handler for every ✓ and every "All forms" button, wherever they are (list, look-up, flashcards)
 document.addEventListener("click",e=>{
@@ -6275,7 +6273,7 @@ function myHead(){
   const leg=`<div class="lgd">${(myHere()?[...new Set([...CUR.hl,...CUR.sb].map(h=>h.c))]:[]).map(c=>`<label><i data-col="${c}" style="background:${kv(c)};box-shadow:inset 0 0 0 1.5px ${qv(c)}" class="${MY.col===c?"on":""}" role="button" tabindex="0" title="${tr("Vis kun denne farve","Show only this colour")}"></i><input data-pen="${c}" maxlength="30" value="${esc(PLAB[c]||"")}" placeholder="${typeof c==="number"?PENS[c-1][EN()?1:0]+" = …":tr("betyder …","means …")}" aria-label="${tr("Hvad betyder farven?","What does the colour mean?")}"></label>`).join("")}</div>`;
   if(MY.tab==="known"){
     $("myBar").innerHTML=add("Tilføj græske ord, gerne flere","Add Greek words, several if you like")+sr+`<select id="mySort" aria-label="${tr("Rækkefølge","Order")}">${opt("new",tr("Senest tilføjet","Last added"),MY.sort)}${opt("az",tr("Alfabetisk","Alphabetical"),MY.sort)}${opt("fq",tr("Hyppigste først","Most common first"),MY.sort)}</select>`;
-    $("myF").innerHTML=`<select id="myTop" aria-label="${tr("Sæt ✓ ved de hyppigste","Tick the most common")}">${opt("",tr("Sæt ✓ ved de hyppigste …","Tick the most common …"),"")}${[100,250,500,1000].map(n=>opt(String(n),tr(`de ${fmt(n)} hyppigste ord`,`the ${fmt(n)} most common words`))).join("")}</select><span class="sp"></span><button class="btn" type="button" id="myUn"${MY.undo?"":" disabled"}>${tr("Fortryd","Undo")}</button><button class="btn wbtn" type="button" id="myReset"${KNOWN.size?"":" disabled"}>${tr("Nulstil alle","Reset all")}</button>`;
+    $("myF").innerHTML=`<span class="sp"></span><button class="btn" type="button" id="myUn"${MY.undo?"":" disabled"}>${tr("Fortryd","Undo")}</button><button class="btn wbtn" type="button" id="myReset"${KNOWN.size?"":" disabled"}>${tr("Nulstil alle","Reset all")}</button>`;
   }else if(MY.tab==="mine"){
     $("myBar").innerHTML=add("Tilføj et græsk ord, og skriv din betydning","Add a Greek word and write your meaning")+sr;
     $("myF").innerHTML=`<span class="m" style="font-size:12.5px;color:var(--muted);flex:1 1 200px">${tr("Vises ved ordet hver gang, i alle dine tekster, i ordlisten og på flashcards.","Shown at the word every time, in all your texts, in the word list and on flashcards.")}</span><button class="btn" type="button" id="myUn"${MY.undo?"":" disabled"}>${tr("Fortryd","Undo")}</button><button class="btn wbtn" type="button" id="myReset"${Object.keys(MINE).length?"":" disabled"}>${tr("Slet alle","Delete all")}</button>`;
@@ -6316,7 +6314,6 @@ $("myTabs").onclick=e=>{const b=e.target.closest("button");if(b){MY.tab=b.datase
 $("my").addEventListener("input",e=>{const t=e.target;if(t.id==="myQ"){MY.q=t.value;MY.max=200;myList();}else if(t.dataset.pen){penSet(t.dataset.pen,t.value);anUI();}});
 $("my").addEventListener("change",e=>{const t=e.target;
   if(t.id==="mySort"){MY.sort=t.value;myList();}
-  else if(t.id==="myTop"){const n=+t.value;if(!n)return;const top=LEM.filter(L=>L.pos!=="name"&&L.d[0]===L.d[0].toLowerCase()).sort((a,b)=>b.fq-a.fq).slice(0,n).map(L=>L.d).filter(d=>!KNOWN.has(d)).reverse();myKnown(()=>knSet(top,true));toast(`${fmt(top.length)} ord tilføjet.`,`${fmt(top.length)} words added.`);}
   else if(t.dataset.sbt){anSnap();const s=CUR.sb.find(q=>q.id===t.dataset.sbt);if(s)s.t=t.value.trim();sbDraw();anUI();saveSoon();$("myUn").disabled=false;}
   else if(t.dataset.f){const r=t.closest(".mr"),v=t.value.trim();
     if(r.dataset.d){myMine(()=>{const m=MINE[r.dataset.d]||(MINE[r.dataset.d]={});if(v)m[t.dataset.f]=v;else delete m[t.dataset.f];},true);}
@@ -7160,7 +7157,7 @@ $("impFile").onchange=async e=>{
   if(d.pens&&typeof d.pens==="object")for(const c in d.pens)if(+c>=1&&+c<=10&&typeof d.pens[c]==="string"&&!PLAB[c])penSet(c,d.pens[c]);
   if(d.ovr&&typeof d.ovr==="object"&&!Array.isArray(d.ovr)){for(const [k,v] of Object.entries(d.ovr))if(Number.isInteger(v)&&LEM[v]&&!Object.hasOwn(OVR,k))OVR[k]=JN.has(v)?JN.get(v):v;store.set("ovr",OVR);}
   if(d.srs&&typeof d.srs==="object"){for(const [k,v] of Object.entries(d.srs))if(Array.isArray(v)&&v.length===2&&v.every(Number.isFinite)&&!KNOWN.has(k)&&!(SRS[k]&&SRS[k][0]>=v[0]))SRS[k]=[v[0],v[1]];store.set("srs",SRS);}
-  renderLib();
+  renderLib();mvSoon(6000);
   toast(n?`${n} ${n===1?"tekst":"tekster"} hentet. De står under Mine tekster.`:"Alle teksterne fandtes allerede.",n?`${n} ${n===1?"text":"texts"} loaded. They are under My texts.`:"All the texts were already here.",5000);
 };
 
@@ -7263,6 +7260,50 @@ async function kxDraw(){
 }
 const kxKnown=(C,n)=>{let k=0,s=0;for(const [l,c] of C){const d=LEM[l].d;if(KNOWN.has(d))k+=c;else if(SRS[d])s+=c;}return[kxPc(k,n),kxPc(s,n)];};
 const kxBar=([k,s])=>`<span class="kb" aria-hidden="true"><i style="width:${k}%"></i><i class="b" style="width:${Math.min(s,100-k)}%"></i></span>`;
+/* ---------- Notes from an older copy of the same texts ----------
+   The words of the old text are found again in the texts of the folder (runs of the same words, wherever they stand now),
+   and colours, notes, brackets, handwriting and translations are copied to the same words. The old text is left as it is. */
+const mvHas=s=>["hl","nt","sb","ink"].some(k=>(s[k]||[]).length)||["tr","trh"].some(k=>Object.keys(s[k]||{}).length);
+const mvB=k=>bare(k).replace(/'/g,"");
+function mvIndex(L){const W=[],T=[],P=[],X=new Map();L.forEach((s,t)=>{const K=anKeys(s.full);s=K.map(mvB);for(let i=0;i<s.length;i++){W.push(s[i]);T.push(t);P.push(i);}});
+  for(let i=0;i+4<=W.length;i++)if(T[i]===T[i+3]){const g=W[i]+" "+W[i+1]+" "+W[i+2]+" "+W[i+3],a=X.get(g);if(!a)X.set(g,[i]);else if(a.length<40)a.push(i);}
+  return{W,T,P,X};}
+function mvAlign(K,{W,T,X}){                          // word i of the old text -> word M[i] in the folder (-1: not there)
+  const n=K.length,M=new Int32Array(n).fill(-1);let i=0,at=-1;
+  while(i+4<=n){const c=X.get(K[i]+" "+K[i+1]+" "+K[i+2]+" "+K[i+3]);let best=0,b=-1;
+    if(c)for(const j of c){let l=4;while(i+l<n&&j+l<W.length&&T[j+l]===T[j]&&W[j+l]===K[i+l])l++;const v=l+(at>=0&&T[j]===T[at]&&j>at&&j-at<80?1000:0);if(v>best){best=v;b=j;}}
+    if(b<0){i++;continue;}let l=0;while(i+l<n&&b+l<W.length&&T[b+l]===T[b]&&W[b+l]===K[i+l]){M[i+l]=b+l;l++;}at=b+l-1;i+=l;}
+  for(let a=0;a<n;a++)if(M[a]>=0&&a+1<n&&M[a+1]<0){let e=a+1;while(e<n&&M[e]<0)e++;if(e<n&&T[M[e]]===T[M[a]]){const d=M[e]-M[a];if(d===e-a)for(let q=1;q<d;q++)M[a+q]=M[a]+q;}a=e-1;}
+  return M;}
+function mvPlan(f,from){
+  const L=kxL(f).filter(s=>s.ord!=null),R={L,n:0,miss:0,from:[],P:new Map()};if(!L.length||!from.length)return R;
+  const I=mvIndex(L),{T,P}=I,put=(t,k,x)=>{let p=R.P.get(t);if(!p)R.P.set(t,p={hl:[],nt:[],sb:[],ink:[],tr:{},trh:{}});if(k==="tr"||k==="trh")p[k][x[0]]=x[1];else p[k].push(x);return p;};
+  for(const s of from){const K=(s.anK?s.anK.split(" "):anKeys(s.full)).map(mvB),M=mvAlign(K,I),n0=R.n;let miss=0;{let k=0;for(const m of M)if(m>=0)k++;if(k<Math.min(40,K.length*.5))continue;}
+    const near=i=>{for(let d=0;d<12;d++)for(const q of [i-d,i+d])if(M[q]>=0)return M[q];return -1;};
+    const parts=x=>{const o=[];for(let i=Math.max(0,x.a);i<=x.b&&i<M.length;i++){const m=M[i];if(m<0)continue;const l=o[o.length-1];if(l&&T[l.b]===T[m]&&m>l.b&&m-l.b<8)l.b=m;else o.push({a:m,b:m});}return o.map(q=>({t:T[q.a],a:P[q.a],b:P[q.b]}));};
+    for(const h of s.hl||[]){const o=parts(h);o.length?R.n++:miss++;o.forEach(q=>put(q.t,"hl",{...h,a:q.a,b:q.b}));}
+    for(const k of ["nt","sb"])for(const x of s[k]||[]){let o=x.a<0?[]:parts(x);if(!o.length&&x.a>=0){const m=near(x.a);if(m>=0)o=[{t:T[m],a:P[m],b:P[m]}];}if(!o.length){miss++;continue;}R.n++;o.sort((p,q)=>q.b-q.a-p.b+p.a);put(o[0].t,k,{...x,a:o[0].a,b:o[0].b});}
+    for(const x of s.ink||[]){const m=near(x.a);if(m<0){miss++;continue;}const r={...x,a:P[m]};if(x.b!=null){const e=near(x.b);if(e>m&&T[e]===T[m])r.b=P[e];else{delete r.b;delete r.bx;}}R.n++;const p=put(T[m],"ink",r);if(s.pg&&!p.pg){p.pg=s.pg;p.iw=s.iw;}}
+    for(const k of ["tr","trh"])for(const [q,x] of Object.entries(s[k]||{})){const w=(x&&x.w||[]).map(v=>mvB(String(v))),A=new Map();let t=-1;
+      if(w.length>=4)for(const m of mvAlign(w,I))if(m>=0)A.set(T[m],(A.get(T[m])||0)+1);
+      if(!A.size&&w.length){const st=K.findIndex((v,i)=>w.every((u,j)=>K[i+j]===u));if(st>=0)for(let j=0;j<w.length;j++)if(M[st+j]>=0)A.set(T[M[st+j]],(A.get(T[M[st+j]])||0)+1);}
+      for(const [a,c] of A)if(t<0||c>A.get(t))t=a;if(t<0){miss++;continue;}R.n++;const p=put(t,k,[q,x]);for(const u of ["unit","br"])if(s[u]!=null&&p[u]==null)p[u]=s[u];}
+    if(R.n>n0){R.from.push(s);R.miss+=miss;}}
+  return R;}
+/* by itself, once for each old text: when its folder is there too, nobody is writing, and the old text is not open */
+let mvT=0;const mvSoon=ms=>{clearTimeout(mvT);mvT=setTimeout(()=>mvAuto().catch(e=>console.error(e)),ms||1500);};
+async function mvAuto(){
+  const F=new Map();for(const s of SESS)if(s.fold&&s.ord!=null&&s.full)F.set(s.fold,Math.min(F.get(s.fold)??1/0,s.created||0));
+  for(const [f,t0] of F){const from=SESS.filter(s=>!s.mvd&&s.full&&s.fold!==f&&(s.created||0)<t0&&mvHas(s));if(!from.length)continue;
+    if(from.some(syOpen)||(KX.on&&!(CUR&&syOpen(CUR))?handBusy():syBusy())||SY.run){mvSoon(6000);return;}
+    if(CUR&&AN.live&&syOpen(CUR))sessCollect();const R=mvPlan(f,from);let nt=0;
+    for(const [t,p] of R.P){const s=R.L[t],K=anKeys(s.full).join(" ");let l=syCl(s);l=l.anK&&l.anK!==K?syRemap(l,K):{...l,anK:K};
+      const r={...syCl(l),hl:p.hl,nt:p.nt,sb:p.sb,ink:p.ink,tr:p.tr,trh:p.trh};if(p.pg){r.pg=syCl(p.pg);r.iw=p.iw;}else{delete r.pg;delete r.iw;}
+      if(!Object.keys(l.tr||{}).length&&!Object.keys(l.trh||{}).length){for(const u of ["unit","br"])if(p[u]!=null)l[u]=r[u]=p[u];
+      if(Object.keys(p.tr).length){const m={};for(const x of Object.values(p.tr))m[x.m||"s"]=(m[x.m||"s"]||0)+1;l.unit=r.unit=Object.keys(m).sort((x,y)=>m[y]-m[x])[0];}}   // the view that shows them
+      const o=sySess(null,l,r);o.used=s.used;if(syEq(sySt(o),sySt(l)))continue;nt++;const v=s.bv;syPutIn(s,o,v);if(!v)delete s.bv;await dbPut(s);}
+    for(const s of from){s.mvd=1;await dbPut(s);}
+    if(nt){renderLib();if(KX.on)kxDraw();toast("Noterne fra din gamle tekst er nu også i mappens tekster.","The notes from your old text are now in the texts of the folder too.",5000);}}}
 function kxOver(){
   const {A,sum}=KX,all=new Map([...sum.M].map(([l,x])=>[l,x.n])),K=kxKnown(all,sum.tot),done=A.filter(x=>x.s.done),seen=new Set(),ns=A.reduce((a,x)=>a+(x.s.ns||0),0),nd=done.reduce((a,x)=>a+(x.s.ns||0),0),nf=v=>v.toLocaleString(LOC(),{maximumFractionDigits:1});
   const act=A.filter(x=>!x.s.done),last=act.slice().sort((a,b)=>kxAt(b.s)-kxAt(a.s))[0],next=last&&kxAt(last.s)?last:act[0],Q=kxQueue(A,sum,"");const due=Q.due.length,nw=Math.min(Q.left,Q.fresh.length);
@@ -7281,7 +7322,6 @@ function kxLearn(){
   const M=C?C.o.C:new Map([...sum.M].map(([l,x])=>[l,x.n])),K=kxKnown(M,T),R=Q.fresh.concat(Q.W.filter(x=>SRS[LEM[x.l].d])).sort((a,b)=>cnt(b)-cnt(a)||b.n-a.n),g=R.slice(0,50).reduce((a,x)=>a+cnt(x),0),fut=Q.W.filter(x=>SRS[LEM[x.l].d]&&SRS[LEM[x.l].d][1]>kxDay()).length;
   $("kxB").innerHTML=`<div class="kxf"><label>${tr("Ord fra","Words from")} <select id="kxFrom">${kxOpts(KX.from,tr("alle teksterne","all the texts"))}</select></label><label>${tr("Nye om dagen","New a day")} <select id="kxNew">${[5,10,15,20,30,50].map(v=>opt(v,v,kxNew())).join("")}</select></label></div>
   <div class="kxd"><div><b>${n?tr(`${n} ord i dag`,`${n} words today`):tr("Færdig for i dag","Done for today")}</b><span>${n?[Q.due.length?`${Q.due.length} ${tr("at gentage","to repeat")}`:"",nw?`${nw} ${tr("nye","new")}`:""].filter(Boolean).join(" · "):fut?tr(`${fut} ord kommer igen de næste dage.`,`${fut} words come back in the next days.`):""}</span></div>${n?`<button class="btn primary" type="button" id="kxGo">${tr("Øv dem","Practise")}</button>`:Q.fresh.length?`<button class="btn" type="button" id="kxMore">${tr("10 mere","10 more")}</button>`:""}</div>
-  ${KNOWN.size<150&&!C?`<div class="kxd kx0"><div><b>${tr("Kan du allerede en del?","Know some already?")}</b><span>${tr("Sæt ✓ ved de hyppigste i teksterne, og spring dem over. Du kan altid fjerne et ✓ igen.","Tick ✓ the most common ones in the texts and skip them. You can always take a ✓ away again.")}</span></div><select id="kxTop" aria-label="${tr("De hyppigste","The most common")}"><option value="">${tr("Vælg …","Choose …")}</option>${[50,100,200,300,500].map(v=>opt(v,tr(`de ${v} hyppigste`,`the ${v} most common`),"")).join("")}</select></div>`:""}
   <p class="kf">${R.length?tr(`Du kan ${K[0]} % af ordene her. De næste 50 på listen giver ${kxPc(g,T)} % mere. Sæt ✓ ved dem, du allerede kan.`,`You know ${K[0]} % of the words here. The next 50 on the list give you ${kxPc(g,T)} % more. Tick ✓ the ones you already know.`):tr("Du kan alle ordene her.","You know all the words here.")}</p>
   <div>${R.slice(0,KX.n).map(x=>{const L=LEM[x.l],b=SRS[L.d];return `<div class="mr"><button type="button" class="kd" data-kk="${x.l}" title="${tr("Jeg kan ordet","I know this word")}" aria-label="${tr("Jeg kan ordet","I know this word")}">${CHK}</button><button type="button" class="g" data-kl="${x.l}" title="${tr("Find alle steder","Find all places")}">${esc(L.d)}</button><span class="m">${esc(kxMean(x.l))}</span>${b?`<span class="kbx" title="${tr("Du er i gang med at lære det","You are learning it")}">${"●".repeat(Math.min(5,b[0]))}${"○".repeat(5-Math.min(5,b[0]))}</span>`:""}<span class="kc">${cnt(x)}×</span></div>`;}).join("")}</div>${R.length>KX.n?`<button class="btn sm" type="button" id="kxAll">${tr("Vis flere","Show more")}</button>`:""}`;
 }
@@ -7366,7 +7406,7 @@ $("kx").addEventListener("click",e=>{if(e.target===$("kx")){kxClose();return;}co
   else if(b.id==="kxEnd"){KX.pr=null;kxLearn();}else if(b.id==="kxUn")kxUndo();
   else if(b.id==="kxNext"){kxPass();kxTest();$("kxB").scrollTop=0;}else if(b.id==="kxWs"){KX.ex.w=!KX.ex.w;kxTest();}
   else if(b.id==="kxAll"){KX.n+=100;const y=$("kxB").scrollTop;KX.tab==="find"?kxRes():kxLearn();$("kxB").scrollTop=y;}});
-$("kx").addEventListener("change",e=>{const t=e.target;if(t.id==="kxFrom"){KX.from=t.value;KX.n=60;kxLearn();}else if(t.id==="kxNew"){store.set("kxnew",+t.value);kxLearn();}else if(t.id==="kxTop"&&t.value){const top=[...KX.sum.M.values()].filter(x=>!x.nm).sort((a,b)=>b.n-a.n).slice(0,+t.value).map(x=>LEM[x.l].d);knSet(top,true);for(const d of top)delete SRS[d];store.set("srs",SRS);kxLearn();toast(`${top.length} ord har fået ✓. Ret listen under Mine ord og noter.`,`${top.length} words are ticked ✓. Edit the list under My words and notes.`,5000);}else if(t.id==="kxTf"){KX.ex.from=t.value;kxPass();kxTest();}});
+$("kx").addEventListener("change",e=>{const t=e.target;if(t.id==="kxFrom"){KX.from=t.value;KX.n=60;kxLearn();}else if(t.id==="kxNew"){store.set("kxnew",+t.value);kxLearn();}else if(t.id==="kxTf"){KX.ex.from=t.value;kxPass();kxTest();}});
 let kxTi=0;$("kx").addEventListener("input",e=>{if(e.target.id==="kxQ"){KX.q=e.target.value;KX.l=null;KX.pick=null;KX.n=60;clearTimeout(kxTi);kxTi=setTimeout(kxRes,160);}});
 addEventListener("keydown",e=>{if($("kx").hidden)return;if(!$("helpMenu").hidden&&e.key==="Escape")return;
   if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();if(e.target.id==="kxQ"&&KX.q){KX.q="";e.target.value="";kxRes();}else kxClose();return;}
@@ -7399,7 +7439,7 @@ async function kxImport(T,L,file){
   T.forEach((o,i)=>{const raw=nfc(linesText(L.slice(o.i+1,o.e)).replace(/\r\n?/g,"\n").replace(/([\p{L}])-\n(\p{L})/gu,"$1$2")),gl=o.n?pieceNotes(L.slice(o.n.i+1,o.n.e)):[],ns=(L[o.i].s.match(/([\d]+(?:[.,]\d+)?)\s*ns\b/)||[])[1];
     let s=OW.get(wk(raw));if(s)had++;else{nn++;s={id:newId(),name:o.name,kind:"file",created:now+i,used:now-1000-i,hash:hashText(raw),geo:1,full:raw,raw:null,words:(raw.match(WRX)||[]).length,src:file.replace(/\.[^.]+$/,"")};SESS.push(s);}
     if(gl.length&&!s.gl)s.gl=gl;if(s.gl){s.glSeen=1;hasN=true;}s.fold=f;s.ord=i+1;if(o.chap)s.chap=o.chap;if(ns)s.ns=parseFloat(ns.replace(",","."));PG.put=(PG.put||[]);PG.put.push(s);});
-  for(const s of PG.put||[])await dbPut(s);PG.put=null;FSHUT.add(f);store.set("fshut",[...FSHUT]);renderLib();contBtn();
+  for(const s of PG.put||[])await dbPut(s);PG.put=null;FSHUT.add(f);store.set("fshut",[...FSHUT]);renderLib();contBtn();mvSoon(6000);
   toast(had?`${nn} nye tekster, ${had} havde du i forvejen. De ligger samlet i mappen.`:`${nn} tekster lagt i mappen “${f}”.`,had?`${nn} new texts, ${had} you already had. They are together in the folder.`:`${nn} texts put in the folder “${f}”.`,5000);kxOpen(f,"over");}
 function kxGloss(){                                 // "ἀποδεχθέντα < ἀποδείκνυμι": the teacher knows better than the computer
   if(!S.fg||!S.fg.size||!S.fbase)return false;let n=0;const e=k=>{const b=bare(k).replace(/tt/g,"ss").replace(/omai$/,"w");return b;};
@@ -7580,7 +7620,7 @@ async function syRound(full){
   for(const s of [...SESS]){if(!SY.all&&!SY.dirty.has(s.id)&&SY.rem.has(s.id)&&s.bv)continue;SY.dirty.delete(s.id);try{const r=SY.rem.get(s.id);if(r&&!r.del&&s.bv!==r.v){SY.dirty.add(s.id);continue;}const b=await syBase(s.bv);if(b&&r&&!r.del&&syEq(sySt(b),sySt(s)))continue;
     if(!s.full)continue;const o=syPay(s);await syMedUp(o);const v=await syStore(s.id,o);s.bv=v;await syBasePut(s.id,v,o);await sySave(s);SY.hot=Date.now();}catch(e){SY.dirty.add(s.id);throw e;}}
   const k=SY.rem.get("_kv");if((SY.all||SY.kvd)&&(!k||k.v===SY.u.kv)){SY.kvd=false;const o=syCl(syKv()),b=await syBase(SY.u.kv);if(!k||!b||!syEq(b,o)){const v=await syStore("_kv",o);SY.u.kv=v;store.set("sy",SY.u);await syBasePut("_kv",v,o);}}
-  if(!later)SY.all=false;if(ch)SY.hot=Date.now();return later;}
+  if(!later)SY.all=false;if(ch){SY.hot=Date.now();mvSoon();}return later;}
 async function sySync(full){
   if(!syOn()||!SY.up)return;if(SY.run){SY.again=Math.max(SY.again,full?2:1);return SY.run;}
   if(!document.hidden&&handBusy()){clearTimeout(SY.t);SY.t=setTimeout(()=>sySync(full),700);return;}
@@ -7703,7 +7743,7 @@ $("sy").addEventListener("click",async e=>{if(e.target===$("sy")){syHide();retur
   const a=LEM.length,b=NF;
   status(`Ordbog klar: ${a.toLocaleString("da-DK")} opslagsord, ${b.toLocaleString("da-DK")} bøjningsformer.`,
     `Dictionary ready: ${a.toLocaleString("en-GB")} headwords, ${b.toLocaleString("en-GB")} inflected forms.`);
-  contBtn();renderLib();SY.up=true;listBtn();syDraw();sySync(true);
+  contBtn();renderLib();SY.up=true;listBtn();syDraw();sySync(true);mvSoon(4000);
 })();
 
 /* ----- help menu ----- */
