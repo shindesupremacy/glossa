@@ -225,7 +225,7 @@
   --accent:#7FB3DA; --accent-ink:#0F1520; --hit:#22384D; --cur:#8C6A1C; --unk:#E07A6E; --bar:#2C4A63; color-scheme:dark;
 }
 /* colour themes: blue (standard), pink, purple; each in light and dark */
-:root[data-tint="pink"]{--bg:#FDF3F7;--line:#F2DCE6;--muted:#7D6270;--accent:#B8326F;--hit:#FBDCE9;--bar:#F2C3D8}
+:root[data-tint="pink"]{--bg:#FDF3F7;--line:#F2DCE6;--muted:#745A68;--accent:#B8326F;--hit:#FBDCE9;--bar:#F2C3D8}
 :root[data-tint="purple"]{--bg:#F6F3FC;--line:#E4DCF3;--muted:#6E6585;--accent:#6D3FB5;--hit:#E9DEFA;--bar:#D6C5F0}
 @media (prefers-color-scheme:dark){
 :root[data-tint="pink"]:not([data-theme="light"]){--bg:#1C1218;--panel:#251920;--line:#402A35;--muted:#B79AA8;--accent:#F28DB8;--accent-ink:#2A0F1B;--hit:#55283D;--bar:#6B3650}
@@ -976,6 +976,8 @@ html{-webkit-tap-highlight-color:transparent}#doc .w{transition:none}@media (min
 #np .sgb{margin:8px 0 0;font-size:12.5px;color:var(--muted)}#np .nos{font-size:12.5px;color:var(--muted)}#nav .fgb{color:var(--note);font-size:13px;margin-left:8px;white-space:nowrap}
 #newOnlyL[hidden]{display:none}@media (max-width:900px){#erB{width:28px;border-radius:0 13px 13px 0}#erB.rt{border-radius:13px 0 0 13px}#erB svg{width:19px;height:19px}}
 .qlk{padding:12px 4px 4px;text-align:center}#lkMore{display:block;margin:14px auto 4px}@media (pointer:coarse){.kxf input,.kxf select,#libQ,#myQ{font-size:16px!important}}
+.r.sel>.rh :is(.pos,.gl,.gl>span:not(.da),small,.tag,.car),.r.sel>.rh>.rk,.r.sel>.rh>.car{color:color-mix(in srgb,var(--ink) 34%,var(--muted))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wbtn:not(:disabled){color:#F0A08C}}:root[data-theme="dark"] .wbtn:not(:disabled){color:#F0A08C}
 </style>
 <script>try{var t=JSON.parse(localStorage.getItem("gfl:theme"));if(t)document.documentElement.dataset.theme=t;var u=JSON.parse(localStorage.getItem("gfl:tint"));if(u!=="blue")document.documentElement.dataset.tint=u||"pink";}catch(e){document.documentElement.dataset.tint="pink";}</script>
 </head>
@@ -2663,7 +2665,7 @@ function repURL(G,formK,ti,where){
   if(ti!=null&&S.tokens[ti]){const a=Math.max(0,ti-8),b=Math.min(S.tokens.length,ti+9);
     L.push(`${T("Sammenhæng","Context")}: ${a>0?"… ":""}${S.tokens.slice(a,b).map((x,k)=>a+k===ti?`[${x.el.textContent}]`:x.el.textContent).join(" ")}${b<S.tokens.length?" …":""}`);}
   if(CUR&&CUR.name)L.push(`${T("Tekst","Text")}: ${CUR.name}`);
-  L.push(`${T("Fundet i","Found in")}: ${where} · Glossa 10.7.4 ${WEB?"web":"offline"} · ${new Date().toISOString().slice(0,10)}`);
+  L.push(`${T("Fundet i","Found in")}: ${where} · Glossa 10.7.5 ${WEB?"web":"offline"} · ${new Date().toISOString().slice(0,10)}`);
   L.push("",T("Hvad ser forkert ud? ","What doesn't look right? "));
   return FORM_URL+"?usp=pp_url&entry.1970123018="+encodeURIComponent("A mistake in a word or form")+"&entry.1024970786="+encodeURIComponent(L.join("\n"));
 }
@@ -2991,13 +2993,23 @@ const qzRows=()=>QZ.qs.flatMap((q,qi)=>q.rows.map((c,ri)=>({id:qi+":"+ri,q,c})))
 /* ----- typing Greek ----- */
 const B2G={a:"α",b:"β",g:"γ",d:"δ",e:"ε",z:"ζ",h:"η",q:"θ",i:"ι",k:"κ",l:"λ",m:"μ",n:"ν",c:"ξ",o:"ο",p:"π",r:"ρ",s:"σ",t:"τ",u:"υ",f:"φ",x:"χ",y:"ψ",w:"ω"};
 const toGreek=s=>s.replace(/[a-zA-Z]/g,ch=>B2G[ch.toLowerCase()]||"").replace(/ς(?=\p{L})/gu,"σ").replace(/σ(?![\p{L}\p{M}])/gu,"ς");
-// Is the typed word (accents ignored) some other correct form of this headword for this row? Checked in the full dictionary.
-function qzDict(b,id,c){
-  for(const j of bareHits(b))for(const e of entry(j))if(e.l===id)for(const pi of e.p){
-    const o=noVoc(parseMorph(PAR[pi]));if(o.kind==="other")continue;
-    if(qzAtoms(o,c.noun).some(x=>c.atoms.has(x)))return true;
-  }
-  return false;
+// The typed word against one row. Accents do not matter; the iota subscript does when the word without it is another form
+// (γνώμη / γνώμῃ); it may be written beside the letter (γνωμηι). Movable ν is optional. Other forms from the dictionary count too,
+// but not from a dialect that the form in the text does not belong to. -> 0 wrong, 1 right, 2 another right form
+const qzL=k=>k.replace(/[)(+\/=]/g,"").replace(/'$/,"");
+function qzJudge(v,G,c){
+  const w=qzL(canon(v)),b=w.replace(/\|/g,"");if(!b)return 0;
+  const mine=c.forms.map(F=>qzL(F.k)),nn=c.noun?c.as.some(a=>a.n==="pl"||a.n==="plur"):c.as.some(a=>/^3/.test(a.pe)),e3=!c.noun&&c.as.some(a=>/^3/.test(a.pe)&&/^s/.test(a.n)&&/ind/.test(a.m||""));
+  const adsc=(x,y)=>y.includes("|")&&x===y.replace(/\|/g,"i"),same=(x,y)=>x===y||nn&&/[scy]i$/.test(y)&&x===y+"n"||nn&&/[scy]in$/.test(y)&&x===y.slice(0,-1)||e3&&(/e$/.test(y)&&x===y+"n"||/en$/.test(y)&&x===y.slice(0,-1));
+  if(mine.some(y=>same(w,y)))return 1;
+  if(qzClasses(G).some(d=>d!==c&&d.forms.some(F=>qzL(F.k)===w)))return 0;                 // that is the answer to another line
+  let hit=0,other=false,soft=false;const own=c.forms.some(F=>F.c.some(e=>e.l===G.id&&e.p.some(i=>isAttic(PAR[i]))));
+  const look=bb=>{for(const j of bareHits(bb)){const k=qzL(keyAt(j));for(const e of entry(j))if(e.l===G.id)for(const pi of e.p){const at=isAttic(PAR[pi]);if(!at&&(own||/doric|aeolic/.test(PAR[pi])))continue;
+    const o=noVoc(parseMorph(PAR[pi]));if(o.kind==="other")continue;const fit=qzAtoms(o,c.noun).some(x=>c.atoms.has(x));
+    if(fit&&(k===w||same(w,k)||adsc(w,k))){if(at)hit=2;else soft=true;}else if(fit&&k.replace(/\|/g,"")===w)hit=hit||3;else if(!fit&&k===w&&at&&!/^du/.test(o.n||""))other=true;}}};
+  look(b);if(!hit&&/[hwa]i/.test(b))look(b.replace(/([hwa])i(?=[^aehiouw]|$)/g,"$1"));
+  const bare1=mine.some(y=>y.replace(/\|/g,"")===b);
+  if(mine.some(y=>adsc(w,y))&&!other)return 1;if(hit===2||soft&&!other)return 2;if((hit===3||bare1)&&!w.includes("|")&&!(other&&c.noun))return bare1?1:2;return 0;
 }
 
 /* ----- grading ----- */
@@ -3010,9 +3022,7 @@ function qzSubmit(){
     if(QZ.type===1)ok=q.opts.some(o=>o.v===v&&o.key===c.key);
     else if(QZ.type===2)ok=v===c.key;
     else if(v){
-      const b=bare(canon(v)).replace(/'$/,"");
-      ok=c.forms.some(F=>formBare(F)===b);
-      if(!ok&&b)ok=alt=qzDict(b,q.G.id,c);
+      const j=qzJudge(v,q.G,c);ok=j>0;alt=j===2;
     }
     res.rows[id]={ok,alt};if(ok)res.score++;
   }
@@ -3036,8 +3046,8 @@ function qzSetupHTML(){
   return `<div class="qzcard"><h2>Quiz</h2>
    <p class="qsub">${QZ.type===3?tr("Øv bøjningen af tekstens substantiver og verber. Aflevér, når du er færdig, og se dine svar bagefter.","Practise the inflection of the nouns and verbs in the text. Submit when you are done, and review your answers afterwards.")
      :tr("Øv bøjningen af de ord, der står i flere forskellige former i teksten. Aflevér, når du er færdig, og se dine svar bagefter.","Practise the inflection of the words that occur in several different forms in the text. Submit when you are done, and review your answers afterwards.")}</p>
-   <div class="qopt"><span>${tr("Ordklasse","Word class")}</span>${seg("cls",[["noun",`${tr("Substantiver","Nouns")} (${nn})`],["verb",`${tr("Verber","Verbs")} (${nv})`],["both",tr("Begge","Both")]])}</div>
    <div class="qopt"><span>${tr("Opgavetype","Kind of task")}</span><div class="qtypes" data-o="type">${types.map(([v,t,d])=>`<button data-v="${v}" aria-pressed="${QZ.type===v}"><b>${t}</b>${d}</button>`).join("")}</div></div>
+   <div class="qopt"><span>${tr("Ordklasse","Word class")}</span>${seg("cls",[["noun",`${tr("Substantiver","Nouns")} (${nn})`],["verb",`${tr("Verber","Verbs")} (${nv})`],["both",tr("Begge","Both")]])}</div>
    <div class="qopt"><span>${tr("Antal ord","Number of words")}</span>${seg("count",[[5,"5"],[10,"10"],[20,"20"],[0,tr("Alle","All")]])}</div>
    <div class="qopt"><span>${tr("Udvalg","Selection")}</span>${seg("pick",[["freq",tr("Hyppigste først","Most frequent first")],["var",tr("Størst variation først","Greatest variation first")],["rand",tr("Tilfældige","Random")]])}</div>
    <div class="qgo"><button class="btn primary" data-act="start" id="qzStart"${avail?"":" disabled"}>Start quiz</button>
@@ -3055,7 +3065,7 @@ function qzRunHTML(){
   let h="";
   if(R)h+=`<div class="qres"><div class="num">${R.score} / ${R.total}<small>${R.total?Math.round(100*R.score/R.total):0} %</small></div>
     <p>${tr("Rigtige svar er markeret med grønt. Ved forkerte svar står det rigtige ved siden af.","Correct answers are marked in green. Next to a wrong answer you will find the right one.")}</p><div class="qend">${btns}</div></div>`;
-  else if(QZ.type===3)h+=`<p class="qhint">${tr("<b>Accenter er ikke nødvendige.</b> Uden græsk tastatur kan du skrive med latinske bogstaver; de bliver til græske, mens du skriver","<b>Accents are not needed.</b> Without a Greek keyboard you can type Latin letters; they turn into Greek as you type")} (q = θ, h = η, c = ξ, x = χ, y = ψ, w = ω).</p>`;
+  else if(QZ.type===3)h+=`<p class="qhint">${tr("<b>Accenter er ikke nødvendige.</b> Uden græsk tastatur kan du skrive med latinske bogstaver; de bliver til græske, mens du skriver","<b>Accents are not needed.</b> Without a Greek keyboard you can type Latin letters; they turn into Greek as you type")} (q = θ, h = η, c = ξ, x = χ, y = ψ, w = ω). ${tr("Iota subscriptum kan skrives efter bogstavet: γνωμηι = γνώμῃ.","Iota subscript can be written after the letter: γνωμηι = γνώμῃ.")}</p>`;
   QZ.qs.forEach((q,qi)=>{
     const t=cardText(q.G),pts=R?q.rows.filter((c,ri)=>R.rows[qi+":"+ri].ok).length+" / ":"";
     const dek=declText(q.rows[0].noun?[declOf(t.L)].filter(Boolean):[],l,true);   // nouns: the declension belongs to the word
@@ -7650,6 +7660,18 @@ $("sy").addEventListener("click",async e=>{if(e.target===$("sy")){syHide();retur
   else if(b.id==="syNow")sySync(true);else if(b.id==="syDel"){$("syDq").hidden=!$("syDq").hidden;if(!$("syDq").hidden)$("syDp").focus();}else if(b.id==="syDn")$("syDq").hidden=true;
   else if(b.id==="syOut"){b.disabled=true;if(SY.st!=="off")await sySync(true);syLeave();toast("Du er logget ud. Dine tekster er stadig på denne enhed.","You are logged out. Your texts are still on this device.",5000);}
   else if(b.id==="syF0"){const em=$("syM").value.trim();if(!/^\S+@\S+\.\S+$/.test(em)){syErr({c:"INVALID_EMAIL"});$("syM").focus();return;}b.disabled=true;try{await syAuth("sendOobCode",{requestType:"PASSWORD_RESET",email:em},{"X-Firebase-Locale":EN()?"en":"da"});syErr(tr("Hvis der er en konto med den e-mail, er der sendt et link til en ny adgangskode. Kig også i spam.","If there is an account with that email, a link for a new password has been sent. Check your spam folder too."),true);}catch(x){syErr(x);}b.disabled=false;}});
+
+/* ---------- Windows and the keyboard ---------- */
+{const ST=[],shown=e=>!!e&&e.isConnected&&e.getClientRects().length>0;let now=null,before=null;
+  document.addEventListener("focusin",e=>{if(e.target!==now){before=now;now=e.target;}},true);
+  const seen=el=>{const i=ST.findIndex(x=>x.el===el);
+    if(!el.hidden){if(i<0){const a=document.activeElement;ST.push({el,from:el.contains(a)?before:a});}}
+    else if(i>=0){const {from}=ST.splice(i,1)[0],a=document.activeElement;if((!a||a===document.body||el.contains(a))&&shown(from)&&from!==document.body&&!(COARSE()&&/^(INPUT|TEXTAREA)$/.test(from.tagName))&&!from.closest("[aria-modal] [hidden]"))from.focus({preventScroll:true});}};
+  const mo=new MutationObserver(L=>{for(const m of L)seen(m.target);});for(const el of document.querySelectorAll('[aria-modal="true"]'))mo.observe(el,{attributes:true,attributeFilter:["hidden"]});
+  addEventListener("keydown",e=>{if(e.key!=="Tab"||e.ctrlKey||e.altKey||e.metaKey||!ST.length)return;const top=ST[ST.length-1].el;if(!shown(top))return;
+    const F=[top,$("tip"),$("helpMenu")].filter(shown).flatMap(r=>[...r.querySelectorAll('button,input,select,textarea,a[href],[tabindex="0"]')]).filter(x=>!x.disabled&&shown(x)&&getComputedStyle(x).visibility!=="hidden");if(!F.length)return;
+    const a=document.activeElement,i=F.indexOf(a);
+    if(i<0&&!top.contains(a)||e.shiftKey&&i===0||!e.shiftKey&&i===F.length-1){e.preventDefault();F[e.shiftKey?F.length-1:0].focus();}},true);}
 
 /* ---------- Boot ---------- */
 (async()=>{
